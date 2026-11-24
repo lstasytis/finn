@@ -107,7 +107,7 @@ def main():
     ap.add_argument(
         "--mode",
         choices=["vivado", "dynarapid", "dynarapid-kernel", "islands", "global", "islands_fast", "global_fast",
-                 "islands_split", "islands_fast_split", "overlay", "overlay_fast"],
+                 "islands_split", "islands_fast_split", "overlay", "overlay_fast", "dfx"],
         required=True,
         help="dynarapid: whole accelerator by DynaRapid in a pre-implemented shell; "
         "dynarapid-kernel: only the compute kernel by DynaRapid, shell implemented by Vivado",
@@ -141,11 +141,11 @@ def main():
     if args.mode == "overlay":
         # tile overlay (rwislands.overlay): split layers to the tiles unless FINN_RWI_SPLIT says otherwise
         split = split or "tiles"
-    if args.mode in ("islands", "global", "overlay"):
+    if args.mode in ("islands", "global", "overlay", "dfx"):
         # global: the island flow's synthesis and cached shell, one global place and route
         dr = {
             "flow": "islands",
-            "islands": args.mode if args.mode in ("global", "overlay") else args.islands,
+            "islands": args.mode if args.mode in ("global", "overlay", "dfx") else args.islands,
             "workers": args.workers,
             "out_dir": os.path.join(args.out, "islands"),
             "shell_lib": args.shell_lib,
@@ -178,7 +178,7 @@ def main():
     proj = model.get_metadata_prop("vivado_pynq_proj")
     res["project"] = proj
     res["bitfile"] = model.get_metadata_prop("bitfile")
-    if args.mode in ("dynarapid", "islands", "global", "overlay"):
+    if args.mode in ("dynarapid", "islands", "global", "overlay", "dfx"):
         res["dynarapid_zynq"] = json.loads(model.get_metadata_prop("dynarapid_result"))
         res["wns_ns"] = res["dynarapid_zynq"].get("wns_ns")
         res["stages"] = STAGE_TIMES

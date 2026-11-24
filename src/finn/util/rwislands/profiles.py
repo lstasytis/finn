@@ -52,7 +52,8 @@ def profile(part):
     Zynq flow; FINN_RWI_PROFILE=fast: runtime-oriented directives everywhere (PROFILES["fast"])."""
     if os.environ.get("FINN_RWI_PROFILE") == "fast":
         return PROFILES["fast"]
-    return PROFILES["vitis" if part.startswith("xcu") else "zynq"]
+    # (xcv80: the V80 card, built with Vivado defaults like the Alveo cards)
+    return PROFILES["vitis" if part.startswith(("xcu", "xcv80")) else "zynq"]
 
 
 def synth_args(part):

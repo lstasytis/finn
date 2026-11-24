@@ -92,6 +92,9 @@ def main():
         verify_input_npy=None,
         verify_expected_output_npy=None,
         enable_build_pdb_debug=False,
+        # (the frontend never links: the Vitis / SLASH platform checks of the board's own shell
+        # flow do not apply)
+        mute_config_assertions=True,
     )
     if args.fifo == "none":
         over["auto_fifo_depths"] = False

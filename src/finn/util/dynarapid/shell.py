@@ -91,6 +91,27 @@ ALVEO_SHELL = {
 }
 
 
+# Vivado-only shell for Versal cards (V80: no Vitis / SLASH platform, same role as ALVEO_SHELL):
+# CIPS (PMC / PS; M_AXI_FPD as the control master, pl0_ref_clk as the kernel clock), a control
+# SmartConnect to the bridges' AXI-Lite slaves, a SmartConnect from the IODMAs to on-chip memory
+# (AXI BRAM controller) instead of HBM. Per part: the shell's clock regions (next to the PS).
+VERSAL_SHELL = {
+    "xcv80-lsva4737-2MHP-e-s": {
+        "board_part": "xilinx.com:v80:part0:1.0",
+        "shell_crs": "CLOCKREGION_X1Y1:CLOCKREGION_X1Y2",
+        "mem_kb": 256,
+    }
+}
+
+
+def versal_shell(part):
+    """VERSAL_SHELL entry of a part (part names differ in case between FINN and Vivado)."""
+    for k, v in VERSAL_SHELL.items():
+        if k.lower() == part.lower():
+            return v
+    return None
+
+
 def shell_key(board, part, clk_ns, ports, shell_x0=0, strip_cols=SHELL_STRIP_COLS):
     sig = {
         "board": board,
@@ -113,6 +134,8 @@ def shell_key(board, part, clk_ns, ports, shell_x0=0, strip_cols=SHELL_STRIP_COL
     if part in ALVEO_SHELL:
         # (2: kernel-domain nets left unlocked for the assembly's hold fixing; 3: kernel clock root)
         sig["alveo_shell"] = dict(ALVEO_SHELL[part], shell_version=3)
+    if versal_shell(part):
+        sig["versal_shell"] = dict(versal_shell(part), shell_version=1)
     if shell_x0:
         # shell confined to INT columns [shell_x0, PS boundary + strip) (island flow), routing
         # contained there with the PS (contained=1)
@@ -704,6 +727,130 @@ def alveo_shell_tcl(part, clk_ns, ports, shell_dir, src_file, jobs):
     return "\n".join(t) + "\n"
 
 
+def versal_shell_tcl(part, clk_ns, ports, shell_dir, src_file, jobs):
+    """Vivado script building and implementing the Vivado-only Versal shell (VERSAL_SHELL) with the
+    accelerator placeholder; writes shell_routed.dcp (accelerator a black box with unrouted
+    boundary nets, shell routing locked) like alveo_shell_tcl."""
+    a = versal_shell(part)
+    fclk_mhz = int(round(1000.0 / clk_ns))
+    n_axilite = len(ports)
+    mm = [d for d in ports if d.get("iodma", True)]
+    t = [
+        "create_project finn_versal_link %s -part %s" % (shell_dir, part),
+        "set_property board_part %s [current_project]" % a["board_part"],
+        "add_files -norecurse %s" % src_file,
+        "update_compile_order -fileset sources_1",
+        "create_bd_design top",
+        "create_bd_cell -type ip -vlnv xilinx.com:ip:versal_cips versal_cips_0",
+        # the board's PMC settings (boot, MIO), then the fabric interface: one PL clock at the
+        # kernel frequency, one PL reset, the FPD AXI master for control
+        "catch {apply_bd_automation -rule xilinx.com:bd_rule:cips -config { board_preset {Yes} boot_config {Custom} "
+        "configure_noc {No} debug_config {JTAG} design_flow {Full System} mc_type {None} num_mc_ddr {None} "
+        "num_mc_lpddr {None} pl_clocks {None} pl_resets {None}} [get_bd_cells versal_cips_0]} cips_auto",
+        'puts "CIPS automation: $cips_auto"',
+        "set_property -dict [list CONFIG.PS_PMC_CONFIG [list PMC_CRP_PL0_REF_CTRL_FREQMHZ %d PS_NUM_FABRIC_RESETS 1 "
+        "PS_USE_PMCPL_CLK0 1 PS_USE_M_AXI_FPD 1 PS_M_AXI_FPD_DATA_WIDTH 32]] [get_bd_cells versal_cips_0]" % fclk_mhz,
+        "set kclk [get_bd_pins versal_cips_0/pl0_ref_clk]",
+        "connect_bd_net $kclk [get_bd_pins versal_cips_0/m_axi_fpd_aclk]",
+        "create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst_kernel",
+        "connect_bd_net $kclk [get_bd_pins rst_kernel/slowest_sync_clk]",
+        "connect_bd_net [get_bd_pins versal_cips_0/pl0_resetn] [get_bd_pins rst_kernel/ext_reset_in]",
+        "set krst [get_bd_pins rst_kernel/peripheral_aresetn]",
+        # control: FPD AXI master -> every bridge's AXI-Lite slave
+        "create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect axi_interconnect_0",
+        "set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {%d} CONFIG.NUM_CLKS {1}] "
+        "[get_bd_cells axi_interconnect_0]" % n_axilite,
+        "connect_bd_intf_net [get_bd_intf_pins versal_cips_0/M_AXI_FPD] [get_bd_intf_pins axi_interconnect_0/S00_AXI]",
+        "connect_bd_net $kclk [get_bd_pins axi_interconnect_0/aclk]",
+        "connect_bd_net $krst [get_bd_pins axi_interconnect_0/aresetn]",
+        # memory: IODMAs -> on-chip memory
+        "create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect smartconnect_0",
+        "set_property -dict [list CONFIG.NUM_SI {%d} CONFIG.NUM_MI {1} CONFIG.NUM_CLKS {1}] "
+        "[get_bd_cells smartconnect_0]" % max(1, len(mm)),
+        "connect_bd_net $kclk [get_bd_pins smartconnect_0/aclk]",
+        "connect_bd_net $krst [get_bd_pins smartconnect_0/aresetn]",
+        "create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl mem_ctrl",
+        "set_property -dict [list CONFIG.DATA_WIDTH {512} CONFIG.SINGLE_PORT_BRAM {1}] [get_bd_cells mem_ctrl]",
+        "create_bd_cell -type ip -vlnv xilinx.com:ip:emb_mem_gen mem",
+        "set_property CONFIG.MEMORY_TYPE {True_Dual_Port_RAM} [get_bd_cells mem]",
+        "connect_bd_intf_net [get_bd_intf_pins mem_ctrl/BRAM_PORTA] [get_bd_intf_pins mem/BRAM_PORTA]",
+        "connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M00_AXI] [get_bd_intf_pins mem_ctrl/S_AXI]",
+        "connect_bd_net $kclk [get_bd_pins mem_ctrl/s_axi_aclk]",
+        "connect_bd_net $krst [get_bd_pins mem_ctrl/s_axi_aresetn]",
+    ]
+    k_mm = 0
+    for k, d in enumerate(ports):
+        s_if = [c["name"] for c in d["in"] if c["name"].startswith("s_axi")][0].rsplit("_", 1)[0]
+        t.append("create_bd_cell -type module -reference %s_bridge %s" % (d["id"], d["id"]))
+        if d.get("iodma", True):
+            t.append(
+                "connect_bd_intf_net [get_bd_intf_pins %s/m_axi_gmem] "
+                "[get_bd_intf_pins smartconnect_0/S%02d_AXI]" % (d["id"], k_mm)
+            )
+            k_mm += 1
+        t += [
+            "connect_bd_intf_net [get_bd_intf_pins %s/%s] "
+            "[get_bd_intf_pins axi_interconnect_0/M%02d_AXI]" % (d["id"], s_if, k),
+            "connect_bd_net $kclk [get_bd_pins %s/ap_clk]" % d["id"],
+            "connect_bd_net $krst [get_bd_pins %s/ap_rst_n]" % d["id"],
+        ]
+    t.append("create_bd_cell -type module -reference %s %s" % (CORE_MODULE, CORE_CELL))
+    t += [
+        "connect_bd_net [get_bd_pins %s/core_clk] [get_bd_pins %s/clk]" % (ports[0]["id"], CORE_CELL),
+        "connect_bd_net [get_bd_pins %s/core_rst] [get_bd_pins %s/rst]" % (ports[0]["id"], CORE_CELL),
+    ]
+    for d in ports:
+        for c in d["in"] + d["out"]:
+            for p in (c["data"], c["valid"], c["ready"]):
+                t.append(
+                    "connect_bd_net [get_bd_pins %s/core_%s] [get_bd_pins %s/%s]"
+                    % (d["id"], p, CORE_CELL, p)
+                )
+    t += [
+        "assign_bd_address",
+        "foreach seg [get_bd_addr_segs -quiet -of_objects [get_bd_addr_spaces -quiet */*] -filter {NAME =~ *mem_ctrl*}] "
+        "{catch {set_property range %dK $seg}}" % a["mem_kb"],
+        "save_bd_design",
+        "validate_bd_design",
+        'set_property SYNTH_CHECKPOINT_MODE "Hierarchical" [get_files top.bd]',
+        "make_wrapper -files [get_files top.bd] -import -fileset sources_1 -top",
+        "set_property top top_wrapper [current_fileset]",
+        "update_compile_order -fileset sources_1",
+        "launch_runs synth_1 -jobs %d" % jobs,
+        "wait_on_run [get_runs synth_1]",
+        "open_run synth_1",
+        "set rp [get_cells -hier -filter {ORIG_REF_NAME == %s || REF_NAME == %s}]" % (CORE_MODULE, CORE_MODULE),
+        "set_property DONT_TOUCH true $rp",
+        "set rpname [get_property NAME $rp]",
+        # the shell's fabric logic next to the PS; hard blocks, clock buffers and I/O stay where
+        # they are (no sites in the pblock)
+        "create_pblock pb_shell",
+        "set sh_cells {}",
+        "foreach c [get_cells -hier -filter {IS_PRIMITIVE && (PRIMITIVE_GROUP == CLB || PRIMITIVE_GROUP == REGISTER "
+        "|| PRIMITIVE_GROUP == BLOCKRAM || PRIMITIVE_GROUP == ARITHMETIC || PRIMITIVE_GROUP == CARRY || PRIMITIVE_GROUP == MUXF "
+        "|| PRIMITIVE_GROUP == LUT || PRIMITIVE_GROUP == FLOP_LATCH || PRIMITIVE_GROUP == RAM || PRIMITIVE_GROUP == SHIFT)}] {",
+        '  if {![string match "$rpname/*" $c]} {lappend sh_cells $c}',
+        "}",
+        'puts "SHELL_CELLS [llength $sh_cells]"',
+        "add_cells_to_pblock pb_shell $sh_cells",
+        "resize_pblock pb_shell -add {%s}" % a["shell_crs"],
+        "set_property CONTAIN_ROUTING true [get_pblocks pb_shell]",
+        "set_property EXCLUDE_PLACEMENT true [get_pblocks pb_shell]",
+        "opt_design",
+        "place_design",
+        "route_design",
+        "report_route_status -file %s/shell_route_status.rpt" % shell_dir,
+        "report_timing_summary -file %s/shell_timing.rpt" % shell_dir,
+        "report_utilization -file %s/shell_utilization.rpt" % shell_dir,
+        "update_design -cell $rp -black_box",
+        "route_design -unroute -nets [get_nets -of [get_pins $rpname/*] -filter {TYPE != GLOBAL_CLOCK}]",
+        "lock_design -level routing",
+        "write_checkpoint -force %s/shell_routed.dcp" % shell_dir,
+        "set f [open %s/rp_cell.txt w]; puts $f [get_property NAME $rp]; close $f" % shell_dir,
+    ]
+    return "\n".join(t) + "\n"
+
+
 def alveo_vivado_project_tcl(part, clk_ns, n_axilite, n_mm, ip_config, proj_dir, jobs):
     """Global Vivado baseline on the Vivado-only Alveo shell: the same block design as the island
     flow's shell (_alveo_bd) with FINN's stitched IPs (ip_config from MakeZYNQProject: IODMA
@@ -784,7 +931,8 @@ def _build_shell(board, part, clk_ns, ports, shell_lib, jobs, shell_x0, strip_co
     done = os.path.join(shell_dir, "shell_routed.dcp")
     res = {"shell": key, "shell_dir": shell_dir}
     esc = os.path.join(shell_dir, "shell_escape.txt")
-    if os.path.isfile(done) and (part in ALVEO_SHELL or os.path.isfile(os.path.join(shell_dir, "top.hwh"))):
+    no_hwh = part in ALVEO_SHELL or versal_shell(part) is not None
+    if os.path.isfile(done) and (no_hwh or os.path.isfile(os.path.join(shell_dir, "top.hwh"))):
         res.update(status="cached", shell_s=0.0)
         if os.path.isfile(esc):
             res["escaped_nets"] = int(open(esc).readline())
@@ -803,9 +951,11 @@ def _build_shell(board, part, clk_ns, ports, shell_lib, jobs, shell_x0, strip_co
     with open(os.path.join(shell_dir, "ports.json"), "w") as f:
         json.dump(ports, f, indent=2)
     tcl = os.path.join(shell_dir, "shell.tcl")
-    alveo = part in ALVEO_SHELL
+    alveo = no_hwh
     with open(tcl, "w") as f:
-        if alveo:
+        if versal_shell(part) is not None:
+            f.write(versal_shell_tcl(part, clk_ns, ports, shell_dir, src, jobs))
+        elif alveo:
             f.write(alveo_shell_tcl(part, clk_ns, ports, shell_dir, src, jobs))
         else:
             f.write(shell_tcl(board, part, clk_ns, ports, shell_dir, src, jobs, shell_x0, strip_cols))
@@ -818,7 +968,8 @@ def _build_shell(board, part, clk_ns, ports, shell_lib, jobs, shell_x0, strip_co
     # the project (IP output products, runs) is not needed any more
     if ok:
         for sub in ("finn_zynq_link.runs", "finn_zynq_link.cache", "finn_zynq_link.ip_user_files",
-                    "finn_alveo_link.runs", "finn_alveo_link.cache", "finn_alveo_link.ip_user_files"):
+                    "finn_alveo_link.runs", "finn_alveo_link.cache", "finn_alveo_link.ip_user_files",
+                    "finn_versal_link.runs", "finn_versal_link.cache", "finn_versal_link.ip_user_files"):
             shutil.rmtree(os.path.join(shell_dir, sub), ignore_errors=True)
     return shell_dir, res
 

@@ -194,9 +194,9 @@ class MakePYNQProject(Transformation):
             self.fpga_part = pynq_part_map[platform]
         else:
             # Alveo card with the island flow's Vivado-only shell (rwislands baseline)
-            from finn.util.basic import vitis_part_map
+            from finn.util.basic import part_map
 
-            self.fpga_part = vitis_part_map[platform]
+            self.fpga_part = part_map[platform]
         self.period_ns = period_ns
         self.enable_debug = 1 if enable_debug else 0
 
@@ -537,12 +537,12 @@ class PYNQBuild(Transformation):
         else:
             # Alveo card with the island flow's Vivado-only shell (no Vitis platform): the island
             # flow, or the global Vivado baseline on the same shell (dynarapid=None)
-            from finn.util.basic import vitis_part_map
+            from finn.util.basic import part_map
 
             assert dynarapid is None or dynarapid.get("flow") == "islands", (
                 "%s: PYNQBuild supports Alveo parts with the island flow or plain Vivado" % platform
             )
-            self.fpga_part = vitis_part_map[platform]
+            self.fpga_part = part_map[platform]
         # Alveo (Vivado-only shell): 512-bit IODMAs as in FINN's Vitis flow
         self.axi_port_width = pynq_native_port_width.get(platform, 512)
         self.period_ns = period_ns

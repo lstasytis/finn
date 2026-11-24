@@ -1148,7 +1148,11 @@ def rw_islands_zynq_build(
     # never reused)
     sk = hashlib.sha1(synth_args(part).encode()).hexdigest()[:6]
     dcps = {n.name: "%s_%s" % (component_name(accel, n, part, clk_ns), sk) for n in accel.graph.node}
-    dev = load_device(part)
+    # (Versal parts are only built as a single DFX partition, whose region is given in clock
+    # regions: no site map needed)
+    from finn.util.dynarapid.shell import versal_shell
+
+    dev = load_device(part) if versal_shell(part) is None else None
 
     # final route: Vivado's route_design after read_checkpoint -cell (default), or, experimental
     # (FINN_RWI_FINAL=rapidwright), RapidWright routes the complete design and Vivado only loads
@@ -1199,6 +1203,12 @@ def rw_islands_zynq_build(
     if islands == "overlay":
         return _overlay_build(accel, g, dcps, synth, dev, work, part, shell_dir, shell_lib, out_dir, cpus, slots,
                               res, stamps, stamp, t_total)
+    if islands == "dfx":
+        # one island = one DFX reconfigurable partition in the cached static design (rwislands.dfx1)
+        from finn.util.rwislands.dfx1 import dfx1_build
+
+        return dfx1_build(accel, g, dcps, synth, dev, work, part, shell_dir, shell_lib, out_dir, cpus, res, stamps,
+                          stamp, lambda: _done(res, stamps, out_dir, t_total))
 
     asm_dir = os.path.join(out_dir, "assembly")
     os.makedirs(asm_dir, exist_ok=True)

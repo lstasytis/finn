@@ -1,0 +1,216 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+"""Place-and-route scalability benchmark: build time of a model, step by step, as its folding is
+scaled from 0.25x to 8x of the committed one, on the U55C and the V80, at 100 / 200 / 300 MHz.
+
+A point = (model, board, scale, clock). Its accelerator is ONE island: a DFX reconfigurable module
+implemented in the abstract shell of a pre-built static design (finn.util.rwislands.dfx1). The
+shell, its place and route and its full bitstream are built once per (board, clock, IODMA
+interface) and cached; a point only pays for its own node synthesis, placement, routing and
+partial bitstream. See README.md.
+
+  frontend(model, board, scale)       model -> folded, FIFO-sized dataflow graph (untimed, cached)
+  build_point(model, board, scale, mhz)  IP generation + the timed single-island DFX build
+  point_record(...)                   the timed steps of a finished point (one results.jsonl row)
+"""
+
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+EXP = os.path.join(ROOT, "experiments", "dynarapid")
+
+# model -> (benchmark of tests/benchmark, board whose committed folding is the 1x reference)
+MODELS = {
+    "tfc-w1a1": ("bnn-pynq:tfc-w1a1", "AUP-ZU3_8GB"),
+    "tfc-w1a2": ("bnn-pynq:tfc-w1a2", "AUP-ZU3_8GB"),
+    "tfc-w2a2": ("bnn-pynq:tfc-w2a2", "AUP-ZU3_8GB"),
+    "lfc-w1a1": ("bnn-pynq:lfc-w1a1", "AUP-ZU3_8GB"),
+    "lfc-w1a2": ("bnn-pynq:lfc-w1a2", "AUP-ZU3_8GB"),
+    "cnv-w1a1": ("bnn-pynq:cnv-w1a1", "AUP-ZU3_8GB"),
+    "cnv-w1a2": ("bnn-pynq:cnv-w1a2", "AUP-ZU3_8GB"),
+    "cnv-w2a2": ("bnn-pynq:cnv-w2a2", "AUP-ZU3_8GB"),
+    "cybersecurity-mlp": ("cybersecurity-mlp", "AUP-ZU3_8GB"),
+    "kws": ("kws", "AUP-ZU3_8GB"),
+    "gtsrb": ("gtsrb", "AUP-ZU3_8GB"),
+    "vgg10-radioml": ("vgg10-radioml", "ZCU104"),
+    "mobilenet_v1": ("mobilenet_v1", "U55C"),
+    "resnet50": ("resnet50", "V80"),
+}
+BOARDS = ("U55C", "V80")
+SCALES = (0.25, 0.5, 1, 2, 4, 8)
+CLOCKS_MHZ = (100, 200, 300)
+# the steps of the stacked bars (README.md "What is measured"): result key -> rm.log stamps
+STEPS = {
+    "synth": ("synth_wall", "link"),
+    "place": ("opt", "place", "phys_opt"),
+    "route": ("route",),
+    "bitstream": ("bitstream",),
+}
+
+
+def base_dir():
+    return os.environ.get("PNR_SCALING_DIR") or os.path.join(os.environ["FINN_BUILD_DIR"], "pnr_scaling")
+
+
+def shell_lib(board):
+    return os.path.join(base_dir(), "shells", board)
+
+
+def clk_ns(mhz):
+    return round(1000.0 / mhz, 3)
+
+
+def scale_tag(scale):
+    return ("%g" % scale).replace(".", "p")
+
+
+def frontend_dir(model, board, scale):
+    """scale None: the committed folding (the reference whose throughput the scales multiply)."""
+    return os.path.join(base_dir(), "front", board, model, "ref" if scale is None else "s" + scale_tag(scale))
+
+
+def frontend_model(model, board, scale):
+    return os.path.join(frontend_dir(model, board, scale), "frontend", "intermediate_models", "step_set_fifo_depths.onnx")
+
+
+def point_dir(model, board, scale, mhz, tag=""):
+    return os.path.join(base_dir(), "runs", board, "clk%d" % mhz, "%s_s%s%s" % (model, scale_tag(scale), tag))
+
+
+def _run(cmd, log, env=None, timeout=None):
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    with open(log, "w") as f:
+        p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=env, start_new_session=True)
+        try:
+            return p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            import signal
+
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+            f.write("\nKILLED: time limit of %d s exceeded\n" % timeout)
+            return -9
+
+
+def estimate(model, board, scale):
+    """{"fps", "cycles", resources...} of a finished frontend (FINN's estimate reports)."""
+    rep = os.path.join(frontend_dir(model, board, scale), "frontend", "report")
+    out = {}
+    f = os.path.join(rep, "estimate_network_performance.json")
+    if os.path.isfile(f):
+        p = json.load(open(f))
+        out["fps"] = p.get("estimated_throughput_fps")
+        out["cycles"] = p.get("max_cycles")
+    f = os.path.join(rep, "estimate_layer_resources.json")
+    if os.path.isfile(f):
+        tot = json.load(open(f)).get("total", {})
+        out.update({k.lower(): v for k, v in tot.items()})
+    return out
+
+
+def frontend(model, board, scale, workers=8, timeout=None):
+    """The folded, FIFO-sized dataflow model of a point's (model, board, scale); clock independent
+    (the folding is given in cycles per frame). scale None: the committed folding. Else FINN's
+    folding search (SetFolding) with scale x the committed folding's throughput as its target,
+    without relaxation: past the model's saturation the layers keep unfolding, so the design keeps
+    growing (experiments/dynarapid/scaling_folding.py). Cached. Returns the model file."""
+    out = frontend_model(model, board, scale)
+    if os.path.isfile(out):
+        return out
+    bench, cfg_board = MODELS[model]
+    d = frontend_dir(model, board, scale)
+    cmd = [sys.executable, os.path.join(EXP, "run_frontend.py"), "--bench", bench, "--board", board,
+           "--config-board", cfg_board, "--clk", "10", "--out", d]
+    if scale is not None:
+        ref = estimate(model, board, None)
+        if not ref.get("fps"):
+            frontend(model, board, None, workers, timeout)
+            ref = estimate(model, board, None)
+        assert ref.get("fps"), "no reference throughput for %s on %s" % (model, board)
+        cmd += ["--target-fps", repr(ref["fps"] * scale), "--no-relax"]
+    env = dict(os.environ, NUM_DEFAULT_WORKERS=str(workers))
+    rc = _run(cmd, os.path.join(d, "frontend.log"), env, timeout)
+    assert rc == 0 and os.path.isfile(out), "frontend of %s %s x%s failed (rc %s), see %s" % (
+        model, board, scale, rc, os.path.join(d, "frontend.log"))
+    return out
+
+
+def build_point(model, board, scale, mhz, workers=16, tag="", shells=None, timeout=None, fresh=True):
+    """IP generation and the single-island DFX build of one point. Returns point_record(...).
+    shells: shell library (default: the benchmark's per-board cache); tag: suffix of the run
+    directory (repeats). The point's own directory is always built from scratch (cold)."""
+    import shutil
+
+    d = point_dir(model, board, scale, mhz, tag)
+    if fresh and os.path.isdir(d):
+        shutil.rmtree(d)
+    os.makedirs(d, exist_ok=True)
+    fm = frontend(model, board, scale, workers)
+    cmd = [sys.executable, os.path.join(EXP, "run_bitfile_experiment.py"), "--model", fm, "--out", d, "--mode", "dfx",
+           "--board", board, "--clk", str(clk_ns(mhz)), "--workers", str(workers), "--shell-lib", shells or shell_lib(board)]
+    env = dict(os.environ)
+    env.setdefault("FINN_RWI_SYNTH_BATCH", "0")  # per-node synthesis (the verified configuration)
+    env.setdefault("FINN_RWI_ALLOW_VENDOR_IP", "1")
+    t0 = time.time()
+    rc = _run(cmd, os.path.join(d, "build.log"), env, timeout)
+    rec = point_record(model, board, scale, mhz, tag)
+    rec.update(rc=rc, wall_s=round(time.time() - t0, 1))
+    if rc == -9:
+        rec["status"] = "timeout"
+    return rec
+
+
+def point_record(model, board, scale, mhz, tag=""):
+    """One results row from a point's directory: status, the steps (s), timing, utilization and the
+    shell / static bookkeeping that shows what was (not) built during the timed run."""
+    d = point_dir(model, board, scale, mhz, tag)
+    rec = {"model": model, "board": board, "scale": scale, "mhz": mhz, "tag": tag, "dir": d, "status": "missing"}
+    f = os.path.join(d, "islands", "rwislands_zynq.json")
+    if not os.path.isfile(f):
+        if os.path.isfile(os.path.join(d, "build.log")):
+            rec["status"] = "failed_before_flow"
+        return rec
+    r = json.load(open(f))
+    rec["status"] = r.get("status")
+    dfx = r.get("dfx") or {}
+    st = dict(dfx.get("steps_s") or {})
+    st["synth_wall"] = dfx.get("synth_wall_s", (r.get("stamps") or {}).get("synth"))
+    rec["stamps_s"] = st
+    rec["steps_s"] = {k: round(sum(st.get(x) or 0.0 for x in parts), 1) for k, parts in STEPS.items()}
+    known = sum(rec["steps_s"].values())
+    # everything else of the model's own Vivado session: opening the abstract shell, reading the
+    # netlist into it, reports, writing the routed module
+    rec["other_s"] = round(sum(v or 0.0 for k, v in st.items() if k not in sum(STEPS.values(), ())), 1)
+    rec["total_s"] = round(known + rec["other_s"], 1)
+    rec["synth_cpu_s"] = dfx.get("synth_cpu_s")
+    rec["threads"] = dfx.get("threads")
+    rec["wns"] = (r.get("timing") or {}).get("wns")
+    rec["whs"] = (r.get("timing") or {}).get("whs")
+    rec["routing_errors"] = r.get("nets_with_routing_errors")
+    rec["util"] = dfx.get("util") or {}
+    rec["rm_cells"] = dfx.get("rm_cells")
+    rec["static_cells"] = dfx.get("static_cells")
+    rec["shell_status"] = (r.get("shell") or {}).get("status")
+    rec["shell_s"] = (r.get("shell") or {}).get("shell_s")
+    rec["shell_key"] = (r.get("shell") or {}).get("shell")
+    rec["static_status"] = (r.get("static") or {}).get("status")
+    rec["static_s"] = (r.get("static") or {}).get("static_s")
+    rec["static_key"] = (r.get("static") or {}).get("key")
+    rec["flow_total_s"] = r.get("total_s")
+    rec["partial"] = dfx.get("partial")
+    rec["full_bitfile"] = dfx.get("full_bitfile")
+    rec["nodes"] = len(r.get("synth") or {})
+    return rec
+
+
+def append_result(rec, path=None):
+    path = path or os.path.join(base_dir(), "results.jsonl")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a") as f:
+        f.write(json.dumps(rec) + "\n")
