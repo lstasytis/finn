@@ -141,17 +141,14 @@ def frontend(model, board, scale, workers=8, timeout=None):
     return out
 
 
-def build_point(model, board, scale, mhz, workers=16, tag="", shells=None, timeout=None, fresh=True):
-    """IP generation and the single-island DFX build of one point. Returns point_record(...).
-    shells: shell library (default: the benchmark's per-board cache); tag: suffix of the run
-    directory (repeats). The point's own directory is always built from scratch (cold)."""
+def build_model(fm, d, board, mhz, workers=16, shells=None, timeout=None, fresh=True):
+    """IP generation and the single-island DFX build of a dataflow model file in directory d
+    (always from scratch: cold). Returns record_dir(d) + rc, wall_s."""
     import shutil
 
-    d = point_dir(model, board, scale, mhz, tag)
     if fresh and os.path.isdir(d):
         shutil.rmtree(d)
     os.makedirs(d, exist_ok=True)
-    fm = frontend(model, board, scale, workers)
     cmd = [sys.executable, os.path.join(EXP, "run_bitfile_experiment.py"), "--model", fm, "--out", d, "--mode", "dfx",
            "--board", board, "--clk", str(clk_ns(mhz)), "--workers", str(workers), "--shell-lib", shells or shell_lib(board)]
     env = dict(os.environ)
@@ -159,18 +156,32 @@ def build_point(model, board, scale, mhz, workers=16, tag="", shells=None, timeo
     env.setdefault("FINN_RWI_ALLOW_VENDOR_IP", "1")
     t0 = time.time()
     rc = _run(cmd, os.path.join(d, "build.log"), env, timeout)
-    rec = point_record(model, board, scale, mhz, tag)
+    rec = record_dir(d)
     rec.update(rc=rc, wall_s=round(time.time() - t0, 1))
     if rc == -9:
         rec["status"] = "timeout"
     return rec
 
 
+def build_point(model, board, scale, mhz, workers=16, tag="", shells=None, timeout=None, fresh=True):
+    """One point of the model sweep. shells: shell library (default: the benchmark's per-board
+    cache); tag: suffix of the run directory (repeats). Returns point_record(...) + rc, wall_s."""
+    fm = frontend(model, board, scale, workers)
+    rec = build_model(fm, point_dir(model, board, scale, mhz, tag), board, mhz, workers, shells, timeout, fresh)
+    rec.update(model=model, board=board, scale=scale, mhz=mhz, tag=tag)
+    return rec
+
+
 def point_record(model, board, scale, mhz, tag=""):
-    """One results row from a point's directory: status, the steps (s), timing, utilization and the
+    rec = record_dir(point_dir(model, board, scale, mhz, tag))
+    rec.update(model=model, board=board, scale=scale, mhz=mhz, tag=tag)
+    return rec
+
+
+def record_dir(d):
+    """One results row from a build directory: status, the steps (s), timing, utilization and the
     shell / static bookkeeping that shows what was (not) built during the timed run."""
-    d = point_dir(model, board, scale, mhz, tag)
-    rec = {"model": model, "board": board, "scale": scale, "mhz": mhz, "tag": tag, "dir": d, "status": "missing"}
+    rec = {"dir": d, "status": "missing"}
     f = os.path.join(d, "islands", "rwislands_zynq.json")
     if not os.path.isfile(f):
         if os.path.isfile(os.path.join(d, "build.log")):

@@ -37,8 +37,8 @@ DFX1_VERSION = 2
 # Versal parts: the reconfigurable partition's pblock as clock regions (the shell's CIPS sits in
 # the PMC / PS corner; the partition takes the programmable logic of every other clock region)
 VERSAL_RP_REGION = {
-    # V80 (3 SLRs, fabric in clock regions X1..X9 x Y1..Y10; the shell in X1Y1:X1Y2 next to the PS)
-    "xcv80-lsva4737-2mhp-e-s": ["CLOCKREGION_X2Y1:CLOCKREGION_X9Y10", "CLOCKREGION_X1Y3:CLOCKREGION_X1Y10"],
+    # V80 (3 SLRs, fabric in clock regions X1..X9 x Y1..Y10; the shell in X1Y1:X1Y3 next to the PS)
+    "xcv80-lsva4737-2mhp-e-s": ["CLOCKREGION_X2Y1:CLOCKREGION_X9Y10", "CLOCKREGION_X1Y4:CLOCKREGION_X1Y10"],
 }
 
 

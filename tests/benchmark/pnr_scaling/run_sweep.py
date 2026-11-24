@@ -28,6 +28,7 @@ import sys
 import threading
 import time
 
+import layer_scaling as ls
 import pnr_scaling as ps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,9 +52,19 @@ def log(msg):
             f.write("%s %s\n" % (time.strftime("%m-%d %H:%M:%S"), msg))
 
 
-def done_points(redo_failed):
+def job_key(r):
+    if "layer" in r:
+        return ("layer", r["layer"], r["i_par"], r["i_width"], r["board"], r["mhz"])
+    return ("model", r["model"], r["board"], r["scale"], r["mhz"])
+
+
+def results_file(layers):
+    return ls.layer_results() if layers else os.path.join(ps.base_dir(), "results.jsonl")
+
+
+def done_points(redo_failed, layers=False):
     done = {}
-    f = os.path.join(ps.base_dir(), "results.jsonl")
+    f = results_file(layers)
     if os.path.isfile(f):
         for line in open(f):
             r = json.loads(line)
@@ -61,13 +72,20 @@ def done_points(redo_failed):
                 continue
             clean = r.get("shell_status") == "cached" and r.get("static_status") == "cached"
             if (r["status"] in FINAL and clean) or (r["status"] not in FINAL and not redo_failed):
-                done[(r["model"], r["board"], r["scale"], r["mhz"])] = r["status"]
+                done[job_key(r)] = r["status"]
     return done
 
 
 def run_point(job, cpus, lane, args):
-    model, board, scale, mhz = job
-    d = ps.point_dir(model, board, scale, mhz)
+    if job[0] == "layer":
+        _, kind, i_par, i_width, board, mhz = job
+        d = ls.layer_dir(kind, i_par, i_width, board, mhz)
+        call = "ls.build_layer_point(%r, %r, %r, %r, %r, workers=%d, timeout=%d)" % (
+            kind, i_par, i_width, board, mhz, args.workers, args.timeout)
+    else:
+        _, model, board, scale, mhz = job
+        d = ps.point_dir(model, board, scale, mhz)
+        call = "ps.build_point(%r, %r, %r, %r, workers=%d, timeout=%d)" % (model, board, scale, mhz, args.workers, args.timeout)
     # the point's own FINN build directory (generated code, HLS projects): removed afterwards;
     # the device maps are shared
     fb = os.path.join(d + "_fb")
@@ -77,12 +95,12 @@ def run_point(job, cpus, lane, args):
     os.makedirs(dev, exist_ok=True)
     os.symlink(dev, os.path.join(fb, "rwislands", "devices"))
     env = dict(os.environ, PNR_SCALING_DIR=ps.base_dir(), FINN_BUILD_DIR=fb,
-               DYNARAPID_VIVADO_SLOTS=str(args.slots), DYNARAPID_VIVADO_SLOTS_DIR=os.path.join(ps.base_dir(), "slots_lane%d" % lane),
+               DYNARAPID_VIVADO_SLOTS=str(args.slots), DYNARAPID_VIVADO_SLOTS_DIR=os.path.join(ps.base_dir(), "slots_cpus_" + cpus.replace(",", "_")),
                DYNARAPID_MIN_FREE_GB=str(args.min_free_gb), FINN_RWI_RM_TIMEOUT=str(args.rm_timeout))
-    code = ("import json, sys, pnr_scaling as ps\n"
-            "r = ps.build_point(%r, %r, %r, %r, workers=%d, timeout=%d)\n"
+    code = ("import json, sys, pnr_scaling as ps, layer_scaling as ls\n"
+            "r = %s\n"
             "r['lane'] = %r; r['load1'] = __import__('os').getloadavg()[0]\n"
-            "print('RESULT ' + json.dumps(r))\n" % (model, board, scale, mhz, args.workers, args.timeout, cpus))
+            "print('RESULT ' + json.dumps(r))\n" % (call, cpus))
     p = subprocess.run(["taskset", "-c", cpus, sys.executable, "-c", code], env=env, cwd=HERE,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     rec = None
@@ -90,7 +108,11 @@ def run_point(job, cpus, lane, args):
         if line.startswith("RESULT "):
             rec = json.loads(line[7:])
     if rec is None:
-        rec = ps.point_record(model, board, scale, mhz)
+        rec = ps.record_dir(d)
+        if job[0] == "layer":
+            rec.update(layer=kind, i_par=i_par, i_width=i_width, board=board, mhz=mhz, tag="")
+        else:
+            rec.update(model=model, board=board, scale=scale, mhz=mhz, tag="")
         rec.update(status="driver_error", error=p.stdout[-600:])
     # keep logs, reports, the netlist and the bitstreams; drop the bulky intermediates
     shutil.rmtree(fb, ignore_errors=True)
@@ -125,9 +147,10 @@ def worker(lane, cpus, queue, args):
             try:
                 rec = run_point(job, cpus, lane, args)
             except Exception as e:  # noqa: BLE001
-                rec = dict(zip(("model", "board", "scale", "mhz"), job), status="driver_error", error=str(e)[:300], tag="")
+                keys = ("layer", "i_par", "i_width", "board", "mhz") if job[0] == "layer" else ("model", "board", "scale", "mhz")
+                rec = dict(zip(keys, job[1:]), status="driver_error", error=str(e)[:300], tag="")
             with lock:
-                ps.append_result(rec)
+                ps.append_result(rec, results_file(job[0] == "layer"))
             log("lane %d: done %s: %s steps %s total %s s wns %s" % (lane, job, rec.get("status"), rec.get("steps_s"),
                                                                  rec.get("total_s"), rec.get("wns")))
             built = rec.get("shell_status") == "built" or rec.get("static_status") == "built"
@@ -150,14 +173,23 @@ def main():
     ap.add_argument("--timeout", type=int, default=20 * 3600, help="per point (IP generation + build)")
     ap.add_argument("--rm-timeout", type=int, default=12 * 3600, help="the point's place-and-route session")
     ap.add_argument("--redo-failed", action="store_true")
+    ap.add_argument("--layers", nargs="*", default=None,
+                    help="single-layer sweep (layer_scaling.py) instead of the models: layer kinds (default all)")
+    ap.add_argument("--name", default="sweep", help="name of this driver's pid file (<name>.pid)")
     ap.add_argument("--keep", action="store_true", help="keep the intermediates of every point")
     args = ap.parse_args()
     os.makedirs(ps.base_dir(), exist_ok=True)
-    with open(os.path.join(ps.base_dir(), "sweep.pid"), "w") as f:
+    with open(os.path.join(ps.base_dir(), args.name + ".pid"), "w") as f:
         f.write(str(os.getpid()))
-    done = done_points(args.redo_failed)
-    queue = [(m, b, s, mhz) for s in args.scales for mhz in args.clocks for b in args.boards for m in args.models
-             if (m, b, s, mhz) not in done]
+    done = done_points(args.redo_failed, args.layers is not None)
+    if args.layers is not None:
+        # small cells first: diagonals of the (parallelism, width) grid, per clock, per board
+        kinds = args.layers or list(ls.LAYERS)
+        cells = sorted(((ip, iw) for ip in range(5) for iw in range(len(ls.WIDTHS))), key=lambda c: (c[0] + c[1], c))
+        queue = [("layer", k, ip, iw, b, mhz) for ip, iw in cells for mhz in args.clocks for b in args.boards for k in kinds]
+    else:
+        queue = [("model", m, b, s, mhz) for s in args.scales for mhz in args.clocks for b in args.boards for m in args.models]
+    queue = [j for j in queue if j not in done]
     lanes = args.lanes.split()
     log("sweep: %d points to run (%d done), %d lanes" % (len(queue), len(done), len(lanes)))
     threads = [threading.Thread(target=worker, args=(i, c, queue, args)) for i, c in enumerate(lanes)]

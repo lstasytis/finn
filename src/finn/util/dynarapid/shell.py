@@ -98,7 +98,7 @@ ALVEO_SHELL = {
 VERSAL_SHELL = {
     "xcv80-lsva4737-2MHP-e-s": {
         "board_part": "xilinx.com:v80:part0:1.0",
-        "shell_crs": "CLOCKREGION_X1Y1:CLOCKREGION_X1Y2",
+        "shell_crs": "CLOCKREGION_X1Y1:CLOCKREGION_X1Y3",
         "mem_kb": 256,
     }
 }
@@ -831,6 +831,9 @@ def versal_shell_tcl(part, clk_ns, ports, shell_dir, src_file, jobs):
         "|| PRIMITIVE_GROUP == LUT || PRIMITIVE_GROUP == FLOP_LATCH || PRIMITIVE_GROUP == RAM || PRIMITIVE_GROUP == SHIFT)}] {",
         '  if {![string match "$rpname/*" $c]} {lappend sh_cells $c}',
         "}",
+        # (the PS clock buffers sit in the shell's clock regions next to the PS: with
+        # EXCLUDE_PLACEMENT they must be pblock members to use those sites, Place 30-861)
+        "foreach c [get_cells -quiet -hier -filter {IS_PRIMITIVE && REF_NAME =~ BUFG*}] {lappend sh_cells $c}",
         'puts "SHELL_CELLS [llength $sh_cells]"',
         "add_cells_to_pblock pb_shell $sh_cells",
         "resize_pblock pb_shell -add {%s}" % a["shell_crs"],
@@ -844,6 +847,13 @@ def versal_shell_tcl(part, clk_ns, ports, shell_dir, src_file, jobs):
         "report_utilization -file %s/shell_utilization.rpt" % shell_dir,
         "update_design -cell $rp -black_box",
         "route_design -unroute -nets [get_nets -of [get_pins $rpname/*] -filter {TYPE != GLOBAL_CLOCK}]",
+        # (Vivado 2024.2 segfaults in lock_design -level routing in the session that placed and
+        # routed the xcv80 design; from the reopened checkpoint, placement then routing, it works)
+        "write_checkpoint -force %s/shell_prelock.dcp" % shell_dir,
+        "close_design",
+        "open_checkpoint %s/shell_prelock.dcp" % shell_dir,
+        "set rp [get_cells $rpname]",
+        "lock_design -level placement",
         "lock_design -level routing",
         "write_checkpoint -force %s/shell_routed.dcp" % shell_dir,
         "set f [open %s/rp_cell.txt w]; puts $f [get_property NAME $rp]; close $f" % shell_dir,
