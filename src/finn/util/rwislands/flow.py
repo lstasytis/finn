@@ -120,8 +120,8 @@ def parse_util(f):
     pats = {
         "lut": r"\|\s*CLB LUTs\*?\s*\|\s*([\d.]+)",
         "lutram": r"\|\s*LUT as Memory\s*\|\s*([\d.]+)",
-        "ff": r"\|\s*CLB Registers\s*\|\s*([\d.]+)",
-        "carry": r"\|\s*CARRY8\s*\|\s*([\d.]+)",
+        "ff": r"\|\s*(?:CLB )?Registers\s*\|\s*([\d.]+)",
+        "carry": r"\|\s*(?:CARRY8|LOOKAHEAD8)\s*\|\s*([\d.]+)",
         "bram": r"\|\s*Block RAM Tile\s*\|\s*([\d.]+)",
         "dsp": r"\|\s*DSPs\s*\|\s*([\d.]+)",
         "uram": r"\|\s*URAM\s*\|\s*([\d.]+)",
@@ -192,7 +192,7 @@ def link_modules(mods, links, work, part):
             os.replace(f, os.path.join(links, m + "_synth.dcp"))  # (atomic: shared cache)
 
 
-def synthesize(accel, dcps, work, part, clk_ns, cpus, slots, links=None):
+def synthesize(accel, dcps, work, part, clk_ns, cpus, slots, links=None, regslices=True):
     """Out-of-context synthesis of every distinct component, in parallel. Nodes with plain HDL
     are synthesized in shared Vivado sessions (the start and device load are paid once per
     session), the others (weight streamer hierarchies) through a one-node block design.
@@ -245,6 +245,12 @@ def synthesize(accel, dcps, work, part, clk_ns, cpus, slots, links=None):
             batches = [[(dcp, n) for dcp, n, _, _ in grp] for grp in groups]
             single += [(dcp, n) for dcp, n, _, _ in left]
         cheap = []
+    from finn.util.dynarapid.shell import versal_shell
+
+    if versal_shell(part) is not None:
+        # (Vivado 2024.2 dies in the second synth_design of a session on Versal parts,
+        # "terminate called without an active exception": one node per Vivado run)
+        single, cheap = single + cheap, []
     single.sort(key=lambda it: -_synth_estimate(it[1]))
     # sessions of a few cheap nodes each (they queue behind the heavy nodes)
     n_sess = max(1, min(len(cheap), min(cpus, slots)))
@@ -317,7 +323,7 @@ def synthesize(accel, dcps, work, part, clk_ns, cpus, slots, links=None):
     # (the islands are cut after synthesis); a few widths per session
     # (the overlay has no register slices: its links are the tile boundaries)
     widths = [w for w in stream_widths(channel_graph(accel))
-              if not links and not os.path.isfile(os.path.join(synth_dir, regslice_name(w) + "_synth.dcp"))]
+              if regslices and not links and not os.path.isfile(os.path.join(synth_dir, regslice_name(w) + "_synth.dcp"))]
     rs_groups = [widths[k::max(1, (len(widths) + 3) // 4)] for k in range(max(1, (len(widths) + 3) // 4))] if widths else []
 
     def rs_job(ws):
@@ -1177,7 +1183,9 @@ def rw_islands_zynq_build(
     with ThreadPoolExecutor(max_workers=2) as ex:
         f_shell = ex.submit(shell_job)
         synth = synthesize(accel, dcps, work, part, clk_ns, cpus, slots,
-                           links=overlay_links_dir(shell_lib) if islands == "overlay" else None)
+                           links=overlay_links_dir(shell_lib) if islands == "overlay" else None,
+                           # (a single partition has no island boundaries: no register slices)
+                           regslices=islands != "dfx")
         stamp("synth")
         shell_dir, shell_res = f_shell.result()
     stamp("shell")

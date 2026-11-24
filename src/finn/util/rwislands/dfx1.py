@@ -9,14 +9,14 @@ reconfigurable module in the accelerator cell of a pre-implemented shell.
   static (once per shell, cached in <shell lib>/../dfx/<key>):
       shell_routed.dcp + grey box in the accelerator cell, the cell reconfigurable in a pblock
       over the island region -> place, route, lock -> static_routed.dcp, the full bitstream
-      (static_full.bit / .pdi) and the cell's abstract shell abs.dcp
+      (static_full.bit / .pdi); the cell a black box again in static_routed.dcp
   per model (the only part a model build pays for):
-      node synthesis (rwislands.flow.synthesize) -> link the accelerator netlist -> open abs.dcp,
+      node synthesis (rwislands.flow.synthesize) -> link the accelerator netlist -> open static_routed.dcp,
       read the netlist into the cell -> opt, place, phys_opt, route -> partial bitstream
 
 Purpose: place-and-route time of a model as a function of its size without any shell cost in
 the measurement (tests/benchmark/pnr_scaling): no step of the model build touches the static
-design other than loading its abstract shell. Every step is stamped (STAMP lines in rm.log).
+design other than loading its locked checkpoint. Every step is stamped (STAMP lines in rm.log).
 """
 
 import hashlib
@@ -32,7 +32,7 @@ from finn.util.rwislands.netlist import TOP_MODULE, island_verilog, top_verilog
 from finn.util.rwislands.overlay import boundary_ports, grey_box
 from finn.util.rwislands.profiles import profile
 
-DFX1_VERSION = 2
+DFX1_VERSION = 4
 
 # Versal parts: the reconfigurable partition's pblock as clock regions (the shell's CIPS sits in
 # the PMC / PS corner; the partition takes the programmable logic of every other clock region)
@@ -96,12 +96,14 @@ proc place_greybox {rp pb ref} {
     set luts [get_cells -quiet -hier -filter "NAME =~ $rp/gb_* && REF_NAME == LUT1"]
     set pairs {}
     set i 0
+    # one cell per slice: 8 per slice put ~1800 partition pins into ~230 adjacent slices, and a
+    # model's boundary nets then did not route there (493 node overlaps left, no congestion elsewhere)
     foreach l $luts {
-        lappend pairs $l [lindex $order [expr {$i / 8}]]/[lindex {A B C D E F G H} [expr {$i % 8}]]6LUT
+        lappend pairs $l [lindex $order $i]/A6LUT
         incr i
     }
     set ff [get_cells -quiet $rp/gb_clk]
-    if {[llength $ff]} { lappend pairs $ff [lindex $order [expr {$i / 8 + 1}]]/AFF }
+    if {[llength $ff]} { lappend pairs $ff [lindex $order [expr {$i + 1}]]/AFF }
     place_cell $pairs
     puts "placed [expr {[llength $pairs] / 2}] grey-box cells in [expr {([clock milliseconds] - $t0) / 1000.0}] s"
 }
@@ -141,11 +143,9 @@ def static_tcl(shell_dir, part, odir, ranges, ports, threads=16):
         "set_property SNAPPING_MODE ON [get_pblocks pb_rm]",
         "stamp partition",
     ]
+    t += [_PLACE_GREYBOX, "place_greybox %s pb_rm pb_shell" % rp, "stamp place_greybox"]
     if not versal:
         t += [
-            _PLACE_GREYBOX,
-            "place_greybox %s pb_rm pb_shell" % rp,
-            "stamp place_greybox",
             "set_property IS_ROUTE_FIXED 0 [get_nets -hier -quiet -filter {TYPE == POWER || TYPE == GROUND}]",
             # the shell's locked kernel clock spans only the clock regions of its old loads: unrouted
             # before placement, re-routed under DFX rules (rwislands.overlay.static_tcl)
@@ -171,14 +171,16 @@ def static_tcl(shell_dir, part, odir, ranges, ports, threads=16):
         "report_route_status -file %s/static_route.rpt" % odir,
         "report_timing_summary -file %s/static_timing.rpt" % odir,
         "report_drc -ruledeck default -file %s/static_drc.rpt" % odir,
-        "lock_design -level routing",
-        "write_checkpoint -force %s/static_routed.dcp" % odir,
-        "stamp write",
         # the full configuration with the grey box (programmed once; every model then as a partial)
         _bitstream_cmd(part, "%s/static_full" % odir),
         "stamp bitstream",
-        "write_abstract_shell -force -cell %s %s/abs.dcp" % (rp, odir),
-        "stamp abstract",
+        # the grey box leaves before the static design is locked: locked with it, its GND / VCC /
+        # clock routing stays in the partition (and in the abstract shell) as fixed static routing,
+        # on the sites a model then uses (VGG10 0.25x: route_design ended with 496 node overlaps)
+        "update_design -cell %s -black_box" % rp,
+        "lock_design -level routing",
+        "write_checkpoint -force %s/static_routed.dcp" % odir,
+        "stamp write",
     ]
     return "\n".join(t) + "\n", rp
 
@@ -195,7 +197,7 @@ def build_static(shell_dir, part, lib, threads=16, dev=None):
     with open(os.path.join(lib, key + ".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         info_f = os.path.join(odir, "static.json")
-        if os.path.isfile(info_f) and os.path.isfile(os.path.join(odir, "abs.dcp")):
+        if os.path.isfile(info_f) and os.path.isfile(os.path.join(odir, "static_routed.dcp")):
             info = json.load(open(info_f))
             info["status"] = "cached"
             info["static_s"] = 0.0
@@ -212,7 +214,7 @@ def build_static(shell_dir, part, lib, threads=16, dev=None):
         info = {"key": key, "rp": rp, "rc": rc, "static_s": sec, "built_s": sec,
                 "stamps": {k: float(v) for k, v in re.findall(r"^STAMP (\w+) ([\d.]+)", log, re.M)}}
         ext = ".pdi" if is_versal_part(part) else ".bit"
-        ok = rc == 0 and all(os.path.isfile(os.path.join(odir, f)) for f in ("abs.dcp", "static_routed.dcp", "static_full" + ext))
+        ok = rc == 0 and all(os.path.isfile(os.path.join(odir, f)) for f in ("static_routed.dcp", "static_full" + ext))
         info["status"] = "built" if ok else "static_failed"
         info["full_bitfile"] = os.path.join(odir, "static_full" + ext)
         if ok:
@@ -221,7 +223,7 @@ def build_static(shell_dir, part, lib, threads=16, dev=None):
 
 
 def rm_tcl(d, files, part, static_dir, rp, steps, threads):
-    """Link the accelerator netlist, implement it in the abstract shell, partial bitstream."""
+    """Link the accelerator netlist, implement it in the locked static design, partial bitstream."""
     cell = rp
     t = ["set_param general.maxThreads %d" % threads] + _HDR + [
         "read_verilog [list %s/top.v %s/island_0.v]" % (d, d),
@@ -234,8 +236,12 @@ def rm_tcl(d, files, part, static_dir, rp, steps, threads):
         "write_checkpoint -force %s/rm_synth.dcp" % d,
         "close_design",
         "stamp link",
-        "open_checkpoint %s/abs.dcp" % static_dir,
-        "stamp open_abstract",
+        # the locked static design with the partition as a black box. (Not the partition's abstract
+        # shell: there the boundary nets between the shell's cells and the module could not be
+        # routed, route_design ended with ~500 node overlaps inside the shell's region on the U55C;
+        # for a partition of this size the abstract shell is hardly smaller anyway)
+        "open_checkpoint %s/static_routed.dcp" % static_dir,
+        "stamp open_static",
         "read_checkpoint -cell %s %s/rm_synth.dcp" % (cell, d),
         "stamp read_rm",
         "set rq [get_cells -quiet %s/island_*/rst_q0_reg]" % cell,
@@ -312,7 +318,7 @@ def dfx1_build(accel, g, dcps, synth, dev, work, part, shell_dir, shell_lib, out
     stamp("rm")
     txt = open(log, errors="ignore").read()
     st = {k: float(v) for k, v in re.findall(r"^STAMP (\w+) ([\d.]+)", txt, re.M)}
-    order = ["link", "open_abstract", "read_rm", "opt", "place", "phys_opt", "route", "reports", "bitstream", "write"]
+    order = ["link", "open_static", "read_rm", "opt", "place", "phys_opt", "route", "reports", "bitstream", "write"]
     step_s, prev = {}, 0.0
     for k in order:
         if k in st:

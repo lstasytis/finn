@@ -37,7 +37,6 @@ def _static_files(rec, shells):
     ddir = os.path.join(shells, "dfx", rec["static_key"])
     files = {"shell_routed.dcp": os.path.join(sdir, "shell_routed.dcp"),
              "static_routed.dcp": os.path.join(ddir, "static_routed.dcp"),
-             "abs.dcp": os.path.join(ddir, "abs.dcp"),
              "full bitstream": rec["full_bitfile"]}
     return files
 
@@ -84,11 +83,13 @@ def test_shell_time_excluded(board):
     # 3. the pre-built artifacts are bit-identical and untouched after two more model builds
     checks["shell artifacts unchanged (sha256, mtime)"] = fp_a == fp_c
     # 4. the timed Vivado session never synthesizes or implements shell logic: it opens the
-    #    abstract shell, and the static cells it loads are the same for every model while the
+    #    locked static checkpoint, and the static cells it loads are the same for every model while the
     #    reconfigurable module differs
     checks["no shell synthesis in the timed session"] = all(
-        "synth_design" not in t and "shell_routed.dcp" not in t and "static_routed.dcp" not in t for t in logs.values())
-    checks["timed session opens the abstract shell"] = all("abs.dcp" in t for t in logs.values())
+        "synth_design" not in t and "shell_routed.dcp" not in t for t in logs.values())
+    checks["timed session opens the locked static checkpoint"] = all("static_routed.dcp" in t for t in logs.values())
+    # (static cells are placed and their routing fixed before the session starts: it reports the
+    # number of fixed nets when the router starts)
     checks["same static cells in every build"] = a["static_cells"] == b["static_cells"] == c["static_cells"] > 0
     checks["module cells differ between models"] = b["rm_cells"] == a["rm_cells"] != c["rm_cells"]
     # 5. accounting: the measured steps explain the warm flow's wall-clock time (nothing hidden:

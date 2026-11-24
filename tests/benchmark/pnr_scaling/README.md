@@ -19,13 +19,13 @@ A point is built with the island flow in its single-partition mode
 once per (board, clock, IODMA interface), cached, NOT part of any point's time:
   shell         block design (U55C: XDMA; V80: CIPS), synthesized, placed, routed, locked
   static        the shell's accelerator cell made a DFX reconfigurable partition over the rest of
-                the device (grey box), placed, routed, locked, full bitstream, abstract shell
+                the device (grey box), placed, routed, full bitstream, locked with the partition empty
 per point (timed):
   synth         out-of-context synthesis of the model's nodes (in parallel) + netlist link
-  place         opt_design, place_design, phys_opt_design   (in the abstract shell)
+  place         opt_design, place_design, phys_opt_design   (in the locked static design)
   route         route_design
   bitstream     partial bitstream of the partition
-  other         the rest of that Vivado session: open the abstract shell, read the module, reports
+  other         the rest of that Vivado session: open the static checkpoint, read the module, reports
 ```
 
 The model is one island: all of it is placed and routed in one run, as in a regular build, but

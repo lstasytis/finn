@@ -5,7 +5,7 @@
 scaled from 0.25x to 8x of the committed one, on the U55C and the V80, at 100 / 200 / 300 MHz.
 
 A point = (model, board, scale, clock). Its accelerator is ONE island: a DFX reconfigurable module
-implemented in the abstract shell of a pre-built static design (finn.util.rwislands.dfx1). The
+implemented in the locked, pre-built static design (finn.util.rwislands.dfx1). The
 shell, its place and route and its full bitstream are built once per (board, clock, IODMA
 interface) and cached; a point only pays for its own node synthesis, placement, routing and
 partial bitstream. See README.md.
@@ -195,7 +195,7 @@ def record_dir(d):
     rec["stamps_s"] = st
     rec["steps_s"] = {k: round(sum(st.get(x) or 0.0 for x in parts), 1) for k, parts in STEPS.items()}
     known = sum(rec["steps_s"].values())
-    # everything else of the model's own Vivado session: opening the abstract shell, reading the
+    # everything else of the model's own Vivado session: opening the static checkpoint, reading the
     # netlist into it, reports, writing the routed module
     rec["other_s"] = round(sum(v or 0.0 for k, v in st.items() if k not in sum(STEPS.values(), ())), 1)
     rec["total_s"] = round(known + rec["other_s"], 1)

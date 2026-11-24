@@ -27,7 +27,7 @@ import pnr_scaling as ps
 # grey for the remainder; text stays in ink colours
 COLORS = {"synth": "#2a78d6", "place": "#eb6834", "route": "#1baf7a", "bitstream": "#eda100", "other": "#b9b8b0"}
 LABELS = {"synth": "synthesis (nodes + link)", "place": "place (opt, place, phys-opt)", "route": "route",
-          "bitstream": "partial bitstream", "other": "other (open shell, reports)"}
+          "bitstream": "partial bitstream", "other": "other (open static, reports)"}
 ORDER = ("synth", "place", "route", "bitstream", "other")
 INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e4e3dc"
 FINAL = ("ok", "timing_failed")
@@ -249,10 +249,10 @@ def write_tex(base, out, rows, fit, lrows=None):
          r"\date{%s}" % __import__("time").strftime("%Y-%m-%d %H:%M"), r"\begin{document}", r"\maketitle",
          r"\noindent Every point is one model at one folding scale (throughput target relative to its committed "
          r"folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the "
-         r"abstract shell of a static design that was placed, routed and written as a bitstream beforehand. "
+         r"locked static design that was placed, routed and written as a bitstream beforehand. "
          r"The times are the model's own: out-of-context synthesis of its nodes and the netlist link, "
          r"\texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the "
-         r"partial bitstream; ``other'' is the rest of that Vivado session (opening the abstract shell, reading the "
+         r"partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the "
          r"module, reports). One CPU lane of 8 cores / 16 threads per point. "
          r"%d of %d points finished." % (sum(1 for r in rows.values() if r["status"] in FINAL),
                                           len(ps.MODELS) * len(ps.BOARDS) * len(ps.SCALES) * len(ps.CLOCKS_MHZ)),
