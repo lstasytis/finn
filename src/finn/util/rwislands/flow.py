@@ -474,6 +474,13 @@ def island_tcl(
         # clock tree comes from the shell, so leave the clock net to the assembly
         "route_design -unroute -nets [get_nets -of_objects [get_ports clk]]",
         "report_utilization -file %s/utilization.rpt" % out_dir,
+    ]
+    if os.environ.get("FINN_RWI_ALLOW_VENDOR_IP") == "1":
+        # encrypted IP (HLS floating point) is written as .edn netlists named after its cells:
+        # island-specific cell names, so that the islands' netlists do not collide when they are
+        # merged (RapidWright renames colliding cells, and the .edn definitions no longer match)
+        t.append("rename_ref -prefix_all %s_" % name)
+    t += [
         "write_checkpoint -force %s/%s_routed.dcp" % (out_dir, name),
         "write_edif -force %s/%s_routed.edf" % (out_dir, name),
         "stamp write",
@@ -880,7 +887,11 @@ def islands_and_stitch(
             # route_design keeps routed nets), so the build would fail timing anyway
             info["ok"] = (
                 rc == 0 and os.path.isfile(info["dcp"]) and errs is not None and errs <= max_island_overlaps
-                and (info.get("wns") is None or info["wns"] >= 0)
+                # (FINN_RWI_ISLAND_ALLOW_NEG_SLACK=1: an island that misses setup on its own is
+                # kept, the build ends as timing_failed with its time measured; benchmarks at
+                # clocks the regular flow misses as well)
+                and (info.get("wns") is None or info["wns"] >= 0
+                     or os.environ.get("FINN_RWI_ISLAND_ALLOW_NEG_SLACK") == "1")
             )
             return info
 
@@ -998,6 +1009,17 @@ def islands_and_stitch(
     stamp("stitch")
     if rc != 0 or not os.path.isfile(accel_dcp):
         return "stitch_failed", None
+    load = accel_dcp.replace(".dcp", "_load.tcl")
+    if os.path.isfile(load) and not shell_rw:
+        # encrypted IP in the islands (HLS floating-point cores): RapidWright wrote their .edn
+        # netlists next to the checkpoint and a script that reads them; the assembly's
+        # read_checkpoint -cell needs one self-contained checkpoint
+        tcl = os.path.join(st_dir, "encrypted.tcl")
+        with open(tcl, "w") as f:
+            f.write("source %s\nwrite_checkpoint -force %s\n" % (load, accel_dcp))
+        rc, res["encrypted_merge_s"] = run_vivado(tcl, os.path.join(st_dir, "encrypted.log"), st_dir)
+        if rc != 0:
+            return "stitch_failed", None
 
     return None, accel_dcp
 
@@ -1116,7 +1138,7 @@ def rw_islands_zynq_build(
     accel.save(os.path.join(out_dir, "accel.onnx"))
     vendor = {n.name: vendor_ip_cores(n) for n in accel.graph.node}
     vendor = {k: v for k, v in vendor.items() if v}
-    if vendor:
+    if vendor and os.environ.get("FINN_RWI_ALLOW_VENDOR_IP") != "1":
         res.update(status="unsupported_vendor_ip", vendor_ip=vendor)
         return _done(res, stamps, out_dir, t_total)
     ports = mm_ports(accel)
@@ -1582,6 +1604,10 @@ def shell_anchor(part, dev):
     if part in VIVADO_ALVEO_REGION:
         x0, x1, y0, y1 = VIVADO_ALVEO_REGION[part][0]
         return (x1, (y0 + y1) // 2)
+    if os.environ.get("FINN_RWI_ZYNQ_ANCHOR") == "1" and part in PS_BOUNDARY_INT_X:
+        # (opt-in, high clocks: VGG10 at 250 MHz missed setup by 0.19 ns on the path from its
+        # input IODMA's island, placed at the far end of the region, to the shell's AXI bridge)
+        return (PS_BOUNDARY_INT_X[part] + ISLAND_SHELL_STRIP_COLS + ISLAND_MOAT_COLS, dev.ymax // 2)
     return None
 
 

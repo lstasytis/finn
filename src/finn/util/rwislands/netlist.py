@@ -36,10 +36,15 @@ def channel_graph(model):
     g = {}
     for n in model.graph.node:
         ins, outs = channels(n)
-        g[n.name] = {"id": ids[n.name], "ins": ins, "outs": outs, "src": {}, "dst": {}}
+        g[n.name] = {"id": ids[n.name], "ins": ins, "outs": outs, "src": {}, "dst": {}, "dangling": set()}
+    graph_outs = {o.name for o in model.graph.output}
     for n in model.graph.node:
         for j, t in enumerate(streaming_outputs(n)):
             cons = model.find_consumers(t) or []
+            if not cons and t not in graph_outs:
+                # an output nothing consumes (YOLOv8: the heads of the scales the model does not
+                # export): always ready inside the accelerator, no top-level port
+                g[n.name]["dangling"].add(j)
             assert len(cons) <= 1, "%s: stream %s has several consumers" % (n.name, t)
             for c in cons:
                 i = streaming_inputs(model, c).index(t)
@@ -251,7 +256,15 @@ def top_verilog(g, islands):
         for n, j, w in outs:
             names = _out_names(g[n]["id"], j)
             dst = g[n]["dst"].get(j)
-            if dst is None:
+            if dst is None and j in g[n].get("dangling", ()):
+                nid = g[n]["id"]
+                sig = ("x_%s_%d_data" % (nid, j), "x_%s_%d_valid" % (nid, j), "x_%s_%d_ready" % (nid, j))
+                wires += [
+                    "    wire %s%s;" % (_bus(w), sig[0]),
+                    "    wire %s;" % sig[1],
+                    "    wire %s = 1'b1;" % sig[2],
+                ]
+            elif dst is None:
                 top_outs.append((n, j, w))
                 sig = names
             else:

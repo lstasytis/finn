@@ -19,7 +19,7 @@ import time
 from qonnx.core.modelwrapper import ModelWrapper
 from qonnx.custom_op.registry import getCustomOp
 
-from finn.transformation.fpgadataflow.make_zynq_proj import ZynqBuild
+from finn.transformation.fpgadataflow.make_pynq_proj import PYNQBuild as ZynqBuild
 
 
 STAGE_TIMES = []
@@ -27,13 +27,13 @@ STAGE_TIMES = []
 
 def instrument():
     """Record the wall-clock time of every FINN transformation ZynqBuild applies."""
-    import finn.transformation.fpgadataflow.make_zynq_proj as mzp
+    import finn.transformation.fpgadataflow.make_pynq_proj as mzp
 
     for cls_name in (
         "PrepareIP",
         "HLSSynthIP",
         "CreateStitchedIP",
-        "MakeZYNQProject",
+        "MakePYNQProject",
         "DynaRapidPnR",
         "InsertIODMA",
         "CreateDataflowPartition",
@@ -55,7 +55,11 @@ def run_times(proj):
     """Elapsed seconds of the synth_1 and impl_1 runs (from their runme logs), and of the
     out-of-context IP synthesis runs of the block design (run in parallel before synth_1)."""
     res = {}
-    runs_dir = os.path.join(proj, "finn_zynq_link.runs")
+    # (FINN's Zynq project: finn_link/finn_link.runs since the PYNQ rename; Alveo Vivado-only
+    # shell: finn_zynq_link.runs)
+    runs_dir = os.path.join(proj, "finn_link", "finn_link.runs")
+    if not os.path.isdir(runs_dir):
+        runs_dir = os.path.join(proj, "finn_zynq_link.runs")
     ooc = {}
     for run in sorted(os.listdir(runs_dir)) if os.path.isdir(runs_dir) else []:
         log = os.path.join(runs_dir, run, "runme.log")
@@ -68,7 +72,7 @@ def run_times(proj):
     if ooc:
         res["ooc_ip_synth_s"] = ooc
     for run in ("synth_1", "impl_1"):
-        log = os.path.join(proj, "finn_zynq_link.runs", run, "runme.log")
+        log = os.path.join(runs_dir, run, "runme.log")
         if not os.path.isfile(log):
             continue
         txt = open(log, errors="ignore").read()
@@ -83,10 +87,14 @@ def run_times(proj):
 
 
 def wns(proj):
-    rpt = os.path.join(
-        proj, "finn_zynq_link.runs", "impl_1", "top_wrapper_timing_summary_routed.rpt"
-    )
-    if not os.path.isfile(rpt):
+    for rpt in (
+        os.path.join(proj, "timing_summary_routed.rpt"),
+        os.path.join(proj, "timing_summary.rpt"),
+        os.path.join(proj, "finn_zynq_link.runs", "impl_1", "top_wrapper_timing_summary_routed.rpt"),
+    ):
+        if os.path.isfile(rpt):
+            break
+    else:
         return None
     m = re.search(r"WNS\(ns\)\s+TNS\(ns\).*?\n[- ]+\n\s+(\S+)\s+(\S+)", open(rpt).read(), re.S)
     return float(m.group(1)) if m else None

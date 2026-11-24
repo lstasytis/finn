@@ -359,6 +359,12 @@ def main():
     ap.add_argument("--vary-amplitude", action="store_true", help="scale the input per frame")
     ap.add_argument("--lite-words", type=int, default=4,
                     help="random words written to (and read back from) each runtime-writeable weight memory")
+    ap.add_argument("--input-npy", default=None,
+                    help="input of the accelerator (frames along axis 0, e.g. the dataflow partition's "
+                    "input for the model's golden input) instead of random bytes; packed like FINN's "
+                    "PYNQ driver (needs --driver-shapes); --frames is then the number of frames in it")
+    ap.add_argument("--driver-shapes", default=None,
+                    help="JSON of finn.util.basic.get_driver_shapes of the PYNQBuild model")
     args = ap.parse_args()
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
@@ -396,6 +402,23 @@ def main():
         return ((n * bits + iw - 1) // iw) * iw // 8
     idma = [n for n in iodmas if getCustomOp(n).get_nodeattr("direction") == "in"][0]
     odma = [n for n in iodmas if getCustomOp(n).get_nodeattr("direction") == "out"][0]
+    golden_in = None
+    if args.input_npy:
+        from qonnx.core.datatype import DataType
+
+        from finn.util.data_packing import finnpy_to_packed_bytearray
+
+        assert args.driver_shapes, "--input-npy needs --driver-shapes"
+        shapes = json.load(open(args.driver_shapes))
+        golden_in = np.load(args.input_npy)
+        args.frames = golden_in.shape[0]
+        idt = eval(shapes["idt"][0])
+        packed = [
+            finnpy_to_packed_bytearray(
+                golden_in[f].reshape(shapes["ishape_folded"][0]), idt, reverse_endian=True, reverse_inner=True
+            ).flatten()
+            for f in range(args.frames)
+        ]
     nin = nbytes(idma, idma.input[0]) * args.frames
     nout = nbytes(odma, odma.output[0]) * args.frames
     dmas = [
@@ -405,7 +428,15 @@ def main():
     tb = tb_sv(dmas, None, nin, nout, args.frames, args.max_polls, lites=lites, lite_writes=lite_writes)
     np.random.seed(0)
     data = np.random.randint(0, 256, size=nin)
-    if args.vary_amplitude:
+    if golden_in is not None:
+        # one frame per IODMA frame (whole memory words), zero padded
+        per = nin // args.frames
+        assert all(len(p) <= per for p in packed), "packed frame (%d B) larger than the IODMA's (%d B)" % (
+            len(packed[0]), per)
+        data = np.zeros(nin, dtype=np.int64)
+        for f, p in enumerate(packed):
+            data[f * per : f * per + len(p)] = p
+    elif args.vary_amplitude:
         # frame f: signed random bytes scaled by (f + 1) / frames, so that the frames exercise
         # different activation levels (uniform noise alone tends to give one class)
         per = nin // args.frames
@@ -486,7 +517,16 @@ def main():
                 srcs.append(swg_pkg)
             srcs = [f for f in srcs if f.endswith("_pkg.sv")] + [f for f in srcs if not f.endswith("_pkg.sv")]
             srcs += [glbl, dut, os.path.join(sim, "tb.sv")]
-            log = run_xsim(sim, srcs, libs=("unisims_ver",))
+            libs = ["unisims_ver"]
+            if any("floating_point_v7" in open(f, errors="ignore").read() for f in srcs if f.endswith("_ip.v")):
+                # HLS floating-point cores: Vivado's precompiled simulation libraries of the IP
+                # and the ones it builds on
+                ipd = os.path.join(os.environ["XILINX_VIVADO"], "data", "xsim", "ip")
+                libs += sorted(
+                    x for x in os.listdir(ipd)
+                    if x.startswith(("floating_point_v7_1", "xbip_", "axi_utils_", "mult_gen_"))
+                )
+            log = run_xsim(sim, srcs, libs=tuple(libs))
         m = re.search(r"DONE status=(\w+) polls=(\d+) time=(\d+)", log)
         results[variant] = {
             "done": m is not None and (int(m.group(1), 16) & 2) != 0,
@@ -505,12 +545,42 @@ def main():
         "output_bytes": nout,
         "ref_wrote_output": written,
         "outputs_match": same,
+        # (the reference's last write burst can miss the drain window: compare where it wrote)
+        "ref_written_bytes": sum(x != "xx" for x in results["ref"]["out"] or []),
+        "dr_complete": results["dr"]["out"] is not None and "xx" not in results["dr"]["out"],
+        "outputs_match_where_ref_written": results["dr"]["out"] is not None
+        and results["ref"]["out"] is not None
+        and all(r == "xx" or r == d for d, r in zip(results["dr"]["out"], results["ref"]["out"])),
         "lite_readback": len(results["ref"].get("lite") or []),
         "lite_match": results["dr"].get("lite") == results["ref"].get("lite"),
         "lite_head_dr": (results["dr"].get("lite") or [])[:4],
         "out_head_ref": results["ref"]["out"][:16] if results["ref"]["out"] else None,
         "out_head_dr": results["dr"]["out"][:16] if results["dr"]["out"] else None,
     }
+    if golden_in is not None:
+        # outputs unpacked like FINN's PYNQ driver, saved per variant (out_<variant>.npy) for the
+        # caller's comparison with the golden output
+        from finn.util.data_packing import packed_bytearray_to_finnpy
+
+        odt = eval(shapes["odt"][0])
+        per = nout // args.frames
+        npk = int(np.prod(shapes["oshape_packed"][0][1:]))
+        for variant in ("dr", "ref"):
+            o = results[variant]["out"]
+            if o is None or "xx" in o[: per * args.frames]:
+                summary["%s_out_npy" % variant] = None
+                continue
+            raw = np.array([int(x, 16) for x in o], dtype=np.uint8)
+            frames = []
+            for f in range(args.frames):
+                pk = raw[f * per : f * per + npk].reshape(shapes["oshape_packed"][0])
+                fo = packed_bytearray_to_finnpy(
+                    pk, odt, shapes["oshape_folded"][0], reverse_endian=True, reverse_inner=True
+                )
+                frames.append(fo.reshape(shapes["oshape_normal"][0]))
+            fn = os.path.join(out, "out_%s.npy" % variant)
+            np.save(fn, np.concatenate(frames, axis=0))
+            summary["%s_out_npy" % variant] = fn
     json.dump(summary, open(os.path.join(out, "verify_accel.json"), "w"), indent=2)
     print(json.dumps(summary, indent=2))
 

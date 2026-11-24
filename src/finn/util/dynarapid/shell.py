@@ -33,6 +33,7 @@ import hashlib
 import json
 import os
 import shutil
+import time
 
 from finn.util.dynarapid.tools import run_vivado, vivado_version
 
@@ -390,9 +391,18 @@ def shell_tcl(board, part, clk_ns, ports, shell_dir, src_file, jobs, shell_x0=0,
     n_aximm = len([d for d in ports if d.get("iodma", True)])
     # board/PS setup from the regular Zynq shell template (up to the IP instantiations)
     head = templates.custom_zynq_shell_template.split("#custom IP instantiations")[0]
-    head = head % (fclk_mhz, n_axilite, n_aximm, board, part)
+    for key, val in (
+        ("@FREQ_MHZ@", fclk_mhz),
+        ("@NUM_AXILITE@", n_axilite),
+        ("@NUM_AXIMM@", n_aximm),
+        ("@BOARD@", board),
+        ("@FPGA_PART@", part),
+    ):
+        head = head.replace(key, str(val))
+    # (the shell keeps its own project / block design names: top, top_wrapper)
+    head = head.replace('create_bd_design "finn_link"', 'create_bd_design "top"')
     head = head.replace(
-        "create_project finn_zynq_link ./ -part $FPGA_PART",
+        "create_project finn_link ./finn_link -part $FPGA_PART",
         "create_project finn_zynq_link %s -part $FPGA_PART\nadd_files -norecurse %s\n"
         "update_compile_order -fileset sources_1" % (shell_dir, src_file),
     )
@@ -754,7 +764,22 @@ def build_shell(board, part, clk_ns, ports, shell_lib, jobs=8, shell_x0=0, strip
     """Build (or reuse) the pre-implemented shell. Returns (shell_dir, result dict).
     shell_x0: lowest INT column of the shell region (0: all columns left of the strip);
     strip_cols: INT columns right of the PS boundary that belong to the shell."""
+    import fcntl
+
     key = shell_key(board, part, clk_ns, ports, shell_x0, strip_cols)
+    # concurrent builds needing the same shell: one builds it, the others wait and reuse it
+    os.makedirs(shell_lib, exist_ok=True)
+    with open(os.path.join(shell_lib, key + ".lock"), "w") as lock:
+        t_wait = time.time()
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        shell_dir, res = _build_shell(
+            board, part, clk_ns, ports, shell_lib, jobs, shell_x0, strip_cols, key
+        )
+        res["shell_lock_wait_s"] = round(time.time() - t_wait - res.get("shell_s", 0.0), 1)
+        return shell_dir, res
+
+
+def _build_shell(board, part, clk_ns, ports, shell_lib, jobs, shell_x0, strip_cols, key):
     shell_dir = os.path.join(shell_lib, key)
     done = os.path.join(shell_dir, "shell_routed.dcp")
     res = {"shell": key, "shell_dir": shell_dir}
