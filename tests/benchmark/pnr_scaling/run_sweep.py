@@ -13,6 +13,9 @@ pnr_scaling.tex + figures) is regenerated.
     setsid nohup python run_sweep.py [--lanes "0-7,64-71 8-15,72-79 ..."] [--models ...] \
         [--boards U55C V80] [--scales 0.25 0.5 ...] [--clocks 100 200 300] &
 
+Several drivers (different --name, disjoint --lanes) may run the same queue: a point is claimed
+(<base>/claims) by the driver that starts it and skipped by the others.
+
 A point whose run had to build the shell or the static design (first point of a board / clock /
 interface) is repeated: its synthesis shared the lane with the shell build. Finished points
 (results.jsonl) are skipped on a restart. Never kills anything it did not start; `touch
@@ -74,6 +77,32 @@ def done_points(redo_failed, layers=False):
             if (r["status"] in FINAL and clean) or (r["status"] not in FINAL and not redo_failed):
                 done[job_key(r)] = r["status"]
     return done
+
+
+def claim(job):
+    """Several drivers may work on one queue: a point belongs to the driver whose pid is in its
+    claim file (claims of dead drivers are taken over)."""
+    d = os.path.join(ps.base_dir(), "claims")
+    os.makedirs(d, exist_ok=True)
+    f = os.path.join(d, "_".join(str(x) for x in job))
+    for _ in (1, 2):
+        try:
+            fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return f
+        except FileExistsError:
+            try:
+                pid = int(open(f).read() or 0)
+            except (OSError, ValueError):
+                pid = 0
+            if pid == os.getpid() or os.path.isdir("/proc/%d" % pid):
+                return None
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+    return None
 
 
 def run_point(job, cpus, lane, args):
@@ -140,6 +169,11 @@ def worker(lane, cpus, queue, args):
             if not queue or os.path.exists(os.path.join(ps.base_dir(), "STOP")):
                 return
             job = queue.pop(0)
+            if job in done_points(args.redo_failed, job[0] == "layer"):
+                continue
+            mine = claim(job)
+            if mine is None:
+                continue
         while mem_avail_gb() < args.min_free_gb + 60:
             time.sleep(30)
         for attempt in (1, 2):
@@ -157,6 +191,7 @@ def worker(lane, cpus, queue, args):
             if not (built and rec.get("status") in FINAL):
                 break
             log("lane %d: %s built its shell, repeating" % (lane, job))
+        os.remove(mine)
         report()
 
 
