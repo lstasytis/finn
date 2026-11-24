@@ -179,15 +179,23 @@ LAYERS = {
 }
 
 
-def layer_file(kind, i_par, i_width):
-    return os.path.join(ps.base_dir(), "layers", "models", "%s_p%d_w%d.onnx" % (kind, i_par, i_width))
+def layer_file(kind, i_par, i_width, board):
+    return os.path.join(ps.base_dir(), "layers", "models", board, "%s_p%d_w%d.onnx" % (kind, i_par, i_width))
 
 
-def layer_model(kind, i_par, i_width):
-    f = layer_file(kind, i_par, i_width)
+def layer_model(kind, i_par, i_width, board):
+    """The cell's model file, specialized for the board's part (the IODMA insertion asks the
+    layer for its folded shapes, which e.g. the sliding window generator only knows once it is
+    specialized)."""
+    from finn.transformation.fpgadataflow.specialize_layers import SpecializeLayers
+    from finn.util.basic import part_map
+
+    f = layer_file(kind, i_par, i_width, board)
     if not os.path.isfile(f):
         os.makedirs(os.path.dirname(f), exist_ok=True)
         m = LAYERS[kind]["make"](i_par, i_width)
+        m = m.transform(SpecializeLayers(part_map[board]))
+        m = m.transform(GiveUniqueNodeNames())
         m.save(f + ".tmp.onnx")
         os.replace(f + ".tmp.onnx", f)
     return f
@@ -198,7 +206,7 @@ def layer_dir(kind, i_par, i_width, board, mhz):
 
 
 def build_layer_point(kind, i_par, i_width, board, mhz, workers=16, timeout=None):
-    rec = ps.build_model(layer_model(kind, i_par, i_width), layer_dir(kind, i_par, i_width, board, mhz), board, mhz,
+    rec = ps.build_model(layer_model(kind, i_par, i_width, board), layer_dir(kind, i_par, i_width, board, mhz), board, mhz,
                          workers, timeout=timeout)
     rec.update(layer=kind, i_par=i_par, i_width=i_width, par=LAYERS[kind]["par"][i_par],
                width=LAYERS[kind]["width"][i_width], board=board, mhz=mhz, tag="")
