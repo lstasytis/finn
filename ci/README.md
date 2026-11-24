@@ -63,8 +63,8 @@ To start a build, click *Build with Parameters* and select the stage you would l
 | ------------------ | ------------------------ | --------------------------------------------- | -------------------------------------------------------------- |
 | `sanity` (default) | Sanity rows only         | Per-PR quick check                            | Recommended (publishes `bnn_build_sanity` zips for HW handoff) |
 | `full`             | Every CI row except benchmark | Nightly / pre-merge full matrix          | Yes (otherwise no handoff and no timing master update)         |
-| `fpgadataflow`     | fpgadataflow row(s) only | Only build-side debug, no HW handoff produced | No                                                             |
-| `end2end`          | end2end + BNN rows only  | Debugging just the end2end family             | Recommended (BNN rows publish `bnn_build_full` zips)           |
+| `fpgadataflow`     | fpgadataflow row(s) only | Debugging just the fpgadataflow family        | Recommended (publishes `mlo_build` zips)                       |
+| `end2end`          | end2end + BNN rows only  | Debugging just the end2end family             | Recommended (End2end publishes `ext_weights_build`, BNN rows `bnn_build_full` zips) |
 | `benchmark`        | finn-examples suite only | Manual benchmark runs (excluded from `full`)  | No (build-only, no HW handoff yet)                             |
 
 
@@ -162,23 +162,31 @@ choice quantization -> rows ['Quantization - Brevitas']
 
 ### Adding a new HW test type
 
-A new `hwTestType` (today `bnn_build_sanity` or `bnn_build_full`) is a config-only change in [finn_ci/config.py](./finn_ci/config.py):
+A new `hwTestType` (today `bnn_build_sanity`, `bnn_build_full`, `mlo_build` or `ext_weights_build`) is a config-only change in [finn_ci/config.py](./finn_ci/config.py):
 
 1. Add `STAGES` rows whose `zipArtifacts.hwTestType` is the new name.
-2. Add an entry to `HW_TEST_TYPE_LABELS` mapping that name to the label shown in the Jenkins UI, for example `"bnn_build_robust": "Robust"`.
+2. Add an entry to `HW_TEST_TYPE_LABELS` mapping that name to the label shown in the Jenkins UI, for example `"bnn_build_robust": "BNN Robust"`. The HW stages are named `<label> - <board>`.
 
 `hw-config-json` reads them in first-appearance order, so place shorter smoke types before longer ones. `validate_config()` rejects an `hwTestType` declared in `STAGES` without a matching label.
+
+### Adding a board test outside the BNN matrix
+
+Any build test can hand its bitfile to the HW pipeline. Call `finn.util.test.stage_hw_deployment()` with the build's `deploy/` directory, the board, a model title, and a reference input and output. It writes `hw_deployment_*/<board>/<title>/`, which the shard picks up for every board in its row's `zipArtifacts`. On the board, [test_bnn_hw_pytest.py](./test_bnn_hw_pytest.py) runs the driver on the input, compares the result to the reference, and measures throughput. The MLO tests in `tests/fpgadataflow/test_fpgadataflow_finnloop.py` and the external-weights tests in `tests/end2end/test_ext_weights.py` work this way.
+
+Titles must be unique per board within a row, because a duplicate fails the zip aggregation. Only stage after the build's own checks have passed, so a known-bad bitfile never reaches a board.
 
 ### Running tools on LSF (optional)
 
 Each shard runs safely as a parallel branch on whatever `finn-build` executor picks it up, so adding capacity is as simple as adding more machines and agents under that label. For this reason, integration with an LSF cluster is not required to run FINN's CI.
 
-However, the intended long-term operational model for FINN CI is a single FINN build machine running several shards at once, delegating any heavy tasks to a compute farm. A tool interception hook has been provided for this reason at `finn.util.basic.resolve_xilinx_tool()`. The agent still drives the FINN flow and pytest, but each `vivado` / `v++` / `vitis_hls` / `xelab` invocation is wrapped with a deployment-specific shim that can delegate heavy subprocesses. The interception hook is generic and can be adapted for a variety of HPC models.
+However, the intended long-term operational model for FINN CI is a single FINN build machine running several shards at once, delegating heavy tasks to a compute farm. `finn.util.launcher.xilinx_tool()` resolves AMD tool names through the `FINN_TOOL_DIR_OVERRIDE` shim directory, once per process. The agent still drives the FINN flow and pytest, while deployment-specific wrappers for `vivado`, `v++`, `vitis_hls` / `vitis-run`, `xelab` and `slashkit` can delegate their work. The directory override is generic and can be adapted for a variety of HPC models; `finn.util.basic.resolve_xilinx_tool()` remains a compatibility interface for generated scripts.
+
+On a shard failure, `archive_failure_logs.sh` includes launcher `*.stdout.log` and `*.stderr.log` transcripts from the known build-directory families, including compiler, simulator, SLASH and separate C++ driver Git-log directories. If `FINN_ROOT` is set, it also collects the standalone XSI setup diagnostics from `finn_xsi`, scoped by the shard start marker when supplied.
 
 If using IBM's LSF, the pipeline cooperates with such a wrapper through one env var, `FINN_LSF_NFS_STAGING`. When it is set:
 
 - The Jenkinsfile reaps orphaned `bsub` jobs left by an aborted build, both on this build's completion and at the next build's Validate. The site's wrapper must tag every job name `finn_ci_<jobScope>_<TOOL>_<JOB_TAG>` so the reaper can find them and `bkill` only the jobs whose submitting build is no longer running.
-- `archive_failure_logs.sh` tails the LSF staging-dir logs into a failed shard's bundle, so a farm-side tool failure is visible in Jenkins without opening the cluster.
+- `archive_failure_logs.sh` includes the LSF staging-dir logs in a failed shard's bundle, so a farm-side tool failure is visible in Jenkins without opening the cluster.
 
 When `FINN_LSF_NFS_STAGING` is unset (the default) both behaviours are skipped.
 
@@ -212,7 +220,9 @@ ${FINN_CI_NFS_ROOT}/artifacts/ci_runs/<jobKey>/<BUILD>/
 
 The `.READY` marker is the build-to-HW handshake. It is touched only after the aggregated zip has been renamed into place, so a half-written zip or an aborted shard never leaves a READY pointing at incomplete bytes. `FINN_CI_NFS_ROOT` is required for any build run that expects bitstream inputs (for example, Jenkinsfile_HW).
 
-HW resolves each `(testType, board)` pair independently to the newest build under `ci_runs/<jobKey>/` whose `<board>.zip.READY` sibling is present. A board whose build failed has no READY this build, so HW falls back to that board's previous READY. Fallback is measured per test type, against the newest build that published a READY zip for that test type, so a build that published none of them does not make every board look stale. It marks the HW build UNSTABLE unless `allow_fallback` is set on the HW job. There is no global READY marker, so the per-board markers are the whole handshake.
+A shard stages its deployments whether or not all of its tests passed, because a test only writes a package after its own checks passed. A board whose shards had failures still gets a zip of the models that built, and only an aborted or timed-out shard stages nothing.
+
+HW resolves each `(testType, board)` pair independently to the newest build under `ci_runs/<jobKey>/` whose `<board>.zip.READY` sibling is present. A board with no staged deployment in a build has no READY that build, so HW falls back to that board's previous READY. Fallback is measured per test type, against the newest build that published a READY zip for that test type, so a build that published none of them does not make every board look stale. It marks the HW build UNSTABLE unless `allow_fallback` is set on the HW job. There is no global READY marker, so the per-board markers are the whole handshake.
 
 A `STAGES` row that produces these zips declares a `zipArtifacts` nested key:
 
@@ -220,7 +230,7 @@ A `STAGES` row that produces these zips declares a `zipArtifacts` nested key:
 "zipArtifacts": {"hwTestType": "bnn_build_full", "boards": ["U55C"]}
 ```
 
-`hwTestType` (today `bnn_build_sanity` or `bnn_build_full`) selects which HW pipeline category the zip feeds. `boards` lists the board zips the row produces. The nested shape means the pair is either present or absent.
+`hwTestType` (today `bnn_build_sanity`, `bnn_build_full`, `mlo_build` or `ext_weights_build`) selects which HW pipeline category the zip feeds. `boards` lists the board zips the row produces. The nested shape means the pair is either present or absent.
 
 `BUILD_INFO.txt` is simply a human-readable provenance record of the build. The HW pipeline archives each distinct source build's copy as `build_info_<N>.txt` and lists the per-board source builds in the HW build description, so a mixed run stays traceable.
 

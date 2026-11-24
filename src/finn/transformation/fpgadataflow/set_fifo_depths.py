@@ -67,6 +67,17 @@ def reset_implementation(node):
     node.set_nodeattr("ip_path", "")
 
 
+def set_fifo_debug_log(node, log_path, verbose, flush_cycles):
+    """Make the fifo_gauge of the StreamingFIFO_rtl instance ``node`` log to
+    ``log_path``, in the verbose format if ``verbose``, flushing every
+    ``flush_cycles`` simulated cycles (0: only at the end). The settings are
+    baked into the generated RTL, so they only take effect with code generated
+    after this call."""
+    node.set_nodeattr("debug_log_path", log_path)
+    node.set_nodeattr("fifo_log_verbose", int(verbose))
+    node.set_nodeattr("fifo_log_flush_cycles", int(flush_cycles))
+
+
 def set_signal(sim, keyw, value):
     for i in range(len(sim.inputs)):
         input_name = sim.inputs[i][0]
@@ -224,6 +235,16 @@ class InsertAndSetFIFODepths(Transformation):
         smaller where appropriate
     :parameter fifosim_input_throttle: use input throttling based on dataflow analysis
         while doing simulation-based FIFO sizing
+    :parameter fpgapart: The FPGA to specialize & synthesize the FIFO sizing objects for.
+    :parameter cfg_n_inferences: How many inferences to use to determine FIFO sizes.
+    :parameter debug_log_dir: Path for FIFO logs for the FIFO sizing sim. None means off.
+    :parameter debug_log_prefix: The prefix to use for FIFO log filenames on the
+        filesystem.
+    :parameter fifo_log_verbose: Whether to enrich FIFO log output.
+        False (default): <data_in>. True: <data> <direction> <cycle>
+    :parameter fifo_log_flush_cycles: How many simulated cycles to wait before
+        flushing the logs to disk. 0 disables periodic flushing.
+        Higher = better performance.
 
     Assumed input graph properties:
 
@@ -260,6 +281,8 @@ class InsertAndSetFIFODepths(Transformation):
         cfg_n_inferences=2,
         debug_log_dir=None,
         debug_log_prefix="",
+        fifo_log_verbose=False,
+        fifo_log_flush_cycles=10000,
     ):
         super().__init__()
         self.fpgapart = fpgapart
@@ -272,6 +295,8 @@ class InsertAndSetFIFODepths(Transformation):
         self.ind_map = {}
         self.debug_log_dir = debug_log_dir
         self.debug_log_prefix = debug_log_prefix
+        self.fifo_log_verbose = fifo_log_verbose
+        self.fifo_log_flush_cycles = fifo_log_flush_cycles
 
     def apply(self, model):
         model = model.transform(GiveUniqueNodeNames())
@@ -427,7 +452,9 @@ class InsertAndSetFIFODepths(Transformation):
                 log_path = os.path.abspath(
                     os.path.join(self.debug_log_dir, self.debug_log_prefix + node.name + ".log")
                 )
-                getCustomOp(node).set_nodeattr("debug_log_path", log_path)
+                set_fifo_debug_log(
+                    getCustomOp(node), log_path, self.fifo_log_verbose, self.fifo_log_flush_cycles
+                )
 
         # insert FIFOs and do all transformations for RTLsim
         model = model.transform(AnnotateCycles())
@@ -450,6 +477,15 @@ class InsertAndSetFIFODepths(Transformation):
             throttle_cycles = max(0, max_cycles - inp_fold)
         else:
             throttle_cycles = 0
+
+        if self.debug_log_dir is not None:
+            intermediate_models_dir = os.path.abspath(
+                os.path.join(self.debug_log_dir, "intermediate_models")
+            )
+            os.makedirs(intermediate_models_dir, exist_ok=True)
+            model.save(
+                os.path.join(intermediate_models_dir, self.debug_log_prefix + "pre_fifosim.onnx")
+            )
 
         sim = xsi_fifosim(
             model, self.cfg_n_inferences, max_iters=max_iters, throttle_cycles=throttle_cycles

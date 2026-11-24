@@ -32,17 +32,21 @@ import warnings
 from onnx import helper as oh
 from qonnx.core.datatype import DataType
 from qonnx.core.modelwrapper import ModelWrapper
+from typing import ClassVar
 
 from finn.custom_op.fpgadataflow import register_custom_op
 from finn.custom_op.fpgadataflow.hwcustomop import HWCustomOp
-from finn.util.basic import Characteristic_Node
+from finn.transformation.fpgadataflow.loop_rolling import LoopBodyInputType
+from finn.util.data_packing import hls_datatype_str
 
 
 # Generic implementation for elementwise binary operations
 class ElementwiseBinaryOperation(HWCustomOp):
     # Specifies the elementwise operation to be implemented
-    #   Format: (Identifier, Python, C++, RTL)
-    _operation: tuple[str, np.ufunc, str, str] | None = None
+    #   Format: (Identifier, Python, C++, RTL), RTL is None if there is no RTL
+    #   implementation. Set by each specialization which does not override
+    #   the properties below.
+    _operation: ClassVar[tuple[str, np.ufunc, str, str | None]]
 
     # Numpy operation available as property
     @property
@@ -56,7 +60,7 @@ class ElementwiseBinaryOperation(HWCustomOp):
 
     # RTL operation template available as property
     @property
-    def rtl_op(self) -> str:
+    def rtl_op(self) -> str | None:
         return self._operation[3]
 
     # Initializes the operator given an onnx graph node
@@ -154,6 +158,26 @@ class ElementwiseBinaryOperation(HWCustomOp):
     @property
     def rhs_style(self):
         return self.get_nodeattr("rhs_style")
+
+    def adapt_for_loop_body(self, input_types):
+        """
+        Adapt elementwise binary operator for loop body execution.
+
+        When an elementwise operator is placed inside a loop, parameters that
+        are indexed per iteration (PARAMETER type) need to be received as
+        streaming inputs rather than embedded constants. This method changes
+        the lhs_style/rhs_style attributes from "const" to "input" as needed.
+        """
+        # If rhs (input[1]) is a PARAMETER (streamed per iteration),
+        # change its style to "input"
+        if len(input_types) > 1 and input_types[1] == LoopBodyInputType.PARAMETER:
+            if self.rhs_style == "const":
+                self.set_nodeattr("rhs_style", "input")
+
+        # Similarly for lhs if needed
+        if len(input_types) > 0 and input_types[0] == LoopBodyInputType.PARAMETER:
+            if self.lhs_style == "const":
+                self.set_nodeattr("lhs_style", "input")
 
     # Number of parallel processed elements as property for convenience
     @property
@@ -368,6 +392,10 @@ class ElementwiseBinaryOperation(HWCustomOp):
                     _mag = _max if _min > 0 else _min if (abs(_min) > _max) else (-_max - 1)
                     # Smallest data type large enough to represent this range of values
                     lhs_dtype = DataType.get_smallest_possible(_mag)
+                    # BIPOLAR uses {-1,+1} encoding which is incompatible
+                    # with elementwise binary constant handling; use BINARY
+                    if lhs_dtype == DataType["BIPOLAR"]:
+                        lhs_dtype = DataType["BINARY"]
                 elif lhs_dtype.is_fixed_point():
                     # Convert the fixed-point array to corresponding integers and get
                     # smallest integer representation
@@ -408,6 +436,8 @@ class ElementwiseBinaryOperation(HWCustomOp):
                     _mag = _max if _min > 0 else _min if (abs(_min) > _max) else (-_max - 1)
                     # Smallest data type large enough to represent this range of values
                     rhs_dtype = DataType.get_smallest_possible(_mag)
+                    if rhs_dtype == DataType["BIPOLAR"]:
+                        rhs_dtype = DataType["BINARY"]
                 elif rhs_dtype.is_fixed_point():
                     # Convert the fixed-point array to corresponding integers and get
                     # smallest integer representation
@@ -522,37 +552,13 @@ class ElementwiseBinaryOperation(HWCustomOp):
             sum(width * math.ceil(depth / 64) for width, depth in self._parameter_memory_specs())
         )
 
-    def get_tree_model(self):
-        """Token access vector model for every elementwise binary operation.
-
-        The simplest shape a tree model takes: one flat phase of
-        ``prod(folded_output_shape[:-1])`` cycles reading and writing one token
-        each. That is not an approximation of this operator, it is its
-        definition -- ``get_exp_cycles()`` above is the same product, i.e. the
-        operator is II=1 with no wind-up phase to model, because an elementwise
-        operation needs nothing more than the element it is handed. Every
-        specialization below (add, mul, bitshift, the comparisons, ...) differs
-        only in the arithmetic applied to a token, never in when tokens move, so
-        the model lives on the base class rather than being repeated per op.
-
-        Both inputs are described by the single row a tree model emits. For a
-        two-stream join that is exact rather than a simplification: an
-        elementwise operation consumes one token from each input to produce one
-        output, so both input streams carry the identical schedule. When the
-        right-hand side is a constant (``rhs_style == "const"``) there is only
-        one stream to describe in the first place.
-        """
-        dim = int(np.prod(self.get_folded_output_shape()[:-1]))
-        read_write = Characteristic_Node("passing elementwise layer", [(dim, [1, 1])], True)
-        return Characteristic_Node("compute elementwise", [(1, read_write)], False)
-
 
 # Derive a specialization to implement elementwise addition of two inputs
 @register_custom_op
 class ElementwiseAdd(ElementwiseBinaryOperation):
     # Specialize to implement the addition operation of left hand side and right
     # hand side input
-    _operation = "Add", np.add, "({0} + {1})", None
+    _operation = "Add", np.add, "({0} + {1})", '"ADD"'
 
     # Derives the output data type according to UG1399
     def _derive_out_dtype(self, model: ModelWrapper):
@@ -592,7 +598,7 @@ class ElementwiseAdd(ElementwiseBinaryOperation):
 class ElementwiseSub(ElementwiseBinaryOperation):
     # Specialize to implement the subtraction operation of left hand side and
     # right hand side input
-    _operation = "Sub", np.subtract, "({0} - {1})", None
+    _operation = "Sub", np.subtract, "({0} - {1})", '"SUB"'
 
     # Derives the output data type according to UG1399
     def _derive_out_dtype(self, model: ModelWrapper):
@@ -640,7 +646,7 @@ class ElementwiseAbsDiff(ElementwiseBinaryOperation):
 
     # RTL operation template available as property
     @property
-    def rtl_op(self) -> str:
+    def rtl_op(self) -> str | None:
         return None
 
     # Derives the output data type - AbsDiff result is always unsigned for integers
@@ -666,7 +672,7 @@ class ElementwiseAbsDiff(ElementwiseBinaryOperation):
 class ElementwiseMul(ElementwiseBinaryOperation):
     # Specialize to implement the multiplication operation of left hand side and
     # right hand side input
-    _operation = "Mul", np.multiply, "({0} * {1})", None
+    _operation = "Mul", np.multiply, "({0} * {1})", '"MUL"'
 
     # Derives the output data type according to UG1399
     def _derive_out_dtype(self, model: ModelWrapper):
@@ -915,7 +921,7 @@ class ElementwiseBitShift(ElementwiseBinaryOperation):
 
     # RTL operation template available as property
     @property
-    def rtl_op(self) -> str:
+    def rtl_op(self) -> str | None:
         return None
 
     # Derives the output data type just as annotated...
@@ -944,12 +950,12 @@ class ElementwiseMax(ElementwiseBinaryOperation):
     # C++ operation template available as property
     @property
     def cpp_op(self) -> str:
-        odt_hls_name = self.out_dtype.get_hls_datatype_str()
+        odt_hls_name = hls_datatype_str(self.out_dtype)
         return "({0} >= {1} ? (%s){0} : (%s){1})" % (odt_hls_name, odt_hls_name)
 
     # RTL operation template available as property
     @property
-    def rtl_op(self) -> str:
+    def rtl_op(self) -> str | None:
         return None
 
     # Override minimize_weight_bit_width to prevent type incompatibility

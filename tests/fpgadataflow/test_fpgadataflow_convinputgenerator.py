@@ -42,8 +42,8 @@ import finn.core.onnx_exec as oxe
 import finn.transformation.fpgadataflow.convert_to_hw_layers as to_hw
 from finn import xsi as finnxsi
 from finn.analysis.fpgadataflow.exp_cycles_per_layer import exp_cycles_per_layer
-from finn.custom_op.fpgadataflow.convolutioninputgenerator import swg_default_tree
 from finn.transformation.fpgadataflow.compile_cppsim import CompileCppSim
+from finn.transformation.fpgadataflow.fifo_sizing.tree_models.base import get_tree_model
 from finn.transformation.fpgadataflow.hlssynth_ip import HLSSynthIP
 from finn.transformation.fpgadataflow.prepare_cppsim import PrepareCppSim
 from finn.transformation.fpgadataflow.prepare_ip import PrepareIP
@@ -356,13 +356,13 @@ def test_fpgadataflow_analytical_characterization_slidingwindow(
     max_allowed_length_frac = 0.2
     length_const = 5000
 
-    # ``swg_default_tree`` executes the RTL sliding-window FSM rather than
-    # approximating it, so wherever it applies the token access vector is a
-    # pure function of the generated parameters and has to match rtlsim
-    # exactly. Only the configurations it declines -- HLS impl style,
-    # dynamic_mode, a SIMD that does not divide, an FSM that does not settle --
-    # fall back to the approximation and keep a tolerance.
-    if swg_default_tree(getCustomOp(model.graph.node[0])) is not None:
+    # The tree model executes the RTL sliding-window FSM rather than
+    # approximating it (``swg_default_exact``), so wherever it applies the token
+    # access vector is a pure function of the generated parameters and has to
+    # match rtlsim exactly. Only the configurations it declines -- HLS impl
+    # style, dynamic_mode, a SIMD that does not divide, an FSM that does not
+    # settle -- fall back to the approximation and keep a tolerance.
+    if get_tree_model(getCustomOp(model.graph.node[0])).name == "swg_default_exact":
         max_allowed_volume_frac = 0.0
         volume_const = 0
         max_allowed_length_frac = 0.0
@@ -383,19 +383,14 @@ def test_fpgadataflow_analytical_characterization_slidingwindow(
 # input datatype
 @pytest.mark.parametrize("idt", [DataType["INT2"]])
 # kernel size
-# @pytest.mark.parametrize("k", [[2, 2], [3, 3], [1, 5]])
 @pytest.mark.parametrize("k", [[7, 7]])
 # input dimension
-# @pytest.mark.parametrize("ifm_dim", [[8, 8], [1, 21]])
 @pytest.mark.parametrize("ifm_dim", [[7, 7]])
 # input channels
-# @pytest.mark.parametrize("ifm_ch", [2, 4])
 @pytest.mark.parametrize("ifm_ch", [1024])
 # Stride
-# @pytest.mark.parametrize("stride", [[1, 1]])
 @pytest.mark.parametrize("stride", [[1, 1]])
 # Dilation
-# @pytest.mark.parametrize("dilation", [[1, 1]])
 @pytest.mark.parametrize("dilation", [[1, 1]])
 # input channel parallelism ("SIMD")
 @pytest.mark.parametrize("simd", [1])
@@ -503,13 +498,13 @@ def test_fpgadataflow_analytical_characterization_slidingwindow_mobilenet(
     max_allowed_length_frac = 0.2
     length_const = 2140
 
-    # ``swg_default_tree`` executes the RTL sliding-window FSM rather than
-    # approximating it, so wherever it applies the token access vector is a
-    # pure function of the generated parameters and has to match rtlsim
-    # exactly. Only the configurations it declines -- HLS impl style,
-    # dynamic_mode, a SIMD that does not divide, an FSM that does not settle --
-    # fall back to the approximation and keep a tolerance.
-    if swg_default_tree(getCustomOp(model.graph.node[0])) is not None:
+    # The tree model executes the RTL sliding-window FSM rather than
+    # approximating it (``swg_default_exact``), so wherever it applies the token
+    # access vector is a pure function of the generated parameters and has to
+    # match rtlsim exactly. Only the configurations it declines -- HLS impl
+    # style, dynamic_mode, a SIMD that does not divide, an FSM that does not
+    # settle -- fall back to the approximation and keep a tolerance.
+    if get_tree_model(getCustomOp(model.graph.node[0])).name == "swg_default_exact":
         max_allowed_volume_frac = 0.0
         volume_const = 0
         max_allowed_length_frac = 0.0

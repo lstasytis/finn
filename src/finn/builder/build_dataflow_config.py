@@ -30,13 +30,14 @@
 import numpy as np
 import os
 from dataclasses import dataclass, field
-from dataclasses_json import dataclass_json
+from dataclasses_json import DataClassJsonMixin
 from enum import Enum
 from typing import Any, Callable, Dict, List, Optional
 
 from finn.transformation.fpgadataflow.alveo_build import VitisOptStrategy
 from finn.util.basic import (
     hbm_boards,
+    is_versal,
     part_map,
     pynq_part_map,
     slash_part_map,
@@ -53,7 +54,10 @@ class AutoFIFOSizingMethod(str, Enum):
     model, which needs no IP generation and no simulator; ``heuristic_rtlsim``
     measures it per node with rtlsim, which is far slower but covers operators
     that have no tree model. Both then size the FIFOs with the chained-TAV pass
-    in ``derive_characteristic``.
+    (``DeriveFIFOSizes``).
+
+    ``"characterize"``, the name of the rtlsim-based strategy these replaced, is
+    still accepted as a deprecated alias of ``heuristic_rtlsim``.
     """
 
     #: token access vectors from the operators' tree models
@@ -63,14 +67,37 @@ class AutoFIFOSizingMethod(str, Enum):
     #: set every FIFO large, rtlsim the whole graph, then trim to the high-water mark
     LARGEFIFO_RTLSIM = "largefifo_rtlsim"
 
+    @classmethod
+    def _missing_(cls, value):
+        # the deprecation is reported once, by the auto_fifo_strategy_deprecated
+        # config check
+        if value == "characterize":
+            return cls.HEURISTIC_RTLSIM
+        return None
+
 
 class ShellFlowType(str, Enum):
     """For builds that produce a bitfile, select the shell flow that will integrate
     the FINN-generated accelerator."""
 
     VIVADO_ZYNQ = "vivado_zynq"
+    VIVADO_VERSAL = "vivado_versal"
     VITIS_ALVEO = "vitis_alveo"
     SLASH_ALVEO = "slash_alveo"
+
+
+class Clk2xSource(str, Enum):
+    """Source of the double-speed clock ap_clk2x of double-pumped nodes
+    (pumpedCompute, pumpedMemory) in the stitched IP that is delivered or
+    integrated into a shell. It must be phase-aligned with ap_clk."""
+
+    #: The stitched IP derives ap_clk2x from ap_clk by an internal clock
+    #: generator (MMCM) and has no ap_clk2x input.
+    GENERATOR = "generator"
+    #: The stitched IP has an ap_clk2x input. The integrating system must drive
+    #: it with a clock of twice the frequency of ap_clk and phase-aligned with
+    #: it, e.g. a pair of platform clocks (see vitis_clk2x_clock_ids).
+    EXTERNAL = "external"
 
 
 class DataflowOutputType(str, Enum):
@@ -160,9 +187,8 @@ estimate_only_dataflow_steps = [
 hw_codegen_dataflow_steps = estimate_only_dataflow_steps + ["step_hw_codegen"]
 
 
-@dataclass_json
 @dataclass
-class DataflowBuildConfig:
+class DataflowBuildConfig(DataClassJsonMixin):
     """Build configuration to be passed to the build_dataflow function. Can be
     serialized into or de-serialized from JSON files for persistence.
     See list of attributes below for more information on the build configuration.
@@ -222,6 +248,13 @@ class DataflowBuildConfig:
     #: (Optional) Name of .npy file that will be used as the expected output for
     #: verification. Only required if verify_steps is not empty.
     verify_expected_output_npy: Optional[str] = "expected_output.npy"
+
+    #: (Optional) Number of frames to verify in a single stitched-IP rtlsim run.
+    #: Only the stitched_ip_rtlsim verification step uses this. All other steps and
+    #: stitched_ip_rtlsim when this is unset, verify one frame at a time.
+    #: A single-frame verification input/output pair is repeated to this many frames.
+    #: This is separate from rtlsim_batch_size, which controls performance simulation.
+    verify_batch_size: Optional[int] = None
 
     #: (Optional) Save full execution context for each of the verify_steps.
     #: By default, only the top-level graph output is saved.
@@ -341,12 +374,23 @@ class DataflowBuildConfig:
     fifosim_n_inferences: Optional[int] = 2
 
     #: Enable saving waveforms from simulation-based FIFO sizing.
-    #: Applies to the LARGEFIFO_RTLSIM strategy as well as the characterize
-    #: strategy (used for MLO/FINNLoop models), where it traces the per-node
-    #: characterization simulations.
+    #: Applies to the LARGEFIFO_RTLSIM strategy (including the FIFO sizing of
+    #: MLO/FINNLoop loop bodies) and, for the heuristic strategies, to the
+    #: per-node characterization simulations that derive the token access
+    #: vectors (HEURISTIC_RTLSIM, or nodes without a tree model).
     fifosim_save_waveform: Optional[bool] = False
 
+    #: Enable FIFOs to output log files documenting what they witness.
     debug_fifo: Optional[bool] = False
+
+    #: FIFO log format. True: "<data> <dir> <cycle>"; False: "<data_in>".
+    #: Only applicable when debug_fifo=True.
+    fifo_log_verbose: Optional[bool] = False
+
+    #: FIFO Log flush rate (cycles), larger = less simulation slowdown.
+    #: Only applicable when debug_fifo=True.
+    #: 0 means only write logs at the end of simulation.
+    fifo_log_flush_cycles: Optional[int] = 10000
 
     #: Target clock frequency (in nanoseconds) for Vitis HLS synthesis.
     #: e.g. `hls_clk_period_ns=5.0` will target a 200 MHz clock.
@@ -373,6 +417,23 @@ class DataflowBuildConfig:
     #: Only relevant when `shell_flow_type = ShellFlowType.VITIS_ALVEO`
     vitis_opt_strategy: Optional[VitisOptStrategyCfg] = VitisOptStrategyCfg.DEFAULT
 
+    #: Source of the double-speed clock ap_clk2x of double-pumped nodes in the
+    #: stitched IP and in the shell kernels, see :class:`Clk2xSource`. If unset,
+    #: the shell kernels derive ap_clk2x by the internal clock generator and the
+    #: delivered stitched IP (STITCHED_IP, PORTABLE_RTL) has an ap_clk2x input
+    #: for the integrating system to drive. A set value applies to both. Inner
+    #: IPs (FINNLoop bodies, IPs stitched for FIFO sizing or simulation) always
+    #: get an ap_clk2x input, which the enclosing IP drives.
+    clk2x_source: Optional[Clk2xSource] = None
+
+    #: Vitis platform clock ids [id_ap_clk, id_ap_clk2x] for kernels with an
+    #: ap_clk2x input (clk2x_source = EXTERNAL). The platform must provide the
+    #: two clocks phase-aligned, at 1000/synth_clk_period_ns MHz and twice that.
+    #: For example, the VCK190 Vitis base platform lists such a pair as ids
+    #: [2, 1] (156.25 and 312.5 MHz); this has not been verified with a link.
+    #: Only relevant when `shell_flow_type = ShellFlowType.VITIS_ALVEO`.
+    vitis_clk2x_clock_ids: Optional[List[int]] = None
+
     #: Whether intermediate ONNX files will be saved during the build process.
     #: These can be useful for debugging if the build fails.
     save_intermediate_models: Optional[bool] = True
@@ -388,8 +449,10 @@ class DataflowBuildConfig:
     #: Whether pdb postmortem debuggig will be launched when the build fails
     enable_build_pdb_debug: Optional[bool] = True
 
-    #: When True, all warnings and compiler output will be printed in stdout.
-    #: Otherwise, these will be suppressed and only appear in the build log.
+    #: When True, the console also shows FINN's INFO records, the output of tools
+    #: run with run_tool(..., log_output=True) and each Python warning. Otherwise
+    #: these only appear in build_dataflow.log, while the console shows the step
+    #: timeline, FINN's warnings and errors and a count of Python warnings.
     verbose: Optional[bool] = False
 
     #: If given, only run the steps in the list. If not, run default steps.
@@ -436,6 +499,10 @@ class DataflowBuildConfig:
     #: loop_body_hierarchy and loop_body_range
     mlo: Optional[bool] = False
 
+    #: If set to True, MLO stitched-IP rtlsim verification uses the parallel
+    #: "stream tap + body" path that simulates all loop iterations concurrently
+    mlo_parallel_rtlsim: Optional[bool] = False
+
     #: A List of strings that specify the PyTorch metadata hierarchy to
     #: be used for the loop body hierarchy. Each item in the list should
     #: be a string that represents a level in the hierarchy.
@@ -481,8 +548,8 @@ class DataflowBuildConfig:
 
     def _resolve_driver_platform(self):
         shell_flow_type = self._resolve_shell_flow_type()
-        if shell_flow_type == ShellFlowType.VIVADO_ZYNQ:
-            return "zynq-iodma"
+        if shell_flow_type in (ShellFlowType.VIVADO_ZYNQ, ShellFlowType.VIVADO_VERSAL):
+            return "pynq-iodma"
         elif shell_flow_type == ShellFlowType.VITIS_ALVEO:
             return "vitis-xrt"
         elif shell_flow_type == ShellFlowType.SLASH_ALVEO:
@@ -516,6 +583,21 @@ class DataflowBuildConfig:
             n_cycles_per_frame = n_clock_cycles_per_sec / self.target_fps
             return int(n_cycles_per_frame)
 
+    def _resolve_auto_fifo_strategy(self):
+        """The ``AutoFIFOSizingMethod`` for ``auto_fifo_strategy``, which may be
+        given as the enum or its string value. Maps the deprecated
+        ``"characterize"`` to ``HEURISTIC_RTLSIM``; raises ValueError for an
+        unknown strategy."""
+        return AutoFIFOSizingMethod(self.auto_fifo_strategy)
+
+    def _resolve_clk2x_gen(self, shell_kernel):
+        """Whether an IP derives ap_clk2x by an internal clock generator
+        (CreateStitchedIP clk2x_gen): a shell kernel if `shell_kernel`, else the
+        delivered stitched IP. Without a clk2x_source, only shell kernels do."""
+        if self.clk2x_source is None:
+            return shell_kernel
+        return Clk2xSource(self.clk2x_source) == Clk2xSource.GENERATOR
+
     def _resolve_vitis_opt_strategy(self):
         # convert human-readable enum to value expected by v++
         name_to_strategy = {
@@ -542,15 +624,18 @@ class DataflowBuildConfig:
         """Resolve the shell flow from an explicit setting, else from the board.
 
         When shell_flow_type is unset, infer it from the board's membership in
-        FINN's part maps (Alveo -> VITIS_ALVEO, Zynq/PYNQ -> VIVADO_ZYNQ,
-        V80 -> SLASH_ALVEO), mirroring _resolve_fpga_part/_resolve_vitis_platform.
-        An explicit shell_flow_type always wins.
+        FINN's part maps (Alveo -> VITIS_ALVEO, Zynq PYNQ -> VIVADO_ZYNQ,
+        Versal PYNQ -> VIVADO_VERSAL, V80 -> SLASH_ALVEO), mirroring
+        _resolve_fpga_part/_resolve_vitis_platform. An explicit shell_flow_type
+        always wins.
         """
         if self.shell_flow_type is not None:
             return self.shell_flow_type
         if self.board in vitis_part_map:
             return ShellFlowType.VITIS_ALVEO
         elif self.board in pynq_part_map:
+            if is_versal(pynq_part_map[self.board]):
+                return ShellFlowType.VIVADO_VERSAL
             return ShellFlowType.VIVADO_ZYNQ
         elif self.board in slash_part_map:
             return ShellFlowType.SLASH_ALVEO

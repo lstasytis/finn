@@ -33,7 +33,10 @@ from qonnx.custom_op.base import CustomOp
 from qonnx.util.basic import get_by_name, roundup_to_integer_multiple
 
 from finn import xsi
-from finn.util.basic import get_watchdog_timeout_cycles, is_versal, save_tav_npy
+from finn.transformation.fpgadataflow.fifo_sizing.tav import save_tav_npy
+from finn.transformation.fpgadataflow.fifo_sizing.tree_models.base import get_tree_model
+from finn.util.basic import get_watchdog_timeout_cycles, is_versal
+from finn.util.mlo import DMA_DATA_BITS
 
 finnxsi = xsi if xsi.is_available() else None
 
@@ -86,7 +89,7 @@ class HWCustomOp(CustomOp):
             "output_hook": ("s", False, ""),
             # Token access vectors used for analytical FIFO sizing: the
             # accumulated characteristic function over two periods, of shape
-            # (n_streams, 2*period). The arrays are offloaded to sidecar .npy
+            # (n_streams, 2*period). The arrays are offloaded to sidecar .npy.gz
             # files (see save_tav_npy()) because for large periods they would
             # blow the ONNX ModelProto past protobuf's 2GB limit, so these
             # attrs hold a path to the sidecar rather than the array itself.
@@ -313,57 +316,33 @@ class HWCustomOp(CustomOp):
         out_width = self.get_outstream_width(ind=ind)
         return roundup_to_integer_multiple(out_width, 8)
 
-    def get_tree_model(self):
-        """Returns the characteristic function of a node, default is None and forces
-        to skip the analytical characterization of the node and fallback to rtlsim.
-        Implemented in each node, potentially overriding between rtl and hls"""
-        return None
+    def derive_token_access_vectors(self, strategy):
+        """Derive the token access vectors of this node and store them in
+        ``io_chrc_in``/``io_chrc_out``.
 
-    def derive_token_access_vectors(
-        self,
-        model,
-        period,
-        strategy,
-        fpga_part,
-        clk_period,
-        op_type,
-        override_dict=None,
-        pre_hook=None,
-        periods_to_simulate=5,
-    ):
-        if override_dict is None:
-            n_inps = np.prod(self.get_folded_input_shape()[:-1])
-            io_dict = {
-                "inputs": {
-                    "in0": [i for i in range(n_inps)],
-                },
-                "outputs": {"out0": []},
-            }
+        With ``strategy="tree_model"`` they come from the node's tree model if
+        it has one, otherwise (and with ``strategy="rtlsim"``) from rtlsim of the
+        node in isolation, driven with ``get_tav_io_dict``."""
+        tree = get_tree_model(self) if strategy == "tree_model" else None
+        if tree is not None:
+            self.derive_token_access_vectors_using_tree_model(tree)
         else:
-            io_dict = override_dict
-        if strategy == "tree_model":
-            # check for override function
-            if self.get_tree_model() is not None:
-                self.derive_token_access_vectors_using_tree_model(period, io_dict=io_dict)
-                return
-        # RTL-based flow
-        # there is a 20 clock marging added for when get_exp_cycles()
-        # is underestimating the real operator runtime.
-        period = self.get_exp_cycles() + 20
-        self.derive_token_access_vectors_using_rtlsim(
-            model,
-            period,
-            fpga_part,
-            clk_period,
-            io_dict,
-            pre_hook=pre_hook,
-            periods_to_simulate=periods_to_simulate,
-        )
+            self.derive_token_access_vectors_using_rtlsim()
 
-    def derive_token_access_vectors_using_tree_model(self, period, io_dict):
-        # Analytical flow
-        chr_node = self.get_tree_model()
+    def get_tav_io_dict(self):
+        """The rtlsim stimulus for one period of characterization, in the
+        ``io_dict`` format of ``rtlsim_multi_io``. By default ``in0`` gets one
+        folded input frame and ``out0`` is drained. Nodes that need other
+        streams fed or drained to keep running override this."""
+        n_inps = np.prod(self.get_folded_input_shape()[:-1])
+        return {
+            "inputs": {"in0": [i for i in range(n_inps)]},
+            "outputs": {"out0": []},
+        }
 
+    def derive_token_access_vectors_using_tree_model(self, chr_node):
+        """Store the token access vectors of the schedule tree ``chr_node``
+        (see ``get_tree_model``)."""
         # The schedule is run-length encoded, so both periods come from one
         # np.repeat plus one cumsum rather than a Python loop per cycle -- the
         # difference between milliseconds and a second on a 400k-cycle period.
@@ -420,7 +399,11 @@ class HWCustomOp(CustomOp):
                 if self.onnx_node.op_type.startswith("Thresholding"):
                     depth = self.calc_tmem()
                 elif self.onnx_node.op_type.startswith("MVAU"):
-                    depth = self.calc_wmem() * self.get_nodeattr("TH")
+                    # one memory line per WSIMD-wide weight sub-tile, i.e.
+                    # NW = PE*SIMD/WSIMD lines per WMEM entry (NW < TH if TH
+                    # does not divide PE*SIMD, NW = 1 for TH = 1)
+                    pe_simd = self.get_nodeattr("PE") * self.get_nodeattr("SIMD")
+                    depth = self.calc_wmem() * (pe_simd // self.get_weight_stream_simd())
                 else:
                     depth = self.calc_wmem()
             if width is None:
@@ -471,6 +454,7 @@ class HWCustomOp(CustomOp):
                 pe = self.get_nodeattr("PE")
                 simd = self.get_nodeattr("SIMD")
                 theight = self.get_nodeattr("TH")
+                iwsimd = self.get_fetch_weights_simd()
                 n_reps = np.prod(self.get_nodeattr("numInputVectors")) // theight
                 en_mlo = "EN_MLO" if self.get_nodeattr("mlo_max_iter") else "NO_MLO"
             else:
@@ -482,6 +466,7 @@ class HWCustomOp(CustomOp):
                 # TODO use broadcast rhs shape here
                 n_reps = np.prod(self.get_nodeattr("rhs_shape")[:-1])
                 theight = 1
+                iwsimd = simd
                 en_mlo = "EN_MLO" if self.get_nodeattr("mlo_max_iter") else "NO_MLO"
             # upper bound on how many layers can be supported, set to 64 for now
             n_max_layers = 64
@@ -495,8 +480,10 @@ class HWCustomOp(CustomOp):
                 "$SIMD$": [str(simd)],
                 "$N_REPS$": [str(n_reps)],
                 "$WEIGHT_WIDTH$": [str(wdt.bitwidth())],
+                "$DATA_BITS$": [str(DMA_DATA_BITS)],
                 "$N_LAYERS$": [str(n_max_layers)],
                 "$TH$": [str(theight)],
+                "$WSIMD$": [str(iwsimd)],
                 "$EN_MLO$": [en_mlo],
                 "$ADDRESS_OFFSET$": [str(self.get_nodeattr("address_offset"))],
             }
@@ -552,18 +539,9 @@ class HWCustomOp(CustomOp):
         ) as f:
             f.write(template_wrapper)
 
-    def derive_token_access_vectors_using_rtlsim(
-        self,
-        model,
-        period,
-        fpga_part,
-        clk_period,
-        override_rtlsim_dict=None,
-        pre_hook=None,
-        periods_to_simulate=5,
-    ):
-        """Return the token access vectors for this node using rtlsim.
-        Used by analytical FIFO sizing approach.
+    def derive_token_access_vectors_using_rtlsim(self, pre_hook=None, periods_to_simulate=5):
+        """Derive the token access vectors for this node using rtlsim, driven
+        with ``get_tav_io_dict`` repeated for ``periods_to_simulate`` periods.
 
         Args:
             pre_hook: Optional callable that takes sim as argument, called after
@@ -577,42 +555,18 @@ class HWCustomOp(CustomOp):
                       repeated instead, for an operator with no periodic steady
                       state to find -- see ``FINNLoop``.
         """
-        # ensure rtlsim is ready
-
         periods_to_store = 2
 
+        # ensure rtlsim is ready
         if self.get_nodeattr("rtlsim_so") == "":
             self.prepare_rtlsim()
 
         assert self.get_nodeattr("rtlsim_so") != "", "rtlsim not ready for " + self.onnx_node.name
 
-        exp_cycles = (self.get_exp_cycles() + 20) * periods_to_simulate
-        n_inps = np.prod(self.get_folded_input_shape()[:-1]) * periods_to_simulate
-        n_outs = np.prod(self.get_folded_output_shape()[:-1]) * periods_to_simulate
-        if exp_cycles == 0:
-            # try to come up with an optimistic estimate
-            exp_cycles = min(n_inps, n_outs)
-        assert (
-            exp_cycles <= period * periods_to_simulate
-        ), "Period %d too short to characterize %s : expects min %d cycles" % (
-            period,
-            self.onnx_node.name,
-            exp_cycles,
-        )
         sim = self.get_rtlsim()
-        if override_rtlsim_dict is not None:
-            io_dict = override_rtlsim_dict
-
-            for input_key in io_dict["inputs"]:
-                io_dict["inputs"][input_key] = io_dict["inputs"][input_key] * periods_to_simulate
-
-        else:
-            io_dict = {
-                "inputs": {
-                    "in0": [i for i in range(n_inps)],
-                },
-                "outputs": {"out0": []},
-            }
+        io_dict = self.get_tav_io_dict()
+        for input_key in io_dict["inputs"]:
+            io_dict["inputs"][input_key] = io_dict["inputs"][input_key] * periods_to_simulate
 
         # extra dicts to keep track of cycle-by-cycle transaction behavior
         # note that we restrict key names to filter out weight streams etc
@@ -665,39 +619,26 @@ class HWCustomOp(CustomOp):
             the default five frames the window lies inside the trace and nothing
             wraps.
             """
-            ret = []
-            for i in range(span):
-                v = chrc[(start + i) % wrap]
-                ret.append(v if i == 0 else ret[-1] + v)
-            return np.asarray(ret, dtype=np.int32)
+            idx = (start + np.arange(span)) % wrap
+            return np.cumsum(np.asarray(chrc)[idx]).astype(np.int32)
 
         all_txns_in = np.empty((len(txns_in.keys()), period * periods_to_store), dtype=np.int32)
         all_txns_out = np.empty((len(txns_out.keys()), period * periods_to_store), dtype=np.int32)
-        all_pad_in = []
-        all_pad_out = []
-        pad_in = 0
-        pad_out = 0
         for in_idx, in_strm_nm in enumerate(txns_in.keys()):
             txn_in = txns_in[in_strm_nm]
-            pad_in = 0
             # the trace must cover every simulated period, since the stored
             # window is indexed modulo that length
             if len(txn_in) < wrap:
-                pad_in = wrap - len(txn_in)
-                txn_in += [0 for x in range(pad_in)]
+                txn_in += [0 for x in range(wrap - len(txn_in))]
             txn_in = accumulate_char_fxn(txn_in, store_from, span, wrap)
             all_txns_in[in_idx, :] = txn_in
-            all_pad_in.append(pad_in)
 
         for out_idx, out_strm_nm in enumerate(txns_out.keys()):
             txn_out = txns_out[out_strm_nm]
-            pad_out = 0
             if len(txn_out) < wrap:
-                pad_out = wrap - len(txn_out)
-                txn_out += [0 for x in range(pad_out)]
+                txn_out += [0 for x in range(wrap - len(txn_out))]
             txn_out = accumulate_char_fxn(txn_out, store_from, span, wrap)
             all_txns_out[out_idx, :] = txn_out
-            all_pad_out.append(pad_out)
 
         tav_path_in = save_tav_npy(self, "io_chrc_in", all_txns_in)
         self.set_nodeattr("io_chrc_in", tav_path_in)

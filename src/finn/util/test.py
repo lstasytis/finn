@@ -31,43 +31,47 @@ import pytest
 
 import copy
 import importlib_resources as importlib
+import json
 import numpy as np
 import onnx
 import onnx.numpy_helper as nph
 import os
-import qonnx.custom_op.registry as registry
-
-# import time
+import shutil
 import torchvision.transforms.functional as torchvision_util
 import warnings
+import xml.etree.ElementTree as ET
 from brevitas_examples import bnn_pynq, imagenet_classification
+from numpy.typing import NDArray
+from onnx import TensorProto, helper
+from PIL.Image import Image as PILImage
 from pkgutil import get_data
+from qonnx.core.datatype import DataType
 from qonnx.core.modelwrapper import ModelWrapper
 from qonnx.custom_op.registry import getCustomOp
 from qonnx.transformation.general import GiveUniqueNodeNames
+from qonnx.util.basic import gen_finn_dt_tensor, qonnx_make_model
+from typing import Any
 
-from finn.analysis.fpgadataflow.dataflow_performance import dataflow_performance
 from finn.core.onnx_exec import execute_onnx
 from finn.transformation.fpgadataflow.alveo_build import VitisLink, VitisOptStrategy
 from finn.transformation.fpgadataflow.annotate_cycles import AnnotateCycles
+from finn.transformation.fpgadataflow.compile_cppsim import CompileCppSim
 from finn.transformation.fpgadataflow.derive_characteristic import (
     DeriveTokenAccessVectors,
+    JustInTimeSynthesize,
 )
-from finn.transformation.fpgadataflow.make_zynq_proj import ZynqBuild
-from finn.transformation.fpgadataflow.prepare_ip import _codegen_single_node
-from finn.transformation.fpgadataflow.replace_verilog_relpaths import (
-    ReplaceVerilogRelPaths,
-)
+from finn.transformation.fpgadataflow.fifo_sizing.tav import load_tav_npy
+from finn.transformation.fpgadataflow.make_pynq_proj import PYNQBuild
+from finn.transformation.fpgadataflow.prepare_cppsim import PrepareCppSim
+from finn.transformation.fpgadataflow.set_exec_mode import SetExecMode
 from finn.transformation.fpgadataflow.specialize_layers import SpecializeLayers
 from finn.util.basic import (
-    decompress_string_to_numpy,
     make_build_dir,
     pynq_part_map,
     robust_rmtree,
     vitis_default_platform,
     vitis_part_map,
 )
-from finn.util.fpgadataflow import is_hls_node, is_rtl_node
 
 # map of (wbits,abits) -> model
 example_map = {
@@ -86,7 +90,7 @@ example_map = {
 }
 
 
-def get_test_model(netname, wbits, abits, pretrained):
+def get_test_model(netname: str, wbits: int, abits: int, pretrained: bool) -> Any:
     """Returns the model specified by input arguments from the Brevitas BNN-PYNQ
     test networks. Pretrained weights loaded if pretrained is True."""
     model_cfg = (netname, wbits, abits)
@@ -95,31 +99,31 @@ def get_test_model(netname, wbits, abits, pretrained):
     return fc.eval()
 
 
-def get_test_model_trained(netname, wbits, abits):
+def get_test_model_trained(netname: str, wbits: int, abits: int) -> Any:
     "get_test_model with pretrained=True"
     return get_test_model(netname, wbits, abits, pretrained=True)
 
 
-def get_test_model_untrained(netname, wbits, abits):
+def get_test_model_untrained(netname: str, wbits: int, abits: int) -> Any:
     "get_test_model with pretrained=False"
     return get_test_model(netname, wbits, abits, pretrained=False)
 
 
-def get_topk(vec, k):
+def get_topk(vec: NDArray[Any], k: int) -> NDArray[Any]:
     "Return indices of the top-k values in given array vec (treated as 1D)."
     return np.flip(vec.flatten().argsort())[:k]
 
 
-def soft_verify_topk(invec, idxvec, k):
+def soft_verify_topk(invec: NDArray[Any], idxvec: NDArray[Any], k: int) -> bool:
     """Check that the topK indices provided actually point to the topK largest
     values in the input vector"""
     np_topk = np.flip(invec.flatten().argsort())[:k]
     soft_expected = invec.flatten()[np_topk.astype(np.int_).flatten()]
     soft_produced = invec.flatten()[idxvec.astype(np.int_).flatten()]
-    return (soft_expected == soft_produced).all()
+    return bool((soft_expected == soft_produced).all())
 
 
-def load_test_checkpoint_or_skip(filename):
+def load_test_checkpoint_or_skip(filename: str) -> ModelWrapper:
     "Try to load given .onnx and return ModelWrapper, else skip current test."
     if os.path.isfile(filename):
         model = ModelWrapper(filename)
@@ -127,6 +131,18 @@ def load_test_checkpoint_or_skip(filename):
     else:
         warnings.warn(filename + " not found from previous test step, skipping")
         pytest.skip(filename + " not found from previous test step, skipping")
+
+
+def get_hls_synth_interval(op_inst):
+    """Return the initiation interval of an HLS node's synthesized top function as
+    reported by Vitis HLS. PrepareIP and HLSSynthIP must have been run."""
+    node_name = op_inst.onnx_node.name
+    code_gen_dir = op_inst.get_nodeattr("code_gen_dir_ipgen")
+    report = f"{code_gen_dir}/project_{node_name}/sol1/syn/report/{node_name}_csynth.xml"
+    latency = ET.parse(report).getroot().find("PerformanceEstimates/SummaryOfOverallLatency")
+    # pipelined tops report PipelineInitiationInterval, dataflow tops only Interval-min
+    pii = latency.find("PipelineInitiationInterval")
+    return int(pii.text if pii is not None else latency.find("Interval-min").text)
 
 
 def make_runtime_weight_stream(op_inst, weights):
@@ -140,15 +156,15 @@ def make_runtime_weight_stream(op_inst, weights):
     return weight_stream
 
 
-def get_build_env(board, target_clk_ns):
+def get_build_env(board: str, target_clk_ns: float) -> dict[str, Any]:
     """Get board-related build environment for testing. Only relevant for bnn_pynq tests
     - board = any from pynq_part_map, vitis_part_map
     """
-    ret = {}
+    ret: dict[str, Any] = {}
     if board in pynq_part_map:
         ret["toolchain"] = "pynq"
         ret["part"] = pynq_part_map[board]
-        ret["build_fxn"] = ZynqBuild(board, target_clk_ns)
+        ret["build_fxn"] = PYNQBuild(board, target_clk_ns)
     elif board in vitis_part_map:
         ret["toolchain"] = "vitis-xrt"
         ret["part"] = vitis_part_map[board]
@@ -161,11 +177,12 @@ def get_build_env(board, target_clk_ns):
     return ret
 
 
-def get_example_input(topology):
+def get_example_input(topology: str) -> NDArray[Any]:
     "Get example numpy input tensor for given topology."
 
     if "fc" in topology:
         raw_i = get_data("qonnx.data", "onnx/mnist-conv/test_data_set_0/input_0.pb")
+        assert raw_i is not None, "Could not load test data"
         onnx_tensor = onnx.load_tensor_from_string(raw_i)
         return nph.to_array(onnx_tensor)
     elif topology == "cnv":
@@ -177,7 +194,9 @@ def get_example_input(topology):
         raise Exception("Unknown topology, can't return example input")
 
 
-def get_trained_network_and_ishape(topology, wbits, abits):
+def get_trained_network_and_ishape(
+    topology: str, wbits: int, abits: int
+) -> tuple[Any, tuple[int, int, int, int]]:
     "Return (trained_model, shape) for given BNN-PYNQ test config."
 
     topology_to_ishape = {
@@ -190,31 +209,111 @@ def get_trained_network_and_ishape(topology, wbits, abits):
     return (model, ishape)
 
 
-def execute_parent(parent_path, child_path, input_tensor_npy, return_full_ctx=False):
-    """Execute parent model containing a single StreamingDataflowPartition by
-    replacing it with the model at child_path and return result."""
+def execute_parent(
+    parent_path: str,
+    child_path: str,
+    input_tensor_npy: NDArray[Any],
+    return_full_ctx: bool = False,
+    batch_child: bool = False,
+) -> NDArray[Any] | dict[str, Any] | list[dict[str, Any]]:
+    """Execute a parent model containing one StreamingDataflowPartition.
+
+    With ``batch_child=True``, parent processing keeps its compiled batch-one
+    shapes while the partition child receives all preprocessed frames at once.
+    A full-context batched call returns one parent context per frame as a list.
+    """
 
     parent_model = load_test_checkpoint_or_skip(parent_path)
     iname = parent_model.get_first_global_in()
     oname = parent_model.get_first_global_out()
     sdp_node = parent_model.get_nodes_by_op_type("StreamingDataflowPartition")[0]
-    sdp_node = getCustomOp(sdp_node)
-    sdp_node.set_nodeattr("model", child_path)
-    sdp_node.set_nodeattr("return_full_exec_context", 1 if return_full_ctx else 0)
-    ret = execute_onnx(parent_model, {iname: input_tensor_npy}, True)
+    sdp_inst = getCustomOp(sdp_node)
+    sdp_inst.set_nodeattr("model", child_path)
+    sdp_inst.set_nodeattr("return_full_exec_context", 1 if return_full_ctx else 0)
+
+    batch_size = input_tensor_npy.shape[0]
+    if not batch_child or batch_size == 1:
+        ret = execute_onnx(parent_model, {iname: input_tensor_npy}, True)
+        if return_full_ctx:
+            return ret
+        else:
+            return ret[oname]
+
+    sdp_index = parent_model.get_node_index(sdp_node)
+    frame_contexts = []
+    for batch_index in range(batch_size):
+        frame_input = input_tensor_npy[batch_index : batch_index + 1]
+        if sdp_index == 0:
+            frame_context = parent_model.make_empty_exec_context()
+            frame_context[iname] = frame_input
+        else:
+            frame_context = execute_onnx(
+                parent_model,
+                {iname: frame_input},
+                True,
+                end_node=parent_model.graph.node[sdp_index - 1],
+            )
+        frame_contexts.append(frame_context)
+
+    # The partition only reads its declared inputs, so it does not need the full
+    # parent execution contexts.
+    partition_context = {
+        name: np.concatenate([context[name] for context in frame_contexts], axis=0)
+        for name in sdp_node.input
+    }
+    sdp_inst.execute_node(partition_context, parent_model.graph)
+
+    for output_name in sdp_node.output:
+        batched_output = partition_context[output_name]
+        for batch_index, frame_context in enumerate(frame_contexts):
+            frame_context[output_name] = batched_output[batch_index : batch_index + 1]
+
+    if sdp_index + 1 < len(parent_model.graph.node):
+        suffix_start = parent_model.graph.node[sdp_index + 1]
+        for batch_index, frame_context in enumerate(frame_contexts):
+            resume_context = {
+                name: value for name, value in frame_context.items() if value is not None
+            }
+            frame_contexts[batch_index] = execute_onnx(
+                parent_model,
+                resume_context,
+                True,
+                start_node=suffix_start,
+            )
+
     if return_full_ctx:
-        return ret
-    else:
-        return ret[oname]
+        return frame_contexts
+    return np.concatenate([context[oname] for context in frame_contexts], axis=0)
 
 
-def resize_smaller_side(target_pixels, img):
+def stage_hw_deployment(deploy_dir, board, model_title, input_npy, reference_npy):
+    """Stage a build_dataflow deployment package for the CI hardware pipeline.
+
+    The CI build pipeline zips every hw_deployment_*/<board>/<model_title>
+    directory under FINN_BUILD_DIR into the board's zip, and the HW pipeline runs
+    driver.py in each on input.npy and compares the result to
+    output_reference.npy. deploy_dir is the build's deploy/ output, whose bitfile
+    and driver (with its weights/ folder) are copied flat into that directory.
+    model_title must be unique per board within one CI row."""
+
+    deployment_dir = os.path.join(
+        make_build_dir("hw_deployment_" + board + "_"), board, model_title
+    )
+    os.makedirs(deployment_dir)
+    shutil.copytree(os.path.join(deploy_dir, "bitfile"), deployment_dir, dirs_exist_ok=True)
+    shutil.copytree(os.path.join(deploy_dir, "driver"), deployment_dir, dirs_exist_ok=True)
+    np.save(os.path.join(deployment_dir, "input.npy"), input_npy)
+    np.save(os.path.join(deployment_dir, "output_reference.npy"), reference_npy)
+    return deployment_dir
+
+
+def resize_smaller_side(target_pixels: int, img: PILImage) -> PILImage:
     """Resizes smallest side of image to target pixels and resizes larger side with
     same ratio. Expects a PIL image."""
     return torchvision_util.resize(img, target_pixels)
 
 
-def crop_center(size, img):
+def crop_center(size: int, img: PILImage) -> PILImage:
     """Crop central size*size window out of a PIL image."""
     return torchvision_util.center_crop(img, size)
 
@@ -291,155 +390,23 @@ def compare_two_chr_funcs(
     return True
 
 
-def get_characteristic_fnc(model, node0, part, target_clk_ns, strategy, caching=False):
-    """
-    This helper performs FINN node characterization using either rtlsim
-    or characteristic functions. If chacteristic function strategy is
-    requested, but the node does not support it, a fallback to rtlsim
-    is performed. The primary purpose of this helper is for testing purposes
-    to evaluate characteristic function final dump equivalence between rtlsim
-    and characteristic functions.
-    The CACHING flag controls storing the .onnx model in the build dir to reuse,
-    which is useful for vastly speeding up debugging of characterization trees"""
+def get_characteristic_fnc(model, part, target_clk_ns, strategy):
+    """Characterize the single node of ``model`` with ``strategy`` ("tree_model"
+    or "rtlsim") and return its custom op, for comparing the token access
+    vectors of the two strategies. A node without a tree model falls back to
+    rtlsim."""
+    model = model.transform(SpecializeLayers(part))
+    model = model.transform(GiveUniqueNodeNames())
 
-    model_cache = None
-    if caching:
-        # search for prepared model
-        build_dir = os.environ["FINN_BUILD_DIR"]
-        for x in os.listdir(build_dir):
-            if x.startswith(str(node0)):
-                model_cache = f"{build_dir}/{x}/model_{strategy}.onnx"
-                if os.path.exists(model_cache):
-                    model = ModelWrapper(model_cache)
-                else:
-                    model_cache = None
+    # code, IP and rtlsim for the node, unless the tree model is characterized
+    model = model.transform(
+        JustInTimeSynthesize(part, target_clk_ns, only_without_tree_model=strategy == "tree_model")
+    )
 
-    if model_cache is None:
-        model = model.transform(SpecializeLayers(part))
-        model = model.transform(GiveUniqueNodeNames())
-
-        node = model.graph.node[0]
-        inst = registry.getCustomOp(node)
-        if (is_hls_node(node) or is_rtl_node(node)) and (
-            inst.get_tree_model() is None or strategy == "rtlsim"
-        ):
-            _codegen_single_node(node, model, part, target_clk_ns)
-
-            op_type = node.op_type
-            if is_hls_node(node):
-                try:
-                    # lookup op_type in registry of CustomOps
-
-                    # ensure that code is generated
-                    assert (
-                        inst.get_nodeattr("code_gen_dir_ipgen") != ""
-                    ), """Node
-                    attribute "code_gen_dir_ipgen" is empty. Please run
-                    transformation PrepareIP first."""
-                    if os.path.isdir(inst.get_nodeattr("ipgen_path")) or inst.get_nodeattr(
-                        "code_gen_dir_ipgen"
-                    ) not in inst.get_nodeattr("ipgen_path"):
-                        # call the compilation function for this node
-                        inst.ipgen_singlenode_code()
-                    else:
-                        warnings.warn("Using pre-existing IP for %s" % node.name)
-                    # ensure that executable path is now set
-                    assert (
-                        inst.get_nodeattr("ipgen_path") != ""
-                    ), """Transformation
-                    HLSSynthIP was not successful. Node attribute "ipgen_path"
-                    is empty."""
-                except KeyError:
-                    # exception if op_type is not supported
-                    raise Exception("Custom op_type %s is currently not supported." % op_type)
-
-        model = model.transform(ReplaceVerilogRelPaths())
-
-        node = model.graph.node[0]
-        inst = registry.getCustomOp(node)
-        if (is_hls_node(node) or is_rtl_node(node)) and (
-            inst.get_tree_model() is None or strategy == "rtlsim"
-        ):
-            try:
-                inst.prepare_rtlsim()
-                # ensure that executable path is now set
-                assert (
-                    inst.get_nodeattr("rtlsim_so") != ""
-                ), "Failed to prepare RTLSim, no rtlsim_so attribute found."
-            except KeyError:
-                # exception if op_type is not supported
-                raise Exception("Custom op_type %s is currently not supported." % op_type)
-
-        model = model.transform(AnnotateCycles())
-
-        period = int(model.analysis(dataflow_performance)["max_cycles"] + 12)
-
-        model = model.transform(
-            DeriveTokenAccessVectors(
-                model,
-                period,
-                strategy,
-                part,
-                target_clk_ns,
-            )
-        )
-        if caching:
-            tmp_caching_output_dir = make_build_dir(str(node0))
-            model.save(tmp_caching_output_dir + f"/model_{strategy}.onnx")
+    model = model.transform(AnnotateCycles())
+    model = model.transform(DeriveTokenAccessVectors(strategy))
 
     return getCustomOp(model.graph.node[0])
-
-
-def debug_chr_funcs(chr_in, chr_out, rtlsim_in, rtlsim_out, printout_limit=100):
-    """This helper prints out characteristic functions for a clean comparison
-    between the rtlsim-based and characteristic-function-based flows to find bugs
-    """
-
-    DEBUG_RAW_FUNCS = True
-    DEBUG_CONCAT_FUNCS = True
-
-    if DEBUG_RAW_FUNCS or DEBUG_CONCAT_FUNCS:
-
-        def concat_list(a):
-            b = []
-            current = a[0]
-            b.append(1)
-            for i in a[1:]:
-                if i == current:
-                    b[-1] += 1
-                else:
-                    b.append(1)
-                    current = i
-            return b
-
-        chr_in_concat = concat_list(chr_in[0])
-        chr_out_concat = concat_list(chr_out[0])
-        rtlsim_in_concat = concat_list(rtlsim_in[0])
-        rtlsim_out_concat = concat_list(rtlsim_out[0])
-
-        np.set_printoptions(threshold=np.inf)
-
-        # input port
-        if DEBUG_RAW_FUNCS:
-            print(f"\nchr IN:    {chr_in[0][:printout_limit]}, {len(chr_in[0])}")
-            print(f"rtlsim IN: {rtlsim_in[0][:printout_limit]}, {len(rtlsim_in[0])}")
-
-        if DEBUG_CONCAT_FUNCS:
-            print(f"chr IN CONCAT:    {chr_in_concat[:printout_limit]}, {len(chr_in_concat)}")
-            print(f"rtlsim IN CONCAT: {rtlsim_in_concat[:printout_limit]}, {len(rtlsim_in_concat)}")
-
-        # output port
-        if DEBUG_RAW_FUNCS:
-            print(f"\nchr OUT:    {chr_out[0][:printout_limit]}, {len(chr_out[0])}")
-            print(f"rtlsim OUT: {rtlsim_out[0][:printout_limit]}, {len(rtlsim_out[0])}")
-
-        if DEBUG_CONCAT_FUNCS:
-            print(f"chr OUT CONCAT:    {chr_out_concat[:printout_limit]}, {len(chr_out_concat)}")
-            print(
-                f"rtlsim OUT CONCAT: {rtlsim_out_concat[:printout_limit]}, {len(rtlsim_out_concat)}"
-            )
-    else:
-        return True
 
 
 def tree_model_test(
@@ -451,8 +418,6 @@ def tree_model_test(
     max_allowed_length_frac,
     volume_const=0,
     length_const=0,
-    CACHING=False,
-    DEBUGGING=False,
 ):
     """Characterize ``model``'s single node both ways and compare the two TAVs.
 
@@ -460,48 +425,18 @@ def tree_model_test(
     respectively -- with an absolute floor for the fixed part of the error. See
     ``compare_two_chr_funcs``.
     """
-    # caching means to run RTLSIM only once and store the model
-    # so we can reuse the token access vector whenever we
-    # update the tree model and want to test correctness
-    # CACHING = True
-
-    # should the token access vectors and
-    # concatenated token access vectors be printed out?
-    # useful for debugging
-    # DEBUGING = False
-
+    print("TAV comparison for", node_details)
     # ground truth model to rtlsim
     model_rtl = copy.deepcopy(model)
+    node_analytical = get_characteristic_fnc(model, part, target_clk_ns, "tree_model")
+    node_rtlsim = get_characteristic_fnc(model_rtl, part, target_clk_ns, "rtlsim")
 
-    # t0 = time.time()
-    node_analytical = get_characteristic_fnc(
-        model,
-        (*node_details, "tree_model"),
-        part,
-        target_clk_ns,
-        "tree_model",
-        False,
-    )
+    chr_in = load_tav_npy(node_analytical.get_nodeattr("io_chrc_in"))
+    chr_out = load_tav_npy(node_analytical.get_nodeattr("io_chrc_out"))
 
-    node_rtlsim = get_characteristic_fnc(
-        model_rtl,
-        (*node_details, "rtlsim"),
-        part,
-        target_clk_ns,
-        "rtlsim",
-        CACHING,
-    )
+    rtlsim_in = load_tav_npy(node_rtlsim.get_nodeattr("io_chrc_in"))
+    rtlsim_out = load_tav_npy(node_rtlsim.get_nodeattr("io_chrc_out"))
 
-    chr_in = decompress_string_to_numpy(node_analytical.get_nodeattr("io_chrc_in"))
-    chr_out = decompress_string_to_numpy(node_analytical.get_nodeattr("io_chrc_out"))
-
-    rtlsim_in = decompress_string_to_numpy(node_rtlsim.get_nodeattr("io_chrc_in"))
-    rtlsim_out = decompress_string_to_numpy(node_rtlsim.get_nodeattr("io_chrc_out"))
-
-    if DEBUGGING:
-        debug_chr_funcs(chr_in, chr_out, rtlsim_in, rtlsim_out)
-        res = compare_nodes(node_analytical, node_rtlsim)
-        print(node_details, res)
     # test input port
     input_check = compare_two_chr_funcs(
         chr_in[0],
@@ -613,20 +548,16 @@ def tree_model_test_up_to_rotation(
     max_allowed_length_frac,
     volume_const=0,
     length_const=0,
-    CACHING=False,
 ):
     """``tree_model_test`` with ``compare_chr_funcs_up_to_rotation`` as the check."""
+    print("TAV comparison for", node_details)
     model_rtl = copy.deepcopy(model)
-    node_analytical = get_characteristic_fnc(
-        model, (*node_details, "tree_model"), part, target_clk_ns, "tree_model", False
-    )
-    node_rtlsim = get_characteristic_fnc(
-        model_rtl, (*node_details, "rtlsim"), part, target_clk_ns, "rtlsim", CACHING
-    )
-    chr_in = decompress_string_to_numpy(node_analytical.get_nodeattr("io_chrc_in"))
-    chr_out = decompress_string_to_numpy(node_analytical.get_nodeattr("io_chrc_out"))
-    rtlsim_in = decompress_string_to_numpy(node_rtlsim.get_nodeattr("io_chrc_in"))
-    rtlsim_out = decompress_string_to_numpy(node_rtlsim.get_nodeattr("io_chrc_out"))
+    node_analytical = get_characteristic_fnc(model, part, target_clk_ns, "tree_model")
+    node_rtlsim = get_characteristic_fnc(model_rtl, part, target_clk_ns, "rtlsim")
+    chr_in = load_tav_npy(node_analytical.get_nodeattr("io_chrc_in"))
+    chr_out = load_tav_npy(node_analytical.get_nodeattr("io_chrc_out"))
+    rtlsim_in = load_tav_npy(node_rtlsim.get_nodeattr("io_chrc_in"))
+    rtlsim_out = load_tav_npy(node_rtlsim.get_nodeattr("io_chrc_out"))
     ok, _, _, _ = compare_chr_funcs_up_to_rotation(
         chr_in[0],
         chr_out[0],
@@ -640,55 +571,144 @@ def tree_model_test_up_to_rotation(
     return ok
 
 
-def inter_token_gaps(tav):
-    if tav is None or tav.size == 0:
-        return np.array([1]), np.array([0])  # reasonable defaults
+def make_mvau_node(name, inputs, output, impl, mw, mh, idt, wdt, odt, **attrs):
+    """MVAU_hls/MVAU_rtl node (`impl`) on a 1x3x3 input with the given shapes and types."""
+    return helper.make_node(
+        "MVAU_" + impl,
+        inputs,
+        [output],
+        name=name,
+        domain="finn.custom_op.fpgadataflow." + impl,
+        backend="fpgadataflow",
+        MW=mw,
+        MH=mh,
+        inputDataType=idt.name,
+        weightDataType=wdt.name,
+        outputDataType=odt.name,
+        numInputVectors=[1, 3, 3],
+        **attrs,
+    )
 
-    # Find indices where tokens are added (nonzero diff indicates a new token)
-    token_times = np.flatnonzero(np.diff(tav) > 0) + 1  # +1 to align with time index
 
-    if token_times.size < 2:
-        # Not enough token events to compute gaps
-        return np.array([1]), token_times  # Default gap of 1 between tokens (or 0 if no tokens)
+def make_pumped_chain_model(mw=16, mh=16, pe=4, simd=4):
+    """MVAU chain with all pumping variants next to non-pumped nodes:
+    MVAU_rtl (pumpedCompute) -> Thresholding_rtl (not pumped) -> MVAU_hls
+    (pumpedMemory, fused activation) -> MVAU_rtl (pumpedCompute and pumpedMemory).
+    All weights are internal_decoupled (on-chip memstream)."""
+    idt = wdt = adt = DataType["INT4"]
+    acc = DataType["INT32"]
+    n_steps = adt.get_num_possible_values() - 1
+    shape_in = [1, 3, 3, mw]
+    shape_out = [1, 3, 3, mh]
+    common = {"PE": pe, "SIMD": simd, "mem_mode": "internal_decoupled"}
+    nodes = [
+        make_mvau_node(
+            "mvau0",
+            ["inp", "w0"],
+            "mm0",
+            "rtl",
+            mw,
+            mh,
+            idt,
+            wdt,
+            acc,
+            noActivation=1,
+            pumpedCompute=1,
+            **common,
+        ),
+        helper.make_node(
+            "Thresholding_rtl",
+            ["mm0", "thr0"],
+            ["act0"],
+            name="thr0",
+            domain="finn.custom_op.fpgadataflow.rtl",
+            backend="fpgadataflow",
+            NumChannels=mh,
+            PE=pe,
+            inputDataType=acc.name,
+            weightDataType="INT33",
+            outputDataType=adt.name,
+            ActVal=int(adt.min()),
+            numSteps=n_steps,
+            numInputVectors=[1, 3, 3],
+        ),
+        make_mvau_node(
+            "mvau1",
+            ["act0", "w1", "thr1"],
+            "act1",
+            "hls",
+            mh,
+            mh,
+            adt,
+            wdt,
+            adt,
+            noActivation=0,
+            ActVal=int(adt.min()),
+            pumpedMemory=1,
+            **common,
+        ),
+        make_mvau_node(
+            "mvau2",
+            ["act1", "w2"],
+            "outp",
+            "rtl",
+            mh,
+            mh,
+            adt,
+            wdt,
+            acc,
+            noActivation=1,
+            pumpedCompute=1,
+            pumpedMemory=1,
+            **common,
+        ),
+    ]
+    graph = helper.make_graph(
+        nodes=nodes,
+        name="pumped_chain",
+        inputs=[helper.make_tensor_value_info("inp", TensorProto.FLOAT, shape_in)],
+        outputs=[helper.make_tensor_value_info("outp", TensorProto.FLOAT, shape_out)],
+        value_info=[
+            helper.make_tensor_value_info(t, TensorProto.FLOAT, shape_out)
+            for t in ["mm0", "act0", "act1"]
+        ],
+    )
+    model = ModelWrapper(qonnx_make_model(graph, producer_name="pumped-chain"))
+    model.set_initializer("w0", gen_finn_dt_tensor(wdt, (mw, mh)))
+    model.set_initializer("w1", gen_finn_dt_tensor(wdt, (mh, mh)))
+    model.set_initializer("w2", gen_finn_dt_tensor(wdt, (mh, mh)))
+    # thresholds within the accumulator range, so that the activations vary
+    acc_max = mw * 64
+    thr0 = np.sort(np.random.randint(-acc_max // 4, acc_max // 4, (1, n_steps)), axis=1)
+    thr1 = np.sort(np.random.randint(-acc_max // 4, acc_max // 4, (mh, n_steps)), axis=1)
+    model.set_initializer("thr0", thr0.astype(np.float32))
+    model.set_initializer("thr1", thr1.astype(np.float32))
+    for t, dt in [
+        ("inp", idt),
+        ("w0", wdt),
+        ("w1", wdt),
+        ("w2", wdt),
+        ("mm0", acc),
+        ("thr0", acc),
+        ("act0", adt),
+        ("thr1", acc),
+        ("act1", adt),
+        ("outp", acc),
+    ]:
+        model.set_tensor_datatype(t, dt)
+    return model
 
-    # Compute gaps between token emissions
-    gaps = np.diff(token_times)
-    return gaps, token_times  # ,gaps_min
+
+def cppsim_reference(model, x):
+    """Output of the (single-input, single-output) model in cppsim."""
+    model = model.transform(SetExecMode("cppsim"))
+    model = model.transform(PrepareCppSim())
+    model = model.transform(CompileCppSim())
+    return execute_onnx(model, {model.graph.input[0].name: x})[model.graph.output[0].name]
 
 
-def compare_nodes(
-    model_node,
-    ref_node,
-    start_cycle=0,
-    max_cycle=None,
-):
-    """Largest absolute divergence between a node's tree-model and reference
-    token access vectors, over the cycle window [start_cycle, max_cycle)."""
-    # Extract and decompress the input/output trace arrays
-    tav_ref_in = decompress_string_to_numpy(ref_node.get_nodeattr("io_chrc_in"))[0]
-    tav_ref_out = decompress_string_to_numpy(ref_node.get_nodeattr("io_chrc_out"))[0]
-    tav_model_in = decompress_string_to_numpy(model_node.get_nodeattr("io_chrc_in"))[0]
-    tav_model_out = decompress_string_to_numpy(model_node.get_nodeattr("io_chrc_out"))[0]
-
-    # Determine max length for slicing
-    max_len = max(len(tav_ref_in), len(tav_model_in), len(tav_ref_out), len(tav_model_out))
-    if max_cycle is None or max_cycle > max_len:
-        max_cycle = max_len
-
-    # Slice without padding
-    y_ref_in = tav_ref_in[start_cycle:max_cycle]
-    y_model_in = tav_model_in[start_cycle:max_cycle]
-    y_ref_out = tav_ref_out[start_cycle:max_cycle]
-    y_model_out = tav_model_out[start_cycle:max_cycle]
-
-    # Compute differences over common lengths only
-    def max_diff(a, b):
-        common_len = min(len(a), len(b))
-        if common_len == 0:
-            return float("nan")
-        return np.max(np.abs(a[:common_len] - b[:common_len]))
-
-    return {
-        "max_in_diff": max_diff(y_ref_in, y_model_in),
-        "max_out_diff": max_diff(y_ref_out, y_model_out),
-    }
+def bd_nets(bd_file):
+    """Map each net of a block design file to the set of pins/ports it connects."""
+    with open(bd_file) as f:
+        design = json.load(f)["design"]
+    return {name: set(net["ports"]) for name, net in design.get("nets", {}).items()}

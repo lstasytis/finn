@@ -9,7 +9,15 @@ from qonnx.core.datatype import DataType
 from qonnx.custom_op.general.quant import max_int, min_int
 
 from finn.custom_op.fpgadataflow.hwcustomop import HWCustomOp
-from finn.util.basic import passthrough_characteristic
+
+
+def float32_literal(value):
+    """The shortest decimal literal that converts back to exactly ``value`` as a
+    float32, in scientific notation with at least one digit after the point, so
+    that it is valid in C++ and as a SystemVerilog real literal alike."""
+    value = np.float32(value)
+    assert np.isfinite(value), "Requant parameters must be finite, got %s" % value
+    return np.format_float_scientific(value, unique=True, trim="0")
 
 
 class Requant(HWCustomOp):
@@ -45,29 +53,46 @@ class Requant(HWCustomOp):
             # [1, 4, 4] is four * four vectors (like a conv layer with batch=1)
             "numInputVectors": ("ints", False, [1]),
             # Whether to use narrow range (1) or full range (0)
-            # Note: RTL backend only supports narrow=0 and unsigned output
+            # Note: the RTL backend requires narrow=0 (see _requant_rtl_possible)
             "narrow": ("i", False, 0),
         }
         my_attrs.update(super().get_nodeattr_types())
         return my_attrs
 
+    def adapt_for_loop_body(self, input_types):
+        """Reject per-iteration scale/bias outside the RTL backend.
+
+        LoopRolling flags a node whose parameters vary per loop iteration by
+        setting ``mlo_max_iter``. Only Requant_rtl (which overrides this method)
+        can stream them; FINNLoop builds the parameter taps for Requant_rtl
+        alone. Requant falls back to HLS for narrow-range quantization and for
+        float inputs on non-Versal parts, and such a node would silently keep
+        embedded constants. LoopRolling swallows KeyError/AttributeError from
+        this hook, hence a plain Exception.
+        """
+        if self.get_nodeattr("mlo_max_iter") > 0:
+            raise Exception(
+                "%s: per-iteration Requant parameters in an MLO loop body need the "
+                "RTL Requant (narrow=0, and a FLOAT32 input only on Versal); this "
+                "node was specialized to %s." % (self.onnx_node.name, self.onnx_node.op_type)
+            )
+
+    def _flat_param(self, lookup, ind, default):
+        """Input ``ind`` (scale: 1, bias: 2) flattened, as returned by ``lookup``
+        (an initializer or execution-context getter), or ``default`` if absent."""
+        if len(self.onnx_node.input) > ind:
+            value = lookup(self.onnx_node.input[ind])
+            if value is not None:
+                return np.asarray(value).flatten()
+        return np.array([default], dtype=np.float32)
+
     def get_scale(self, model):
-        """Get scale tensor from model initializer (input[1])."""
-        if len(self.onnx_node.input) > 1:
-            scale = model.get_initializer(self.onnx_node.input[1])
-            if scale is not None:
-                return scale.flatten()
-        # Default: scale = 1.0
-        return np.array([1.0], dtype=np.float32)
+        """Get scale tensor from model initializer (input[1]), default 1.0."""
+        return self._flat_param(model.get_initializer, 1, 1.0)
 
     def get_bias(self, model):
-        """Get bias tensor from model initializer (input[2])."""
-        if len(self.onnx_node.input) > 2:
-            bias = model.get_initializer(self.onnx_node.input[2])
-            if bias is not None:
-                return bias.flatten()
-        # Default: bias = 0.0
-        return np.array([0.0], dtype=np.float32)
+        """Get bias tensor from model initializer (input[2]), default 0.0."""
+        return self._flat_param(model.get_initializer, 2, 0.0)
 
     def is_per_channel(self, model):
         """Check if scale/bias are per-channel (vs per-tensor)."""
@@ -93,7 +118,15 @@ class Requant(HWCustomOp):
             return 25, k
         return bw, (aw if aw < k else k)
 
-    def decompose_params(self, model, version):
+    def get_core_input_bitwidth(self):
+        """Input precision of the integer RTL core (``KC`` in requant_axi.sv).
+
+        The core computes on signed inputs, so unsigned inputs are zero-extended
+        by one bit."""
+        idt = self.get_input_datatype(0)
+        return idt.bitwidth() + (0 if idt.signed() else 1)
+
+    def decompose_params(self, scale, bias, version):
         """Port of ``derive_PARAMS`` in finn-rtllib/requant/hdl/requant.sv.
 
         Decomposes the float32 scale/bias per channel into the fixed-point
@@ -113,15 +146,13 @@ class Requant(HWCustomOp):
         num_channels = self.get_nodeattr("NumChannels")
         cf = num_channels // pe
 
-        idt = self.get_input_datatype(0)
         odt = self.get_output_datatype()
-        k = idt.bitwidth()
+        k = self.get_core_input_bitwidth()
         n = odt.bitwidth()
 
         s_width, x_width = self._derive_mul_widths(version, k)
 
-        scale = self.get_scale(model)
-        bias = self.get_bias(model)
+        # scale and bias: flat per-channel or scalar arrays (see get_scale/get_bias)
         if scale.size == 1:
             scale = np.full(num_channels, scale.item(), dtype=np.float32)
         if bias.size == 1:
@@ -260,30 +291,6 @@ class Requant(HWCustomOp):
     def get_exp_cycles(self):
         """Returns expected number of cycles for execution."""
         return self.get_number_output_values()
-
-    def get_tree_model(self):
-        """One token in and one out per cycle, for as many tokens as a frame has.
-
-        Requantization is a scale, a round and a clamp on the token in hand, so
-        there is nothing to wait for -- the same shape as the elementwise ops,
-        and the same product ``get_exp_cycles`` returns. Both backends behave
-        this way, and both run consecutive frames straight into each other:
-        there is no gap at a frame boundary, so the two rows are one solid run.
-
-        The period is the frame and does not include the pipeline fill, which
-        costs a fixed handful of cycles once -- negligible against a frame of
-        any size, but the length of a frame of only a few words.
-
-        The rate assumes the loop pipelines at II=1, as ``get_exp_cycles`` does.
-        A design that schedules slower stretches every token by that factor and
-        takes proportionally longer.
-
-        Valid for PE 1..16 on both backends.
-        """
-        dim = int(np.prod(self.get_folded_output_shape()[:-1]))
-        if dim < 1:
-            return None
-        return passthrough_characteristic(dim, "requantize a token")
 
     def execute_node(self, context, graph):
         """Execute the requant operation."""

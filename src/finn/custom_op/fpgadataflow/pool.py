@@ -31,26 +31,19 @@ import warnings
 from qonnx.core.datatype import DataType
 
 from finn.custom_op.fpgadataflow.hwcustomop import HWCustomOp
-from finn.util.basic import Characteristic_Node, flat_characteristic_leaf
 
 
 class Pool(HWCustomOp):
     """Abstraction layer for HW implementation of Pool.
-    Requires ConvolutionInputGenerator(depthwise == 1) to format its input
 
-    Input shape (BatchSize,OutImgDim,OutImgDim,TotalKernelSize*Channels)
-    Output shape (BatchSize,OutImgDim,OutImgDim,Channels)
+    Consolidated pooling node that fuses sliding-window generation (input_gen),
+    optional padding (pad), and the pooling reduction (pool<F>) into a single
+    HLS kernel.
 
-    Notes:
+    Input shape (BatchSize, IFMDim_H, IFMDim_W, Channels)  — raw feature map
+    Output shape (BatchSize, OutImgDim_H, OutImgDim_W, Channels)
 
-    * The input shape was chosen to be compatible with im2col (only true when there
-      is not folding).
-    * The actual data layout produced by the hlslib kernels is different
-      for depthwise ops.
-
-        * depthwise SWG: (1, OFMDim, OFMDim, IFMChannels/PE, K, K, PE)
-
-    Channels can be folded using PE (SIMD from the input perspective)
+    Channels can be folded using PE (SIMD from the input perspective).
     """
 
     def get_nodeattr_types(self):
@@ -61,9 +54,20 @@ class Pool(HWCustomOp):
             # Function:
             #  - MaxPool
             #  - QuantAvgPool
-            # TODO add support for AvgPool and AccPool
             "Function": ("s", True, "", {"MaxPool", "QuantAvgPool"}),
+            # Input feature map spatial dimensions [H, W]
+            "IFMDim": ("ints", True, []),
+            # Output feature map spatial dimensions [H, W]
             "OutImgDims": ("ints", True, []),
+            # Stride [SH, SW]
+            "Stride": ("ints", True, []),
+            # Padding [H_begin, W_begin, H_end, W_end]
+            "Padding": ("ints", False, [0, 0, 0, 0]),
+            # Pad value (datatype min for MaxPool, 0 otherwise)
+            "PadValue": ("i", False, 0),
+            # Emit the leading padding of a frame without waiting for its first input (1)
+            # or only once that input is available (0), see finn-hlslib pad.hpp.
+            "Eager": ("i", False, 1, {0, 1}),
             # FINN DataTypes for inputs/outputs
             "InputDataType": ("s", True, ""),
             "OutputDataType": ("s", True, ""),
@@ -95,17 +99,15 @@ class Pool(HWCustomOp):
             ), """QuantAvgPool: Can't mix signed
             and unsigned datatypes"""
         else:
-            raise Exception("Pool_Batch doesn't currently support " + fxn)
+            raise Exception("Pool doesn't currently support " + fxn)
 
         return odt
 
     def get_normal_input_shape(self, ind=0):
         ifm_ch = self.get_nodeattr("Channels")
-        odims = self.get_nodeattr("OutImgDims")
+        ifm_dims = self.get_nodeattr("IFMDim")
         batch_size = self.get_nodeattr("BatchSize")
-        k = self.get_nodeattr("KernelSize")
-        k_prod = int(np.prod(k))
-        ishape = (batch_size, *odims, k_prod * ifm_ch)
+        ishape = (batch_size, *ifm_dims, ifm_ch)
         return ishape
 
     def get_folded_input_shape(self, ind=0):
@@ -113,7 +115,7 @@ class Pool(HWCustomOp):
         ifm_ch = self.get_nodeattr("Channels")
         pe = self.get_nodeattr("PE")
         assert ifm_ch % pe == 0, "PE must divide input channels"
-        fold = int(normal_ishape[-1] / pe)
+        fold = int(ifm_ch / pe)
         folded_ishape = normal_ishape[:-1] + [fold, pe]
         return tuple(folded_ishape)
 
@@ -134,14 +136,63 @@ class Pool(HWCustomOp):
         return tuple(folded_oshape)
 
     def get_exp_cycles(self):
-        # (Channels * kernel * kernel) / PE * odim * odim * batch_size
+        # Fused kernel: [pad] -> input_gen -> pool<F> in HLS dataflow.
+        #
+        # Output bound: input_gen reads elements from a circular buffer
+        # driven by a Nest<> loop nest. Output i reads buffer address addrs[i],
+        # whose data becomes available WP_DELAY+1 cycles after it enters the
+        # buffer (plus PAD_LATENCY when pad<> precedes input_gen). Outputs are
+        # serialised at 1/cycle, so:
+        #   earliest[i] = max(earliest[i-1]+1, addrs[i] + base_delay)
+        # and the last output is due at max_slack + base_delay + total_out - 1
+        # with max_slack = max over i of (addrs[i] - i). For the pooling nest
+        # (oh, ow, cf, kh, kw), addrs[i] - i is linear in every loop index, so
+        # its maximum is attained at a corner of the index box.
+        #
+        # Input bound: the whole (padded) feature map streams through, also
+        # where no window reads it (floor remainder), and the
+        # simulation only completes once all input has been consumed.
         ifm_ch = self.get_nodeattr("Channels")
         pe = self.get_nodeattr("PE")
-        k = self.get_nodeattr("KernelSize")
-        k_prod = int(np.prod(k))
-        odims = self.get_nodeattr("OutImgDims")
+        cf = ifm_ch // pe
+        k_h, k_w = self.get_nodeattr("KernelSize")
+        s_h, s_w = self.get_nodeattr("Stride")
+        ifm_dim_h, ifm_dim_w = self.get_nodeattr("IFMDim")
+        ofm_dim_h, ofm_dim_w = self.get_nodeattr("OutImgDims")
+        pad = self.get_nodeattr("Padding")
         batch_size = self.get_nodeattr("BatchSize")
-        exp_cycles = ((ifm_ch * k_prod) / pe) * np.prod(odims) * batch_size
+        has_padding = any(p != 0 for p in pad)
+
+        # Padded spatial dimensions (what input_gen sees)
+        h_padded = ifm_dim_h + pad[0] + pad[2]
+        w_padded = ifm_dim_w + pad[1] + pad[3]
+
+        # Total output elements from input_gen
+        total_out = ofm_dim_h * ofm_dim_w * k_h * k_w * cf
+
+        def slack(oh, ow, c, kh, kw):
+            addr = ((oh * s_h + kh) * w_padded + (ow * s_w + kw)) * cf + c
+            idx = (((oh * ofm_dim_w + ow) * cf + c) * k_h + kh) * k_w + kw
+            return addr - idx
+
+        max_slack = max(
+            slack(oh, ow, c, kh, kw)
+            for oh in (0, ofm_dim_h - 1)
+            for ow in (0, ofm_dim_w - 1)
+            for c in (0, cf - 1)
+            for kh in (0, k_h - 1)
+            for kw in (0, k_w - 1)
+        )
+
+        # HLS pipeline constants
+        WP_DELAY = 4
+        PIPELINE_FLUSH = 3
+        PAD_LATENCY = 4 if has_padding else 0
+
+        base_delay = WP_DELAY + 1 + PAD_LATENCY
+        out_bound = max_slack + base_delay + total_out - 1 + PIPELINE_FLUSH
+        in_bound = h_padded * w_padded * cf + PAD_LATENCY + PIPELINE_FLUSH
+        exp_cycles = max(out_bound, in_bound) * batch_size
         return int(exp_cycles)
 
     def get_instream_width(self, ind=0):
@@ -220,7 +271,7 @@ class Pool(HWCustomOp):
         if len(self.onnx_node.input) == 1:
             info_messages.append("The number of inputs is correct")
         else:
-            info_messages.append("""Pool_Batch needs 1 data input""")
+            info_messages.append("""Pool needs 1 data input""")
 
         # check supported function
         fnx = self.get_nodeattr("Function")
@@ -234,106 +285,45 @@ class Pool(HWCustomOp):
         # simulate behavior with Python functionality
         node = self.onnx_node
         fnx = self.get_nodeattr("Function")
-        k = self.get_nodeattr("KernelSize")
+        kh, kw = self.get_nodeattr("KernelSize")
+        sh, sw = self.get_nodeattr("Stride")
         ch = self.get_nodeattr("Channels")
-        k2 = k[0] * k[1]
+        pad = self.get_nodeattr("Padding")
+        pad_value = self.get_nodeattr("PadValue")
+        k2 = kh * kw
 
         inp_values = context[node.input[0]]
-        ishape = inp_values.shape
-        # reshape array to apply max or avg function only on kernel
-        tmp_shape = tuple(list(ishape)[:-1] + [k2, ch])
-        tmp_values = inp_values.reshape(tmp_shape)
-        if fnx == "MaxPool":
-            result = np.max(tmp_values, axis=3)
-        elif fnx == "QuantAvgPool":
-            # determine bits to shift
-            ibits = self.get_input_datatype().bitwidth()
-            obits = self.get_output_datatype().bitwidth()
-            max_value = 2**ibits - 1
-            max_value = max_value * k2
-            max_bit_width = int(max_value).bit_length()
-            shift_bits = max_bit_width - obits
-            shift_bits = shift_bits if shift_bits >= 0 else 0
-            result = np.sum(tmp_values, axis=3)
-            result = np.right_shift(result.astype(int), shift_bits)
+        # inp_values shape: (batch, IFM_H, IFM_W, Channels)
+
+        # Apply padding if needed
+        if any(p != 0 for p in pad):
+            inp_values = np.pad(
+                inp_values,
+                ((0, 0), (pad[0], pad[2]), (pad[1], pad[3]), (0, 0)),
+                mode="constant",
+                constant_values=pad_value,
+            )
+
+        batch, ph, pw, _ = inp_values.shape
+        ofm_h, ofm_w = self.get_nodeattr("OutImgDims")
+
+        # Extract sliding windows and reduce
+        # result shape: (batch, ofm_h, ofm_w, ch)
+        result = np.zeros((batch, ofm_h, ofm_w, ch), dtype=inp_values.dtype)
+        for b in range(batch):
+            for oh in range(ofm_h):
+                for ow in range(ofm_w):
+                    window = inp_values[b, oh * sh : oh * sh + kh, ow * sw : ow * sw + kw, :]
+                    if fnx == "MaxPool":
+                        result[b, oh, ow, :] = np.max(window, axis=(0, 1))
+                    elif fnx == "QuantAvgPool":
+                        ibits = self.get_input_datatype().bitwidth()
+                        obits = self.get_output_datatype().bitwidth()
+                        max_value = (2**ibits - 1) * k2
+                        max_bit_width = int(max_value).bit_length()
+                        shift_bits = max(0, max_bit_width - obits)
+                        acc = np.sum(window, axis=(0, 1))
+                        result[b, oh, ow, :] = np.right_shift(acc.astype(int), shift_bits)
+
         oshape = context[node.output[0]].shape
         context[node.output[0]] = np.asarray(result, dtype=np.float32).reshape(oshape)
-
-    def get_tree_model(self):
-        """Read every folded word of a pooling window, write one when it closes.
-
-        A pooling window is ``SF = prod(KernelSize)`` folded words per channel
-        tile, ``NF = Channels / PE`` tiles per window, and ``reps`` windows per
-        frame. The node reads back to back for the whole frame and emits one word
-        every ``SF`` reads -- the accumulate-and-flush structure of the HLS loop.
-
-        Two shapes are below. The HLS one places the writes at
-        ``1, 1 + SF, 1 + 2*SF, ...``: the write for a window lands on the *second*
-        cycle of it, not the last. The nested form after it can only put a write
-        at the end of its SF-cycle window, so it is used for the RTL variant and
-        for degenerate foldings, whose schedules have not been measured.
-
-        The modulo on the write positions matters when ``SF == 1``: the last write
-        of a period then lands at cycle 0 of the next one, and dropping it instead
-        of wrapping it costs one token per period, which the sizer's occupancy sum
-        accumulates over every frame.
-        """
-        PE = self.get_nodeattr("PE")
-        Channels = self.get_nodeattr("Channels")
-        KernelSize = self.get_nodeattr("KernelSize")
-        OutImgDims = self.get_nodeattr("OutImgDims")
-        BatchSize = self.get_nodeattr("BatchSize")
-
-        # Derived parameters
-        NF = Channels // PE  # neuron folding
-        func = self.get_nodeattr("Function")
-        if func == "MaxPool":
-            SF = KernelSize[1] ** 2  # spatial folding per pooling window
-            if KernelSize[0] == 1 or KernelSize[1] == 1:
-                if KernelSize[0] == 1:
-                    SF = KernelSize[1] ** 2
-                else:
-                    SF = KernelSize[0] ** 2
-                SF = np.prod(KernelSize)
-            reps = BatchSize * np.prod(OutImgDims)  # number of pooling windows to process
-        else:
-            SF = np.prod(KernelSize)  # spatial folding per pooling window
-            reps = BatchSize * np.prod(OutImgDims)  # number of pooling windows to process
-
-        # The HLS pool reads one folded word every cycle for the whole frame and
-        # emits one every SF, with the first write at cycle 1 rather than SF - 1:
-        # the writes fall at 1, 1 + SF, 1 + 2*SF, ...
-        #
-        # A flat leaf because the nested form below can only place the write at
-        # the *end* of its SF-cycle window.
-        impl_style = "rtl" if "_rtl" in (self.__class__.__name__) else "hls"
-        if impl_style == "hls" and SF >= 1 and NF >= 1 and reps >= 1:
-            n_in = int(reps) * int(NF) * int(SF)
-            n_out = int(reps) * int(NF)
-            if n_in > 2:
-                rd = np.ones(n_in, dtype=np.int8)
-                wr = np.zeros(n_in, dtype=np.int8)
-                wr[(1 + int(SF) * np.arange(n_out)) % n_in] = 1
-                return flat_characteristic_leaf(rd, wr, "Pool_hls schedule")
-
-        # One input read per SF iteration
-        read_pooling_input = Characteristic_Node("Read Pool Input", [(1, [1, 0])], True)
-
-        readwrite_pooling_input = Characteristic_Node("Read Write Pool Input", [(1, [1, 1])], True)
-
-        # SF - 1 reads + 1 read that overlaps with write
-        compute_pool_window = Characteristic_Node(
-            "Compute Pool Window",
-            [(SF - 1, read_pooling_input), (1, readwrite_pooling_input)],  # overlap with output
-            False,
-        )
-
-        # For each NF tile per pooling window
-        compute_all_tiles = Characteristic_Node(
-            "Compute All Tiles", [(NF, compute_pool_window)], False
-        )
-
-        # For each image region (spatial + batch)
-        pool_top = Characteristic_Node("Top Pool Loop", [(reps, compute_all_tiles)], False)
-
-        return pool_top

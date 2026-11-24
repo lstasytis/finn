@@ -34,8 +34,8 @@ set -eo pipefail
 
 QONNX_COMMIT="4c1f9b4452bb90e743f3bd7e182603fa5096af06"
 FINN_EXP_COMMIT="0724be21111a21f0d81a072fccc1c446e053f851"
-BREVITAS_COMMIT="15f322f650a6cf50cd813351bcd5c684e899ae27"
-HLSLIB_COMMIT="8d979e2bdced486dd25d26607d1ff5ae327ed6a8"
+BREVITAS_COMMIT="06133f4778ecedc77020b5e778022cf4e805bc86"
+HLSLIB_COMMIT="8706a00b1774c2ecc4fb705a194f39c714f92e6a"
 AVNET_BDF_COMMIT="2d49cfc25766f07792c0b314489f21fe916b639b"
 XIL_BDF_COMMIT="8cf4bb674a919ac34e3d99d8d71a9e60af93d14e"
 RFSOC4x2_BDF_COMMIT="13fb6f6c02c7dfd7e4b336b18b959ad5115db696"
@@ -47,6 +47,7 @@ KV260_BDF_COMMIT="98e0d3efc901f0b974006bc4370c2a7ad8856c79"
 #   find deps/board_files/ -type f -exec md5sum {} \; | sort -k 2 | md5sum
 EXP_BOARD_FILES_MD5="221a7edc838f4236922afbd9b9a20f17"
 AUPZU3_BDF_COMMIT="b595ecdf37c7204129517de1773b0895bcdcc2ed"
+PYNQ_COMMIT="d90670c69f7b71ea1a5d23aaa3e0ec713ff5fa9f"
 DYNARAPID_COMMIT="cf7916512d253cc88f61335280608c6d62cf3943"
 
 QONNX_URL="https://github.com/fastmachinelearning/qonnx.git"
@@ -58,6 +59,7 @@ XIL_BDF_URL="https://github.com/Xilinx/XilinxBoardStore.git"
 RFSOC4x2_BDF_URL="https://github.com/RealDigitalOrg/RFSoC4x2-BSP.git"
 KV260_BDF_URL="https://github.com/Xilinx/XilinxBoardStore.git"
 AUPZU3_BDF_URL="https://github.com/RealDigitalOrg/aup-zu3-bsp.git"
+PYNQ_URL="https://github.com/Xilinx/PYNQ.git"
 DYNARAPID_URL="https://github.com/AGS-L/DynaRapid.git"
 
 QONNX_DIR="qonnx"
@@ -69,6 +71,7 @@ XIL_BDF_DIR="xil-bdf"
 RFSOC4x2_BDF_DIR="rfsoc4x2-bdf"
 KV260_SOM_BDF_DIR="kv260-som-bdf"
 AUPZU3_BDF_DIR="aupzu3-8gb-bdf"
+PYNQ_DIR="pynq"
 DYNARAPID_DIR="DynaRapid"
 
 # absolute path to this script, e.g. /home/user/bin/foo.sh
@@ -179,6 +182,11 @@ apply_patch() {
 }
 apply_patch "$SCRIPTPATH/deps/$DYNARAPID_DIR/RapidWright" "$SCRIPTPATH/docker/dynarapid/rapidwright-finn.patch"
 apply_patch "$SCRIPTPATH/deps/$DYNARAPID_DIR" "$SCRIPTPATH/docker/dynarapid/dynarapid-finn.patch"
+
+# PYNQ is only needed to build the VCK190 golden reference
+if [ "$FINN_VCK190_GOLDEN" = "1" ]; then
+    fetch_repo $PYNQ_URL $PYNQ_COMMIT $PYNQ_DIR
+fi
 
 # Can skip downloading of board files entirely if desired
 if [ "$FINN_SKIP_BOARD_FILES" = "1" ]; then

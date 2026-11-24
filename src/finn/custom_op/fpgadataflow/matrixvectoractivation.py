@@ -41,13 +41,14 @@ from qonnx.util.basic import (
 )
 
 from finn.custom_op.fpgadataflow.hwcustomop import HWCustomOp
-from finn.util.basic import (
-    Characteristic_Node,
-    fifo_rtl_files,
-    flat_characteristic_leaf,
-    is_versal,
+from finn.transformation.fpgadataflow.fifo_sizing.tav import load_tav_npy, save_tav_npy
+from finn.util.basic import fifo_rtl_files, is_versal, least_divisor_at_most
+from finn.util.data_packing import (
+    hls_datatype_str,
+    numpy_to_hls_code,
+    pack_innermost_dim_as_hex_string,
 )
-from finn.util.data_packing import numpy_to_hls_code, pack_innermost_dim_as_hex_string
+from finn.util.mlo import DMA_DATA_BITS
 
 # ONNX i/o tensor shape assumptions for MatrixVectorActivation:
 # input 0 is the input tensor, shape (.., i_size) = (..., MW)
@@ -77,9 +78,6 @@ class MVAU(HWCustomOp):
             "outputDataType": ("s", True, ""),
             # FINN DataType for accumulator -- auto-computed and updated
             "accDataType": ("s", False, "INT32"),
-            # use xnor-popcount for binary weights/inputs, thus treating them
-            # as bipolar
-            "binaryXnorMode": ("i", False, 0, {0, 1}),
             # no-activation mode (produce accumulators)
             "noActivation": ("i", False, 0, {0, 1}),
             # number of input vectors, examples:
@@ -144,11 +142,7 @@ class MVAU(HWCustomOp):
         in_act = in_act.reshape(self.get_normal_input_shape())
         mvau_w = context[node.input[1]]
         # Matrix multiplication
-        if self.get_nodeattr("binaryXnorMode"):
-            # Note: activation/weights are expected to be binary
-            # (by design coming from the transformation inferring this operation mode)
-            result = xp.xnorpopcountmatmul(in_act, mvau_w)
-        elif (
+        if (
             self.get_nodeattr("inputDataType") == "BIPOLAR"
             and self.get_nodeattr("weightDataType") == "BIPOLAR"
         ):
@@ -230,11 +224,18 @@ class MVAU(HWCustomOp):
     def infer_node_datatype(self, model):
         node = self.onnx_node
         idt = model.get_tensor_datatype(node.input[0])
-        if idt != self.get_input_datatype(0):
+        cur_idt = self.get_input_datatype(0)
+        # BIPOLAR values {-1,+1} use the same 1-bit encoding as BINARY {0,1}.
+        # When the node expects BIPOLAR (e.g. from XnorPopcountMatMul conversion)
+        # but the tensor annotation says BINARY, keep BIPOLAR — the semantic
+        # difference (XNOR popcount vs AND) is handled by the HLS Bipolar type.
+        if cur_idt == DataType["BIPOLAR"] and idt == DataType["BINARY"]:
+            idt = DataType["BIPOLAR"]
+        if idt != cur_idt:
             warn_str = "inputDataType changing for %s: %s -> %s " % (
                 node.name,
-                str(self.get_input_datatype(0)),
-                str(idt),
+                str(cur_idt),
+                str(idt.name),
             )
             warnings.warn(warn_str)
         self.set_nodeattr("inputDataType", idt.name)
@@ -261,22 +262,39 @@ class MVAU(HWCustomOp):
         """Returns FINN DataType of output."""
         return DataType[self.get_nodeattr("outputDataType")]
 
+    def get_weight_stream_simd(self):
+        """Number of weights per cycle on the MVU weight stream (WSIMD).
+
+        PE*SIMD for TH=1. For TH>1, the smallest divisor of PE*SIMD such that a
+        PE x SIMD tile is filled in NW = PE*SIMD/WSIMD <= TH cycles, i.e. within
+        the window in which the tiled MVU reuses it for TH input vectors."""
+        pe = self.get_nodeattr("PE")
+        simd = self.get_nodeattr("SIMD")
+        return least_divisor_at_most(pe * simd, self.get_nodeattr("TH"))
+
+    def get_fetch_weights_simd(self):
+        """Number of weights per cycle delivered by fetch_weights (IWSIMD).
+
+        SIMD for TH=1 (local_weight_buffer distributes SIMD groups across PE
+        lanes), WSIMD for TH>1 (the stream feeds the tiled MVU directly)."""
+        if self.get_nodeattr("TH") > 1:
+            return self.get_weight_stream_simd()
+        return self.get_nodeattr("SIMD")
+
     def get_instream_width(self, ind=0):
         if ind == 0:
             i_bits = self.get_input_datatype(0).bitwidth()
             width = i_bits * self.get_nodeattr("SIMD")
         elif ind == 1:
             pe = self.get_nodeattr("PE")
-            simd = self.get_nodeattr("SIMD")
             wp = self.get_input_datatype(1).bitwidth()
             mem_mode = self.get_nodeattr("mem_mode")
-            theight = self.get_nodeattr("TH")
 
             match mem_mode:
                 case "dynamic":
                     width = pe * wp
                 case "external" | "external_mem" | "internal_decoupled":
-                    width = ((pe * simd) * wp) // theight
+                    width = self.get_weight_stream_simd() * wp
                 case _:
                     width = 0
         elif ind == 2:
@@ -308,7 +326,6 @@ class MVAU(HWCustomOp):
         nf = mh // pe
         vecs = list(self.get_nodeattr("numInputVectors"))
         n_vecs = int(np.prod(vecs))
-        theight = self.get_nodeattr("TH")
 
         if ind == 0:
             # calculate shape of input 0
@@ -316,9 +333,12 @@ class MVAU(HWCustomOp):
         elif ind == 1:
             match mem_mode:
                 case "dynamic":
-                    folded_input_shape = tuple(vecs[:2] + [mw] + [nf, pe])
+                    # one (MW x MH) operand per leading dim except the row dim, e.g.
+                    # per (batch, head) for [batch, heads, rows, MW] inputs and per
+                    # batch for [batch, rows, MW] inputs
+                    folded_input_shape = tuple(vecs[:-1] + [mw] + [nf, pe])
                 case "external" | "external_mem" | "internal_decoupled":
-                    folded_input_shape = (n_vecs, sf * nf, (simd * pe) // theight)
+                    folded_input_shape = (n_vecs, sf * nf, self.get_weight_stream_simd())
                 case _:
                     raise Exception("Undefined input shape for requested input")
         else:
@@ -493,18 +513,56 @@ class MVAU(HWCustomOp):
             )
 
     def get_exp_cycles(self):
+        # with external_mem, the weight fetch can be slower than the compute;
+        # fetch and compute overlap, so the slower of the two sets the rate
+        exp_cycles = max(self.get_exp_compute_cycles(), self.get_exp_weight_fetch_cycles())
+        return int(exp_cycles)
+
+    def get_exp_compute_cycles(self):
+        """Expected cycles per frame of the MVU compute core alone, assuming the
+        weight stream never stalls it."""
         pe = self.get_nodeattr("PE")
         simd = self.get_nodeattr("SIMD")
-        th = self.get_nodeattr("TH")
         num_inp_vec = self.get_nodeattr("numInputVectors")
         mh = self.get_nodeattr("MH")
         mw = self.get_nodeattr("MW")
         # since mmv != 1 is not supported yet, we set mmv for now to 1
         mmv = 1
-        # Tiling/systolic reduces throughput
-        # TH>1 (tiling) reduces throughput by factor TH (tinner = PE*SIMD/TH)
-        exp_cycles = (mh / pe) * (mw / simd) * np.prod(num_inp_vec) * th / mmv
+        # TH>1 (tiling) does not change the compute cycles: the tiled MVU still
+        # consumes one PE x SIMD weight tile per cycle, but reuses each tile for TH
+        # input vectors, so the weight stream only needs WSIMD weights per cycle,
+        # the smallest divisor of PE*SIMD with PE*SIMD/WSIMD <= TH
+        exp_cycles = (mh / pe) * (mw / simd) * np.prod(num_inp_vec) / mmv
         return int(exp_cycles)
+
+    def get_exp_weight_fetch_cycles(self):
+        """Expected cycles per frame for fetch_weights to deliver the weights in
+        mem_mode external_mem, 0 for all other mem_modes.
+
+        The weight matrix is fetched from external memory once per frame for TH=1
+        (local_weight_buffer replays it numInputVectors times) and
+        numInputVectors/TH times per frame for TH>1. Each fetch is limited by the
+        slower of two stages that each move one transfer per cycle:
+          - the AXI bus: ceil(MH*MW / (DATA_BITS // wbits)) bus words
+          - the VPC into the weight buffer: MH*MW / IWSIMD weight groups,
+            with IWSIMD = SIMD for TH=1 and WSIMD for TH>1 (the smallest divisor
+            of PE*SIMD with PE*SIMD/WSIMD <= TH)
+        For TH=1 this is slower than the compute whenever PE > numInputVectors,
+        for TH>1 whenever WSIMD*wbits > DATA_BITS.
+        This is a best case: one AXI beat per cycle, no memory latency."""
+        if self.get_nodeattr("mem_mode") != "external_mem":
+            return 0
+        th = self.get_nodeattr("TH")
+        n_vec = np.prod(self.get_nodeattr("numInputVectors"))
+        mh = self.get_nodeattr("MH")
+        mw = self.get_nodeattr("MW")
+        wbits = self.get_input_datatype(1).bitwidth()
+        data_bits = DMA_DATA_BITS
+        iwsimd = self.get_fetch_weights_simd()
+        fetches_per_frame = n_vec // th if th > 1 else 1
+        bus_words = math.ceil(mh * mw / (data_bits // wbits))
+        weight_groups = (mh * mw) // iwsimd
+        return int(fetches_per_frame * max(bus_words, weight_groups))
 
     def minimize_accumulator_width(self, model, datatype_only=False):
         """Minimize the accumulator bit width according to the weight values,
@@ -516,32 +574,26 @@ class MVAU(HWCustomOp):
             If True, use worst-case datatype bounds instead of actual weight values.
         """
         weights = model.get_initializer(self.onnx_node.input[1])
-        # since in the calculation the values of the weight matrix are used,
-        # for the bipolar case they need to be converted to bipolar
-        if self.get_nodeattr("binaryXnorMode"):
-            weights = 2 * weights - 1
 
         idt = self.get_input_datatype(0)
+        wdt = self.get_input_datatype(1)
 
-        # if datatype_only, runtime-writeable weights, mem_mode=external,
-        # weights are absent (MLO), or this is a binary-XNOR node, then we use
-        # worst-case values from datatypes.
-        # binaryXnorMode is special: the hardware replaces the bipolar MAC with
-        # XNOR + popcount, so its accumulator is an unsigned popcount in [0, MW],
-        # not the signed bipolar dot-product. The value-based branch reinterprets
-        # only the weights as bipolar and would describe a signed accumulator
-        # that doesn't match the XNOR hardware (and is no tighter than [0, MW]
-        # anyway), so XNOR nodes use the datatype-bound unsigned range.
-        if (
+        # Bipolar x Bipolar: the HLS Bipolar type implements XNOR popcount,
+        # producing an unsigned accumulator in [0, MW].
+        if idt == DataType["BIPOLAR"] and wdt == DataType["BIPOLAR"]:
+            mw = self.get_nodeattr("MW")
+            acc_min = 0
+            acc_max = mw
+        # if datatype_only, runtime-writeable weights, mem_mode=external, or
+        # weights are absent (MLO), then we use worst-case values from datatypes.
+        elif (
             datatype_only
             or self.get_nodeattr("runtime_writeable_weights")
             or self.get_nodeattr("mem_mode") in ["external", "external_mem", "dynamic"]
             or weights is None
-            or self.get_nodeattr("binaryXnorMode")
         ):
             mw = self.get_nodeattr("MW")
             mh = self.get_nodeattr("MH")
-            wdt = self.get_input_datatype(1)
             lower_worst = wdt.min() * np.ones((mw, mh))
             lower_range = calculate_matvec_accumulator_range(lower_worst, idt)
             upper_worst = wdt.max() * np.ones((mw, mh))
@@ -591,6 +643,12 @@ class MVAU(HWCustomOp):
         if datatype_only:
             return DataType[self.get_nodeattr("weightDataType")]
 
+        # BIPOLAR weights (from XNOR-popcount) must not be minimized —
+        # the XNOR hardware expects BIPOLAR {-1,+1}, not INT2.
+        wdt = DataType[self.get_nodeattr("weightDataType")]
+        if wdt == DataType["BIPOLAR"]:
+            return wdt
+
         if not (
             self.get_nodeattr("runtime_writeable_weights")
             or self.get_nodeattr("mem_mode") in ["external", "external_mem", "dynamic"]
@@ -630,12 +688,6 @@ class MVAU(HWCustomOp):
         n_thres_steps = orig_thres_matrix.shape[1]
         inp_is_bipolar = self.get_input_datatype(0) == DataType["BIPOLAR"]
         wt_is_bipolar = self.get_input_datatype(1) == DataType["BIPOLAR"]
-        # reinterpret inp/wt as bipolar if bin_xnor_mode is iset
-        inp_is_binary = self.get_input_datatype(0) == DataType["BINARY"]
-        wt_is_binary = self.get_input_datatype(1) == DataType["BINARY"]
-        bin_xnor_mode = self.get_nodeattr("binaryXnorMode") == 1
-        inp_is_bipolar = inp_is_bipolar or (inp_is_binary and bin_xnor_mode)
-        wt_is_bipolar = wt_is_bipolar or (wt_is_binary and bin_xnor_mode)
         if inp_is_bipolar and wt_is_bipolar:
             # Bipolar-XNOR nodes accumulate an unsigned popcount, so thresholds
             # reaching HW codegen must be non-negative (a negative threshold means
@@ -725,64 +777,64 @@ class MVAU(HWCustomOp):
         # convert weights into hlslib/rtllib-compatible format
         weight_tensor = self.get_hw_compatible_weight_tensor(weights)
         export_wdt = self.get_input_datatype(1)
-        # we have converted bipolar weights to binary for export,
-        # so use it as such for weight generation
-        if self.get_input_datatype(1) == DataType["BIPOLAR"]:
-            export_wdt = DataType["BINARY"]
+        # get_hw_compatible_weight_tensor encodes bipolar {-1,+1} as {0,1},
+        # which is the BINARY domain — use BINARY for value validation in
+        # hex packing (.dat) and .npy paths
+        if export_wdt == DataType["BIPOLAR"]:
+            pack_wdt = DataType["BINARY"]
+        else:
+            pack_wdt = export_wdt
         if weight_file_mode == "hls_header":
-            weight_hls_code = numpy_to_hls_code(weight_tensor, export_wdt, "weights", True, True)
-            # write weights into C++ header file as dictated by finn-hlslib
+            pe = self.get_nodeattr("PE")
+            simd = self.get_nodeattr("SIMD")
+            wmem = self.calc_wmem()
+            # weight_tensor is (1, PE, WMEM, SIMD) with SIMD flipped (BE convention).
+            # Undo the flip to get natural (LE) order, then transpose to (WMEM, PE, SIMD)
+            # for aggregate initialization of TW weights[WMEM][PE][SIMD].
+            wt = np.flip(weight_tensor, axis=-1)  # undo SIMD flip → natural order
+            wt = wt.reshape(pe, wmem, simd)
+            wt = np.transpose(wt, (1, 0, 2))  # (WMEM, PE, SIMD)
+            weight_hls_code = numpy_to_hls_code(wt, export_wdt, "weights", False, True)
             f_weights = open(weight_file_name, "w")
-            if export_wdt.bitwidth() != 1:
-                f_weights.write(
-                    "const FixedPointWeights<{},{},{},{}> weights = ".format(
-                        self.get_nodeattr("SIMD"),
-                        export_wdt.get_hls_datatype_str(),
-                        self.get_nodeattr("PE"),
-                        self.calc_wmem(),
-                    )
+            f_weights.write(
+                "const {} weights[{}][{}][{}] = ".format(
+                    hls_datatype_str(export_wdt), wmem, pe, simd
                 )
-            else:
-                f_weights.write(
-                    "const BinaryWeights<{},{},{}> weights = ".format(
-                        self.get_nodeattr("SIMD"),
-                        self.get_nodeattr("PE"),
-                        self.calc_wmem(),
-                    )
-                )
+            )
             f_weights.write(weight_hls_code)
             f_weights.close()
         elif "decoupled" in weight_file_mode:
             # create a weight stream for various flavors of internal_decoupled mode:
             # transpose weight tensor from (1, PE, WMEM, SIMD) to (1, WMEM, PE, SIMD)
             weight_tensor_unflipped = np.transpose(weight_tensor, (0, 2, 1, 3))
-            # reverse SIMD flip for saving weights in .npy
-            weight_tensor_simd_flipped = np.flip(weight_tensor_unflipped, axis=-1)
+            # undo SIMD flip for cppsim npy — npy2tensorstream reads in natural
+            # LE order, so weights must be in natural SIMD order
+            weight_tensor_npy = np.flip(weight_tensor_unflipped, axis=-1)
             # PE flip for saving weights in .dat
             weight_tensor_pe_flipped = np.flip(weight_tensor_unflipped, axis=-2)
             # reshape weight tensor (simd_flipped and pe_flipped) to desired shape
             pe = self.get_nodeattr("PE")
             simd = self.get_nodeattr("SIMD")
-            # simd_flipped
-            weight_tensor_simd_flipped = weight_tensor_simd_flipped.reshape(1, -1, pe * simd)
-            weight_tensor_simd_flipped = weight_tensor_simd_flipped.copy()
+            weight_tensor_npy = weight_tensor_npy.reshape(1, -1, pe * simd)
+            weight_tensor_npy = weight_tensor_npy.copy()
             # flipped
             weight_tensor_pe_flipped = weight_tensor_pe_flipped.reshape(1, -1, pe * simd)
             weight_tensor_pe_flipped = weight_tensor_pe_flipped.copy()
             # tiling
-            th = self.get_nodeattr("TH")
-            tinner = (pe * simd) // th
-            weight_tensor_simd_flipped = weight_tensor_simd_flipped.reshape(1, -1, tinner)
+            tinner = self.get_weight_stream_simd()
+            nw = (pe * simd) // tinner  # number of WSIMD-sized sub-tiles per PE*SIMD block
+            weight_tensor_npy = weight_tensor_npy.reshape(1, -1, tinner)
+            weight_tensor_pe_flipped = weight_tensor_pe_flipped.reshape(1, -1, tinner)
             # The .dat weights are PE-flipped (np.flip axis=-2), which reverses the
-            # PE dimension - the same dimension that TH tiles into sub-tiles. This
-            # reverses the order of the TH sub-tiles within each PE group. Undo that
-            # by flipping the TH tile order back (no-op for th=1).
-            weight_tensor_pe_flipped = weight_tensor_pe_flipped.reshape(1, -1, th, tinner)
+            # PE dimension - the same dimension that tiles into sub-tiles. This
+            # reverses the order of the NW sub-tiles within each PE group. Undo that
+            # by flipping the sub-tile order back (no-op when NW=1).
+            weight_tensor_pe_flipped = weight_tensor_pe_flipped.reshape(1, -1, nw, tinner)
             weight_tensor_pe_flipped = np.flip(weight_tensor_pe_flipped, axis=-2)
             weight_tensor_pe_flipped = weight_tensor_pe_flipped.reshape(1, -1, tinner)
             if weight_file_mode == "decoupled_npy":
                 # save weight stream into npy for cppsim
-                np.save(weight_file_name, weight_tensor_simd_flipped)
+                np.save(weight_file_name, weight_tensor_npy)
             elif weight_file_mode == "decoupled_verilog_dat" and (
                 self.get_nodeattr("mlo_max_iter") or self.get_nodeattr("mem_mode") == "external_mem"
             ):
@@ -795,13 +847,13 @@ class MVAU(HWCustomOp):
                 # bus-word boundary; when WEIGHT_WIDTH divides DATA_BITS this reduces to
                 # tight packing (byte-identical to the previous per-group image).
                 #
-                # IWSIMD is (PE*SIMD)/TH for TH>1, SIMD otherwise. The element order
-                # within each IWSIMD group and the per-group ordering depend on how
-                # fetch_weights delivers the stream to the MVU:
+                # IWSIMD is get_fetch_weights_simd(): WSIMD for TH>1, SIMD otherwise.
+                # The element order within each IWSIMD group and the per-group
+                # ordering depend on how fetch_weights delivers the stream to the MVU:
                 #   - TH>1 (tiled MVAU): the stream passes straight through to the tiled
-                #     MVU, which expects the PE-flipped, TH-sub-tile-undone ordering.
+                #     MVU, which expects the PE-flipped, sub-tile-undone ordering.
                 #     weight_tensor_pe_flipped is already in IWSIMD-sized chunks
-                #     (tinner == (PE*SIMD)/TH == IWSIMD).
+                #     (tinner == WSIMD == IWSIMD).
                 #   - TH=1 (standard MVAU): the stream goes through local_weight_buffer,
                 #     which distributes consecutive SIMD groups across PE lanes 0..PE-1
                 #     (pe-minor) and pairs weight SIMD lane s with activation SIMD lane s.
@@ -810,8 +862,8 @@ class MVAU(HWCustomOp):
                 # reverses the IWSIMD elements, so reverse each group here to build the
                 # flat element stream the VPC sees, then pack DMA_PE elements/bus word.
                 th = self.get_nodeattr("TH")
-                data_bits = 256  # DATA_BITS in fetch_weights.sv (AXI bus width)
-                iwsimd = (pe * simd) // th if th > 1 else simd
+                data_bits = DMA_DATA_BITS
+                iwsimd = self.get_fetch_weights_simd()
                 dma_pe = data_bits // export_wdt.bitwidth()  # whole elements per bus word
                 if th > 1:
                     weight_tensor_iwsimd = weight_tensor_pe_flipped
@@ -832,7 +884,7 @@ class MVAU(HWCustomOp):
                 # (reverse_inner=True), top bits zero-padded to DATA_BITS.
                 word_groups = flat_elems.reshape(1, n_words, dma_pe)
                 word_groups = pack_innermost_dim_as_hex_string(
-                    word_groups, export_wdt, data_bits, reverse_inner=True, prefix=""
+                    word_groups, pack_wdt, data_bits, reverse_inner=True, prefix=""
                 )
                 weight_stream = word_groups.flatten().copy()
                 with open(weight_file_name, "w") as f:
@@ -846,7 +898,7 @@ class MVAU(HWCustomOp):
                 # pad to nearest 4 bits to get hex strings
                 weight_width_padded = roundup_to_integer_multiple(weight_width, 4)
                 weight_tensor_pe_flipped = pack_innermost_dim_as_hex_string(
-                    weight_tensor_pe_flipped, export_wdt, weight_width_padded, prefix=""
+                    weight_tensor_pe_flipped, pack_wdt, weight_width_padded, prefix=""
                 )
                 # add zeroes to pad out file to 1024 entries
                 weight_stream = weight_tensor_pe_flipped.flatten()
@@ -881,7 +933,7 @@ class MVAU(HWCustomOp):
                 weight_width_padded = words_per_memwidth * 32
                 # first, pack and ensure padding to 32 bits
                 weight_tensor_pe_flipped = pack_innermost_dim_as_hex_string(
-                    weight_tensor_pe_flipped, export_wdt, weight_width_padded, prefix=""
+                    weight_tensor_pe_flipped, pack_wdt, weight_width_padded, prefix=""
                 )
                 weight_stream = weight_tensor_pe_flipped.flatten()
                 weight_stream = weight_stream.copy()
@@ -930,15 +982,6 @@ class MVAU(HWCustomOp):
             thresholds = model.get_initializer(self.onnx_node.input[2])
             if thresholds is not None:
                 threshold_tensor = self.get_hw_compatible_threshold_tensor(thresholds)
-                # use UINT32 threshold export for bipolar times bipolar
-                inp_is_bipolar = self.get_input_datatype(0) == DataType["BIPOLAR"]
-                wt_is_bipolar = self.get_input_datatype(1) == DataType["BIPOLAR"]
-                # reinterpret inp/wt as bipolar if bin_xnor_mode is iset
-                inp_is_binary = self.get_input_datatype(0) == DataType["BINARY"]
-                wt_is_binary = self.get_input_datatype(1) == DataType["BINARY"]
-                bin_xnor_mode = self.get_nodeattr("binaryXnorMode") == 1
-                inp_is_bipolar = inp_is_bipolar or (inp_is_binary and bin_xnor_mode)
-                wt_is_bipolar = wt_is_bipolar or (wt_is_binary and bin_xnor_mode)
                 # get computed threshold datatype from tensor
                 tdt = model.get_tensor_datatype(self.onnx_node.input[2])
                 assert np.vectorize(tdt.allowed)(
@@ -952,12 +995,12 @@ class MVAU(HWCustomOp):
                 )
                 # write thresholds into thresh.h
                 f_thresh = open("{}/thresh.h".format(code_gen_dir), "w")
-                tdt_hls = tdt.get_hls_datatype_str()
+                tdt_hls = hls_datatype_str(tdt)
                 # use binary to export bipolar activations
                 export_odt = self.get_output_datatype()
                 if self.get_output_datatype() == DataType["BIPOLAR"]:
                     export_odt = DataType["BINARY"]
-                odt_hls = export_odt.get_hls_datatype_str()
+                odt_hls = hls_datatype_str(export_odt)
                 f_thresh.write(
                     "static ThresholdsActivation<{},{},{},{},{},{},{}> threshs \
                     = ".format(
@@ -1040,6 +1083,15 @@ class MVAU(HWCustomOp):
         the HLS and RTL MVAU backends; the compute-core HDL is generated by each
         backend separately (RTLBackend.generate_hdl / HLSBackend codegen)."""
         mem_mode = self.get_nodeattr("mem_mode")
+        # Only the on-chip weight memstream has a 2x read port. Elsewhere the
+        # exposed ap_clk2x would be left unused, or (with the flat cell of
+        # internal_embedded / external) driven twice.
+        if self.get_nodeattr("pumpedMemory") and mem_mode != "internal_decoupled":
+            raise ValueError(
+                "%s: pumpedMemory requires mem_mode internal_decoupled, got '%s'. "
+                "There is no on-chip weight memory to clock-pump otherwise."
+                % (self.onnx_node.name, mem_mode)
+            )
 
         match mem_mode:
             case "dynamic":
@@ -1169,31 +1221,9 @@ class MVAU(HWCustomOp):
                         reg_rtllib_dir + "skid.sv",
                         fwg_rtllib_dir + "fetch_weights.sv",
                         fwg_rtllib_dir + "local_weight_buffer.sv",
+                        # the wrapper converts the DMA width to the weight width with vpc
                         dwc_rtllib_dir + "vpc.sv",
-                        dwc_rtllib_dir + "dwc_axi.sv",
                     ] + fifo_rtl_files()
-                    # Create Vivado axis_dwidth_converter IP
-                    theight = self.get_nodeattr("TH")
-                    wdt = self.get_input_datatype(1)
-                    if theight > 1:
-                        iwsimd = (self.get_nodeattr("PE") * self.get_nodeattr("SIMD")) // theight
-                    else:
-                        iwsimd = self.get_nodeattr("SIMD")
-                    ds_bits_ba = ((iwsimd * wdt.bitwidth() + 7) // 8) * 8
-                    dwc_ip_name = node_name + "_dwc"
-                    s_bytes = 256 // 8
-                    m_bytes = ds_bits_ba // 8
-                    cmd += [
-                        "create_ip -name axis_dwidth_converter -vendor xilinx.com "
-                        "-library ip -version 1.1 -module_name %s" % dwc_ip_name,
-                        "set_property -dict [list "
-                        "CONFIG.S_TDATA_NUM_BYTES {%d} "
-                        "CONFIG.M_TDATA_NUM_BYTES {%d} "
-                        "CONFIG.HAS_TLAST {1} "
-                        "CONFIG.HAS_TKEEP {1} "
-                        "] [get_ips %s]" % (s_bytes, m_bytes, dwc_ip_name),
-                        "generate_target all [get_ips %s]" % dwc_ip_name,
-                    ]
 
                     # add files from cdma dir
                     for file in os.listdir(dma_rtllib_dir):
@@ -1349,313 +1379,44 @@ class MVAU(HWCustomOp):
 
         return cmd
 
-    def mvau_rtl_tree(self, SF, NF, n_vec, SIMD):
-        """The untiled RTL MVAU's schedule, or None outside its validated regime.
-
-        A separate construction from the HLS one: the two are different pipelines
-        and share only the arithmetic that gives ``SF`` and ``NF``.
-
-        The RTL MVAU retires one SIMD x PE tile per cycle, so a feature map occupies
-        ``SF * NF`` cycles. It reads that feature map's ``SF`` input words as one
-        back-to-back burst and emits its ``NF`` output words spaced ``SF`` apart.
-        The read burst begins at ``3 - SF`` relative to the frame boundary: the node
-        prefetches the next tile's inputs while still emitting the current one.
-
-        The stored vectors also carry the wind-up, as ``e`` extra cycles in the
-        period and a rotation of ``2 * e`` (the window starts two periods in), so
-        the schedule reproduces that too::
-
-            L  = ceil(log2(SIMD))                adder-tree depth
-            e  = (10 + L) // 5                   period = n_vec*SF*NF + e
-            read burst k  at (3 - SF) + k*SF*NF  before the window rotation
-            write j       at (8 + L)  + j*SF
-
-        Valid for SF 1..512, NF 1..1000, numInputVectors 1..12321, SIMD 3..96.
-        ``8 + L`` is unconstrained for ``SF == 1``, where the writes are contiguous
-        and carry no phase.
-        """
-        if SF < 1 or NF < 1 or n_vec < 1 or SIMD < 1:
-            return None
-        fm = SF * NF
-        L = int(math.ceil(math.log2(SIMD))) if SIMD > 1 else 0
-        e = (10 + L) // 5
-        period = n_vec * fm + e
-        if period < 4 or n_vec * NF > period:
-            return None
-
-        rd = np.zeros(period, dtype=np.int8)
-        wr = np.zeros(period, dtype=np.int8)
-        shift = 2 * e  # the recorded window starts 2*period into the trace
-        starts = ((3 - SF - shift) + fm * np.arange(n_vec)) % period
-        idx = (starts[:, None] + np.arange(SF)[None, :]) % period
-        rd[idx.ravel()] = 1
-        wr[((8 + L - shift) + SF * np.arange(n_vec * NF)) % period] = 1
-        # Every burst is placed modulo the period so the token counts stay exact at
-        # n_vec*SF reads and n_vec*NF writes. The sizer's occupancy sum integrates
-        # those counts, so a token lost off either end matters more than the phase.
-        return flat_characteristic_leaf(rd, wr, "MVAU_rtl burst schedule")
-
-    def mvau_tiled_params(self, SF, NF, SIMD, TH):
-        """Steady-state timing of ``finn-rtllib/mvu_tiled``.
-
-        ``TH > 1`` does not fold the ordinary RTL MVAU, it selects a *different
-        module*: ``mvu_tiled_axi`` instead of ``mvu_vvu_axi``. Nothing in
-        ``mvau_rtl_tree`` applies to it.
-
-        The activation ``input_gen`` runs the loop nest ``DIMS = {NF, SF, TH}``,
-        ``COEFS = {0, 1, SF}`` over an ``FM_SIZE`` of ``SF * TH``: one *group* of
-        ``TH`` input vectors is read as a single contiguous burst of ``SF * TH``
-        words and then replayed ``NF`` times, once per output fold, with the ``TH``
-        vectors interleaved innermost. Weights are fetched once per group rather
-        than once per vector -- the point of tiling -- and sustain one beat per
-        compute cycle, so they never pace the node.
-
-        ``TH`` therefore does not multiply the cycle count: a group costs
-        ``NF*SF*TH`` cycles and covers ``TH`` vectors, i.e. ``NF*SF`` per vector,
-        the same as the untiled MVAU. (``get_exp_cycles`` still multiplies by
-        ``TH``; it is left alone because the characterization uses it only as a
-        simulation budget, where over-estimating is harmless.)
-
-        The three terms:
-
-        ``stall``
-            A group cannot start replaying until the buffer holds the word the
-            interleaved nest reaches first, ``(TH-1)*SF + 4 - TH`` words in, and it
-            could only prefetch ``BUF_SIZE - SF*TH`` of them while the previous
-            group ran. ``BUF_SIZE`` is the ``input_gen`` circular buffer, which
-            rounds up to a power of two -- which is why the overhead is not smooth
-            in ``SF``. This is what makes the span ``NF*SF*TH + stall``.
-        ``d``
-            The first output of a group, as an offset from that group's first read.
-        ``tree_depth``
-            ``clog2(ceil(SIMD/3))``, the ``add_multi`` depth inside ``acc_stage``,
-            which delays every output by that many cycles.
-
-        Valid for SF 2..64, NF 1..6, TH 2/3/6/9, SIMD 1..16 and numInputVectors 9
-        and 18. The ``10 - TH`` term in ``d`` is the one fitted constant.
-
-        Returns ``(fm, stall, span, d)``.
-        """
-        fm = SF * TH
-        buf = 1 << int(math.ceil(math.log2(fm + 2)))
-        stall = max(0, ((TH - 1) * SF + 4 - TH) - (buf - fm))
-        span = NF * fm + stall
-        chainlen = (SIMD + 2) // 3
-        tree_depth = int(math.ceil(math.log2(chainlen))) if chainlen > 1 else 0
-        return fm, stall, span, stall + fm + (10 - TH) + tree_depth
-
-    def mvau_tiled_tree(self, SF, NF, n_vec, SIMD, TH):
-        """The tiled MVAU_rtl steady-state schedule, or None outside its regime.
-
-        Per group: one contiguous read burst of ``SF*TH``; then ``NF-1`` single
-        outputs spaced ``SF*TH`` apart -- one per output fold, being the ``th = 0``
-        word of that fold -- and finally a run of ``TH*NF - (NF-1)`` outputs, which
-        is every remaining word of the group. That last run is the output reorder
-        buffer draining: ``inst_reorder_out`` transposes the accumulator's
-        ``(nf, th)`` production order into the ``(th, nf)`` order the stream needs,
-        so the word for ``(th=0, nf=NF-1)`` is not available until the group is
-        essentially finished, and once it is, everything queued behind it leaves
-        back to back.
-
-        Token counts are exact by construction: ``G`` groups of ``SF*TH`` reads is
-        ``n_vec*SF``, and ``G`` groups of ``TH*NF`` writes is ``n_vec*NF``.
-
-        The phase is not modelled: the recorded rows carry a wind-up-dependent
-        period excess and rotation that the steady state does not determine, so the
-        schedule here is emitted at its natural phase, with the group's read burst
-        at cycle 0. What that costs is a single rotation of both rows together --
-        a whole-node latency offset, not a distortion. The node reads and writes
-        exactly as measured relative to each other, which is the relationship FIFO
-        sizing integrates. A *relative* phase error between the two rows would not
-        be tolerable; ``compare_chr_funcs_up_to_rotation`` distinguishes the two.
-        """
-        if TH < 2 or SF < 1 or NF < 1 or n_vec < 1 or SIMD < 1:
-            return None
-        if n_vec % TH:
-            # the tiled MVU requires TH | numInputVectors; the RTL backend raises on
-            # this, so a graph that reaches here with it violated is malformed
-            return None
-        fm, stall, span, d = self.mvau_tiled_params(SF, NF, SIMD, TH)
-        G = n_vec // TH
-        period = G * span
-        if period < 1:
-            return None
-        rd = np.zeros(period, dtype=np.int8)
-        wr = np.zeros(period, dtype=np.int8)
-        run = TH * NF - (NF - 1)
-        for g in range(G):
-            base = g * span
-            rd[(base + np.arange(fm)) % period] = 1
-            if NF > 1:
-                wr[(base + d + fm * np.arange(NF - 1)) % period] = 1
-            wr[(base + d + (NF - 1) * fm + np.arange(run)) % period] = 1
-        return flat_characteristic_leaf(rd, wr, "MVAU_rtl tiled burst schedule")
-
-    def get_tree_model(self):
-        """Reads in per-feature-map bursts, writes in one evenly spaced train.
-
-        Both implementations compute ``numVectors`` feature maps of ``NF = MH/PE``
-        output words, each needing ``SF = MW/SIMD`` input words, and both retire
-        one tile per cycle -- so a feature map occupies ``NF * SF`` cycles. What
-        differs between them, and what the branches below encode, is the phase:
-
-        * the reads of a feature map arrive as one back-to-back burst of ``SF`` at
-          the start of that feature map's window;
-        * the writes are *not* aligned to those windows. They form a single train
-          of ``numVectors * NF`` words spaced ``SF`` apart across the whole period,
-          and the last of them lands at exactly ``period``, i.e. cycle 0 of the
-          next one. A nested tree cannot rotate a transaction across the period
-          boundary, so both branches build flat run-length-encoded leaves.
-
-        Three constructions, by implementation and folding:
-
-        * ``TH > 1`` -- a different RTL module; see ``mvau_tiled_tree``.
-        * ``MVAU_rtl`` -- ``mvau_rtl_tree``.
-        * ``MVAU_hls`` -- the wind-up arithmetic below.
-
-        Each returns ``None`` outside the regime it was validated in. For the two
-        untiled ones ``legacy_tree`` then stands: the same nested shape with no
-        wind-up, whose period is short by three to five cycles but whose token
-        counts are right. For the tiled one the node falls back to rtlsim.
-
-        Two configurations are declined outright rather than approximated:
-
-        * ``mem_mode`` in ``{"external_mem", "dynamic"}``. Both change *when*
-          weights arrive -- ``external_mem`` fetches them over AXI-MM,
-          ``dynamic`` streams a fresh set per loop iteration -- so neither can
-          be assumed to keep pace with the compute, and the schedules below all
-          assume it does. ``internal_embedded``, ``internal_decoupled`` and
-          ``external`` present the weights as an always-ready stream, which is
-          the regime the constants here hold in.
-        * a folding whose period cannot hold the schedule at one transaction per
-          cycle, or a single output for the whole node. See the guards below.
-        """
-        mem_mode = self.get_nodeattr("mem_mode")
-        if mem_mode in ("external_mem", "dynamic"):
-            return None
-
-        MW = self.get_nodeattr("MW")
-        MH = self.get_nodeattr("MH")
-
-        SIMD = self.get_nodeattr("SIMD")
-        PE = self.get_nodeattr("PE")
-        numVectors = np.prod(self.get_nodeattr("numInputVectors"))
-        SF = int(MW / SIMD)
-        NF = int(MH / PE)
-        TH = self.get_nodeattr("TH")
-
-        IMPL_STYLE = "rtl" if "_rtl" in (self.__class__.__name__) else "hls"
-        assert IMPL_STYLE in ["rtl", "hls"], "Implementation style must be 'rtl' or 'hls'"
-
-        def legacy_tree():
-            idle = Characteristic_Node("idle cycles", [(1, [0, 0])], True)
-            read = Characteristic_Node("Read a burst of input", [(1, [1, 0])], True)
-            write = Characteristic_Node("update output", [(1, [0, 1])], True)
-            read_and_write = Characteristic_Node("update output", [(1, [1, 1])], True)
-            write_PE = Characteristic_Node(
-                "iterate MW/SIMD and update an output", [(SF - 1, idle), (1, write)], False
-            )
-            feature_map = Characteristic_Node(
-                "Compute single feature map",
-                [(SF - 1, read), (1, read_and_write), (NF - 1, write_PE)],
-                False,
-            )
-            return Characteristic_Node(
-                "compute set of feature maps", [(1, idle), (numVectors, feature_map)], False
-            )
-
-        if TH > 1:
-            # Tiling is MVAU_rtl-only -- the HLS backend supports TH = 1 only --
-            # and selects finn-rtllib/mvu_tiled: one read burst per *group* of TH
-            # vectors, and an output reorder buffer that holds a group's outputs
-            # back until its transpose can be satisfied. The untiled shape gets
-            # the period wrong by the whole stall term, so none of the
-            # constants below are used on this path.
-            return self.mvau_tiled_tree(SF, NF, int(numVectors), SIMD, TH)
-
-        if IMPL_STYLE != "hls":
-            # MVAU_rtl is a different pipeline from MVAU_hls: a different period
-            # excess, and a first input transaction that wraps around the period
-            # rather than sitting a few cycles into it. The HLS wind-up below
-            # does not describe it, so it gets its own construction.
-            rtl = self.mvau_rtl_tree(SF, NF, int(numVectors), SIMD)
-            return rtl if rtl is not None else legacy_tree()
-
-        # The MVAU_hls wind-up. Three facts fix the phases below:
-        #
-        #   * the first output transaction is at cycle SF + 4;
-        #   * outputs are then spaced SF cycles apart;
-        #   * the period is numVectors*NF*SF + 9 - LEAD_IN, where LEAD_IN is the
-        #     cycle of the first input transaction.
-        #
-        # LEAD_IN is 3 when the node has an activation (threshold) stage *and*
-        # NF >= 8, and 5 otherwise: the threshold stage costs two cycles of
-        # wind-up, but only once there are enough output folds for the pipeline
-        # to be filled when the first one retires. Neither NF alone nor the
-        # datatype moves it.
-        #
-        # Valid for SF 8..512, NF 1..512 and numInputVectors 1..900.
-        LEAD_IN = 3 if (self.get_nodeattr("noActivation") == 0 and NF >= 8) else 5
-        FIRST_OUT = SF + 4
-        n_vec = int(numVectors)
-        period = n_vec * NF * SF + 9 - LEAD_IN
-
-        if SF < 1 or NF < 1 or n_vec < 1:
-            return legacy_tree()
-        if n_vec * SF > period or n_vec * NF > period:
-            # More tokens than cycles: the schedule cannot be laid out at one
-            # transaction per cycle at all, so the wind-up arithmetic above does
-            # not apply. Keep the shape that has no wind-up.
-            return legacy_tree()
-        if NF < 2 and n_vec < 2:
-            # A single output for the whole node. With one output there is
-            # nowhere in the steady-state window to place it and the wind-up
-            # collapses -- LEAD_IN 0, first output at cycle 1, period SF + 1 --
-            # which is exactly what ``legacy_tree`` produces. NF == 1 with
-            # *several* feature maps is a different case and does obey the rule
-            # above: it is the ordinary burst schedule with a one-output feature
-            # map.
-            return legacy_tree()
-
-        # Reads arrive as one burst of SF per feature map, at the start of that
-        # feature map's NF*SF window; writes are a single train of numVectors*NF
-        # spaced SF apart, which is *not* aligned to the feature-map boundaries.
-        # One flat run-length encoded leaf expresses both.
-        rd = np.zeros(period, dtype=np.int8)
-        wr = np.zeros(period, dtype=np.int8)
-        for i in range(n_vec):
-            base = LEAD_IN + i * NF * SF
-            rd[(base + np.arange(SF)) % period] = 1
-        # Both rows wrap rather than slice. The wind-up can push the last read
-        # burst past the end of the period, and the last output lands at exactly
-        # ``period``, i.e. cycle 0 of the next one. Dropping either loses a token
-        # per period, and the sizer's steady-state occupancy accumulates that
-        # deficit over every frame -- the largest error this schedule can carry.
-        out_cycles = (FIRST_OUT + SF * np.arange(n_vec * NF)) % period
-        wr[out_cycles] = 1
-
-        return flat_characteristic_leaf(rd, wr, "MVAU burst schedule")
-
-    def derive_token_access_vectors(
-        self, model, period, strategy, fpga_part, clk_period, op_type, override_dict=None
-    ):
-        n_inps = np.prod(self.get_folded_input_shape()[:-1])
-        io_dict = {
-            "inputs": {
-                "in0": [i for i in range(n_inps)],
-            },
-            "outputs": {"out0": []},
-        }
-
-        mem_mode = self.get_nodeattr("mem_mode")
-        if mem_mode in ["internal_decoupled", "external"]:
+    def get_tav_io_dict(self):
+        io_dict = super().get_tav_io_dict()
+        # a dynamic node's rtlsim is the bare MVU without its dynamic_load, so
+        # its in1 also takes one weight tile per compute cycle
+        if self.get_nodeattr("mem_mode") in ["internal_decoupled", "external", "dynamic"]:
             n_weight_inps = self.calc_wmem()
             num_w_reps = int(np.prod(self.get_nodeattr("numInputVectors")))
             io_dict["inputs"]["in1"] = [i for i in range(num_w_reps * n_weight_inps)]
+        return io_dict
 
-        super().derive_token_access_vectors(
-            model, period, strategy, fpga_part, clk_period, op_type, override_dict=io_dict
-        )
+    def derive_token_access_vectors(self, strategy):
+        super().derive_token_access_vectors(strategy)
+        if self.get_nodeattr("mem_mode") == "dynamic":
+            # Add the TAV row of the streamed second operand. Both
+            # characterizations describe only in0 and out0. In hardware, in1 feeds
+            # ``dynamic_load``, which buffers one ``MW x MH`` matrix
+            # (``MW * MH / PE`` words) in one of two banks and replays it for
+            # ``numInputVectors[-1]`` input vectors. So in1 is read as one burst of
+            # a matrix, one word per cycle, at the start of the in0 reads of every
+            # ``numInputVectors[-1]`` vectors. The row is placed modulo the period,
+            # like the tree models, and stored after the in0 row, the order
+            # ``stream_curves`` binds rows in.
+            rows = np.atleast_2d(load_tav_npy(self.get_nodeattr("io_chrc_in")))
+            cum0 = rows[0].astype(np.int64)
+            period = cum0.shape[0] // 2
+            n_reps = self.get_nodeattr("numInputVectors")[-1]
+            n_mats = int(np.prod(self.get_nodeattr("numInputVectors"))) // n_reps
+            burst = self.get_nodeattr("MW") * self.get_nodeattr("MH") // self.get_nodeattr("PE")
+            sf = self.get_nodeattr("MW") // self.get_nodeattr("SIMD")
+            # cycle of the first in0 read of each matrix's vectors in the first period
+            first = np.arange(n_mats) * n_reps * sf + 1
+            starts = np.searchsorted(cum0[:period], first, side="left")
+            rd = np.zeros(period, dtype=np.int64)
+            # add rather than set, so the count stays exact even if bursts overlap
+            np.add.at(rd, ((starts[:, None] + np.arange(burst)[None, :]) % period).ravel(), 1)
+            cum1 = np.cumsum(np.tile(rd, 2))
+            save = np.stack([cum0, cum1]).astype(np.int32)
+            self.set_nodeattr("io_chrc_in", save_tav_npy(self, "io_chrc_in", save))
 
     def get_weight_mem_bytes(self):
         """Return (size, offs) in bytes for one layer's weight matrix.
@@ -1663,7 +1424,7 @@ class MVAU(HWCustomOp):
         DMA_PE = DATA_BITS // WEIGHT_WIDTH whole elements (top bits zero-padded),
         so the per-layer size is ceil(MH*MW / DMA_PE) bus words. That is already
         bus-aligned, so offs == size == LAYER_OFFS in fetch_weights.sv."""
-        data_bits = 256  # DATA_BITS in fetch_weights.sv
+        data_bits = DMA_DATA_BITS
         weight_width = self.get_input_datatype(1).bitwidth()
         dma_pe = data_bits // weight_width  # whole elements per bus word
         n_elems = self.get_nodeattr("MH") * self.get_nodeattr("MW")
