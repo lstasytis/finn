@@ -68,7 +68,7 @@ def figure(model, board, rows, path):
     from matplotlib.patches import Patch
 
     plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "hatch.linewidth": 0.6, "pdf.fonttype": 42})
-    fig, ax = plt.subplots(figsize=(6.6, 2.9))
+    fig, ax = plt.subplots(figsize=(6.8, 3.1))
     w, gap = 0.24, 0.03
     top = 0.0
     for i, sc in enumerate(ps.SCALES):
@@ -105,11 +105,14 @@ def figure(model, board, rows, path):
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(GRID)
-    ax.set_title("%s on %s: synthesis to partial bitstream, shell excluded" % (model, board), loc="left", fontsize=9, color=INK)
+    fig.suptitle("%s on %s: synthesis to partial bitstream, shell excluded" % (model, board), x=0.01, ha="left",
+                 fontsize=9, color=INK)
     handles = [Patch(facecolor=COLORS[k], label=LABELS[k]) for k in ORDER]
     handles.append(Patch(facecolor="white", edgecolor=MUTED, hatch="////", label="timing not met"))
-    ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=6, ncol=2, handlelength=1.2, columnspacing=1.2)
-    fig.tight_layout()
+    # (the legend above the plot area: inside, it covers the first bars)
+    ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 1.0), frameon=False, fontsize=6, ncol=3,
+              handlelength=1.2, columnspacing=1.0, borderaxespad=0.2)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(path + ".pdf")
     fig.savefig(path + ".png", dpi=170)
     plt.close(fig)
