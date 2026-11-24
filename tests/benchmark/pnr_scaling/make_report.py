@@ -54,6 +54,14 @@ def load(base):
     return rows
 
 
+def route_split(r):
+    """{"init", "core", "check"} seconds of a row's route step (rows written before the split
+    was recorded: from the point's log)."""
+    if "route_s" not in r:
+        r["route_s"] = ps.route_phases(r.get("dir") or "", (r.get("steps_s") or {}).get("route"))
+    return r["route_s"] or {}
+
+
 def seg(r):
     s = dict(r.get("steps_s") or {})
     s["other"] = r.get("other_s") or 0.0
@@ -211,9 +219,12 @@ def fits(rows):
         if len(pts) < 3:
             continue
         ent = {"points": len(pts), "lut_min": pts[0][0], "lut_max": pts[-1][0]}
-        for step in ("place", "route", "pnr"):
+        for step in ("place", "route", "route_core", "pnr"):
             xs = [p[0] for p in pts]
-            ys = [(p[1]["steps_s"]["place"] + p[1]["steps_s"]["route"]) if step == "pnr" else p[1]["steps_s"][step] for p in pts]
+            if step == "route_core":
+                ys = [route_split(p[1]).get("core") or 0.0 for p in pts]
+            else:
+                ys = [(p[1]["steps_s"]["place"] + p[1]["steps_s"]["route"]) if step == "pnr" else p[1]["steps_s"][step] for p in pts]
             if min(ys) <= 0:
                 continue
             ent[step] = {"power": _slope([math.log(x) for x in xs], [math.log(y) for y in ys])[0],
@@ -298,16 +309,35 @@ def write_tex(base, out, rows, fit, lrows=None):
           r"\noindent Exponent $p$ of $t \propto \mathrm{LUT}^p$ (log-log least squares over the distinct sizes of a "
           r"model), and $R^2$ of a linear and of an exponential fit of the time over the LUT count. $p \approx 1$: "
           r"linear; an exponential shows as $R^2_{exp} > R^2_{lin}$ with $p$ growing along the curve.", "",
-          r"\begin{longtable}{llrrrrrrrr}\toprule",
-          r"model & board & MHz & sizes & LUT range & $p_{place}$ & $p_{route}$ & $p_{P\&R}$ & $R^2_{lin}$ & $R^2_{exp}$ \\\midrule\endhead"]
+          r"$p_{core}$: the router's own work only (below).", "",
+          r"\begin{longtable}{llrrrrrrrrr}\toprule",
+          r"model & board & MHz & sizes & LUT range & $p_{place}$ & $p_{route}$ & $p_{core}$ & $p_{P\&R}$ & $R^2_{lin}$ & $R^2_{exp}$ \\\midrule\endhead"]
     for key in sorted(fit):
         m, b, mhz = key.split("|")
         e = fit[key]
         g = lambda s, k: num((e.get(s) or {}).get(k), "%.2f")  # noqa: E731
-        L.append(r"%s & %s & %s & %d & %.0fk--%.0fk & %s & %s & %s & %s & %s \\" % (
+        L.append(r"%s & %s & %s & %d & %.0fk--%.0fk & %s & %s & %s & %s & %s & %s \\" % (
             tex_escape(m), b, mhz, e["points"], e["lut_min"] / 1e3, e["lut_max"] / 1e3, g("place", "power"),
-            g("route", "power"), g("pnr", "power"), g("pnr", "r2_linear"), g("pnr", "r2_exponential")))
+            g("route", "power"), g("route_core", "power"), g("pnr", "power"), g("pnr", "r2_linear"), g("pnr", "r2_exponential")))
     L += [r"\bottomrule\end{longtable}", ""]
+    L += [r"\subsection*{What the route step consists of}",
+          r"\noindent \texttt{route\_design} of a module in the locked static design has two parts that do not "
+          r"depend on the module: building the routing database of the whole device with the static routes (init), "
+          r"and the DFX design rule check that ends it (check, single-threaded; it grows with the static design: "
+          r"the shell variants differ by their IODMA width). Core = the rest: routing the module's nets. "
+          r"Minimum / median / maximum over the finished points (models and layers), in minutes.", "",
+          r"\begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule",
+          r"board & points & init & core & DFX check & route total \\\midrule"]
+    for b in ps.BOARDS:
+        sp = [(route_split(r), r["steps_s"]["route"]) for r in list(rows.values()) + list((lrows or {}).values())
+              if r["board"] == b and r["status"] in FINAL]
+        sp = [(x, t) for x, t in sp if x]
+        if not sp:
+            continue
+        mmm = lambda v: "%.1f / %.1f / %.1f" % (min(v) / 60, sorted(v)[len(v) // 2] / 60, max(v) / 60)  # noqa: E731
+        L.append(r"%s & %d & %s & %s & %s & %s \\" % (b, len(sp), mmm([x["init"] for x, _ in sp]), mmm([x["core"] for x, _ in sp]),
+                                                    mmm([x["check"] for x, _ in sp]), mmm([t for _, t in sp])))
+    L += [r"\bottomrule\end{tabular}\end{table}", ""]
     if lrows:
         import layer_scaling as ls
 

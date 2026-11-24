@@ -217,7 +217,33 @@ def record_dir(d):
     rec["partial"] = dfx.get("partial")
     rec["full_bitfile"] = dfx.get("full_bitfile")
     rec["nodes"] = len(r.get("synth") or {})
+    rec["route_s"] = route_phases(d, rec["steps_s"].get("route"))
     return rec
+
+
+def route_phases(d, route_s=None):
+    """route_design of a point split by its log: {"init": building the routing database of the
+    whole device with the static design's routes, "check": the DFX design rule check that ends
+    route_design (single-threaded; grows with the static design, not with the module), "core":
+    everything between = routing the module's nets}. {} without a log."""
+    import re
+
+    f = os.path.join(d, "islands", "work", "rm", "rm.log")
+    if not os.path.isfile(f):
+        return {}
+    t = open(f, errors="ignore").read()
+    i = t.find("Phase 1 Build RT Design")
+    j = t.find("route_design: Time", i)
+    if i < 0 or j < 0:
+        return {}
+    sec = lambda x: sum(float(v) * k for v, k in zip(x.split(":"), (3600, 60, 1)))  # noqa: E731
+    ph = [(name.strip(), sec(e)) for name, e in
+          re.findall(r"^Phase \d+ ([^|\n]+) \| Checksum.*?elapsed = (\d+:\d+:\d+)", t[i:j], re.S | re.M)]
+    if len(ph) < 3 or ph[0][0] != "Build RT Design" or ph[-1][0] != "Post-Route Event Processing":
+        return {}
+    init, check = ph[0][1], ph[-1][1] - ph[-2][1]
+    total = route_s if route_s else ph[-1][1]
+    return {"init": round(init, 1), "core": round(max(0.0, total - init - check), 1), "check": round(check, 1)}
 
 
 def append_result(rec, path=None):
