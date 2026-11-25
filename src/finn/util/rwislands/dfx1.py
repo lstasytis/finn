@@ -32,7 +32,7 @@ from finn.util.rwislands.netlist import TOP_MODULE, island_verilog, top_verilog
 from finn.util.rwislands.overlay import boundary_ports, grey_box
 from finn.util.rwislands.profiles import profile
 
-DFX1_VERSION = 4
+DFX1_VERSION = 5
 
 # Versal parts: the reconfigurable partition's pblock as clock regions (the shell's CIPS sits in
 # the PMC / PS corner; the partition takes the programmable logic of every other clock region)
@@ -94,14 +94,56 @@ proc place_greybox {rp pb ref} {
     set order {}
     foreach e [lsort -integer -index 1 $dist] { lappend order [lindex $e 0] }
     set luts [get_cells -quiet -hier -filter "NAME =~ $rp/gb_* && REF_NAME == LUT1"]
-    set pairs {}
-    set i 0
-    # one cell per slice: 8 per slice put ~1800 partition pins into ~230 adjacent slices, and a
-    # model's boundary nets then did not route there (493 node overlaps left, no congestion elsewhere)
+    # one cell per slice (8 per slice put ~1800 partition pins into ~230 adjacent slices, and a
+    # model's boundary nets then did not route there: 493 node overlaps left), each in the free
+    # slice nearest to the static cell it talks to: among the slices next to the shell region the
+    # pin of a bit otherwise lands anywhere along its edge, and the locked static part of that
+    # net alone (3.9 ns measured for an IODMA data bit) then bounds every model's clock
+    set ncand [expr {min([llength $order], 8 * [llength $luts] + 64)}]
+    set cand {}
+    foreach s [lrange $order 0 [expr {$ncand - 1}]] { lassign [site_xy $s] x y; lappend cand $s $x $y }
+    set todo {}
     foreach l $luts {
-        lappend pairs $l [lindex $order $i]/A6LUT
-        incr i
+        set pin [get_pins -quiet -of $l -filter {REF_PIN_NAME == I0}]
+        set net [get_nets -quiet -of $pin]
+        set dir OUT
+        if {![llength $net] || [get_property TYPE $net] ne "SIGNAL"} {
+            set net [get_nets -quiet -of [get_pins -quiet -of $l -filter {REF_PIN_NAME == O}]]
+            set dir IN
+        }
+        set loc ""
+        if {[llength $net]} {
+            foreach c [get_cells -quiet -of [get_pins -quiet -leaf -of $net -filter "DIRECTION == $dir"]] {
+                if {$c ne $l && [get_property LOC $c] ne "" && [regexp {X(\d+)Y(\d+)} [get_property LOC $c] - px py]} {
+                    set loc [list $px $py]; break
+                }
+            }
+        }
+        lappend todo [list $l $loc]
     }
+    set pairs {}
+    set used [dict create]
+    set far 0
+    foreach e $todo {
+        lassign $e l loc
+        set best ""; set bd 1000000
+        if {$loc ne ""} {
+            lassign $loc px py
+            foreach {s x y} $cand {
+                set d [expr {abs($x - $px) + abs($y - $py)}]
+                if {$d < $bd && ![dict exists $used $s]} { set bd $d; set best $s }
+            }
+        } else {
+            incr far
+            foreach {s x y} $cand { if {![dict exists $used $s]} { set best $s; break } }
+        }
+        dict set used $best 1
+        lappend pairs $l $best/A6LUT
+    }
+    puts "place_greybox: [llength $luts] cells, $far without a placed static partner"
+    set i 0
+    set order {}
+    foreach {s x y} $cand { if {![dict exists $used $s]} { lappend order $s } }
     set ff [get_cells -quiet $rp/gb_clk]
     if {[llength $ff]} { lappend pairs $ff [lindex $order [expr {$i + 1}]]/AFF }
     place_cell $pairs
