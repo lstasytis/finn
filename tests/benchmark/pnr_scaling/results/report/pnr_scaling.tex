@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-25 21:15}
+\date{2026-11-25 22:11}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 50 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 56 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -135,8 +135,9 @@ cnv-w1a1 & U55C & 100 & 5 & 19k--92k & 0.16 & 0.45 & 0.50 & 0.24 & 0.97 & 0.97 \
 cnv-w1a1 & U55C & 200 & 5 & 19k--90k & 0.09 & 0.28 & 0.31 & 0.15 & 0.45 & 0.42 \\
 cnv-w1a1 & U55C & 300 & 5 & 20k--93k & 0.30 & 0.67 & 0.74 & 0.42 & 0.97 & 0.96 \\
 kws & U55C & 100 & 5 & 6k--22k & 0.11 & 0.41 & 0.50 & 0.19 & 0.98 & 0.98 \\
-kws & U55C & 200 & 3 & 6k--9k & -0.02 & 0.25 & 0.24 & 0.04 & 0.65 & 0.65 \\
-lfc-w1a1 & U55C & 100 & 4 & 13k--42k & 0.02 & 0.23 & 0.25 & 0.07 & 0.70 & 0.70 \\
+kws & U55C & 200 & 5 & 6k--22k & 0.14 & 0.34 & 0.41 & 0.19 & 0.99 & 0.99 \\
+lfc-w1a1 & U55C & 100 & 5 & 13k--77k & 0.09 & 0.33 & 0.36 & 0.16 & 0.94 & 0.94 \\
+lfc-w1a1 & U55C & 200 & 3 & 13k--28k & -0.05 & 0.21 & 0.23 & 0.02 & 0.03 & 0.03 \\
 tfc-w1a1 & U55C & 100 & 4 & 18k--59k & 0.27 & 0.53 & 0.57 & 0.34 & 0.82 & 0.84 \\
 tfc-w1a1 & U55C & 200 & 4 & 17k--62k & 0.45 & 0.92 & 1.07 & 0.58 & 0.68 & 0.72 \\
 tfc-w1a1 & U55C & 300 & 3 & 18k--44k & 0.45 & 0.78 & 0.95 & 0.53 & 0.90 & 0.86 \\
@@ -147,8 +148,8 @@ tfc-w1a1 & U55C & 300 & 3 & 18k--44k & 0.45 & 0.78 & 0.95 & 0.53 & 0.90 & 0.86 \
 
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
-U55C & 62 & 0.4 / 0.5 / 0.9 & 1.3 / 2.0 / 9.4 & 0.2 / 0.2 / 0.5 & 2.0 / 2.6 / 10.5 \\
-V80 & 12 & 3.0 / 5.7 / 7.6 & 0.7 / 1.0 / 1.9 & 6.5 / 12.0 / 24.4 & 10.7 / 18.6 / 32.9 \\
+U55C & 70 & 0.4 / 0.5 / 0.9 & 1.3 / 2.0 / 9.4 & 0.2 / 0.2 / 0.5 & 2.0 / 2.6 / 10.5 \\
+V80 & 13 & 3.0 / 5.7 / 7.6 & 0.7 / 1.0 / 1.9 & 6.5 / 12.0 / 24.4 & 10.7 / 18.6 / 32.9 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -194,11 +195,12 @@ mvau & U55C & PE 16 x SIMD 16 & 2 bit & 300 & 7.4 & 32 & 2.1 & 8.4 & 2.6 & 4.5 &
 mvau & V80 & PE 16 x SIMD 16 & 2 bit & 100 & 6.8 & 32 & 4.3 & 3.8 & 14.3 & 6.1 & 2.365 & ok \\
 mvau & V80 & PE 16 x SIMD 16 & 2 bit & 200 & 6.7 & 32 & 4.4 & 3.9 & 18.6 & 7.3 & 0.399 & ok \\
 mvau & U55C & PE 16 x SIMD 16 & 4 bit & 100 & 10.3 & 64 & 1.8 & 8.0 & 2.3 & 4.0 & 4.008 & ok \\
-mvau & U55C & PE 16 x SIMD 16 & 4 bit & 200 & 10.5 & 64 & 1.9 & 7.7 & 2.2 & 3.8 & 0.770 & ok \\
+mvau & U55C & PE 16 x SIMD 16 & 4 bit & 200 & 10.5 & 64 & 1.9 & 7.6 & 2.3 & 3.7 & 0.770 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 100 & 7.5 & 0 & 1.4 & 7.4 & 2.1 & 3.5 & 3.205 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 200 & 7.6 & 0 & 1.6 & 9.8 & 2.9 & 4.3 & 0.965 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 300 & 7.5 & 0 & 1.4 & 10.8 & 2.6 & 4.1 & 0.363 & ok \\
 swg & V80 & SIMD 32 & 2 bit & 100 & 6.5 & 0 & 3.5 & 3.5 & 31.1 & 6.1 & 2.491 & ok \\
+swg & V80 & SIMD 32 & 2 bit & 200 & 6.4 & 0 & 3.5 & 3.6 & 29.2 & 5.9 & 0.371 & ok \\
 swg & U55C & SIMD 32 & 4 bit & 100 & 9.2 & 0 & 1.4 & 7.6 & 2.4 & 3.7 & 3.393 & ok \\
 thresholding & U55C & PE 16 & 2 bit & 100 & 5.6 & 0 & 1.3 & 7.0 & 2.0 & 4.0 & 2.140 & ok \\
 thresholding & U55C & PE 16 & 2 bit & 200 & 5.9 & 0 & 1.3 & 7.2 & 2.2 & 4.0 & 0.744 & ok \\
@@ -206,12 +208,14 @@ thresholding & U55C & PE 16 & 2 bit & 300 & 5.8 & 0 & 1.3 & 9.4 & 2.3 & 4.0 & 0.
 thresholding & V80 & PE 16 & 2 bit & 100 & 4.7 & 0 & 3.5 & 3.8 & 30.2 & 6.1 & 2.034 & ok \\
 thresholding & V80 & PE 16 & 2 bit & 200 & 4.6 & 0 & 3.5 & 3.7 & 31.2 & 6.0 & 0.371 & ok \\
 thresholding & U55C & PE 16 & 4 bit & 100 & 7.7 & 0 & 1.3 & 6.9 & 2.1 & 4.0 & 3.393 & ok \\
+thresholding & U55C & PE 16 & 4 bit & 200 & 7.9 & 0 & 1.4 & 7.3 & 2.2 & 4.0 & 0.772 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 100 & 6.9 & 0 & 1.5 & 7.3 & 2.0 & 4.0 & 3.393 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 200 & 7.0 & 0 & 1.5 & 7.5 & 2.1 & 3.8 & 0.779 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 300 & 6.9 & 0 & 1.6 & 9.8 & 2.4 & 3.8 & 0.400 & ok \\
 vvau & V80 & PE 16 x SIMD 1 & 2 bit & 100 & 5.3 & 16 & 3.8 & 3.6 & 31.2 & 6.2 & 2.189 & ok \\
 vvau & V80 & PE 16 x SIMD 1 & 2 bit & 200 & 5.2 & 16 & 4.1 & 3.9 & 32.9 & 6.0 & 0.371 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 4 bit & 100 & 6.6 & 0 & 1.6 & 7.1 & 2.0 & 3.8 & 2.759 & ok \\
+vvau & U55C & PE 16 x SIMD 1 & 4 bit & 200 & 6.7 & 0 & 1.6 & 7.5 & 2.1 & 3.7 & 0.965 & ok \\
 \bottomrule\end{longtable}}
 
 \section{All points}
@@ -236,9 +240,13 @@ tfc-w1a2 & V80 & 0.25 & 100 & 25.1 & 0 & 10.7 & 3.4 & 11.7 & 6.3 & 35.9 & 3.016 
 tfc-w2a2 & U55C & 0.25 & 100 & 30.1 & 0 & 5.7 & 7.9 & 2.8 & 4.4 & 24.6 & 1.512 & ok \\
 tfc-w2a2 & V80 & 0.25 & 100 & 28.4 & 0 & 10.7 & 3.5 & 12.1 & 6.0 & 36.3 & 2.835 & ok \\
 lfc-w1a1 & U55C & 0.25 & 100 & 12.7 & 0 & 2.8 & 7.6 & 2.2 & 4.0 & 20.4 & 3.726 & ok \\
+lfc-w1a1 & U55C & 0.25 & 200 & 13.4 & 0 & 2.9 & 7.6 & 2.4 & 3.7 & 20.2 & 0.296 & ok \\
 lfc-w1a1 & U55C & 0.5 & 100 & 16.8 & 0 & 2.9 & 7.8 & 2.5 & 4.0 & 20.9 & 3.318 & ok \\
+lfc-w1a1 & U55C & 0.5 & 200 & 18.1 & 0 & 3.6 & 7.9 & 2.6 & 4.1 & 21.9 & 0.312 & ok \\
 lfc-w1a1 & U55C & 1 & 100 & 25.3 & 0 & 3.2 & 7.5 & 2.5 & 4.0 & 20.8 & 2.597 & ok \\
+lfc-w1a1 & U55C & 1 & 200 & 27.9 & 0 & 4.7 & 7.4 & 2.8 & 4.1 & 22.8 & 0.345 & ok \\
 lfc-w1a1 & U55C & 2 & 100 & 42.1 & 0 & 5.2 & 8.0 & 3.1 & 4.2 & 24.3 & 1.650 & ok \\
+lfc-w1a1 & U55C & 4 & 100 & 76.7 & 0 & 5.9 & 9.2 & 4.2 & 4.8 & 28.2 & 0.587 & ok \\
 lfc-w1a1 & V80 & 0.25 & 100 & 11.9 & 0 & 8.3 & 3.2 & 10.7 & 6.0 & 32.0 & 1.430 & ok \\
 lfc-w1a2 & U55C & 0.25 & 100 & 11.1 & 0 & 2.8 & 7.6 & 2.3 & 4.1 & 20.4 & 2.253 & ok \\
 lfc-w1a2 & V80 & 0.25 & 100 & 11.8 & 0 & 8.4 & 3.3 & 10.7 & 6.0 & 32.2 & 3.741 & ok \\
@@ -261,12 +269,14 @@ cnv-w1a2 & U55C & 0.25 & 100 & 19.2 & 0 & 5.1 & 8.6 & 2.7 & 4.2 & 24.5 & 2.718 &
 cnv-w2a2 & U55C & 0.25 & 100 & 21.0 & 0 & 5.2 & 8.6 & 3.0 & 4.1 & 24.8 & 3.330 & ok \\
 cybersecurity-mlp & U55C & 0.25 & 100 & 20.6 & 0 & 9.0 & 7.5 & 2.5 & 3.9 & 26.6 & 3.041 & ok \\
 kws & U55C & 0.25 & 100 & 6.2 & 0 & 2.6 & 7.2 & 2.0 & 4.1 & 19.4 & 3.190 & ok \\
-kws & U55C & 0.25 & 200 & 6.3 & 0 & 2.6 & 7.2 & 2.0 & 3.8 & 19.1 & 0.952 & ok (shell built in run) \\
+kws & U55C & 0.25 & 200 & 6.3 & 0 & 2.6 & 7.1 & 2.1 & 4.1 & 19.3 & 0.952 & ok \\
 kws & U55C & 0.5 & 100 & 8.0 & 0 & 2.6 & 7.3 & 2.1 & 3.9 & 19.5 & 2.975 & ok \\
 kws & U55C & 0.5 & 200 & 8.3 & 0 & 2.6 & 7.1 & 2.1 & 3.6 & 19.0 & 0.932 & ok \\
 kws & U55C & 1 & 100 & 8.7 & 0 & 2.6 & 7.1 & 2.1 & 3.7 & 19.1 & 2.480 & ok \\
 kws & U55C & 1 & 200 & 9.0 & 0 & 2.6 & 7.1 & 2.3 & 3.8 & 19.4 & 0.721 & ok \\
 kws & U55C & 2 & 100 & 11.8 & 0 & 2.9 & 7.3 & 2.7 & 4.0 & 20.4 & 1.271 & ok \\
+kws & U55C & 2 & 200 & 11.7 & 0 & 2.7 & 7.2 & 2.5 & 3.9 & 19.9 & 1.097 & ok \\
 kws & U55C & 4 & 100 & 22.2 & 0 & 2.9 & 8.3 & 3.2 & 3.8 & 21.8 & 0.505 & ok \\
+kws & U55C & 4 & 200 & 22.3 & 0 & 2.9 & 8.3 & 3.1 & 4.1 & 22.1 & 0.150 & ok \\
 \bottomrule\end{longtable}}
 \end{document}
