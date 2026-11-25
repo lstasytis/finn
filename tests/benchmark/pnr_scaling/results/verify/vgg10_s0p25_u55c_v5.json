@@ -1,0 +1,24 @@
+{
+  "frames": 2,
+  "dr_done": true,
+  "ref_done": true,
+  "dr_sim_ns": 104428.0,
+  "ref_sim_ns": 104278.0,
+  "output_bytes": 2,
+  "ref_wrote_output": true,
+  "outputs_match": true,
+  "ref_written_bytes": 2,
+  "dr_complete": true,
+  "outputs_match_where_ref_written": true,
+  "lite_readback": 0,
+  "lite_match": true,
+  "lite_head_dr": [],
+  "out_head_ref": [
+    "15",
+    "00"
+  ],
+  "out_head_dr": [
+    "15",
+    "00"
+  ]
+}
