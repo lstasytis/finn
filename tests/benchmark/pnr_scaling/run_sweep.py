@@ -19,7 +19,8 @@ Several drivers (different --name, disjoint --lanes) may run the same queue: a p
 A point whose run had to build the shell or the static design (first point of a board / clock /
 interface) is repeated: its synthesis shared the lane with the shell build. Finished points
 (results.jsonl) are skipped on a restart. Never kills anything it did not start; `touch
-<base>/STOP` lets the running points finish and starts no new ones.
+<base>/STOP_ALL` (every driver) or `<base>/<name>.stop` (one) lets the running points finish and
+starts no new ones. A lane is only used once no other process is pinned to its CPUs.
 """
 
 import argparse
@@ -105,6 +106,38 @@ def claim(job):
     return None
 
 
+def lane_busy(cpus):
+    """A process pinned to exactly this lane's CPUs exists (a point of another driver)."""
+    for pid in os.listdir("/proc"):
+        if pid.isdigit():
+            try:
+                for line in open("/proc/%s/status" % pid):
+                    if line.startswith("Cpus_allowed_list:"):
+                        if line.split()[1] == cpus:
+                            return True
+                        break
+            except OSError:
+                pass
+    return False
+
+
+def model_queue(args):
+    """Order of the model points. "scale": scale by scale (0.25x of everything first). "model":
+    whole curves first - board by board, the models in groups of --group, per group clock by
+    clock, per model all scales below 8x (one per lane, side by side); 8x of everything last."""
+    if args.order == "scale":
+        return [("model", m, b, s, mhz) for s in args.scales for mhz in args.clocks for b in args.boards for m in args.models]
+    small = [s for s in args.scales if s < 8]
+    groups = [args.models[i:i + args.group] for i in range(0, len(args.models), args.group)]
+    q = []
+    for scales in (small, [s for s in args.scales if s >= 8]):
+        for b in args.boards:
+            for g in groups:
+                for mhz in args.clocks:
+                    q += [("model", m, b, s, mhz) for m in g for s in scales]
+    return q
+
+
 def run_point(job, cpus, lane, args):
     if job[0] == "layer":
         _, kind, i_par, i_width, board, mhz = job
@@ -164,9 +197,14 @@ def report():
 
 
 def worker(lane, cpus, queue, args):
+    free_since = time.time()
+    while time.time() - free_since < 60:  # a point of another (draining) driver on this lane: wait
+        if lane_busy(cpus):
+            free_since = time.time()
+        time.sleep(10)
     while True:
         with lock:
-            if not queue or os.path.exists(os.path.join(ps.base_dir(), "STOP")):
+            if not queue or any(os.path.exists(os.path.join(ps.base_dir(), f)) for f in ("STOP_ALL", args.name + ".stop")):
                 return
             job = queue.pop(0)
             if job in done_points(args.redo_failed, job[0] == "layer"):
@@ -207,6 +245,8 @@ def main():
     ap.add_argument("--min-free-gb", type=float, default=96)
     ap.add_argument("--timeout", type=int, default=20 * 3600, help="per point (IP generation + build)")
     ap.add_argument("--rm-timeout", type=int, default=12 * 3600, help="the point's place-and-route session")
+    ap.add_argument("--order", choices=("scale", "model"), default="scale", help="see model_queue")
+    ap.add_argument("--group", type=int, default=2, help="--order model: models per group")
     ap.add_argument("--redo-failed", action="store_true")
     ap.add_argument("--layers", nargs="*", default=None,
                     help="single-layer sweep (layer_scaling.py) instead of the models: layer kinds (default all)")
@@ -223,7 +263,7 @@ def main():
         cells = sorted(((ip, iw) for ip in range(5) for iw in range(len(ls.WIDTHS))), key=lambda c: (c[0] + c[1], c))
         queue = [("layer", k, ip, iw, b, mhz) for ip, iw in cells for mhz in args.clocks for b in args.boards for k in kinds]
     else:
-        queue = [("model", m, b, s, mhz) for s in args.scales for mhz in args.clocks for b in args.boards for m in args.models]
+        queue = model_queue(args)
     queue = [j for j in queue if j not in done]
     lanes = args.lanes.split()
     log("sweep: %d points to run (%d done), %d lanes" % (len(queue), len(done), len(lanes)))
