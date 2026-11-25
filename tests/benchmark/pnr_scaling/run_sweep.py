@@ -265,6 +265,13 @@ def main():
     else:
         queue = model_queue(args)
     queue = [j for j in queue if j not in done]
+    if args.layers is None:
+        # a model that is fully unfolded at a smaller scale: the same design, not built again
+        same = [j for j in queue if ps.saturated_as(j[1], j[2], j[3]) is not None]
+        queue = [j for j in queue if j not in same]
+        if same:
+            log("sweep: %d points skipped, same folding as a smaller scale: %s" % (
+                len(same), sorted({(j[1], j[2], j[3]) for j in same})))
     lanes = args.lanes.split()
     log("sweep: %d points to run (%d done), %d lanes" % (len(queue), len(done), len(lanes)))
     threads = [threading.Thread(target=worker, args=(i, c, queue, args)) for i, c in enumerate(lanes)]

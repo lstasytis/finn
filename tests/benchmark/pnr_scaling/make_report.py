@@ -101,7 +101,9 @@ def figure(model, board, rows, path):
             top = max(top, y)
             ax.text(x, y, ("%.0f" if y >= 10 else "%.1f") % y, ha="center", va="bottom", fontsize=5.5, color=INK)
     ax.set_xticks(range(len(ps.SCALES)))
-    ax.set_xticklabels(["%gx" % s for s in ps.SCALES])
+    # (a scale whose folding equals a smaller one's is the same design: not built again)
+    same = {s: ps.saturated_as(model, board, s) for s in ps.SCALES}
+    ax.set_xticklabels(["%gx" % s if same[s] is None else "%gx\n(= %gx)" % (s, same[s]) for s in ps.SCALES])
     ax.tick_params(axis="x", length=0, pad=9, colors=INK)
     ax.tick_params(axis="y", length=0, colors=MUTED)
     ax.set_xlim(-0.6, len(ps.SCALES) - 0.4)

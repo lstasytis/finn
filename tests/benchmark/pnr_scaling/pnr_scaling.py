@@ -141,6 +141,23 @@ def frontend(model, board, scale, workers=8, timeout=None):
     return out
 
 
+def saturated_as(model, board, scale):
+    """The smallest scale below `scale` whose folding is the same (the model is fully unfolded
+    there, a larger throughput target changes nothing): that point is the same design, building it
+    again would only repeat a measurement. None if the folding differs or a frontend is missing."""
+    def cfg(s):
+        f = os.path.join(frontend_dir(model, board, s), "frontend", "final_hw_config.json")
+        return open(f).read() if os.path.isfile(f) else None
+
+    mine = cfg(scale)
+    if mine is None:
+        return None
+    for s in sorted(x for x in SCALES if x < scale):
+        if cfg(s) == mine:
+            return s
+    return None
+
+
 def build_model(fm, d, board, mhz, workers=16, shells=None, timeout=None, fresh=True):
     """IP generation and the single-island DFX build of a dataflow model file in directory d
     (always from scratch: cold). Returns record_dir(d) + rc, wall_s."""
