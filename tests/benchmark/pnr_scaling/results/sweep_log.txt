@@ -786,3 +786,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-26 09:04:01 lane 2 (32-39,96-103): start ('model', 'resnet50', 'U55C', 0.5, 200) attempt 1
 11-26 09:04:53 lane 0: done ('layer', 'swg', 0, 2, 'U55C', 300): ok steps {'synth': 83.2, 'place': 697.3, 'route': 181.1, 'bitstream': 230.7} total 1417.1 s wns 0.06
 11-26 09:04:59 lane 0 (48-55,112-119): start ('layer', 'mvau', 1, 1, 'U55C', 100) attempt 1
+11-26 09:09:04 lane 1: done ('model', 'mobilenet_v1', 'U55C', 1, 200): timing_failed steps {'synth': 1045.0, 'place': 1323.3, 'route': 1067.3, 'bitstream': 321.9} total 4082.9 s wns -1.184
+11-26 09:09:11 lane 1 (24-31,88-95): start ('model', 'resnet50', 'U55C', 1, 200) attempt 1
+11-26 09:28:35 lane 0: done ('layer', 'mvau', 0, 1, 'V80', 200): ok steps {'synth': 265.9, 'place': 213.1, 'route': 1232.9, 'bitstream': 373.7} total 2324.3 s wns 0.544
+11-26 09:28:42 lane 0 (0-7,64-71): start ('layer', 'vvau', 0, 1, 'V80', 200) attempt 1
+11-26 09:29:27 lane 0: done ('layer', 'mvau', 1, 1, 'U55C', 100): ok steps {'synth': 197.2, 'place': 538.8, 'route': 192.2, 'bitstream': 223.0} total 1397.0 s wns 2.113
+11-26 09:29:34 lane 0 (48-55,112-119): start ('layer', 'vvau', 1, 1, 'U55C', 100) attempt 1
+11-26 09:41:00 lane 3: done ('model', 'mobilenet_v1', 'U55C', 2, 200): timing_failed steps {'synth': 1251.5, 'place': 1405.3, 'route': 1160.3, 'bitstream': 360.1} total 4548.7 s wns -1.847
+11-26 09:41:07 lane 3 (40-47,104-111): start ('model', 'resnet50', 'U55C', 2, 200) attempt 1
+11-26 09:49:31 lane 0: done ('layer', 'vvau', 1, 1, 'U55C', 100): ok steps {'synth': 109.4, 'place': 442.7, 'route': 134.6, 'bitstream': 227.0} total 1132.2 s wns 3.393
+11-26 09:49:37 lane 0 (48-55,112-119): start ('layer', 'thresholding', 1, 1, 'U55C', 100) attempt 1
+11-26 10:00:42 lane 4: done ('model', 'mobilenet_v1', 'U55C', 4, 200): timing_failed steps {'synth': 1362.4, 'place': 1758.6, 'route': 1411.1, 'bitstream': 399.5} total 5404.2 s wns -1.416
+11-26 10:00:48 lane 4 (8-15,72-79): start ('model', 'resnet50', 'U55C', 4, 200) attempt 1
