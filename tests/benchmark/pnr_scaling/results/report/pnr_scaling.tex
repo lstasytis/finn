@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-26 10:08}
+\date{2026-11-26 14:05}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 114 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 124 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -161,7 +161,9 @@ lfc-w1a1 & U55C & 200 & 5 & 13k--87k & 0.26 & 0.37 & 0.42 & 0.29 & 0.92 & 0.94 \
 lfc-w1a1 & U55C & 300 & 5 & 15k--123k & 0.35 & 0.77 & 0.87 & 0.48 & 0.96 & 0.99 \\
 mobilenet\_v1 & U55C & 100 & 5 & 102k--264k & 0.53 & 0.86 & 0.87 & 0.66 & 0.99 & 0.99 \\
 mobilenet\_v1 & U55C & 200 & 5 & 102k--268k & 0.65 & 1.07 & 1.13 & 0.82 & 0.78 & 0.69 \\
+mobilenet\_v1 & U55C & 300 & 5 & 103k--266k & 0.52 & 0.81 & 0.82 & 0.64 & 0.98 & 0.95 \\
 resnet50 & U55C & 100 & 5 & 206k--409k & 0.70 & 0.74 & 0.71 & 0.72 & 0.90 & 0.87 \\
+resnet50 & U55C & 200 & 4 & 204k--308k & 0.79 & 0.66 & 0.68 & 0.74 & 0.90 & 0.91 \\
 tfc-w1a1 & U55C & 100 & 4 & 18k--59k & 0.27 & 0.53 & 0.57 & 0.34 & 0.82 & 0.84 \\
 tfc-w1a1 & U55C & 200 & 4 & 17k--62k & 0.45 & 0.92 & 1.07 & 0.58 & 0.68 & 0.72 \\
 tfc-w1a1 & U55C & 300 & 4 & 18k--73k & 0.35 & 0.74 & 0.85 & 0.47 & 0.93 & 0.86 \\
@@ -175,8 +177,8 @@ vgg10-radioml & U55C & 300 & 5 & 26k--196k & 0.73 & 0.83 & 0.87 & 0.76 & 1.00 & 
 
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
-U55C & 159 & 0.4 / 0.5 / 2.4 & 1.3 / 2.2 / 23.9 & 0.2 / 0.2 / 1.5 & 2.0 / 2.9 / 27.8 \\
-V80 & 22 & 3.0 / 7.1 / 7.6 & 0.7 / 1.0 / 2.3 & 6.5 / 20.9 / 24.7 & 10.7 / 29.2 / 34.3 \\
+U55C & 180 & 0.4 / 0.5 / 2.4 & 1.3 / 2.3 / 23.9 & 0.2 / 0.2 / 1.5 & 2.0 / 3.0 / 27.8 \\
+V80 & 26 & 3.0 / 7.1 / 7.6 & 0.7 / 1.0 / 2.3 & 6.5 / 21.2 / 24.7 & 10.7 / 29.2 / 34.3 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -227,6 +229,7 @@ mvau & U55C & PE 16 x SIMD 16 & 4 bit & 200 & 10.5 & 64 & 1.9 & 7.6 & 2.3 & 3.7 
 mvau & U55C & PE 16 x SIMD 16 & 4 bit & 300 & 10.5 & 64 & 1.9 & 8.1 & 2.4 & 3.8 & 0.257 & ok \\
 mvau & V80 & PE 16 x SIMD 16 & 4 bit & 100 & 9.8 & 64 & 4.4 & 3.6 & 20.8 & 6.1 & 2.405 & ok \\
 mvau & V80 & PE 16 x SIMD 16 & 4 bit & 200 & 9.8 & 64 & 4.4 & 3.6 & 20.5 & 6.2 & 0.544 & ok \\
+mvau & V80 & PE 16 x SIMD 16 & 4 bit & 300 & 9.6 & 64 & 4.3 & 3.5 & 20.8 & 6.3 & 0.078 & ok \\
 mvau & U55C & PE 16 x SIMD 16 & 6 bit & 100 & 12.2 & 128 & 2.0 & 7.8 & 2.2 & 4.0 & 3.551 & ok \\
 mvau & U55C & PE 16 x SIMD 16 & 6 bit & 200 & 12.3 & 128 & 2.1 & 8.0 & 2.7 & 3.8 & 0.968 & ok \\
 mvau & U55C & PE 16 x SIMD 16 & 6 bit & 300 & 12.3 & 128 & 2.1 & 8.5 & 2.8 & 4.3 & 0.286 & ok \\
@@ -234,6 +237,9 @@ mvau & U55C & PE 32 x SIMD 32 & 2 bit & 100 & 18.7 & 128 & 3.0 & 8.7 & 2.7 & 3.8
 mvau & U55C & PE 32 x SIMD 32 & 2 bit & 200 & 18.8 & 128 & 3.1 & 8.6 & 2.9 & 3.5 & 0.772 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 2 bit & 300 & 18.8 & 128 & 3.0 & 8.9 & 2.9 & 4.2 & 0.286 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 4 bit & 100 & 27.1 & 256 & 3.3 & 9.0 & 3.2 & 3.7 & 2.113 & ok \\
+mvau & U55C & PE 32 x SIMD 32 & 4 bit & 200 & 27.3 & 256 & 3.6 & 9.3 & 3.5 & 4.2 & 0.494 & ok \\
+mvau & U55C & PE 32 x SIMD 32 & 4 bit & 300 & 27.3 & 256 & 3.9 & 9.8 & 3.7 & 4.2 & 0.257 & ok \\
+mvau & U55C & PE 64 x SIMD 32 & 2 bit & 100 & 34.4 & 256 & 5.0 & 9.9 & 3.8 & 4.4 & 2.706 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 100 & 7.5 & 0 & 1.4 & 7.4 & 2.1 & 3.5 & 3.205 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 200 & 7.6 & 0 & 1.6 & 9.8 & 2.9 & 4.3 & 0.965 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 300 & 7.5 & 0 & 1.4 & 10.8 & 2.6 & 4.1 & 0.363 & ok \\
@@ -244,12 +250,16 @@ swg & U55C & SIMD 32 & 4 bit & 100 & 9.2 & 0 & 1.4 & 7.6 & 2.4 & 3.7 & 3.393 & o
 swg & U55C & SIMD 32 & 4 bit & 200 & 9.3 & 0 & 1.4 & 7.9 & 2.4 & 4.1 & 0.871 & ok \\
 swg & U55C & SIMD 32 & 4 bit & 300 & 9.0 & 0 & 1.4 & 9.8 & 2.8 & 3.6 & 0.230 & ok \\
 swg & V80 & SIMD 32 & 4 bit & 100 & 8.2 & 0 & 3.5 & 3.5 & 29.4 & 6.4 & 3.392 & ok \\
+swg & V80 & SIMD 32 & 4 bit & 200 & 8.1 & 0 & 3.5 & 3.7 & 32.6 & 6.0 & 0.371 & ok \\
 swg & U55C & SIMD 32 & 6 bit & 100 & 12.6 & 0 & 1.3 & 8.3 & 2.4 & 3.7 & 3.393 & ok \\
 swg & U55C & SIMD 32 & 6 bit & 200 & 12.7 & 0 & 1.6 & 8.4 & 2.8 & 4.2 & 0.946 & ok \\
 swg & U55C & SIMD 32 & 6 bit & 300 & 12.5 & 0 & 1.4 & 11.6 & 3.0 & 3.8 & 0.060 & ok \\
 swg & U55C & SIMD 128 & 2 bit & 100 & 7.7 & 0 & 1.3 & 7.5 & 2.2 & 3.7 & 3.393 & ok \\
 swg & U55C & SIMD 128 & 2 bit & 200 & 8.0 & 0 & 1.4 & 7.5 & 2.6 & 4.1 & 0.965 & ok \\
 swg & U55C & SIMD 128 & 2 bit & 300 & 7.9 & 0 & 1.4 & 8.8 & 2.7 & 3.7 & 0.243 & ok \\
+swg & U55C & SIMD 128 & 4 bit & 100 & 9.1 & 0 & 1.4 & 7.6 & 2.7 & 4.3 & 3.393 & ok \\
+swg & U55C & SIMD 128 & 4 bit & 200 & 9.3 & 0 & 1.3 & 7.4 & 2.3 & 4.2 & 0.884 & ok \\
+swg & U55C & SIMD 128 & 4 bit & 300 & 9.2 & 0 & 1.3 & 8.2 & 2.3 & 3.5 & 0.225 & ok \\
 thresholding & U55C & PE 16 & 2 bit & 100 & 5.6 & 0 & 1.3 & 7.0 & 2.0 & 4.0 & 2.140 & ok \\
 thresholding & U55C & PE 16 & 2 bit & 200 & 5.9 & 0 & 1.3 & 7.2 & 2.2 & 4.0 & 0.744 & ok \\
 thresholding & U55C & PE 16 & 2 bit & 300 & 5.8 & 0 & 1.3 & 9.4 & 2.3 & 4.0 & 0.187 & ok \\
@@ -260,12 +270,16 @@ thresholding & U55C & PE 16 & 4 bit & 100 & 7.7 & 0 & 1.3 & 6.9 & 2.1 & 4.0 & 3.
 thresholding & U55C & PE 16 & 4 bit & 200 & 7.9 & 0 & 1.4 & 7.3 & 2.2 & 4.0 & 0.772 & ok \\
 thresholding & U55C & PE 16 & 4 bit & 300 & 7.8 & 0 & 1.4 & 8.3 & 2.4 & 4.0 & 0.201 & ok \\
 thresholding & V80 & PE 16 & 4 bit & 100 & 6.4 & 0 & 3.5 & 3.5 & 30.9 & 6.2 & 3.612 & ok \\
+thresholding & V80 & PE 16 & 4 bit & 200 & 6.4 & 0 & 3.4 & 3.6 & 29.2 & 6.0 & 0.371 & ok \\
 thresholding & U55C & PE 16 & 6 bit & 100 & 6.6 & 0 & 1.3 & 7.1 & 2.0 & 3.5 & 3.393 & ok \\
 thresholding & U55C & PE 16 & 6 bit & 200 & 6.7 & 0 & 1.4 & 7.9 & 2.6 & 4.1 & 0.835 & ok \\
 thresholding & U55C & PE 16 & 6 bit & 300 & 6.8 & 0 & 1.4 & 9.2 & 2.6 & 4.1 & 0.191 & ok \\
 thresholding & U55C & PE 64 & 2 bit & 100 & 6.2 & 0 & 1.3 & 7.2 & 2.1 & 3.8 & 3.393 & ok \\
 thresholding & U55C & PE 64 & 2 bit & 200 & 6.4 & 0 & 1.3 & 7.2 & 2.0 & 3.5 & 0.697 & ok \\
 thresholding & U55C & PE 64 & 2 bit & 300 & 6.2 & 0 & 1.3 & 7.9 & 2.3 & 4.0 & 0.337 & ok \\
+thresholding & U55C & PE 64 & 4 bit & 100 & 9.4 & 0 & 1.5 & 7.8 & 2.3 & 3.9 & 3.393 & ok \\
+thresholding & U55C & PE 64 & 4 bit & 200 & 9.5 & 0 & 1.5 & 7.4 & 2.2 & 3.5 & 0.789 & ok \\
+thresholding & U55C & PE 64 & 4 bit & 300 & 9.5 & 0 & 1.4 & 8.0 & 2.5 & 3.8 & 0.315 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 100 & 6.9 & 0 & 1.5 & 7.3 & 2.0 & 4.0 & 3.393 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 200 & 7.0 & 0 & 1.5 & 7.5 & 2.1 & 3.8 & 0.779 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 300 & 6.9 & 0 & 1.6 & 9.8 & 2.4 & 3.8 & 0.400 & ok \\
@@ -276,6 +290,7 @@ vvau & U55C & PE 16 x SIMD 1 & 4 bit & 100 & 6.6 & 0 & 1.6 & 7.1 & 2.0 & 3.8 & 2
 vvau & U55C & PE 16 x SIMD 1 & 4 bit & 200 & 6.7 & 0 & 1.6 & 7.5 & 2.1 & 3.7 & 0.965 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 4 bit & 300 & 6.7 & 0 & 1.5 & 9.7 & 2.5 & 3.7 & 0.373 & ok \\
 vvau & V80 & PE 16 x SIMD 1 & 4 bit & 100 & 5.0 & 16 & 3.9 & 3.8 & 27.2 & 5.7 & 2.632 & ok \\
+vvau & V80 & PE 16 x SIMD 1 & 4 bit & 200 & 5.0 & 16 & 3.8 & 3.5 & 30.5 & 6.4 & 0.371 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 6 bit & 100 & 7.8 & 16 & 1.6 & 7.6 & 2.2 & 3.8 & 3.393 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 6 bit & 200 & 7.9 & 16 & 1.5 & 8.1 & 2.5 & 4.2 & 0.434 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 6 bit & 300 & 7.9 & 16 & 1.7 & 9.8 & 2.4 & 4.0 & 0.400 & ok \\
@@ -283,6 +298,8 @@ vvau & U55C & PE 64 x SIMD 1 & 2 bit & 100 & 9.2 & 0 & 1.6 & 7.6 & 2.2 & 3.7 & 3
 vvau & U55C & PE 64 x SIMD 1 & 2 bit & 200 & 9.4 & 0 & 1.6 & 8.1 & 2.3 & 3.7 & 0.822 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 2 bit & 300 & 9.4 & 0 & 1.8 & 8.5 & 2.4 & 3.8 & 0.352 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 4 bit & 100 & 10.6 & 0 & 1.8 & 7.4 & 2.2 & 3.8 & 3.393 & ok \\
+vvau & U55C & PE 64 x SIMD 1 & 4 bit & 200 & 10.9 & 0 & 1.9 & 8.3 & 2.5 & 4.0 & 0.713 & ok \\
+vvau & U55C & PE 64 x SIMD 1 & 4 bit & 300 & 10.8 & 0 & 1.9 & 8.3 & 2.5 & 4.0 & 0.231 & ok \\
 \bottomrule\end{longtable}}
 
 \section{All points}
@@ -390,18 +407,28 @@ vgg10-radioml & U55C & 4 & 200 & 196.4 & 2578 & 14.2 & 31.1 & 19.4 & 6.9 & 82.9 
 vgg10-radioml & U55C & 4 & 300 & 196.3 & 2578 & 14.0 & 43.0 & 18.4 & 6.6 & 93.0 & 0.223 & ok \\
 mobilenet\_v1 & U55C & 0.25 & 100 & 102.5 & 12 & 14.6 & 13.2 & 7.6 & 5.1 & 45.6 & 1.085 & ok \\
 mobilenet\_v1 & U55C & 0.25 & 200 & 102.2 & 12 & 14.5 & 14.6 & 8.6 & 5.1 & 47.8 & 0.173 & ok \\
+mobilenet\_v1 & U55C & 0.25 & 300 & 102.9 & 12 & 14.6 & 18.9 & 11.7 & 5.1 & 55.2 & -0.194 & timing\_failed \\
 mobilenet\_v1 & U55C & 0.5 & 100 & 107.9 & 12 & 15.4 & 14.6 & 8.5 & 4.9 & 48.5 & 0.381 & ok \\
 mobilenet\_v1 & U55C & 0.5 & 200 & 109.6 & 12 & 15.3 & 16.2 & 7.6 & 4.5 & 48.8 & 0.294 & ok \\
+mobilenet\_v1 & U55C & 0.5 & 300 & 108.4 & 12 & 15.5 & 20.5 & 12.1 & 5.2 & 58.4 & -0.042 & timing\_failed \\
 mobilenet\_v1 & U55C & 1 & 100 & 120.5 & 29 & 17.0 & 13.8 & 8.8 & 5.2 & 50.3 & 0.896 & ok \\
 mobilenet\_v1 & U55C & 1 & 200 & 122.5 & 29 & 17.4 & 22.1 & 17.8 & 5.4 & 68.0 & -1.184 & timing\_failed \\
+mobilenet\_v1 & U55C & 1 & 300 & 121.2 & 29 & 17.1 & 22.5 & 14.8 & 5.5 & 65.5 & -3.171 & timing\_failed \\
 mobilenet\_v1 & U55C & 2 & 100 & 163.9 & 31 & 19.6 & 17.4 & 10.1 & 5.9 & 59.3 & 0.237 & ok \\
 mobilenet\_v1 & U55C & 2 & 200 & 168.9 & 31 & 20.9 & 23.4 & 19.3 & 6.0 & 75.8 & -1.847 & timing\_failed \\
+mobilenet\_v1 & U55C & 2 & 300 & 165.7 & 31 & 21.2 & 25.7 & 17.5 & 5.5 & 76.1 & -3.049 & timing\_failed \\
 mobilenet\_v1 & U55C & 4 & 100 & 263.6 & 62 & 24.3 & 22.1 & 18.0 & 7.1 & 80.1 & 0.426 & ok \\
 mobilenet\_v1 & U55C & 4 & 200 & 268.1 & 62 & 22.7 & 29.3 & 23.5 & 6.7 & 90.1 & -1.416 & timing\_failed \\
+mobilenet\_v1 & U55C & 4 & 300 & 266.2 & 62 & 23.0 & 32.1 & 25.6 & 6.2 & 94.9 & -3.315 & timing\_failed \\
 resnet50 & U55C & 0.25 & 100 & 205.6 & 1 & 30.5 & 21.1 & 17.2 & 6.7 & 82.7 & 0.220 & ok \\
+resnet50 & U55C & 0.25 & 200 & 203.6 & 1 & 30.1 & 27.9 & 19.9 & 6.9 & 92.4 & 0.089 & ok \\
+resnet50 & U55C & 0.25 & 300 & 202.0 & 1 & 30.0 & 34.2 & 21.7 & 7.1 & 100.2 & -1.313 & timing\_failed \\
 resnet50 & U55C & 0.5 & 100 & 226.6 & 2 & 31.0 & 21.6 & 17.9 & 6.6 & 84.8 & 0.294 & ok \\
+resnet50 & U55C & 0.5 & 200 & 223.9 & 2 & 30.8 & 27.4 & 18.8 & 7.0 & 91.9 & 0.161 & ok \\
 resnet50 & U55C & 1 & 100 & 264.4 & 4 & 32.0 & 23.4 & 26.2 & 7.0 & 97.0 & 0.289 & ok \\
+resnet50 & U55C & 1 & 200 & 266.0 & 4 & 32.0 & 32.1 & 21.1 & 7.1 & 101.0 & 0.113 & ok \\
 resnet50 & U55C & 2 & 100 & 305.3 & 8 & 33.3 & 28.6 & 26.1 & 7.6 & 105.3 & 0.323 & ok \\
+resnet50 & U55C & 2 & 200 & 308.3 & 8 & 33.2 & 38.1 & 25.8 & 7.1 & 113.4 & 0.093 & ok \\
 resnet50 & U55C & 4 & 100 & 408.6 & 16 & 35.4 & 33.0 & 27.8 & 8.9 & 116.5 & 0.258 & ok \\
 \bottomrule\end{longtable}}
 \end{document}

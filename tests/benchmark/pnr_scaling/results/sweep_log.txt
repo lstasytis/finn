@@ -798,3 +798,56 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-26 09:49:37 lane 0 (48-55,112-119): start ('layer', 'thresholding', 1, 1, 'U55C', 100) attempt 1
 11-26 10:00:42 lane 4: done ('model', 'mobilenet_v1', 'U55C', 4, 200): timing_failed steps {'synth': 1362.4, 'place': 1758.6, 'route': 1411.1, 'bitstream': 399.5} total 5404.2 s wns -1.416
 11-26 10:00:48 lane 4 (8-15,72-79): start ('model', 'resnet50', 'U55C', 4, 200) attempt 1
+11-26 10:09:55 lane 0: done ('layer', 'thresholding', 1, 1, 'U55C', 100): ok steps {'synth': 92.8, 'place': 466.6, 'route': 135.1, 'bitstream': 231.0} total 1150.7 s wns 3.393
+11-26 10:10:02 lane 0 (48-55,112-119): start ('layer', 'swg', 1, 1, 'U55C', 100) attempt 1
+11-26 10:17:49 lane 0: done ('layer', 'vvau', 0, 1, 'V80', 200): ok steps {'synth': 227.2, 'place': 212.7, 'route': 1828.7, 'bitstream': 382.7} total 2879.7 s wns 0.371
+11-26 10:17:55 lane 0 (0-7,64-71): start ('layer', 'thresholding', 0, 1, 'V80', 200) attempt 1
+11-26 10:23:24 lane 0: done ('model', 'resnet50', 'U55C', 0.25, 200): ok steps {'synth': 1808.9, 'place': 1673.5, 'route': 1193.9, 'bitstream': 411.6} total 5543.6 s wns 0.089
+11-26 10:23:30 lane 0 (16-23,80-87): start ('model', 'mobilenet_v1', 'U55C', 0.25, 300) attempt 1
+11-26 10:30:39 lane 0: done ('layer', 'swg', 1, 1, 'U55C', 100): ok steps {'synth': 81.0, 'place': 453.4, 'route': 161.0, 'bitstream': 256.2} total 1172.5 s wns 3.393
+11-26 10:30:45 lane 0 (48-55,112-119): start ('layer', 'mvau', 1, 1, 'U55C', 200) attempt 1
+11-26 10:52:37 lane 2: done ('model', 'resnet50', 'U55C', 0.5, 200): ok steps {'synth': 1846.8, 'place': 1644.7, 'route': 1128.9, 'bitstream': 419.0} total 5516.4 s wns 0.161
+11-26 10:52:44 lane 2 (32-39,96-103): start ('model', 'mobilenet_v1', 'U55C', 0.5, 300) attempt 1
+11-26 10:56:55 lane 0: done ('layer', 'mvau', 1, 1, 'U55C', 200): ok steps {'synth': 214.9, 'place': 559.8, 'route': 212.2, 'bitstream': 252.6} total 1503.4 s wns 0.494
+11-26 10:57:02 lane 0 (48-55,112-119): start ('layer', 'vvau', 1, 1, 'U55C', 200) attempt 1
+11-26 11:05:14 lane 0: done ('layer', 'thresholding', 0, 1, 'V80', 200): ok steps {'synth': 202.5, 'place': 216.4, 'route': 1754.9, 'bitstream': 362.1} total 2769.6 s wns 0.371
+11-26 11:05:21 lane 0 (0-7,64-71): start ('layer', 'swg', 0, 1, 'V80', 200) attempt 1
+11-26 11:06:44 lane 1: done ('model', 'resnet50', 'U55C', 1, 200): ok steps {'synth': 1922.2, 'place': 1923.7, 'route': 1267.9, 'bitstream': 424.3} total 6061.1 s wns 0.113
+11-26 11:06:50 lane 1 (24-31,88-95): start ('model', 'mobilenet_v1', 'U55C', 1, 300) attempt 1
+11-26 11:18:36 lane 0: done ('layer', 'vvau', 1, 1, 'U55C', 200): ok steps {'synth': 112.6, 'place': 497.7, 'route': 150.9, 'bitstream': 239.5} total 1227.8 s wns 0.713
+11-26 11:18:43 lane 0 (48-55,112-119): start ('layer', 'thresholding', 1, 1, 'U55C', 200) attempt 1
+11-26 11:22:41 lane 0: done ('model', 'mobilenet_v1', 'U55C', 0.25, 300): timing_failed steps {'synth': 873.6, 'place': 1133.6, 'route': 699.5, 'bitstream': 308.5} total 3313.3 s wns -0.194
+11-26 11:22:48 lane 0 (16-23,80-87): start ('model', 'mobilenet_v1', 'U55C', 2, 300) attempt 1
+11-26 11:38:13 lane 0: done ('layer', 'thresholding', 1, 1, 'U55C', 200): ok steps {'synth': 92.5, 'place': 441.3, 'route': 132.5, 'bitstream': 212.1} total 1100.2 s wns 0.789
+11-26 11:38:20 lane 0 (48-55,112-119): start ('layer', 'swg', 1, 1, 'U55C', 200) attempt 1
+11-26 11:51:02 lane 3: done ('model', 'resnet50', 'U55C', 2, 200): ok steps {'synth': 1994.2, 'place': 2285.7, 'route': 1545.5, 'bitstream': 427.3} total 6801.2 s wns 0.093
+11-26 11:51:08 lane 3 (40-47,104-111): start ('model', 'mobilenet_v1', 'U55C', 4, 300) attempt 1
+11-26 11:55:06 lane 2: done ('model', 'mobilenet_v1', 'U55C', 0.5, 300): timing_failed steps {'synth': 927.9, 'place': 1230.3, 'route': 727.5, 'bitstream': 310.6} total 3505.4 s wns -0.042
+11-26 11:55:12 lane 2 (32-39,96-103): start ('model', 'resnet50', 'U55C', 0.25, 300) attempt 1
+11-26 11:56:13 lane 0: done ('layer', 'swg', 0, 1, 'V80', 200): ok steps {'synth': 209.2, 'place': 219.4, 'route': 1953.5, 'bitstream': 361.0} total 2980.6 s wns 0.371
+11-26 11:56:19 lane 0 (0-7,64-71): start ('layer', 'mvau', 0, 1, 'V80', 300) attempt 1
+11-26 11:58:13 lane 0: done ('layer', 'swg', 1, 1, 'U55C', 200): ok steps {'synth': 80.3, 'place': 443.9, 'route': 136.1, 'bitstream': 252.9} total 1129.4 s wns 0.884
+11-26 11:58:20 lane 0 (48-55,112-119): start ('layer', 'mvau', 1, 1, 'U55C', 300) attempt 1
+11-26 12:16:15 lane 1: done ('model', 'mobilenet_v1', 'U55C', 1, 300): timing_failed steps {'synth': 1028.7, 'place': 1351.7, 'route': 885.4, 'bitstream': 329.4} total 3931.4 s wns -3.171
+11-26 12:16:22 lane 1 (24-31,88-95): start ('model', 'resnet50', 'U55C', 0.5, 300) attempt 1
+11-26 12:25:33 lane 0: done ('layer', 'mvau', 1, 1, 'U55C', 300): ok steps {'synth': 231.0, 'place': 587.8, 'route': 224.8, 'bitstream': 253.0} total 1565.6 s wns 0.257
+11-26 12:25:40 lane 0 (48-55,112-119): start ('layer', 'vvau', 1, 1, 'U55C', 300) attempt 1
+11-26 12:42:45 lane 0: done ('model', 'mobilenet_v1', 'U55C', 2, 300): timing_failed steps {'synth': 1272.3, 'place': 1544.9, 'route': 1048.5, 'bitstream': 327.2} total 4567.0 s wns -3.049
+11-26 12:42:52 lane 0 (16-23,80-87): start ('model', 'resnet50', 'U55C', 1, 300) attempt 1
+11-26 12:47:16 lane 0: done ('layer', 'vvau', 1, 1, 'U55C', 300): ok steps {'synth': 112.1, 'place': 499.4, 'route': 151.3, 'bitstream': 241.1} total 1227.6 s wns 0.231
+11-26 12:47:22 lane 0 (48-55,112-119): start ('layer', 'thresholding', 1, 1, 'U55C', 300) attempt 1
+11-26 13:08:02 lane 0: done ('layer', 'thresholding', 1, 1, 'U55C', 300): ok steps {'synth': 86.6, 'place': 482.2, 'route': 147.1, 'bitstream': 230.9} total 1166.6 s wns 0.315
+11-26 13:08:08 lane 0 (48-55,112-119): start ('layer', 'swg', 1, 1, 'U55C', 300) attempt 1
+11-26 13:14:03 lane 0: done ('layer', 'mvau', 0, 1, 'V80', 300): ok steps {'synth': 270.8, 'place': 217.5, 'route': 1136.6, 'bitstream': 347.2} total 2206.7 s wns 0.078
+11-26 13:14:03 lane 0: ('layer', 'mvau', 0, 1, 'V80', 300) built its shell, repeating
+11-26 13:14:03 lane 0 (0-7,64-71): start ('layer', 'mvau', 0, 1, 'V80', 300) attempt 2
+11-26 13:28:03 lane 0: done ('layer', 'swg', 1, 1, 'U55C', 300): ok steps {'synth': 78.5, 'place': 491.3, 'route': 138.6, 'bitstream': 210.5} total 1131.1 s wns 0.225
+11-26 13:28:09 lane 0 (48-55,112-119): start ('layer', 'mvau', 2, 0, 'U55C', 100) attempt 1
+11-26 13:30:00 lane 3: done ('model', 'mobilenet_v1', 'U55C', 4, 300): timing_failed steps {'synth': 1380.4, 'place': 1923.1, 'route': 1536.4, 'bitstream': 371.0} total 5694.5 s wns -3.315
+11-26 13:30:07 lane 3 (40-47,104-111): start ('model', 'resnet50', 'U55C', 2, 300) attempt 1
+11-26 13:52:16 lane 2: done ('model', 'resnet50', 'U55C', 0.25, 300): timing_failed steps {'synth': 1801.5, 'place': 2050.9, 'route': 1301.3, 'bitstream': 425.4} total 6010.2 s wns -1.313
+11-26 13:52:23 lane 2 (32-39,96-103): start ('model', 'resnet50', 'U55C', 4, 300) attempt 1
+11-26 13:53:58 lane 0: done ('layer', 'mvau', 0, 1, 'V80', 300): ok steps {'synth': 258.9, 'place': 207.9, 'route': 1246.1, 'bitstream': 378.4} total 2321.3 s wns 0.078
+11-26 13:54:04 lane 0 (0-7,64-71): start ('layer', 'vvau', 0, 1, 'V80', 300) attempt 1
+11-26 13:56:39 lane 0: done ('layer', 'mvau', 2, 0, 'U55C', 100): ok steps {'synth': 297.0, 'place': 592.0, 'route': 225.5, 'bitstream': 263.9} total 1639.0 s wns 2.706
+11-26 13:56:45 lane 0 (48-55,112-119): start ('layer', 'vvau', 2, 0, 'U55C', 100) attempt 1
