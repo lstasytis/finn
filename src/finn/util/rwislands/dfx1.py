@@ -288,6 +288,10 @@ def rm_tcl(d, files, part, static_dir, rp, steps, threads):
         "stamp read_rm",
         "set rq [get_cells -quiet %s/island_*/rst_q0_reg]" % cell,
         "if {[llength $rq]} {set_multicycle_path -setup 3 -end -to $rq; set_multicycle_path -hold 2 -end -to $rq}",
+        # a large module's reset has enough loads for opt_design to put it on a global buffer, which
+        # the partition's pblock does not range (DRC HDPR-18, VGG10 from 1x on): it stays on fabric
+        "set rn [get_nets -quiet %s/island_*/rst_q1]" % cell,
+        "if {[llength $rn]} {set_property CLOCK_BUFFER_TYPE NONE $rn}",
         # what the model build may change: nothing outside the partition
         'puts "DFX1 static_cells [llength [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME !~ %s/*"]]"' % cell,
         'puts "DFX1 rm_cells [llength [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME =~ %s/*"]]"' % cell,
