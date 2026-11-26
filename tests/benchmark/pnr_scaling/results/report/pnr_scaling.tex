@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-26 06:10}
+\date{2026-11-26 07:09}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 102 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 104 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -155,7 +155,7 @@ kws & U55C & 300 & 5 & 6k--23k & 0.23 & 0.39 & 0.46 & 0.27 & 0.90 & 0.88 \\
 lfc-w1a1 & U55C & 100 & 5 & 13k--77k & 0.09 & 0.33 & 0.36 & 0.16 & 0.94 & 0.94 \\
 lfc-w1a1 & U55C & 200 & 5 & 13k--87k & 0.26 & 0.37 & 0.42 & 0.29 & 0.92 & 0.94 \\
 lfc-w1a1 & U55C & 300 & 5 & 15k--123k & 0.35 & 0.77 & 0.87 & 0.48 & 0.96 & 0.99 \\
-mobilenet\_v1 & U55C & 100 & 3 & 102k--120k & 0.14 & 0.86 & 0.95 & 0.41 & 0.36 & 0.36 \\
+mobilenet\_v1 & U55C & 100 & 5 & 102k--264k & 0.53 & 0.86 & 0.87 & 0.66 & 0.99 & 0.99 \\
 tfc-w1a1 & U55C & 100 & 4 & 18k--59k & 0.27 & 0.53 & 0.57 & 0.34 & 0.82 & 0.84 \\
 tfc-w1a1 & U55C & 200 & 4 & 17k--62k & 0.45 & 0.92 & 1.07 & 0.58 & 0.68 & 0.72 \\
 tfc-w1a1 & U55C & 300 & 4 & 18k--73k & 0.35 & 0.74 & 0.85 & 0.47 & 0.93 & 0.86 \\
@@ -169,8 +169,8 @@ vgg10-radioml & U55C & 300 & 5 & 26k--196k & 0.73 & 0.83 & 0.87 & 0.76 & 1.00 & 
 
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
-U55C & 137 & 0.4 / 0.5 / 2.4 & 1.3 / 2.2 / 15.8 & 0.2 / 0.2 / 1.4 & 2.0 / 2.9 / 19.4 \\
-V80 & 19 & 3.0 / 7.1 / 7.6 & 0.7 / 1.0 / 2.3 & 6.5 / 19.3 / 24.7 & 10.7 / 27.2 / 34.3 \\
+U55C & 141 & 0.4 / 0.5 / 2.4 & 1.3 / 2.2 / 15.8 & 0.2 / 0.2 / 1.4 & 2.0 / 2.9 / 19.4 \\
+V80 & 20 & 3.0 / 7.2 / 7.6 & 0.7 / 1.0 / 2.3 & 6.5 / 20.9 / 24.7 & 10.7 / 29.2 / 34.3 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -221,6 +221,7 @@ mvau & U55C & PE 16 x SIMD 16 & 4 bit & 200 & 10.5 & 64 & 1.9 & 7.6 & 2.3 & 3.7 
 mvau & U55C & PE 16 x SIMD 16 & 4 bit & 300 & 10.5 & 64 & 1.9 & 8.1 & 2.4 & 3.8 & 0.257 & ok \\
 mvau & V80 & PE 16 x SIMD 16 & 4 bit & 100 & 9.8 & 64 & 4.4 & 3.6 & 20.8 & 6.1 & 2.405 & ok \\
 mvau & U55C & PE 16 x SIMD 16 & 6 bit & 100 & 12.2 & 128 & 2.0 & 7.8 & 2.2 & 4.0 & 3.551 & ok \\
+mvau & U55C & PE 16 x SIMD 16 & 6 bit & 200 & 12.3 & 128 & 2.1 & 8.0 & 2.7 & 3.8 & 0.968 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 2 bit & 100 & 18.7 & 128 & 3.0 & 8.7 & 2.7 & 3.8 & 1.672 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 2 bit & 200 & 18.8 & 128 & 3.1 & 8.6 & 2.9 & 3.5 & 0.772 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 2 bit & 300 & 18.8 & 128 & 3.0 & 8.9 & 2.9 & 4.2 & 0.286 & ok \\
@@ -246,6 +247,7 @@ thresholding & V80 & PE 16 & 2 bit & 300 & 4.8 & 0 & 3.4 & 4.2 & 33.0 & 6.0 & -0
 thresholding & U55C & PE 16 & 4 bit & 100 & 7.7 & 0 & 1.3 & 6.9 & 2.1 & 4.0 & 3.393 & ok \\
 thresholding & U55C & PE 16 & 4 bit & 200 & 7.9 & 0 & 1.4 & 7.3 & 2.2 & 4.0 & 0.772 & ok \\
 thresholding & U55C & PE 16 & 4 bit & 300 & 7.8 & 0 & 1.4 & 8.3 & 2.4 & 4.0 & 0.201 & ok \\
+thresholding & V80 & PE 16 & 4 bit & 100 & 6.4 & 0 & 3.5 & 3.5 & 30.9 & 6.2 & 3.612 & ok \\
 thresholding & U55C & PE 16 & 6 bit & 100 & 6.6 & 0 & 1.3 & 7.1 & 2.0 & 3.5 & 3.393 & ok \\
 thresholding & U55C & PE 64 & 2 bit & 100 & 6.2 & 0 & 1.3 & 7.2 & 2.1 & 3.8 & 3.393 & ok \\
 thresholding & U55C & PE 64 & 2 bit & 200 & 6.4 & 0 & 1.3 & 7.2 & 2.0 & 3.5 & 0.697 & ok \\
@@ -261,6 +263,7 @@ vvau & U55C & PE 16 x SIMD 1 & 4 bit & 200 & 6.7 & 0 & 1.6 & 7.5 & 2.1 & 3.7 & 0
 vvau & U55C & PE 16 x SIMD 1 & 4 bit & 300 & 6.7 & 0 & 1.5 & 9.7 & 2.5 & 3.7 & 0.373 & ok \\
 vvau & V80 & PE 16 x SIMD 1 & 4 bit & 100 & 5.0 & 16 & 3.9 & 3.8 & 27.2 & 5.7 & 2.632 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 6 bit & 100 & 7.8 & 16 & 1.6 & 7.6 & 2.2 & 3.8 & 3.393 & ok \\
+vvau & U55C & PE 16 x SIMD 1 & 6 bit & 200 & 7.9 & 16 & 1.5 & 8.1 & 2.5 & 4.2 & 0.434 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 2 bit & 100 & 9.2 & 0 & 1.6 & 7.6 & 2.2 & 3.7 & 3.393 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 2 bit & 200 & 9.4 & 0 & 1.6 & 8.1 & 2.3 & 3.7 & 0.822 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 2 bit & 300 & 9.4 & 0 & 1.8 & 8.5 & 2.4 & 3.8 & 0.352 & ok \\
@@ -372,5 +375,7 @@ vgg10-radioml & U55C & 4 & 300 & 196.3 & 2578 & 14.0 & 43.0 & 18.4 & 6.6 & 93.0 
 mobilenet\_v1 & U55C & 0.25 & 100 & 102.5 & 12 & 14.6 & 13.2 & 7.6 & 5.1 & 45.6 & 1.085 & ok \\
 mobilenet\_v1 & U55C & 0.5 & 100 & 107.9 & 12 & 15.4 & 14.6 & 8.5 & 4.9 & 48.5 & 0.381 & ok \\
 mobilenet\_v1 & U55C & 1 & 100 & 120.5 & 29 & 17.0 & 13.8 & 8.8 & 5.2 & 50.3 & 0.896 & ok \\
+mobilenet\_v1 & U55C & 2 & 100 & 163.9 & 31 & 19.6 & 17.4 & 10.1 & 5.9 & 59.3 & 0.237 & ok \\
+mobilenet\_v1 & U55C & 4 & 100 & 263.6 & 62 & 24.3 & 22.1 & 18.0 & 7.1 & 80.1 & 0.426 & ok \\
 \bottomrule\end{longtable}}
 \end{document}
