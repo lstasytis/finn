@@ -158,6 +158,33 @@ def saturated_as(model, board, scale):
     return None
 
 
+def hls_buildable(fm):
+    """Vitis HLS takes streams of at most 8191 bits. An HLS MVAU / VVAU that keeps its weights in
+    a memory outside its datapath (mem_mode internal_decoupled) reads PE x SIMD weights per cycle
+    from one stream, which a strongly unfolded layer exceeds (GTSRB from 2x on). Such a layer gets
+    its weights embedded in the datapath (internal_embedded, the mode of the other binary networks'
+    committed foldings); the folding and so the throughput stay as they are. Returns the model
+    file to build (a patched copy next to fm, or fm) and the names of the layers changed."""
+    from qonnx.core.modelwrapper import ModelWrapper
+    from qonnx.custom_op.registry import getCustomOp
+
+    out = fm[:-5] + "_embedded.onnx"
+    model = ModelWrapper(fm)
+    changed = []
+    for n in model.graph.node:
+        if n.op_type in ("MVAU_hls", "VVAU_hls"):
+            inst = getCustomOp(n)
+            if inst.get_nodeattr("mem_mode") == "internal_decoupled" and inst.get_instream_width(1) > 8191:
+                inst.set_nodeattr("mem_mode", "internal_embedded")
+                changed.append(n.name)
+    if not changed:
+        return fm, []
+    if not os.path.isfile(out):
+        model.save(out + ".%d.tmp" % os.getpid())
+        os.replace(out + ".%d.tmp" % os.getpid(), out)
+    return out, changed
+
+
 def build_model(fm, d, board, mhz, workers=16, shells=None, timeout=None, fresh=True):
     """IP generation and the single-island DFX build of a dataflow model file in directory d
     (always from scratch: cold). Returns record_dir(d) + rc, wall_s."""
@@ -183,9 +210,11 @@ def build_model(fm, d, board, mhz, workers=16, shells=None, timeout=None, fresh=
 def build_point(model, board, scale, mhz, workers=16, tag="", shells=None, timeout=None, fresh=True):
     """One point of the model sweep. shells: shell library (default: the benchmark's per-board
     cache); tag: suffix of the run directory (repeats). Returns point_record(...) + rc, wall_s."""
-    fm = frontend(model, board, scale, workers)
+    fm, embedded = hls_buildable(frontend(model, board, scale, workers))
     rec = build_model(fm, point_dir(model, board, scale, mhz, tag), board, mhz, workers, shells, timeout, fresh)
     rec.update(model=model, board=board, scale=scale, mhz=mhz, tag=tag)
+    if embedded:
+        rec["weights_embedded"] = embedded
     return rec
 
 
