@@ -1175,3 +1175,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 11:50:51 lane 0 (16-23,80-87): start ('model', 'tfc-w1a1', 'V80', 1, 100) attempt 1
 11-27 11:54:43 lane 4: done ('model', 'cnv-w2a2', 'U55C', 1, 300): timing_failed steps {'synth': 358.9, 'place': 779.9, 'route': 415.0, 'bitstream': 286.0} total 2086.5 s wns -1.864
 11-27 11:54:50 lane 4 (8-15,72-79): start ('model', 'tfc-w1a1', 'V80', 2, 100) attempt 1
+11-27 12:10:16 lane 0: done ('layer', 'swg', 3, 0, 'U55C', 200): ok steps {'synth': 81.9, 'place': 466.0, 'route': 150.7, 'bitstream': 264.6} total 1188.3 s wns 0.498
+11-27 12:10:23 lane 0 (48-55,112-119): start ('layer', 'mvau', 3, 0, 'U55C', 300) attempt 1
+11-27 12:10:37 lane 0: done ('layer', 'mvau', 1, 1, 'V80', 100): ok steps {'synth': 386.8, 'place': 299.7, 'route': 1388.8, 'bitstream': 398.2} total 2787.0 s wns 1.89
+11-27 12:10:44 lane 0 (0-7,64-71): start ('layer', 'vvau', 1, 1, 'V80', 100) attempt 1
+11-27 12:17:59 lane 1: done ('model', 'cnv-w2a2', 'U55C', 2, 300): timing_failed steps {'synth': 374.4, 'place': 824.0, 'route': 662.6, 'bitstream': 295.1} total 2428.7 s wns -0.246
+11-27 12:18:06 lane 1 (24-31,88-95): start ('model', 'cnv-w1a1', 'V80', 0.25, 100) attempt 1
+11-27 12:37:25 lane 2: done ('model', 'cnv-w2a2', 'U55C', 4, 300): ok steps {'synth': 489.0, 'place': 913.0, 'route': 606.7, 'bitstream': 299.8} total 2608.7 s wns 0.025
+11-27 12:37:32 lane 2 (32-39,96-103): start ('model', 'cnv-w1a1', 'V80', 0.5, 100) attempt 1
+11-27 12:42:07 lane 3: done ('model', 'tfc-w1a1', 'V80', 0.5, 100): ok steps {'synth': 711.1, 'place': 204.3, 'route': 620.6, 'bitstream': 397.9} total 2168.9 s wns 2.98
+11-27 12:42:14 lane 3 (40-47,104-111): start ('model', 'cnv-w1a1', 'V80', 1, 100) attempt 1
+11-27 12:50:31 lane 0: done ('layer', 'mvau', 3, 0, 'U55C', 300): ok steps {'synth': 535.7, 'place': 868.3, 'route': 361.7, 'bitstream': 259.8} total 2338.0 s wns 0.286
+11-27 12:50:38 lane 0 (48-55,112-119): start ('layer', 'vvau', 3, 0, 'U55C', 300) attempt 1
