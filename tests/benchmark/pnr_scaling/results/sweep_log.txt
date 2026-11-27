@@ -1271,3 +1271,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 18:42:09 lane 4: done ('model', 'tfc-w1a1', 'V80', 0.25, 300): timing_failed steps {'synth': 573.2, 'place': 243.0, 'route': 751.2, 'bitstream': 353.4} total 2151.3 s wns -0.291
 11-27 18:42:09 lane 4: ('model', 'tfc-w1a1', 'V80', 0.25, 300) built its shell, repeating
 11-27 18:42:09 lane 4 (8-15,72-79): start ('model', 'tfc-w1a1', 'V80', 0.25, 300) attempt 2
+11-27 18:56:36 lane 0: done ('layer', 'mvau', 1, 1, 'V80', 300): ok steps {'synth': 375.8, 'place': 320.7, 'route': 1386.7, 'bitstream': 395.9} total 2778.3 s wns 0.078
+11-27 18:56:44 lane 0 (0-7,64-71): start ('layer', 'vvau', 1, 1, 'V80', 300) attempt 1
+11-27 18:57:28 lane 1: done ('model', 'tfc-w1a1', 'V80', 0.5, 300): timing_failed steps {'synth': 640.8, 'place': 268.7, 'route': 756.9, 'bitstream': 353.4} total 2254.3 s wns -1.361
+11-27 18:57:36 lane 1 (24-31,88-95): start ('model', 'cnv-w1a1', 'V80', 0.25, 300) attempt 1
+11-27 19:06:27 lane 0: done ('layer', 'swg', 1, 3, 'U55C', 300): ok steps {'synth': 86.7, 'place': 692.3, 'route': 179.4, 'bitstream': 217.8} total 1402.5 s wns 0.183
+11-27 19:06:34 lane 0 (48-55,112-119): start ('layer', 'mvau', 2, 2, 'U55C', 100) attempt 1
+11-27 19:22:43 lane 4: done ('model', 'tfc-w1a1', 'V80', 0.25, 300): timing_failed steps {'synth': 515.6, 'place': 245.3, 'route': 788.8, 'bitstream': 380.0} total 2152.9 s wns -0.291
+11-27 19:22:51 lane 4 (8-15,72-79): start ('model', 'cnv-w1a1', 'V80', 0.5, 300) attempt 1
+11-27 19:48:09 lane 0: done ('layer', 'mvau', 2, 2, 'U55C', 100): ok steps {'synth': 406.6, 'place': 864.4, 'route': 437.5, 'bitstream': 372.6} total 2429.8 s wns 1.481
+11-27 19:48:16 lane 0 (48-55,112-119): start ('layer', 'vvau', 2, 2, 'U55C', 100) attempt 1
+11-27 19:49:33 lane 0: done ('layer', 'vvau', 1, 1, 'V80', 300): timing_failed steps {'synth': 243.7, 'place': 263.2, 'route': 1994.0, 'bitstream': 351.5} total 3094.1 s wns -0.368
+11-27 19:49:40 lane 0 (0-7,64-71): start ('layer', 'thresholding', 1, 1, 'V80', 300) attempt 1
