@@ -1298,3 +1298,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 20:42:23 lane 0 (48-55,112-119): start ('layer', 'swg', 2, 2, 'U55C', 100) attempt 1
 11-27 20:43:31 lane 0: done ('layer', 'thresholding', 1, 1, 'V80', 300): timing_failed steps {'synth': 222.7, 'place': 250.2, 'route': 2053.5, 'bitstream': 390.9} total 3161.8 s wns -0.368
 11-27 20:43:38 lane 0 (0-7,64-71): start ('layer', 'swg', 1, 1, 'V80', 300) attempt 1
+11-27 21:04:02 lane 0: done ('layer', 'swg', 2, 2, 'U55C', 100): ok steps {'synth': 89.5, 'place': 516.1, 'route': 153.7, 'bitstream': 238.3} total 1229.0 s wns 1.57
+11-27 21:04:09 lane 0 (48-55,112-119): start ('layer', 'mvau', 2, 2, 'U55C', 200) attempt 1
+11-27 21:15:54 lane 3: done ('model', 'cnv-w1a1', 'V80', 1, 300): timing_failed steps {'synth': 1147.0, 'place': 343.8, 'route': 1433.4, 'bitstream': 381.5} total 3566.3 s wns -0.117
+11-27 21:16:01 lane 3 (40-47,104-111): start ('model', 'kws', 'V80', 0.25, 100) attempt 1
+11-27 21:38:11 lane 1: done ('model', 'cnv-w1a1', 'V80', 0.25, 300): timing_failed steps {'synth': 1123.1, 'place': 297.4, 'route': 1379.6, 'bitstream': 379.4} total 3426.1 s wns -0.823
+11-27 21:38:19 lane 1 (24-31,88-95): start ('model', 'kws', 'V80', 0.5, 100) attempt 1
+11-27 21:38:45 lane 0: done ('layer', 'swg', 1, 1, 'V80', 300): timing_failed steps {'synth': 206.9, 'place': 274.0, 'route': 2137.1, 'bitstream': 381.4} total 3239.3 s wns -0.368
+11-27 21:38:52 lane 0 (0-7,64-71): start ('layer', 'mvau', 2, 0, 'V80', 100) attempt 1
+11-27 21:41:49 lane 2: done ('model', 'cnv-w1a1', 'V80', 2, 300): timing_failed steps {'synth': 1167.5, 'place': 376.2, 'route': 1555.1, 'bitstream': 418.2} total 3795.7 s wns -0.256
+11-27 21:41:56 lane 2 (32-39,96-103): start ('model', 'kws', 'V80', 1, 100) attempt 1
+11-27 21:45:35 lane 0: done ('layer', 'mvau', 2, 2, 'U55C', 200): ok steps {'synth': 465.4, 'place': 835.3, 'route': 417.8, 'bitstream': 337.6} total 2413.4 s wns 0.064
+11-27 21:45:42 lane 0 (48-55,112-119): start ('layer', 'vvau', 2, 2, 'U55C', 200) attempt 1
