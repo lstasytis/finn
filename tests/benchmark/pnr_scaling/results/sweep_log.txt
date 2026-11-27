@@ -1129,3 +1129,7 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 09:41:44 lane 2 (32-39,96-103): start ('model', 'cnv-w2a2', 'U55C', 0.25, 200) attempt 1
 11-27 09:48:12 lane 0: done ('model', 'tfc-w1a2', 'U55C', 4, 300): timing_failed steps {'synth': 938.0, 'place': 1330.0, 'route': 843.1, 'bitstream': 337.8} total 3784.2 s wns -3.233
 11-27 09:48:20 lane 0 (16-23,80-87): start ('model', 'cnv-w2a2', 'U55C', 0.5, 200) attempt 1
+11-27 09:55:20 lane 4: done ('model', 'cnv-w1a2', 'U55C', 1, 200): ok steps {'synth': 352.9, 'place': 545.7, 'route': 224.3, 'bitstream': 278.5} total 1648.5 s wns 0.668
+11-27 09:55:27 lane 4 (8-15,72-79): start ('model', 'cnv-w2a2', 'U55C', 1, 200) attempt 1
+11-27 09:57:49 lane 0: done ('layer', 'thresholding', 3, 0, 'U55C', 100): ok steps {'synth': 129.4, 'place': 488.3, 'route': 147.3, 'bitstream': 251.1} total 1254.6 s wns 3.155
+11-27 09:57:57 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 0, 'U55C', 100) attempt 1
