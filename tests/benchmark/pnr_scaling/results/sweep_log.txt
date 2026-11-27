@@ -1027,3 +1027,21 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 03:51:23 lane 1 (24-31,88-95): start ('model', 'tfc-w1a2', 'U55C', 2, 200) attempt 1
 11-27 03:54:18 lane 4: done ('model', 'tfc-w1a2', 'U55C', 4, 100): ok steps {'synth': 863.7, 'place': 1166.4, 'route': 1076.0, 'bitstream': 356.5} total 3807.0 s wns 0.023
 11-27 03:54:25 lane 4 (8-15,72-79): start ('model', 'tfc-w1a2', 'U55C', 4, 200) attempt 1
+11-27 04:03:34 lane 0: done ('layer', 'thresholding', 0, 2, 'V80', 100): ok steps {'synth': 210.9, 'place': 212.1, 'route': 1932.0, 'bitstream': 370.3} total 2968.6 s wns 2.924
+11-27 04:03:41 lane 0 (0-7,64-71): start ('layer', 'swg', 0, 2, 'V80', 100) attempt 1
+11-27 04:06:14 lane 0: done ('layer', 'vvau', 2, 1, 'U55C', 100): ok steps {'synth': 165.5, 'place': 497.6, 'route': 185.2, 'bitstream': 252.1} total 1353.7 s wns 3.164
+11-27 04:06:21 lane 0 (48-55,112-119): start ('layer', 'thresholding', 2, 1, 'U55C', 100) attempt 1
+11-27 04:16:25 lane 0: done ('model', 'tfc-w1a2', 'U55C', 1, 200): ok steps {'synth': 690.5, 'place': 673.2, 'route': 259.6, 'bitstream': 278.7} total 2155.0 s wns 0.195
+11-27 04:16:32 lane 0 (16-23,80-87): start ('model', 'lfc-w1a2', 'U55C', 0.25, 200) attempt 1
+11-27 04:23:06 lane 2: done ('model', 'tfc-w2a2', 'U55C', 2, 300): timing_failed steps {'synth': 1421.2, 'place': 949.4, 'route': 914.6, 'bitstream': 320.5} total 3885.3 s wns -0.525
+11-27 04:23:13 lane 2 (32-39,96-103): start ('model', 'lfc-w1a2', 'U55C', 0.5, 200) attempt 1
+11-27 04:30:34 lane 0: done ('layer', 'thresholding', 2, 1, 'U55C', 100): ok steps {'synth': 180.9, 'place': 524.8, 'route': 159.7, 'bitstream': 270.1} total 1377.6 s wns 3.393
+11-27 04:30:41 lane 0 (48-55,112-119): start ('layer', 'swg', 2, 1, 'U55C', 100) attempt 1
+11-27 04:41:45 lane 0: done ('model', 'lfc-w1a2', 'U55C', 0.25, 200): ok steps {'synth': 171.0, 'place': 446.9, 'route': 138.5, 'bitstream': 246.5} total 1218.6 s wns 0.955
+11-27 04:41:52 lane 0 (16-23,80-87): start ('model', 'lfc-w1a2', 'U55C', 1, 200) attempt 1
+11-27 04:49:52 lane 2: done ('model', 'lfc-w1a2', 'U55C', 0.5, 200): ok steps {'synth': 203.1, 'place': 479.4, 'route': 152.7, 'bitstream': 250.1} total 1311.4 s wns 0.323
+11-27 04:49:59 lane 2 (32-39,96-103): start ('model', 'lfc-w1a2', 'U55C', 2, 200) attempt 1
+11-27 04:50:55 lane 0: done ('layer', 'swg', 2, 1, 'U55C', 100): ok steps {'synth': 82.3, 'place': 470.3, 'route': 143.3, 'bitstream': 225.3} total 1146.1 s wns 3.283
+11-27 04:51:02 lane 0 (48-55,112-119): start ('layer', 'mvau', 2, 1, 'U55C', 200) attempt 1
+11-27 04:54:13 lane 0: done ('layer', 'swg', 0, 2, 'V80', 100): ok steps {'synth': 215.4, 'place': 224.7, 'route': 1912.9, 'bitstream': 363.3} total 2961.1 s wns 3.478
+11-27 04:54:20 lane 0 (0-7,64-71): start ('layer', 'mvau', 0, 2, 'V80', 200) attempt 1
