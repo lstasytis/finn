@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-27 12:51}
+\date{2026-11-27 13:51}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 205 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 208 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -109,6 +109,10 @@ C (0.5x) & 2164 & 417 & 1382 & 424 & 344 & 4730 & cached (0 s) & cached (0 s) \\
 \caption{cnv-w1a1 on the U55C. Bars per scale: 100, 200, 300 MHz. Hatched: timing not met; x: failed.}
 \end{figure}
 \begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/cnv-w1a1_V80.pdf}
+\caption{cnv-w1a1 on the V80. Bars per scale: 100, 200, 300 MHz. Hatched: timing not met; x: failed.}
+\end{figure}
+\begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{fig/cnv-w1a2_U55C.pdf}
 \caption{cnv-w1a2 on the U55C. Bars per scale: 100, 200, 300 MHz. Hatched: timing not met; x: failed.}
 \end{figure}
@@ -150,6 +154,7 @@ model & board & MHz & sizes & LUT range & $p_{place}$ & $p_{route}$ & $p_{core}$
 cnv-w1a1 & U55C & 100 & 5 & 19k--92k & 0.16 & 0.45 & 0.50 & 0.24 & 0.97 & 0.97 \\
 cnv-w1a1 & U55C & 200 & 5 & 19k--90k & 0.09 & 0.28 & 0.31 & 0.15 & 0.45 & 0.42 \\
 cnv-w1a1 & U55C & 300 & 5 & 20k--93k & 0.30 & 0.67 & 0.74 & 0.42 & 0.97 & 0.96 \\
+cnv-w1a1 & V80 & 100 & 3 & 19k--33k & 0.16 & 0.11 & 1.06 & 0.12 & 0.99 & 0.99 \\
 cnv-w1a2 & U55C & 100 & 5 & 19k--68k & 0.21 & 0.46 & 0.52 & 0.28 & 0.98 & 0.99 \\
 cnv-w1a2 & U55C & 200 & 5 & 20k--65k & 0.14 & 0.46 & 0.49 & 0.23 & 0.98 & 0.97 \\
 cnv-w1a2 & U55C & 300 & 5 & 20k--69k & 0.17 & 0.46 & 0.48 & 0.27 & 0.76 & 0.70 \\
@@ -193,8 +198,8 @@ vgg10-radioml & U55C & 300 & 5 & 26k--196k & 0.73 & 0.83 & 0.87 & 0.76 & 1.00 & 
 
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
-U55C & 316 & 0.4 / 0.5 / 2.4 & 1.3 / 2.5 / 154.5 & 0.2 / 0.2 / 1.5 & 2.0 / 3.3 / 158.3 \\
-V80 & 55 & 3.0 / 7.2 / 8.2 & 0.7 / 1.0 / 3.0 & 5.8 / 22.3 / 25.3 & 10.3 / 30.5 / 36.5 \\
+U55C & 318 & 0.4 / 0.5 / 2.4 & 1.3 / 2.5 / 154.5 & 0.2 / 0.2 / 1.5 & 2.0 / 3.3 / 158.3 \\
+V80 & 59 & 3.0 / 7.2 / 8.2 & 0.7 / 1.1 / 3.0 & 5.8 / 22.3 / 25.3 & 10.3 / 30.5 / 36.5 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -359,6 +364,7 @@ thresholding & U55C & PE 256 & 4 bit & 200 & 18.1 & 0 & 3.0 & 8.6 & 2.9 & 4.3 & 
 thresholding & U55C & PE 256 & 4 bit & 300 & 17.9 & 0 & 3.2 & 11.0 & 3.0 & 4.7 & 0.400 & ok \\
 thresholding & U55C & PE 512 & 2 bit & 100 & 12.0 & 0 & 2.2 & 8.1 & 2.5 & 4.2 & 3.155 & ok \\
 thresholding & U55C & PE 512 & 2 bit & 200 & 12.3 & 0 & 2.2 & 7.9 & 2.4 & 4.1 & 0.965 & ok \\
+thresholding & U55C & PE 512 & 2 bit & 300 & 12.2 & 0 & 2.1 & 9.1 & 2.7 & 3.9 & 0.388 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 100 & 6.9 & 0 & 1.5 & 7.3 & 2.0 & 4.0 & 3.393 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 200 & 7.0 & 0 & 1.5 & 7.5 & 2.1 & 3.8 & 0.779 & ok \\
 vvau & U55C & PE 16 x SIMD 1 & 2 bit & 300 & 6.9 & 0 & 1.6 & 9.8 & 2.4 & 3.8 & 0.400 & ok \\
@@ -389,6 +395,7 @@ vvau & V80 & PE 64 x SIMD 1 & 2 bit & 300 & 7.1 & 64 & 4.0 & 4.6 & 32.8 & 6.1 & 
 vvau & U55C & PE 64 x SIMD 1 & 4 bit & 100 & 10.6 & 0 & 1.8 & 7.4 & 2.2 & 3.8 & 3.393 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 4 bit & 200 & 10.9 & 0 & 1.9 & 8.3 & 2.5 & 4.0 & 0.713 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 4 bit & 300 & 10.8 & 0 & 1.9 & 8.3 & 2.5 & 4.0 & 0.231 & ok \\
+vvau & V80 & PE 64 x SIMD 1 & 4 bit & 100 & 6.7 & 64 & 4.0 & 3.9 & 32.8 & 6.5 & 3.612 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 6 bit & 100 & 10.1 & 64 & 1.8 & 7.6 & 2.4 & 4.2 & 3.393 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 6 bit & 200 & 10.4 & 64 & 1.8 & 7.5 & 2.4 & 3.9 & 0.760 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 6 bit & 300 & 10.3 & 64 & 1.8 & 10.0 & 2.9 & 4.2 & 0.165 & ok \\
@@ -400,6 +407,7 @@ vvau & U55C & PE 128 x SIMD 3 & 4 bit & 200 & 15.0 & 383 & 2.7 & 8.4 & 3.2 & 4.3
 vvau & U55C & PE 128 x SIMD 3 & 4 bit & 300 & 18.3 & 256 & 3.2 & 11.6 & 3.4 & 4.4 & 0.094 & ok \\
 vvau & U55C & PE 256 x SIMD 3 & 2 bit & 100 & 26.0 & 512 & 3.5 & 9.6 & 3.6 & 4.6 & 2.141 & ok \\
 vvau & U55C & PE 256 x SIMD 3 & 2 bit & 200 & 26.3 & 512 & 3.5 & 10.2 & 4.2 & 4.6 & 0.231 & ok \\
+vvau & U55C & PE 256 x SIMD 3 & 2 bit & 300 & 24.5 & 512 & 3.1 & 12.2 & 4.3 & 4.3 & 0.067 & ok \\
 \bottomrule\end{longtable}}
 
 \section{All points}
@@ -500,6 +508,9 @@ cnv-w1a1 & U55C & 2 & 300 & 55.0 & 0 & 6.3 & 13.4 & 6.7 & 4.7 & 35.4 & 0.039 & o
 cnv-w1a1 & U55C & 4 & 100 & 91.5 & 0 & 8.3 & 10.9 & 5.2 & 5.1 & 34.1 & 1.922 & ok \\
 cnv-w1a1 & U55C & 4 & 200 & 90.1 & 0 & 9.6 & 11.5 & 5.9 & 5.2 & 36.8 & 0.184 & ok \\
 cnv-w1a1 & U55C & 4 & 300 & 92.8 & 0 & 7.2 & 16.1 & 10.5 & 4.8 & 43.3 & 0.052 & ok \\
+cnv-w1a1 & V80 & 0.25 & 100 & 18.8 & 0 & 18.5 & 3.7 & 20.1 & 6.1 & 52.5 & 0.692 & ok (shell built in run) \\
+cnv-w1a1 & V80 & 0.5 & 100 & 24.7 & 0 & 19.0 & 3.8 & 20.5 & 6.2 & 53.7 & 1.801 & ok \\
+cnv-w1a1 & V80 & 1 & 100 & 33.2 & 0 & 19.1 & 4.1 & 21.4 & 6.4 & 55.2 & 2.011 & ok \\
 cnv-w1a2 & U55C & 0.25 & 100 & 19.2 & 0 & 5.1 & 8.6 & 2.7 & 4.2 & 24.5 & 2.718 & ok \\
 cnv-w1a2 & U55C & 0.25 & 200 & 19.6 & 0 & 5.2 & 9.1 & 3.1 & 4.9 & 26.2 & 0.333 & ok \\
 cnv-w1a2 & U55C & 0.25 & 300 & 19.6 & 0 & 5.2 & 12.4 & 5.8 & 4.4 & 31.6 & -0.527 & timing\_failed \\

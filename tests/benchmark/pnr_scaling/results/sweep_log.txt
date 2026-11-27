@@ -1187,3 +1187,16 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 12:42:14 lane 3 (40-47,104-111): start ('model', 'cnv-w1a1', 'V80', 1, 100) attempt 1
 11-27 12:50:31 lane 0: done ('layer', 'mvau', 3, 0, 'U55C', 300): ok steps {'synth': 535.7, 'place': 868.3, 'route': 361.7, 'bitstream': 259.8} total 2338.0 s wns 0.286
 11-27 12:50:38 lane 0 (48-55,112-119): start ('layer', 'vvau', 3, 0, 'U55C', 300) attempt 1
+11-27 13:03:16 lane 0: done ('layer', 'vvau', 1, 1, 'V80', 100): ok steps {'synth': 239.8, 'place': 236.6, 'route': 1967.4, 'bitstream': 388.3} total 3079.7 s wns 3.612
+11-27 13:03:23 lane 0 (0-7,64-71): start ('layer', 'thresholding', 1, 1, 'V80', 100) attempt 1
+11-27 13:20:33 lane 0: done ('layer', 'vvau', 3, 0, 'U55C', 300): ok steps {'synth': 185.6, 'place': 732.0, 'route': 255.2, 'bitstream': 257.9} total 1691.9 s wns 0.067
+11-27 13:20:40 lane 0 (48-55,112-119): start ('layer', 'thresholding', 3, 0, 'U55C', 300) attempt 1
+11-27 13:43:02 lane 1: done ('model', 'cnv-w1a1', 'V80', 0.25, 100): ok steps {'synth': 1111.2, 'place': 222.6, 'route': 1205.9, 'bitstream': 365.2} total 3151.7 s wns 0.692
+11-27 13:43:02 lane 1: ('model', 'cnv-w1a1', 'V80', 0.25, 100) built its shell, repeating
+11-27 13:43:02 lane 1 (24-31,88-95): start ('model', 'cnv-w1a1', 'V80', 0.25, 100) attempt 2
+11-27 13:43:28 lane 0: done ('layer', 'thresholding', 3, 0, 'U55C', 300): ok steps {'synth': 124.7, 'place': 547.4, 'route': 161.0, 'bitstream': 236.5} total 1301.5 s wns 0.388
+11-27 13:43:36 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 0, 'U55C', 300) attempt 1
+11-27 13:43:46 lane 2: done ('model', 'cnv-w1a1', 'V80', 0.5, 100): ok steps {'synth': 1138.7, 'place': 229.0, 'route': 1230.7, 'bitstream': 371.2} total 3222.3 s wns 1.801
+11-27 13:43:54 lane 2 (32-39,96-103): start ('model', 'cnv-w1a1', 'V80', 2, 100) attempt 1
+11-27 13:45:13 lane 3: done ('model', 'cnv-w1a1', 'V80', 1, 100): ok steps {'synth': 1144.4, 'place': 243.4, 'route': 1285.0, 'bitstream': 382.6} total 3312.9 s wns 2.011
+11-27 13:45:20 lane 3 (40-47,104-111): start ('model', 'cnv-w1a1', 'V80', 4, 100) attempt 1
