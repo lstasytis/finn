@@ -1111,3 +1111,21 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-27 08:48:26 lane 3 (40-47,104-111): start ('model', 'cnv-w2a2', 'U55C', 4, 100) attempt 1
 11-27 08:57:46 lane 1: done ('model', 'cnv-w2a2', 'U55C', 0.5, 100): ok steps {'synth': 323.9, 'place': 534.5, 'route': 193.4, 'bitstream': 263.5} total 1557.0 s wns 2.108
 11-27 08:57:53 lane 1 (24-31,88-95): start ('model', 'cnv-w1a2', 'U55C', 0.25, 200) attempt 1
+11-27 09:08:01 lane 0: done ('layer', 'mvau', 3, 0, 'U55C', 100): ok steps {'synth': 531.3, 'place': 758.2, 'route': 378.6, 'bitstream': 307.2} total 2287.3 s wns 1.682
+11-27 09:08:08 lane 0 (48-55,112-119): start ('layer', 'vvau', 3, 0, 'U55C', 100) attempt 1
+11-27 09:08:36 lane 2: done ('model', 'cnv-w2a2', 'U55C', 1, 100): ok steps {'synth': 341.7, 'place': 557.4, 'route': 207.5, 'bitstream': 270.0} total 1623.6 s wns 1.106
+11-27 09:08:42 lane 2 (32-39,96-103): start ('model', 'cnv-w1a2', 'U55C', 0.5, 200) attempt 1
+11-27 09:22:42 lane 4: done ('model', 'cnv-w2a2', 'U55C', 2, 100): ok steps {'synth': 414.0, 'place': 612.1, 'route': 263.5, 'bitstream': 293.9} total 1849.4 s wns 0.724
+11-27 09:22:49 lane 4 (8-15,72-79): start ('model', 'cnv-w1a2', 'U55C', 1, 200) attempt 1
+11-27 09:31:40 lane 0: done ('layer', 'vvau', 0, 2, 'V80', 300): timing_failed steps {'synth': 232.2, 'place': 277.4, 'route': 2132.6, 'bitstream': 382.9} total 3265.9 s wns -0.368
+11-27 09:31:47 lane 0 (0-7,64-71): start ('layer', 'thresholding', 0, 2, 'V80', 300) attempt 1
+11-27 09:32:29 lane 1: done ('model', 'cnv-w1a2', 'U55C', 0.25, 200): ok steps {'synth': 311.1, 'place': 544.0, 'route': 183.7, 'bitstream': 292.6} total 1570.5 s wns 0.333
+11-27 09:32:36 lane 1 (24-31,88-95): start ('model', 'cnv-w1a2', 'U55C', 2, 200) attempt 1
+11-27 09:34:24 lane 3: done ('model', 'cnv-w2a2', 'U55C', 4, 100): ok steps {'synth': 591.5, 'place': 775.3, 'route': 379.0, 'bitstream': 345.5} total 2392.0 s wns 0.595
+11-27 09:34:32 lane 3 (40-47,104-111): start ('model', 'cnv-w1a2', 'U55C', 4, 200) attempt 1
+11-27 09:35:41 lane 0: done ('layer', 'vvau', 3, 0, 'U55C', 100): ok steps {'synth': 210.4, 'place': 573.8, 'route': 216.7, 'bitstream': 277.9} total 1548.9 s wns 2.141
+11-27 09:35:48 lane 0 (48-55,112-119): start ('layer', 'thresholding', 3, 0, 'U55C', 100) attempt 1
+11-27 09:41:37 lane 2: done ('model', 'cnv-w1a2', 'U55C', 0.5, 200): ok steps {'synth': 326.6, 'place': 553.6, 'route': 182.3, 'bitstream': 264.2} total 1570.1 s wns 0.562
+11-27 09:41:44 lane 2 (32-39,96-103): start ('model', 'cnv-w2a2', 'U55C', 0.25, 200) attempt 1
+11-27 09:48:12 lane 0: done ('model', 'tfc-w1a2', 'U55C', 4, 300): timing_failed steps {'synth': 938.0, 'place': 1330.0, 'route': 843.1, 'bitstream': 337.8} total 3784.2 s wns -3.233
+11-27 09:48:20 lane 0 (16-23,80-87): start ('model', 'cnv-w2a2', 'U55C', 0.5, 200) attempt 1
