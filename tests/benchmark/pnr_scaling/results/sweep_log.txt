@@ -1437,3 +1437,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-28 05:32:44 lane 0 (48-55,112-119): start ('layer', 'mvau', 3, 1, 'U55C', 200) attempt 1
 11-28 05:45:50 lane 0: done ('layer', 'vvau', 2, 0, 'V80', 300): timing_failed steps {'synth': 250.5, 'place': 269.1, 'route': 2214.2, 'bitstream': 401.4} total 3378.8 s wns -0.368
 11-28 05:45:59 lane 0 (0-7,64-71): start ('layer', 'thresholding', 2, 0, 'V80', 300) attempt 1
+11-28 05:51:12 lane 3: done ('model', 'vgg10-radioml', 'V80', 1, 100): ok steps {'synth': 2268.3, 'place': 564.1, 'route': 1440.5, 'bitstream': 456.9} total 5159.4 s wns 1.086
+11-28 05:51:20 lane 3 (40-47,104-111): start ('model', 'gtsrb', 'V80', 1, 200) attempt 1
+11-28 06:12:39 lane 4: done ('model', 'gtsrb', 'V80', 0.25, 200): timing_failed steps {'synth': 1030.9, 'place': 305.6, 'route': 1494.5, 'bitstream': 389.2} total 3465.3 s wns -0.332
+11-28 06:12:47 lane 4 (8-15,72-79): start ('model', 'gtsrb', 'V80', 2, 200) attempt 1
+11-28 06:21:20 lane 0: done ('layer', 'mvau', 3, 1, 'U55C', 200): ok steps {'synth': 656.7, 'place': 989.2, 'route': 498.0, 'bitstream': 295.3} total 2847.3 s wns 0.25
+11-28 06:21:28 lane 0 (48-55,112-119): start ('layer', 'vvau', 3, 1, 'U55C', 200) attempt 1
+11-28 06:26:32 lane 1: done ('model', 'gtsrb', 'V80', 0.5, 200): ok steps {'synth': 1101.9, 'place': 267.1, 'route': 1198.5, 'bitstream': 381.0} total 3213.9 s wns 0.34
+11-28 06:26:40 lane 1 (24-31,88-95): start ('model', 'gtsrb', 'V80', 4, 200) attempt 1
+11-28 06:30:27 lane 2: done ('model', 'vgg10-radioml', 'V80', 2, 100): ok steps {'synth': 2281.4, 'place': 866.3, 'route': 1862.8, 'bitstream': 551.2} total 6190.8 s wns 2.152
+11-28 06:30:35 lane 2 (32-39,96-103): start ('model', 'vgg10-radioml', 'V80', 0.25, 200) attempt 1
+11-28 06:38:18 lane 0: done ('layer', 'thresholding', 2, 0, 'V80', 300): timing_failed steps {'synth': 240.0, 'place': 242.8, 'route': 1963.8, 'bitstream': 379.1} total 3068.6 s wns -0.368
+11-28 06:38:26 lane 0 (0-7,64-71): start ('layer', 'swg', 2, 0, 'V80', 300) attempt 1
