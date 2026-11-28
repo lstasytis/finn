@@ -1559,3 +1559,7 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-28 16:39:19 lane 0 (0-7,64-71): start ('layer', 'mvau', 1, 2, 'V80', 100) attempt 1
 11-28 16:40:05 lane 0: done ('model', 'resnet50', 'V80', 1, 100): ok steps {'synth': 7261.2, 'place': 804.9, 'route': 2418.3, 'bitstream': 603.5} total 11680.2 s wns 0.284
 11-28 16:40:14 lane 0 (16-23,80-87): start ('model', 'mobilenet_v1', 'V80', 1, 200) attempt 1
+11-28 17:14:22 lane 0: done ('layer', 'mvau', 1, 2, 'V80', 100): ok steps {'synth': 309.0, 'place': 273.9, 'route': 836.6, 'bitstream': 353.5} total 2029.8 s wns 1.69
+11-28 17:14:31 lane 0 (0-7,64-71): start ('layer', 'vvau', 1, 2, 'V80', 100) attempt 1
+11-28 17:33:23 lane 1: done ('model', 'resnet50', 'V80', 2, 100): ok steps {'synth': 7431.8, 'place': 836.3, 'route': 2436.0, 'bitstream': 633.7} total 11977.0 s wns 0.226
+11-28 17:33:32 lane 1 (24-31,88-95): start ('model', 'mobilenet_v1', 'V80', 2, 200) attempt 1
