@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-28 19:50}
+\date{2026-11-28 20:50}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 303 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 304 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -208,7 +208,7 @@ mobilenet\_v1 & U55C & 100 & 5 & 102k--264k & 0.53 & 0.86 & 0.87 & 0.66 & 0.99 &
 mobilenet\_v1 & U55C & 200 & 5 & 102k--268k & 0.65 & 1.07 & 1.13 & 0.82 & 0.78 & 0.69 \\
 mobilenet\_v1 & U55C & 300 & 5 & 103k--266k & 0.52 & 0.81 & 0.82 & 0.64 & 0.98 & 0.95 \\
 mobilenet\_v1 & V80 & 100 & 5 & 106k--266k & 0.51 & 0.34 & 0.74 & 0.38 & 0.98 & 0.96 \\
-mobilenet\_v1 & V80 & 200 & 4 & 106k--165k & 0.75 & 0.65 & 1.85 & 0.67 & 0.52 & 0.52 \\
+mobilenet\_v1 & V80 & 200 & 5 & 106k--269k & 0.71 & 0.50 & 1.18 & 0.55 & 0.82 & 0.76 \\
 resnet50 & U55C & 100 & 5 & 206k--409k & 0.70 & 0.74 & 0.71 & 0.72 & 0.90 & 0.87 \\
 resnet50 & U55C & 200 & 5 & 204k--416k & 0.61 & 2.84 & 2.98 & 1.98 & 0.85 & 0.91 \\
 resnet50 & U55C & 300 & 5 & 202k--411k & 0.61 & 1.24 & 1.30 & 0.89 & 0.97 & 0.97 \\
@@ -239,7 +239,7 @@ vgg10-radioml & V80 & 300 & 5 & 26k--192k & 0.75 & 0.27 & 0.81 & 0.42 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 363 & 0.4 / 0.5 / 2.4 & 1.3 / 2.5 / 154.5 & 0.2 / 0.3 / 1.5 & 2.0 / 3.3 / 158.3 \\
-V80 & 192 & 2.6 / 5.8 / 11.1 & 0.7 / 1.7 / 28.3 & 5.6 / 14.3 / 27.4 & 9.2 / 24.3 / 49.5 \\
+V80 & 194 & 2.6 / 5.8 / 11.1 & 0.7 / 1.8 / 28.3 & 5.6 / 14.3 / 27.4 & 9.2 / 24.3 / 49.5 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -319,6 +319,7 @@ mvau & U55C & PE 32 x SIMD 32 & 6 bit & 100 & 35.1 & 512 & 4.0 & 9.7 & 3.7 & 4.4
 mvau & U55C & PE 32 x SIMD 32 & 6 bit & 200 & 35.2 & 512 & 4.1 & 10.3 & 3.9 & 4.5 & 0.507 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 6 bit & 300 & 35.2 & 512 & 4.2 & 10.7 & 4.4 & 4.5 & 0.263 & ok \\
 mvau & V80 & PE 32 x SIMD 32 & 6 bit & 100 & 12.6 & 352 & 5.2 & 4.6 & 13.9 & 5.9 & 1.690 & ok \\
+mvau & V80 & PE 32 x SIMD 32 & 6 bit & 200 & 12.6 & 352 & 5.2 & 5.1 & 14.4 & 5.9 & 0.003 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 8 bit & 100 & 40.8 & 512 & 5.0 & 11.2 & 4.8 & 4.9 & 1.783 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 8 bit & 200 & 41.0 & 512 & 4.6 & 10.6 & 4.6 & 4.8 & 0.293 & ok \\
 mvau & U55C & PE 32 x SIMD 32 & 8 bit & 300 & 41.0 & 512 & 4.9 & 11.9 & 4.8 & 4.7 & 0.237 & ok \\
@@ -821,6 +822,7 @@ mobilenet\_v1 & V80 & 1 & 200 & 120.3 & 29 & 62.8 & 9.2 & 32.5 & 7.4 & 117.9 & -
 mobilenet\_v1 & V80 & 2 & 100 & 166.3 & 31 & 65.7 & 8.4 & 27.8 & 8.4 & 117.3 & 0.221 & ok \\
 mobilenet\_v1 & V80 & 2 & 200 & 165.0 & 31 & 65.9 & 9.7 & 31.8 & 8.2 & 122.3 & -0.936 & timing\_failed \\
 mobilenet\_v1 & V80 & 4 & 100 & 265.7 & 62 & 68.3 & 10.7 & 31.3 & 9.4 & 128.6 & 0.261 & ok \\
+mobilenet\_v1 & V80 & 4 & 200 & 268.7 & 62 & 69.5 & 14.0 & 39.4 & 9.3 & 140.8 & -1.142 & timing\_failed \\
 resnet50 & U55C & 0.25 & 100 & 205.6 & 1 & 30.5 & 21.1 & 17.2 & 6.7 & 82.7 & 0.220 & ok \\
 resnet50 & U55C & 0.25 & 200 & 203.6 & 1 & 30.1 & 27.9 & 19.9 & 6.9 & 92.4 & 0.089 & ok \\
 resnet50 & U55C & 0.25 & 300 & 202.0 & 1 & 30.0 & 34.2 & 21.7 & 7.1 & 100.2 & -1.313 & timing\_failed \\
