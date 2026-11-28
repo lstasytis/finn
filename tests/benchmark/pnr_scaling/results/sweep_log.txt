@@ -1425,3 +1425,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-28 04:45:54 lane 2 (32-39,96-103): start ('model', 'vgg10-radioml', 'V80', 2, 100) attempt 1
 11-28 04:48:17 lane 0: done ('layer', 'mvau', 2, 0, 'V80', 300): ok steps {'synth': 470.4, 'place': 325.8, 'route': 896.7, 'bitstream': 371.5} total 2352.9 s wns 0.095
 11-28 04:48:25 lane 0 (0-7,64-71): start ('layer', 'vvau', 2, 0, 'V80', 300) attempt 1
+11-28 05:09:19 lane 0: done ('layer', 'thresholding', 3, 1, 'U55C', 100): ok steps {'synth': 345.6, 'place': 620.1, 'route': 233.6, 'bitstream': 270.0} total 1744.7 s wns 3.393
+11-28 05:09:27 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 1, 'U55C', 100) attempt 1
+11-28 05:09:32 lane 0: done ('model', 'gtsrb', 'V80', 4, 100): ok steps {'synth': 1200.2, 'place': 333.7, 'route': 1633.1, 'bitstream': 433.2} total 3912.0 s wns 2.152
+11-28 05:09:39 lane 0 (16-23,80-87): start ('model', 'vgg10-radioml', 'V80', 4, 100) attempt 1
+11-28 05:12:15 lane 4: done ('model', 'vgg10-radioml', 'V80', 0.25, 100): ok steps {'synth': 1969.3, 'place': 313.2, 'route': 1226.4, 'bitstream': 396.4} total 4193.4 s wns 2.152
+11-28 05:12:23 lane 4 (8-15,72-79): start ('model', 'gtsrb', 'V80', 0.25, 200) attempt 1
+11-28 05:30:10 lane 1: done ('model', 'vgg10-radioml', 'V80', 0.5, 100): ok steps {'synth': 2149.8, 'place': 393.8, 'route': 1267.8, 'bitstream': 405.0} total 4551.7 s wns 2.152
+11-28 05:30:18 lane 1 (24-31,88-95): start ('model', 'gtsrb', 'V80', 0.5, 200) attempt 1
+11-28 05:32:36 lane 0: done ('layer', 'swg', 3, 1, 'U55C', 100): ok steps {'synth': 88.1, 'place': 539.2, 'route': 183.7, 'bitstream': 269.3} total 1321.9 s wns 3.393
+11-28 05:32:44 lane 0 (48-55,112-119): start ('layer', 'mvau', 3, 1, 'U55C', 200) attempt 1
+11-28 05:45:50 lane 0: done ('layer', 'vvau', 2, 0, 'V80', 300): timing_failed steps {'synth': 250.5, 'place': 269.1, 'route': 2214.2, 'bitstream': 401.4} total 3378.8 s wns -0.368
+11-28 05:45:59 lane 0 (0-7,64-71): start ('layer', 'thresholding', 2, 0, 'V80', 300) attempt 1
