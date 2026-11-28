@@ -1395,3 +1395,17 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-28 02:30:42 lane 0 (0-7,64-71): start ('layer', 'thresholding', 2, 0, 'V80', 200) attempt 1
 11-28 02:34:09 lane 2: done ('model', 'lfc-w1a1', 'V80', 0.25, 300): timing_failed steps {'synth': 499.3, 'place': 272.7, 'route': 739.2, 'bitstream': 361.1} total 2101.2 s wns -0.291
 11-28 02:34:17 lane 2 (32-39,96-103): start ('model', 'gtsrb', 'V80', 0.25, 100) attempt 1
+11-28 02:54:01 lane 0: done ('layer', 'thresholding', 2, 2, 'U55C', 300): ok steps {'synth': 265.7, 'place': 684.0, 'route': 253.7, 'bitstream': 292.2} total 1764.8 s wns 0.076
+11-28 02:54:09 lane 0 (48-55,112-119): start ('layer', 'swg', 2, 2, 'U55C', 300) attempt 1
+11-28 03:01:09 lane 4: done ('model', 'lfc-w1a1', 'V80', 0.5, 300): timing_failed steps {'synth': 516.1, 'place': 272.5, 'route': 906.1, 'bitstream': 362.7} total 2287.0 s wns -0.299
+11-28 03:01:16 lane 4 (8-15,72-79): start ('model', 'gtsrb', 'V80', 0.5, 100) attempt 1
+11-28 03:14:18 lane 3: done ('model', 'lfc-w1a1', 'V80', 1, 300): timing_failed steps {'synth': 551.7, 'place': 312.0, 'route': 916.6, 'bitstream': 386.8} total 2401.7 s wns -0.552
+11-28 03:14:26 lane 3 (40-47,104-111): start ('model', 'gtsrb', 'V80', 1, 100) attempt 1
+11-28 03:18:05 lane 0: done ('layer', 'swg', 2, 2, 'U55C', 300): ok steps {'synth': 83.5, 'place': 625.4, 'route': 162.9, 'bitstream': 260.2} total 1362.4 s wns 0.247
+11-28 03:18:13 lane 0 (48-55,112-119): start ('layer', 'mvau', 3, 1, 'U55C', 100) attempt 1
+11-28 03:20:52 lane 0: done ('layer', 'thresholding', 2, 0, 'V80', 200): ok steps {'synth': 234.4, 'place': 230.3, 'route': 1830.5, 'bitstream': 390.7} total 2938.4 s wns 0.371
+11-28 03:21:00 lane 0 (0-7,64-71): start ('layer', 'swg', 2, 0, 'V80', 200) attempt 1
+11-28 03:30:06 lane 2: done ('model', 'gtsrb', 'V80', 0.25, 100): ok steps {'synth': 1041.9, 'place': 227.2, 'route': 1313.8, 'bitstream': 368.5} total 3199.5 s wns 1.857
+11-28 03:30:13 lane 2 (32-39,96-103): start ('model', 'gtsrb', 'V80', 2, 100) attempt 1
+11-28 03:33:57 lane 0: done ('model', 'lfc-w1a1', 'V80', 2, 300): timing_failed steps {'synth': 944.1, 'place': 349.0, 'route': 1051.7, 'bitstream': 385.3} total 2983.2 s wns -0.483
+11-28 03:34:05 lane 0 (16-23,80-87): start ('model', 'gtsrb', 'V80', 4, 100) attempt 1
