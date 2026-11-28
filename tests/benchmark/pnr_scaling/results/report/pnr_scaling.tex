@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-28 17:50}
+\date{2026-11-28 18:50}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 298 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 302 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -208,10 +208,11 @@ mobilenet\_v1 & U55C & 100 & 5 & 102k--264k & 0.53 & 0.86 & 0.87 & 0.66 & 0.99 &
 mobilenet\_v1 & U55C & 200 & 5 & 102k--268k & 0.65 & 1.07 & 1.13 & 0.82 & 0.78 & 0.69 \\
 mobilenet\_v1 & U55C & 300 & 5 & 103k--266k & 0.52 & 0.81 & 0.82 & 0.64 & 0.98 & 0.95 \\
 mobilenet\_v1 & V80 & 100 & 5 & 106k--266k & 0.51 & 0.34 & 0.74 & 0.38 & 0.98 & 0.96 \\
+mobilenet\_v1 & V80 & 200 & 3 & 106k--120k & 2.39 & 2.62 & 7.99 & 2.57 & 0.88 & 0.87 \\
 resnet50 & U55C & 100 & 5 & 206k--409k & 0.70 & 0.74 & 0.71 & 0.72 & 0.90 & 0.87 \\
 resnet50 & U55C & 200 & 5 & 204k--416k & 0.61 & 2.84 & 2.98 & 1.98 & 0.85 & 0.91 \\
 resnet50 & U55C & 300 & 5 & 202k--411k & 0.61 & 1.24 & 1.30 & 0.89 & 0.97 & 0.97 \\
-resnet50 & V80 & 100 & 4 & 222k--309k & 0.49 & -0.56 & -1.39 & -0.32 & 0.51 & 0.52 \\
+resnet50 & V80 & 100 & 5 & 222k--402k & 0.63 & -0.33 & -1.02 & -0.09 & 0.11 & 0.10 \\
 tfc-w1a1 & U55C & 100 & 4 & 18k--59k & 0.27 & 0.53 & 0.57 & 0.34 & 0.82 & 0.84 \\
 tfc-w1a1 & U55C & 200 & 4 & 17k--62k & 0.45 & 0.92 & 1.07 & 0.58 & 0.68 & 0.72 \\
 tfc-w1a1 & U55C & 300 & 4 & 18k--73k & 0.35 & 0.74 & 0.85 & 0.47 & 0.93 & 0.86 \\
@@ -238,7 +239,7 @@ vgg10-radioml & V80 & 300 & 5 & 26k--192k & 0.75 & 0.27 & 0.81 & 0.42 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 363 & 0.4 / 0.5 / 2.4 & 1.3 / 2.5 / 154.5 & 0.2 / 0.3 / 1.5 & 2.0 / 3.3 / 158.3 \\
-V80 & 184 & 2.6 / 5.7 / 11.1 & 0.7 / 1.7 / 28.3 & 5.6 / 14.4 / 27.4 & 9.2 / 23.9 / 49.5 \\
+V80 & 190 & 2.6 / 5.8 / 11.1 & 0.7 / 1.7 / 28.3 & 5.6 / 14.3 / 27.4 & 9.2 / 24.1 / 49.5 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -442,6 +443,7 @@ thresholding & V80 & PE 64 & 4 bit & 300 & 8.6 & 0 & 3.7 & 4.2 & 34.2 & 6.5 & -0
 thresholding & U55C & PE 64 & 6 bit & 100 & 10.9 & 0 & 1.7 & 7.6 & 2.4 & 4.2 & 2.837 & ok \\
 thresholding & U55C & PE 64 & 6 bit & 200 & 11.2 & 0 & 1.7 & 7.5 & 2.6 & 4.0 & 0.731 & ok \\
 thresholding & U55C & PE 64 & 6 bit & 300 & 11.1 & 0 & 1.7 & 8.9 & 2.6 & 4.0 & 0.137 & ok \\
+thresholding & V80 & PE 64 & 6 bit & 100 & 9.7 & 0 & 3.9 & 3.5 & 28.8 & 5.9 & 3.147 & ok \\
 thresholding & U55C & PE 64 & 8 bit & 100 & 13.1 & 0 & 2.6 & 7.6 & 2.7 & 4.2 & 1.814 & ok \\
 thresholding & U55C & PE 64 & 8 bit & 200 & 13.3 & 0 & 2.8 & 8.9 & 3.0 & 4.5 & 0.355 & ok \\
 thresholding & U55C & PE 64 & 8 bit & 300 & 13.1 & 0 & 2.8 & 8.6 & 2.8 & 4.3 & 0.199 & ok \\
@@ -504,6 +506,7 @@ vvau & V80 & PE 64 x SIMD 1 & 4 bit & 300 & 6.9 & 64 & 4.1 & 4.4 & 33.2 & 5.9 & 
 vvau & U55C & PE 64 x SIMD 1 & 6 bit & 100 & 10.1 & 64 & 1.8 & 7.6 & 2.4 & 4.2 & 3.393 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 6 bit & 200 & 10.4 & 64 & 1.8 & 7.5 & 2.4 & 3.9 & 0.760 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 6 bit & 300 & 10.3 & 64 & 1.8 & 10.0 & 2.9 & 4.2 & 0.165 & ok \\
+vvau & V80 & PE 64 x SIMD 1 & 6 bit & 100 & 7.4 & 64 & 4.0 & 3.7 & 28.1 & 5.8 & 3.612 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 8 bit & 100 & 12.4 & 64 & 1.9 & 7.7 & 2.5 & 3.9 & 3.393 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 8 bit & 200 & 12.7 & 64 & 1.8 & 7.7 & 2.6 & 4.2 & 0.459 & ok \\
 vvau & U55C & PE 64 x SIMD 1 & 8 bit & 300 & 12.6 & 64 & 1.8 & 8.7 & 2.6 & 4.0 & 0.262 & ok \\
@@ -808,8 +811,11 @@ mobilenet\_v1 & U55C & 4 & 100 & 263.6 & 62 & 24.3 & 22.1 & 18.0 & 7.1 & 80.1 & 
 mobilenet\_v1 & U55C & 4 & 200 & 268.1 & 62 & 22.7 & 29.3 & 23.5 & 6.7 & 90.1 & -1.416 & timing\_failed \\
 mobilenet\_v1 & U55C & 4 & 300 & 266.2 & 62 & 23.0 & 32.1 & 25.6 & 6.2 & 94.9 & -3.315 & timing\_failed \\
 mobilenet\_v1 & V80 & 0.25 & 100 & 105.8 & 5 & 55.4 & 6.6 & 23.1 & 7.4 & 98.4 & 0.454 & ok \\
+mobilenet\_v1 & V80 & 0.25 & 200 & 105.8 & 5 & 54.6 & 6.9 & 24.1 & 7.2 & 98.5 & 0.157 & ok \\
 mobilenet\_v1 & V80 & 0.5 & 100 & 109.7 & 5 & 55.8 & 6.9 & 23.6 & 7.3 & 99.5 & 1.363 & ok \\
+mobilenet\_v1 & V80 & 0.5 & 200 & 109.9 & 5 & 56.2 & 6.9 & 23.0 & 7.2 & 99.3 & 0.131 & ok \\
 mobilenet\_v1 & V80 & 1 & 100 & 120.3 & 29 & 62.8 & 7.1 & 23.8 & 7.4 & 107.1 & 0.676 & ok \\
+mobilenet\_v1 & V80 & 1 & 200 & 120.3 & 29 & 62.8 & 9.2 & 32.5 & 7.4 & 117.9 & -1.063 & timing\_failed \\
 mobilenet\_v1 & V80 & 2 & 100 & 166.3 & 31 & 65.7 & 8.4 & 27.8 & 8.4 & 117.3 & 0.221 & ok \\
 mobilenet\_v1 & V80 & 4 & 100 & 265.7 & 62 & 68.3 & 10.7 & 31.3 & 9.4 & 128.6 & 0.261 & ok \\
 resnet50 & U55C & 0.25 & 100 & 205.6 & 1 & 30.5 & 21.1 & 17.2 & 6.7 & 82.7 & 0.220 & ok \\
@@ -831,5 +837,6 @@ resnet50 & V80 & 0.25 & 100 & 221.9 & 1 & 115.3 & 12.0 & 46.4 & 9.4 & 191.8 & 0.
 resnet50 & V80 & 0.5 & 100 & 239.9 & 1 & 116.9 & 12.2 & 49.5 & 9.7 & 197.5 & 0.227 & ok \\
 resnet50 & V80 & 1 & 100 & 271.1 & 2 & 121.0 & 13.4 & 40.3 & 10.1 & 194.7 & 0.284 & ok \\
 resnet50 & V80 & 2 & 100 & 309.4 & 3 & 123.9 & 13.9 & 40.6 & 10.6 & 199.6 & 0.226 & ok \\
+resnet50 & V80 & 4 & 100 & 402.2 & 6 & 128.1 & 17.4 & 39.7 & 11.5 & 209.3 & 0.093 & ok \\
 \bottomrule\end{longtable}}
 \end{document}
