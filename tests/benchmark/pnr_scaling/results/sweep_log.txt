@@ -1541,3 +1541,13 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-28 14:13:02 lane 0 (0-7,64-71): start ('layer', 'vvau', 0, 3, 'V80', 300) attempt 1
 11-28 14:41:27 lane 3: done ('model', 'mobilenet_v1', 'V80', 4, 100): ok steps {'synth': 4098.4, 'place': 643.6, 'route': 1880.3, 'bitstream': 566.3} total 7717.3 s wns 0.261
 11-28 14:41:36 lane 3 (40-47,104-111): start ('model', 'resnet50', 'V80', 4, 100) attempt 1
+11-28 14:52:41 lane 0: done ('layer', 'vvau', 4, 0, 'U55C', 200): ok steps {'synth': 457.2, 'place': 754.5, 'route': 333.7, 'bitstream': 294.0} total 2157.3 s wns 0.215
+11-28 14:52:50 lane 0 (48-55,112-119): start ('layer', 'thresholding', 4, 0, 'U55C', 200) attempt 1
+11-28 15:01:45 lane 0: done ('layer', 'vvau', 0, 3, 'V80', 300): timing_failed steps {'synth': 227.3, 'place': 242.3, 'route': 1815.1, 'bitstream': 345.6} total 2856.5 s wns -0.368
+11-28 15:01:53 lane 0 (0-7,64-71): start ('layer', 'thresholding', 0, 3, 'V80', 300) attempt 1
+11-28 15:17:55 lane 0: done ('layer', 'thresholding', 4, 0, 'U55C', 200): ok steps {'synth': 243.1, 'place': 533.5, 'route': 175.4, 'bitstream': 248.7} total 1441.2 s wns 0.965
+11-28 15:18:03 lane 0 (48-55,112-119): start ('layer', 'swg', 4, 0, 'U55C', 200) attempt 1
+11-28 15:40:39 lane 0: done ('layer', 'swg', 4, 0, 'U55C', 200): ok steps {'synth': 91.6, 'place': 527.4, 'route': 181.9, 'bitstream': 254.2} total 1291.8 s wns 0.497
+11-28 15:40:47 lane 0 (48-55,112-119): start ('layer', 'mvau', 4, 0, 'U55C', 300) attempt 1
+11-28 15:50:00 lane 0: done ('layer', 'thresholding', 0, 3, 'V80', 300): timing_failed steps {'synth': 223.6, 'place': 235.7, 'route': 1778.1, 'bitstream': 347.5} total 2813.5 s wns -0.368
+11-28 15:50:09 lane 0 (0-7,64-71): start ('layer', 'swg', 0, 3, 'V80', 300) attempt 1
