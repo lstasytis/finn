@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-28 15:50}
+\date{2026-11-28 16:50}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 294 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 297 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -160,6 +160,10 @@ C (0.5x) & 2164 & 417 & 1382 & 424 & 344 & 4730 & cached (0 s) & cached (0 s) \\
 \includegraphics[width=\linewidth]{fig/resnet50_U55C.pdf}
 \caption{resnet50 on the U55C. Bars per scale: 100, 200, 300 MHz. Hatched: timing not met; x: failed.}
 \end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/resnet50_V80.pdf}
+\caption{resnet50 on the V80. Bars per scale: 100, 200, 300 MHz. Hatched: timing not met; x: failed.}
+\end{figure}
 \section{Growth with the design size}
 \noindent Exponent $p$ of $t \propto \mathrm{LUT}^p$ (log-log least squares over the distinct sizes of a model), and $R^2$ of a linear and of an exponential fit of the time over the LUT count. $p \approx 1$: linear; an exponential shows as $R^2_{exp} > R^2_{lin}$ with $p$ growing along the curve.
 
@@ -207,6 +211,7 @@ mobilenet\_v1 & V80 & 100 & 5 & 106k--266k & 0.51 & 0.34 & 0.74 & 0.38 & 0.98 & 
 resnet50 & U55C & 100 & 5 & 206k--409k & 0.70 & 0.74 & 0.71 & 0.72 & 0.90 & 0.87 \\
 resnet50 & U55C & 200 & 5 & 204k--416k & 0.61 & 2.84 & 2.98 & 1.98 & 0.85 & 0.91 \\
 resnet50 & U55C & 300 & 5 & 202k--411k & 0.61 & 1.24 & 1.30 & 0.89 & 0.97 & 0.97 \\
+resnet50 & V80 & 100 & 3 & 222k--271k & 0.59 & -0.79 & -1.76 & -0.48 & 0.48 & 0.50 \\
 tfc-w1a1 & U55C & 100 & 4 & 18k--59k & 0.27 & 0.53 & 0.57 & 0.34 & 0.82 & 0.84 \\
 tfc-w1a1 & U55C & 200 & 4 & 17k--62k & 0.45 & 0.92 & 1.07 & 0.58 & 0.68 & 0.72 \\
 tfc-w1a1 & U55C & 300 & 4 & 18k--73k & 0.35 & 0.74 & 0.85 & 0.47 & 0.93 & 0.86 \\
@@ -233,7 +238,7 @@ vgg10-radioml & V80 & 300 & 5 & 26k--192k & 0.75 & 0.27 & 0.81 & 0.42 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 363 & 0.4 / 0.5 / 2.4 & 1.3 / 2.5 / 154.5 & 0.2 / 0.3 / 1.5 & 2.0 / 3.3 / 158.3 \\
-V80 & 178 & 2.6 / 5.7 / 11.1 & 0.7 / 1.7 / 17.3 & 5.6 / 14.4 / 27.4 & 9.2 / 23.8 / 38.8 \\
+V80 & 182 & 2.6 / 5.7 / 11.1 & 0.7 / 1.7 / 28.3 & 5.6 / 14.4 / 27.4 & 9.2 / 23.9 / 49.5 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -358,6 +363,7 @@ swg & U55C & SIMD 32 & 8 bit & 200 & 13.1 & 0 & 1.4 & 8.1 & 3.0 & 3.8 & 0.823 & 
 swg & U55C & SIMD 32 & 8 bit & 300 & 13.1 & 0 & 1.4 & 11.3 & 3.6 & 4.0 & 0.052 & ok \\
 swg & V80 & SIMD 32 & 8 bit & 100 & 11.6 & 0 & 3.5 & 3.6 & 28.7 & 5.8 & 3.567 & ok \\
 swg & V80 & SIMD 32 & 8 bit & 200 & 11.5 & 0 & 3.5 & 3.8 & 28.5 & 5.8 & 0.371 & ok \\
+swg & V80 & SIMD 32 & 8 bit & 300 & 11.6 & 0 & 3.4 & 4.3 & 30.6 & 5.8 & -0.368 & timing\_failed \\
 swg & U55C & SIMD 128 & 2 bit & 100 & 7.7 & 0 & 1.3 & 7.5 & 2.2 & 3.7 & 3.393 & ok \\
 swg & U55C & SIMD 128 & 2 bit & 200 & 8.0 & 0 & 1.4 & 7.5 & 2.6 & 4.1 & 0.965 & ok \\
 swg & U55C & SIMD 128 & 2 bit & 300 & 7.9 & 0 & 1.4 & 8.8 & 2.7 & 3.7 & 0.243 & ok \\
@@ -820,5 +826,8 @@ resnet50 & U55C & 2 & 300 & 304.9 & 8 & 33.7 & 43.1 & 30.9 & 6.8 & 123.5 & -1.39
 resnet50 & U55C & 4 & 100 & 408.6 & 16 & 35.4 & 33.0 & 27.8 & 8.9 & 116.5 & 0.258 & ok \\
 resnet50 & U55C & 4 & 200 & 416.1 & 16 & 36.4 & 40.8 & 158.3 & 7.5 & 254.2 & 0.041 & ok \\
 resnet50 & U55C & 4 & 300 & 410.9 & 16 & 37.4 & 53.0 & 52.2 & 8.2 & 162.1 & -0.983 & timing\_failed \\
+resnet50 & V80 & 0.25 & 100 & 221.9 & 1 & 115.3 & 12.0 & 46.4 & 9.4 & 191.8 & 0.272 & ok \\
+resnet50 & V80 & 0.5 & 100 & 239.9 & 1 & 116.9 & 12.2 & 49.5 & 9.7 & 197.5 & 0.227 & ok \\
+resnet50 & V80 & 1 & 100 & 271.1 & 2 & 121.0 & 13.4 & 40.3 & 10.1 & 194.7 & 0.284 & ok \\
 \bottomrule\end{longtable}}
 \end{document}
