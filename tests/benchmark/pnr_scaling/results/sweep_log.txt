@@ -1491,3 +1491,13 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-28 09:48:26 lane 0 (16-23,80-87): start ('model', 'vgg10-radioml', 'V80', 1, 300) attempt 1
 11-28 09:48:53 lane 0: done ('layer', 'thresholding', 0, 3, 'V80', 100): ok steps {'synth': 221.9, 'place': 208.6, 'route': 2177.8, 'bitstream': 389.4} total 3230.4 s wns 2.885
 11-28 09:49:02 lane 0 (0-7,64-71): start ('layer', 'swg', 0, 3, 'V80', 100) attempt 1
+11-28 10:13:04 lane 1: done ('model', 'gtsrb', 'V80', 2, 300): timing_failed steps {'synth': 1138.7, 'place': 400.4, 'route': 1651.9, 'bitstream': 413.4} total 3890.1 s wns -0.482
+11-28 10:13:12 lane 1 (24-31,88-95): start ('model', 'vgg10-radioml', 'V80', 2, 300) attempt 1
+11-28 10:14:06 lane 0: done ('layer', 'thresholding', 3, 1, 'U55C', 300): ok steps {'synth': 331.1, 'place': 716.3, 'route': 259.9, 'bitstream': 306.1} total 1891.4 s wns 0.4
+11-28 10:14:14 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 1, 'U55C', 300) attempt 1
+11-28 10:28:01 lane 3: done ('model', 'vgg10-radioml', 'V80', 0.25, 300): ok steps {'synth': 1958.4, 'place': 323.0, 'route': 1143.3, 'bitstream': 377.0} total 4088.8 s wns 0.058
+11-28 10:28:09 lane 3 (40-47,104-111): start ('model', 'vgg10-radioml', 'V80', 4, 300) attempt 1
+11-28 10:35:41 lane 0: done ('layer', 'swg', 0, 3, 'V80', 100): ok steps {'synth': 210.2, 'place': 218.3, 'route': 1720.9, 'bitstream': 346.5} total 2733.9 s wns 3.567
+11-28 10:35:49 lane 0 (0-7,64-71): start ('layer', 'mvau', 0, 3, 'V80', 200) attempt 1
+11-28 10:38:42 lane 0: done ('layer', 'swg', 3, 1, 'U55C', 300): ok steps {'synth': 100.5, 'place': 608.7, 'route': 192.8, 'bitstream': 259.4} total 1399.9 s wns 0.189
+11-28 10:38:51 lane 0 (48-55,112-119): start ('layer', 'mvau', 4, 0, 'U55C', 100) attempt 1
