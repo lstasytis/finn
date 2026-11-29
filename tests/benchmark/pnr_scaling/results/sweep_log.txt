@@ -1788,3 +1788,13 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-29 18:37:04 lane 0 (48-55,112-119): start ('layer', 'swg', 4, 1, 'U55C', 100) attempt 1
 11-29 18:42:38 lane 0: done ('layer', 'swg', 3, 0, 'V80', 200): ok steps {'synth': 204.6, 'place': 208.1, 'route': 1835.6, 'bitstream': 356.4} total 2835.6 s wns 0.371
 11-29 18:42:47 lane 0 (0-7,64-71): start ('layer', 'mvau', 3, 0, 'V80', 300) attempt 1
+11-29 18:56:29 lane 4: done ('model', 'tfc-w1a2', 'V80', 4, 100): ok steps {'synth': 1134.7, 'place': 415.3, 'route': 1213.1, 'bitstream': 413.5} total 3516.9 s wns 0.963
+11-29 18:56:39 lane 4 (8-15,72-79): start ('model', 'tfc-w1a2', 'V80', 1, 200) attempt 1
+11-29 19:00:38 lane 0: done ('layer', 'swg', 4, 1, 'U55C', 100): ok steps {'synth': 114.7, 'place': 535.0, 'route': 213.1, 'bitstream': 242.5} total 1347.9 s wns 2.538
+11-29 19:00:47 lane 0 (48-55,112-119): start ('layer', 'mvau', 4, 1, 'U55C', 200) attempt 1
+11-29 19:07:55 lane 1: done ('model', 'tfc-w1a2', 'V80', 0.25, 200): ok steps {'synth': 690.8, 'place': 200.2, 'route': 637.6, 'bitstream': 349.6} total 2109.4 s wns 0.399
+11-29 19:08:05 lane 1 (24-31,88-95): start ('model', 'tfc-w1a2', 'V80', 2, 200) attempt 1
+11-29 19:19:41 lane 0: done ('model', 'tfc-w1a2', 'V80', 0.5, 200): ok steps {'synth': 769.3, 'place': 219.8, 'route': 678.2, 'bitstream': 368.8} total 2278.5 s wns 0.398
+11-29 19:19:50 lane 0 (16-23,80-87): start ('model', 'tfc-w1a2', 'V80', 4, 200) attempt 1
+11-29 19:31:54 lane 0: done ('layer', 'mvau', 3, 0, 'V80', 300): ok steps {'synth': 657.7, 'place': 444.1, 'route': 1032.4, 'bitstream': 398.6} total 2876.7 s wns 0.095
+11-29 19:32:03 lane 0 (0-7,64-71): start ('layer', 'vvau', 3, 0, 'V80', 300) attempt 1
