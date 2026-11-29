@@ -1678,3 +1678,16 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-29 07:38:04 lane 0 (0-7,64-71): start ('layer', 'swg', 2, 1, 'V80', 200) attempt 1
 11-29 07:40:21 lane 0: done ('model', 'tfc-w2a2', 'V80', 0.25, 200): ok steps {'synth': 832.4, 'place': 198.8, 'route': 654.5, 'bitstream': 355.4} total 2269.6 s wns 0.399
 11-29 07:40:30 lane 0 (16-23,80-87): start ('model', 'tfc-w2a2', 'V80', 0.5, 200) attempt 1
+11-29 07:56:16 lane 1: done ('model', 'cybersecurity-mlp', 'V80', 0.25, 200): ok steps {'synth': 755.6, 'place': 188.4, 'route': 538.0, 'bitstream': 345.3} total 2051.3 s wns 0.363
+11-29 07:56:16 lane 1: ('model', 'cybersecurity-mlp', 'V80', 0.25, 200) built its shell, repeating
+11-29 07:56:16 lane 1 (24-31,88-95): start ('model', 'cybersecurity-mlp', 'V80', 0.25, 200) attempt 2
+11-29 08:03:35 lane 0: done ('layer', 'mvau', 2, 3, 'U55C', 300): rm_failed steps {'synth': 463.2, 'place': 1164.1, 'route': 0.0, 'bitstream': 0.0} total 1878.7 s wns None
+11-29 08:03:44 lane 0 (48-55,112-119): start ('layer', 'vvau', 2, 3, 'U55C', 300) attempt 1
+11-29 08:04:29 lane 3: done ('model', 'cybersecurity-mlp', 'V80', 0.5, 200): ok steps {'synth': 277.7, 'place': 181.1, 'route': 549.8, 'bitstream': 338.2} total 1565.6 s wns 0.363
+11-29 08:04:38 lane 3 (40-47,104-111): start ('model', 'tfc-w2a2', 'V80', 1, 200) attempt 1
+11-29 08:26:17 lane 0: done ('layer', 'swg', 2, 1, 'V80', 200): ok steps {'synth': 217.4, 'place': 217.4, 'route': 1799.2, 'bitstream': 352.2} total 2825.0 s wns 0.371
+11-29 08:26:27 lane 0 (0-7,64-71): start ('layer', 'mvau', 2, 1, 'V80', 300) attempt 1
+11-29 08:34:10 lane 0: done ('layer', 'vvau', 2, 3, 'U55C', 300): ok steps {'synth': 187.3, 'place': 836.4, 'route': 215.6, 'bitstream': 248.5} total 1745.6 s wns 0.023
+11-29 08:34:19 lane 0 (48-55,112-119): start ('layer', 'thresholding', 2, 3, 'U55C', 300) attempt 1
+11-29 08:38:13 lane 0: done ('model', 'tfc-w2a2', 'V80', 0.5, 200): ok steps {'synth': 1073.6, 'place': 220.2, 'route': 722.9, 'bitstream': 356.5} total 2617.2 s wns 0.399
+11-29 08:38:22 lane 0 (16-23,80-87): start ('model', 'tfc-w2a2', 'V80', 2, 200) attempt 1
