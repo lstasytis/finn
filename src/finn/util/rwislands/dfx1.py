@@ -292,6 +292,12 @@ def rm_tcl(d, files, part, static_dir, rp, steps, threads):
         # the partition's pblock does not range (DRC HDPR-18, VGG10 from 1x on): it stays on fabric
         "set rn [get_nets -quiet %s/island_*/rst_q1]" % cell,
         "if {[llength $rn]} {set_property CLOCK_BUFFER_TYPE NONE $rn}",
+        # the same for any other high-fanout control net of the module (weight-stream enables of a
+        # wide MVAU: Opt 31-129 inserted two BUFGs, then HDPR-18). No effect where there is none
+        "catch {set hf [get_nets -quiet -hier -top_net_of_hierarchical_group -filter "
+        "{NAME =~ %s/* && TYPE == SIGNAL && FLAT_PIN_COUNT >= 5000}]; "
+        'puts "DFX1 hf_nets [llength $hf]"; '
+        "if {[llength $hf]} {set_property CLOCK_BUFFER_TYPE NONE $hf}}" % cell,
         # what the model build may change: nothing outside the partition
         'puts "DFX1 static_cells [llength [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME !~ %s/*"]]"' % cell,
         'puts "DFX1 rm_cells [llength [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME =~ %s/*"]]"' % cell,
