@@ -1672,3 +1672,9 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-29 06:20:41 lane 3 (40-47,104-111): start ('model', 'cybersecurity-mlp', 'V80', 0.5, 200) attempt 1
 11-29 06:44:03 lane 0: done ('layer', 'vvau', 2, 1, 'V80', 200): ok steps {'synth': 253.5, 'place': 246.7, 'route': 1858.5, 'bitstream': 355.6} total 2959.3 s wns 0.371
 11-29 06:44:12 lane 0 (0-7,64-71): start ('layer', 'thresholding', 2, 1, 'V80', 200) attempt 1
+11-29 06:58:04 lane 0: done ('model', 'tfc-w2a2', 'V80', 1, 100): ok steps {'synth': 1082.5, 'place': 232.3, 'route': 726.6, 'bitstream': 358.2} total 2647.0 s wns 2.5
+11-29 06:58:13 lane 0 (16-23,80-87): start ('model', 'tfc-w2a2', 'V80', 0.25, 200) attempt 1
+11-29 07:37:54 lane 0: done ('layer', 'thresholding', 2, 1, 'V80', 200): ok steps {'synth': 319.0, 'place': 239.9, 'route': 1967.3, 'bitstream': 363.6} total 3148.4 s wns 0.371
+11-29 07:38:04 lane 0 (0-7,64-71): start ('layer', 'swg', 2, 1, 'V80', 200) attempt 1
+11-29 07:40:21 lane 0: done ('model', 'tfc-w2a2', 'V80', 0.25, 200): ok steps {'synth': 832.4, 'place': 198.8, 'route': 654.5, 'bitstream': 355.4} total 2269.6 s wns 0.399
+11-29 07:40:30 lane 0 (16-23,80-87): start ('model', 'tfc-w2a2', 'V80', 0.5, 200) attempt 1
