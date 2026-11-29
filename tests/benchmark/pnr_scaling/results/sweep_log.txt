@@ -1762,3 +1762,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-29 16:27:46 lane 0 (48-55,112-119): start ('layer', 'thresholding', 3, 2, 'U55C', 300) attempt 1
 11-29 16:31:49 lane 1: done ('model', 'tfc-w2a2', 'V80', 4, 200): timing_failed steps {'synth': 649.3, 'place': 344.7, 'route': 967.3, 'bitstream': 377.6} total 2618.9 s wns -2.199
 11-29 16:31:58 lane 1 (24-31,88-95): start ('model', 'lfc-w1a2', 'V80', 0.5, 100) attempt 1
+11-29 17:03:34 lane 0: done ('layer', 'vvau', 3, 0, 'V80', 200): ok steps {'synth': 284.9, 'place': 273.3, 'route': 1855.7, 'bitstream': 357.9} total 3032.7 s wns 0.371
+11-29 17:03:43 lane 0 (0-7,64-71): start ('layer', 'thresholding', 3, 0, 'V80', 200) attempt 1
+11-29 17:05:16 lane 0: done ('layer', 'thresholding', 3, 2, 'U55C', 300): ok steps {'synth': 448.1, 'place': 807.7, 'route': 363.4, 'bitstream': 271.4} total 2181.9 s wns 0.049
+11-29 17:05:25 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 2, 'U55C', 300) attempt 1
+11-29 17:08:45 lane 1: done ('model', 'lfc-w1a2', 'V80', 0.5, 100): ok steps {'synth': 508.6, 'place': 197.2, 'route': 644.4, 'bitstream': 348.1} total 1925.1 s wns 3.732
+11-29 17:08:54 lane 1 (24-31,88-95): start ('model', 'lfc-w1a2', 'V80', 1, 100) attempt 1
+11-29 17:28:13 lane 0: done ('layer', 'swg', 3, 2, 'U55C', 300): ok steps {'synth': 84.0, 'place': 561.6, 'route': 172.9, 'bitstream': 252.2} total 1298.2 s wns 0.253
+11-29 17:28:22 lane 0 (48-55,112-119): start ('layer', 'mvau', 4, 1, 'U55C', 100) attempt 1
+11-29 17:47:31 lane 1: done ('model', 'lfc-w1a2', 'V80', 1, 100): ok steps {'synth': 529.7, 'place': 212.4, 'route': 679.4, 'bitstream': 358.4} total 2016.5 s wns 2.499
+11-29 17:47:40 lane 1 (24-31,88-95): start ('model', 'lfc-w1a2', 'V80', 2, 100) attempt 1
+11-29 17:49:02 lane 0: done ('model', 'tfc-w1a2', 'V80', 2, 100): ok steps {'synth': 1702.8, 'place': 307.6, 'route': 904.2, 'bitstream': 377.5} total 3570.9 s wns 1.618
+11-29 17:49:11 lane 0 (16-23,80-87): start ('model', 'lfc-w1a2', 'V80', 4, 100) attempt 1
