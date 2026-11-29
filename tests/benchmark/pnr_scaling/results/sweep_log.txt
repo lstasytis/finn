@@ -1647,3 +1647,20 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-29 04:19:24 lane 0 (16-23,80-87): start ('model', 'tfc-w2a2', 'V80', 0.5, 100) attempt 1
 11-29 04:26:32 lane 0: done ('layer', 'mvau', 2, 3, 'U55C', 200): ok steps {'synth': 454.4, 'place': 887.5, 'route': 432.6, 'bitstream': 296.8} total 2431.2 s wns 0.331
 11-29 04:26:40 lane 0 (48-55,112-119): start ('layer', 'vvau', 2, 3, 'U55C', 200) attempt 1
+11-29 04:52:07 lane 0: done ('layer', 'vvau', 2, 3, 'U55C', 200): ok steps {'synth': 189.6, 'place': 526.7, 'route': 218.8, 'bitstream': 253.5} total 1446.4 s wns 0.639
+11-29 04:52:15 lane 0 (48-55,112-119): start ('layer', 'thresholding', 2, 3, 'U55C', 200) attempt 1
+11-29 04:53:51 lane 3: done ('model', 'cybersecurity-mlp', 'V80', 0.25, 100): ok steps {'synth': 803.0, 'place': 190.6, 'route': 546.0, 'bitstream': 342.7} total 2100.7 s wns 3.253
+11-29 04:53:51 lane 3: ('model', 'cybersecurity-mlp', 'V80', 0.25, 100) built its shell, repeating
+11-29 04:53:51 lane 3 (40-47,104-111): start ('model', 'cybersecurity-mlp', 'V80', 0.25, 100) attempt 2
+11-29 05:01:10 lane 0: done ('layer', 'swg', 2, 1, 'V80', 100): ok steps {'synth': 209.3, 'place': 214.0, 'route': 1817.5, 'bitstream': 348.1} total 2826.5 s wns 3.344
+11-29 05:01:19 lane 0 (0-7,64-71): start ('layer', 'mvau', 2, 1, 'V80', 200) attempt 1
+11-29 05:14:23 lane 0: done ('model', 'tfc-w2a2', 'V80', 0.5, 100): ok steps {'synth': 844.6, 'place': 215.4, 'route': 716.2, 'bitstream': 353.7} total 2373.3 s wns 1.989
+11-29 05:14:32 lane 0 (16-23,80-87): start ('model', 'tfc-w2a2', 'V80', 1, 100) attempt 1
+11-29 05:25:24 lane 0: done ('layer', 'thresholding', 2, 3, 'U55C', 200): ok steps {'synth': 345.5, 'place': 675.2, 'route': 281.6, 'bitstream': 304.5} total 1912.8 s wns 0.265
+11-29 05:25:33 lane 0 (48-55,112-119): start ('layer', 'swg', 2, 3, 'U55C', 200) attempt 1
+11-29 05:27:22 lane 2: done ('model', 'resnet50', 'V80', 2, 300): timing_failed steps {'synth': 7418.8, 'place': 1264.8, 'route': 3468.9, 'bitstream': 654.4} total 13468.5 s wns -0.068
+11-29 05:27:30 lane 2 (32-39,96-103): start ('model', 'tfc-w2a2', 'V80', 2, 100) attempt 1
+11-29 05:31:55 lane 4: done ('model', 'cybersecurity-mlp', 'V80', 0.5, 100): ok steps {'synth': 286.6, 'place': 186.1, 'route': 515.1, 'bitstream': 342.5} total 1546.6 s wns 3.253
+11-29 05:32:04 lane 4 (8-15,72-79): start ('model', 'tfc-w2a2', 'V80', 4, 100) attempt 1
+11-29 05:46:25 lane 0: done ('layer', 'swg', 2, 3, 'U55C', 200): ok steps {'synth': 84.2, 'place': 474.4, 'route': 172.0, 'bitstream': 228.9} total 1183.6 s wns 0.335
+11-29 05:46:34 lane 0 (48-55,112-119): start ('layer', 'mvau', 2, 3, 'U55C', 300) attempt 1
