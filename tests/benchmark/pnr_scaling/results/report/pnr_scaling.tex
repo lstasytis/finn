@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-30 12:50}
+\date{2026-11-30 13:50}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 407 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 410 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -202,7 +202,7 @@ cnv-w2a2 & V80 & 100 & 5 & 22k--94k & 0.24 & 0.08 & 0.69 & 0.10 & 0.72 & 0.71 \\
 cnv-w2a2 & V80 & 200 & 5 & 22k--94k & 0.05 & -0.00 & -0.15 & 0.01 & 0.05 & 0.05 \\
 cnv-w2a2 & V80 & 300 & 5 & 22k--95k & 0.37 & 0.19 & 0.68 & 0.23 & 0.80 & 0.80 \\
 gtsrb & U55C & 100 & 6 & 21k--130k & 0.25 & 0.61 & 0.67 & 0.37 & 1.00 & 0.99 \\
-gtsrb & U55C & 200 & 5 & 21k--101k & 0.07 & 0.17 & 0.15 & 0.10 & 0.26 & 0.24 \\
+gtsrb & U55C & 200 & 6 & 21k--135k & 0.17 & 0.36 & 0.36 & 0.23 & 0.65 & 0.60 \\
 gtsrb & U55C & 300 & 5 & 21k--96k & 0.26 & 0.76 & 0.83 & 0.43 & 0.84 & 0.77 \\
 gtsrb & V80 & 100 & 5 & 20k--94k & 0.26 & 0.13 & 0.68 & 0.15 & 0.75 & 0.73 \\
 gtsrb & V80 & 200 & 5 & 20k--94k & 0.10 & -0.00 & 0.01 & 0.01 & 0.04 & 0.05 \\
@@ -215,7 +215,7 @@ kws & V80 & 200 & 5 & 7k--24k & 0.07 & 0.06 & 0.34 & 0.07 & 0.57 & 0.57 \\
 kws & V80 & 300 & 5 & 7k--26k & 0.09 & 0.04 & 0.47 & 0.05 & 0.42 & 0.41 \\
 lfc-w1a1 & U55C & 100 & 6 & 13k--158k & 0.21 & 0.44 & 0.47 & 0.27 & 0.98 & 0.99 \\
 lfc-w1a1 & U55C & 200 & 6 & 13k--158k & 0.34 & 0.60 & 0.67 & 0.42 & 0.97 & 0.98 \\
-lfc-w1a1 & U55C & 300 & 5 & 15k--123k & 0.35 & 0.77 & 0.87 & 0.48 & 0.96 & 0.99 \\
+lfc-w1a1 & U55C & 300 & 6 & 15k--168k & 0.37 & 0.86 & 0.96 & 0.53 & 0.98 & 0.98 \\
 lfc-w1a1 & V80 & 100 & 5 & 12k--77k & 0.18 & 0.15 & 0.49 & 0.16 & 0.99 & 0.98 \\
 lfc-w1a1 & V80 & 200 & 5 & 12k--81k & 0.18 & 0.15 & 0.59 & 0.16 & 0.97 & 0.97 \\
 lfc-w1a1 & V80 & 300 & 5 & 14k--99k & 0.24 & 0.23 & 0.60 & 0.23 & 0.96 & 0.92 \\
@@ -256,7 +256,7 @@ tfc-w2a2 & V80 & 100 & 5 & 28k--88k & 0.28 & 0.10 & 0.61 & 0.14 & 0.81 & 0.81 \\
 tfc-w2a2 & V80 & 200 & 5 & 27k--90k & 0.49 & 0.24 & 0.75 & 0.31 & 0.71 & 0.76 \\
 tfc-w2a2 & V80 & 300 & 5 & 28k--94k & 0.30 & 0.22 & 0.41 & 0.24 & 0.75 & 0.76 \\
 vgg10-radioml & U55C & 100 & 6 & 26k--313k & 0.72 & 0.85 & 0.88 & 0.76 & 0.97 & 0.98 \\
-vgg10-radioml & U55C & 200 & 5 & 26k--196k & 0.63 & 0.84 & 0.88 & 0.70 & 1.00 & 0.98 \\
+vgg10-radioml & U55C & 200 & 6 & 26k--313k & 0.67 & 0.82 & 0.85 & 0.72 & 0.99 & 0.93 \\
 vgg10-radioml & U55C & 300 & 5 & 26k--196k & 0.73 & 0.83 & 0.87 & 0.76 & 1.00 & 0.97 \\
 vgg10-radioml & V80 & 100 & 5 & 25k--192k & 0.67 & 0.30 & 0.97 & 0.40 & 1.00 & 0.99 \\
 vgg10-radioml & V80 & 200 & 5 & 26k--192k & 0.68 & 0.23 & 0.83 & 0.35 & 1.00 & 1.00 \\
@@ -268,8 +268,8 @@ vgg10-radioml & V80 & 300 & 5 & 26k--192k & 0.75 & 0.27 & 0.81 & 0.42 & 1.00 & 0
 
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
-U55C & 414 & 0.4 / 0.6 / 3.8 & 1.3 / 2.7 / 154.5 & 0.2 / 0.3 / 2.3 & 2.0 / 3.6 / 158.3 \\
-V80 & 334 & 2.5 / 5.6 / 12.0 & 0.7 / 2.3 / 35.3 & 5.2 / 13.8 / 28.3 & 8.6 / 23.1 / 63.8 \\
+U55C & 418 & 0.4 / 0.6 / 3.8 & 1.3 / 2.7 / 154.5 & 0.2 / 0.3 / 2.3 & 2.0 / 3.6 / 158.3 \\
+V80 & 335 & 2.5 / 5.5 / 12.0 & 0.7 / 2.3 / 35.3 & 5.2 / 13.8 / 28.3 & 8.6 / 23.1 / 63.8 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -373,6 +373,7 @@ mvau & U55C & PE 64 x SIMD 32 & 6 bit & 100 & 66.5 & 1024 & 6.8 & 14.4 & 7.3 & 6
 mvau & U55C & PE 64 x SIMD 32 & 6 bit & 200 & 66.6 & 1024 & 7.8 & 13.9 & 7.0 & 5.6 & 0.064 & ok \\
 mvau & U55C & PE 64 x SIMD 32 & 6 bit & 300 & 66.6 & 1024 & 7.6 & 17.9 & 134.1 & 4.5 & -0.191 & timing\_failed \\
 mvau & V80 & PE 64 x SIMD 32 & 6 bit & 100 & 21.6 & 704 & 7.5 & 6.3 & 24.2 & 8.7 & 0.911 & ok \\
+mvau & V80 & PE 64 x SIMD 32 & 6 bit & 200 & 21.6 & 704 & 7.5 & 7.5 & 19.3 & 6.4 & -0.117 & timing\_failed \\
 mvau & U55C & PE 64 x SIMD 32 & 8 bit & 100 & 77.2 & 1024 & 8.1 & 15.3 & 7.7 & 5.2 & 1.373 & ok \\
 mvau & U55C & PE 64 x SIMD 32 & 8 bit & 200 & 77.4 & 1024 & 7.6 & 14.8 & 7.2 & 4.9 & 0.331 & ok \\
 mvau & U55C & PE 64 x SIMD 32 & 8 bit & 300 & & & & & & & & rm\_failed \\
@@ -565,6 +566,7 @@ thresholding & U55C & PE 512 & 6 bit & 200 & 52.1 & 0 & 7.3 & 11.7 & 6.5 & 4.8 &
 thresholding & U55C & PE 512 & 6 bit & 300 & 51.9 & 0 & 7.5 & 13.5 & 6.1 & 4.5 & 0.049 & ok \\
 thresholding & U55C & PE 512 & 8 bit & 100 & 74.4 & 0 & 12.7 & 14.5 & 8.1 & 5.7 & 1.332 & ok \\
 thresholding & U55C & PE 512 & 8 bit & 200 & 74.7 & 0 & 15.9 & 16.9 & 8.7 & 6.4 & 0.280 & ok \\
+thresholding & U55C & PE 512 & 8 bit & 300 & 74.8 & 0 & 12.5 & 23.2 & 8.5 & 5.3 & 0.004 & ok \\
 thresholding & U55C & PE 1024 & 2 bit & 100 & 16.1 & 0 & 5.1 & 9.1 & 3.0 & 4.4 & 3.116 & ok \\
 thresholding & U55C & PE 1024 & 2 bit & 200 & 16.2 & 0 & 4.1 & 8.9 & 2.9 & 4.1 & 0.965 & ok \\
 thresholding & U55C & PE 1024 & 2 bit & 300 & 16.2 & 0 & 4.2 & 9.7 & 2.9 & 4.3 & 0.400 & ok \\
@@ -767,6 +769,7 @@ lfc-w1a1 & U55C & 4 & 200 & 86.8 & 0 & 12.9 & 12.9 & 4.9 & 4.6 & 39.8 & 0.283 & 
 lfc-w1a1 & U55C & 4 & 300 & 123.4 & 0 & 7.1 & 18.6 & 13.3 & 5.1 & 48.9 & -0.092 & timing\_failed \\
 lfc-w1a1 & U55C & 8 & 100 & 157.6 & 0 & 14.5 & 13.4 & 7.1 & 9.7 & 50.7 & 0.902 & ok \\
 lfc-w1a1 & U55C & 8 & 200 & 158.4 & 0 & 22.1 & 17.3 & 12.2 & 5.3 & 62.3 & 0.076 & ok \\
+lfc-w1a1 & U55C & 8 & 300 & 168.0 & 0 & 27.8 & 20.1 & 18.1 & 5.7 & 76.9 & -0.292 & timing\_failed \\
 lfc-w1a1 & V80 & 0.25 & 100 & 11.9 & 0 & 8.3 & 3.2 & 10.7 & 6.0 & 32.0 & 1.430 & ok \\
 lfc-w1a1 & V80 & 0.25 & 200 & 12.2 & 0 & 8.5 & 3.3 & 10.7 & 6.0 & 32.4 & 0.322 & ok \\
 lfc-w1a1 & V80 & 0.25 & 300 & 13.9 & 0 & 8.3 & 4.5 & 12.3 & 6.0 & 35.0 & -0.291 & timing\_failed \\
@@ -966,6 +969,7 @@ gtsrb & U55C & 4 & 100 & 96.4 & 0 & 8.2 & 12.1 & 7.4 & 5.2 & 37.7 & 1.005 & ok \
 gtsrb & U55C & 4 & 200 & 100.7 & 0 & 9.5 & 14.4 & 7.0 & 5.0 & 40.9 & 0.118 & ok \\
 gtsrb & U55C & 4 & 300 & 96.4 & 0 & 7.7 & 19.1 & 14.2 & 5.0 & 50.9 & -0.204 & timing\_failed \\
 gtsrb & U55C & 8 & 100 & 130.5 & 0 & 9.0 & 13.3 & 9.1 & 4.9 & 41.3 & 0.791 & ok \\
+gtsrb & U55C & 8 & 200 & 135.3 & 0 & 8.8 & 16.0 & 10.3 & 4.9 & 45.3 & 0.066 & ok \\
 gtsrb & V80 & 0.25 & 100 & 19.7 & 0 & 17.4 & 3.8 & 21.9 & 6.1 & 53.3 & 1.857 & ok \\
 gtsrb & V80 & 0.25 & 200 & 19.5 & 0 & 17.2 & 5.1 & 24.9 & 6.5 & 57.8 & -0.332 & timing\_failed \\
 gtsrb & V80 & 0.25 & 300 & 20.1 & 0 & 17.3 & 5.1 & 25.3 & 6.4 & 58.0 & -2.259 & timing\_failed \\
@@ -997,6 +1001,7 @@ vgg10-radioml & U55C & 4 & 100 & 196.1 & 2578 & 14.2 & 29.0 & 17.3 & 6.8 & 78.4 
 vgg10-radioml & U55C & 4 & 200 & 196.4 & 2578 & 14.2 & 31.1 & 19.4 & 6.9 & 82.9 & 0.390 & ok \\
 vgg10-radioml & U55C & 4 & 300 & 196.3 & 2578 & 14.0 & 43.0 & 18.4 & 6.6 & 93.0 & 0.223 & ok \\
 vgg10-radioml & U55C & 8 & 100 & 312.7 & 4130 & 19.5 & 59.8 & 30.0 & 8.2 & 133.0 & 1.890 & ok \\
+vgg10-radioml & U55C & 8 & 200 & 313.0 & 4130 & 18.6 & 46.0 & 24.8 & 8.0 & 113.2 & 0.368 & ok \\
 vgg10-radioml & V80 & 0.25 & 100 & 25.5 & 401 & 32.8 & 5.2 & 20.4 & 6.6 & 69.9 & 2.152 & ok \\
 vgg10-radioml & V80 & 0.25 & 200 & 25.5 & 401 & 33.0 & 5.3 & 22.1 & 6.9 & 72.2 & 0.340 & ok \\
 vgg10-radioml & V80 & 0.25 & 300 & 25.7 & 401 & 32.6 & 5.4 & 19.1 & 6.3 & 68.1 & 0.058 & ok \\
