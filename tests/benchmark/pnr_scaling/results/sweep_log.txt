@@ -2002,3 +2002,11 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-30 13:29:02 lane 0 (16-23,80-87): start ('model', 'mobilenet_v1', 'U55C', 8, 200) attempt 1
 11-30 13:38:32 lane 0: done ('layer', 'thresholding', 3, 3, 'U55C', 300): ok steps {'synth': 750.6, 'place': 1393.0, 'route': 511.6, 'bitstream': 319.8} total 3339.2 s wns 0.004
 11-30 13:38:42 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 3, 'U55C', 300) attempt 1
+11-30 13:53:25 lane 0: done ('layer', 'vvau', 2, 2, 'V80', 200): ok steps {'synth': 267.9, 'place': 255.7, 'route': 2018.9, 'bitstream': 397.8} total 3201.2 s wns 0.371
+11-30 13:53:35 lane 0 (0-7,64-71): start ('layer', 'thresholding', 2, 2, 'V80', 200) attempt 1
+11-30 14:07:43 lane 0: done ('layer', 'swg', 3, 3, 'U55C', 300): ok steps {'synth': 85.2, 'place': 617.7, 'route': 472.5, 'bitstream': 270.3} total 1678.8 s wns 0.158
+11-30 14:07:53 lane 0 (48-55,112-119): start ('layer', 'mvau', 4, 2, 'U55C', 100) attempt 1
+11-30 14:29:32 lane 1: done ('model', 'vgg10-radioml', 'U55C', 8, 300): ok steps {'synth': 1015.8, 'place': 3441.7, 'route': 1961.9, 'bitstream': 506.1} total 7893.3 s wns 0.057
+11-30 14:29:42 lane 1 (24-31,88-95): start ('model', 'resnet50', 'U55C', 8, 200) attempt 1
+11-30 14:35:38 lane 3: done ('model', 'gtsrb', 'U55C', 8, 300): timing_failed steps {'synth': 468.4, 'place': 1289.3, 'route': 934.3, 'bitstream': 304.7} total 3305.2 s wns -0.543
+11-30 14:35:48 lane 3 (40-47,104-111): start ('model', 'mobilenet_v1', 'U55C', 8, 300) attempt 1
