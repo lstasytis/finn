@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-30 19:37}
+\date{2026-11-30 20:37}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 428 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 429 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -211,7 +211,7 @@ kws & U55C & 100 & 6 & 6k--41k & 0.09 & 0.36 & 0.43 & 0.16 & 0.89 & 0.88 \\
 kws & U55C & 200 & 6 & 6k--39k & 0.17 & 0.47 & 0.55 & 0.25 & 1.00 & 1.00 \\
 kws & U55C & 300 & 6 & 6k--40k & 0.42 & 0.75 & 0.85 & 0.53 & 0.92 & 0.96 \\
 kws & V80 & 100 & 6 & 7k--41k & 0.15 & 0.08 & 0.54 & 0.10 & 0.85 & 0.83 \\
-kws & V80 & 200 & 5 & 7k--24k & 0.07 & 0.06 & 0.34 & 0.07 & 0.57 & 0.57 \\
+kws & V80 & 200 & 6 & 7k--41k & 0.13 & 0.09 & 0.46 & 0.10 & 0.90 & 0.90 \\
 kws & V80 & 300 & 5 & 7k--26k & 0.09 & 0.04 & 0.47 & 0.05 & 0.42 & 0.41 \\
 lfc-w1a1 & U55C & 100 & 6 & 13k--158k & 0.21 & 0.44 & 0.47 & 0.27 & 0.98 & 0.99 \\
 lfc-w1a1 & U55C & 200 & 6 & 13k--158k & 0.34 & 0.60 & 0.67 & 0.42 & 0.97 & 0.98 \\
@@ -269,7 +269,7 @@ vgg10-radioml & V80 & 300 & 5 & 26k--192k & 0.75 & 0.27 & 0.81 & 0.42 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 438 & 0.4 / 0.6 / 3.8 & 1.3 / 2.8 / 154.5 & 0.2 / 0.3 / 2.8 & 2.0 / 3.7 / 158.3 \\
-V80 & 343 & 2.5 / 5.6 / 12.0 & 0.7 / 2.3 / 35.3 & 5.2 / 13.8 / 28.3 & 8.6 / 23.2 / 63.8 \\
+V80 & 345 & 2.5 / 5.6 / 12.0 & 0.7 / 2.3 / 35.3 & 5.2 / 13.8 / 28.3 & 8.6 / 23.2 / 63.8 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -387,6 +387,7 @@ mvau & V80 & PE 64 x SIMD 64 & 2 bit & 300 & 56.9 & 512 & 11.0 & 7.4 & 17.2 & 6.
 mvau & U55C & PE 64 x SIMD 64 & 4 bit & 100 & 86.3 & 1024 & 10.9 & 16.1 & 8.4 & 5.1 & 1.390 & ok \\
 mvau & U55C & PE 64 x SIMD 64 & 4 bit & 200 & 86.5 & 1024 & 10.9 & 16.5 & 8.3 & 4.9 & 0.250 & ok \\
 mvau & U55C & PE 64 x SIMD 64 & 4 bit & 300 & 86.6 & 1024 & 11.0 & 19.8 & 37.5 & 4.7 & -0.134 & timing\_failed \\
+mvau & V80 & PE 64 x SIMD 64 & 4 bit & 100 & 86.8 & 1024 & 14.4 & 9.7 & 28.7 & 7.5 & 0.334 & ok \\
 mvau & U55C & PE 64 x SIMD 64 & 6 bit & 100 & 123.9 & 2048 & 13.9 & 19.3 & 10.6 & 5.3 & 1.552 & ok \\
 mvau & U55C & PE 64 x SIMD 64 & 6 bit & 200 & 124.0 & 2048 & 14.2 & 27.4 & 13.1 & 5.1 & 0.180 & ok \\
 mvau & U55C & PE 64 x SIMD 64 & 6 bit & 300 & & & & & & & & rm\_failed \\
@@ -975,6 +976,7 @@ kws & V80 & 4 & 100 & 23.5 & 0 & 8.4 & 3.7 & 10.6 & 6.8 & 33.8 & 0.873 & ok \\
 kws & V80 & 4 & 200 & 23.7 & 0 & 8.2 & 3.5 & 10.1 & 6.2 & 31.9 & 0.570 & ok \\
 kws & V80 & 4 & 300 & 26.3 & 0 & 8.4 & 3.8 & 10.8 & 6.3 & 33.3 & 0.009 & ok \\
 kws & V80 & 8 & 100 & 40.9 & 0 & 9.2 & 4.2 & 11.2 & 6.1 & 35.1 & 0.598 & ok \\
+kws & V80 & 8 & 200 & 40.5 & 0 & 8.9 & 4.1 & 11.1 & 6.0 & 34.6 & 0.154 & ok \\
 gtsrb & U55C & 0.25 & 100 & 20.9 & 0 & 5.4 & 8.6 & 2.9 & 4.1 & 24.8 & 1.777 & ok \\
 gtsrb & U55C & 0.25 & 200 & 20.9 & 0 & 5.4 & 13.7 & 5.6 & 4.1 & 32.6 & -0.139 & timing\_failed \\
 gtsrb & U55C & 0.25 & 300 & 20.7 & 0 & 5.9 & 13.9 & 5.5 & 4.5 & 33.6 & -1.650 & timing\_failed \\
