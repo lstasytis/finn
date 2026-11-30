@@ -1902,3 +1902,17 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-30 03:38:34 lane 3 (40-47,104-111): start ('model', 'cnv-w2a2', 'V80', 2, 200) attempt 1
 11-30 03:49:20 lane 2: done ('model', 'cnv-w1a2', 'V80', 4, 200): ok steps {'synth': 1390.9, 'place': 294.5, 'route': 1365.5, 'bitstream': 407.0} total 3752.2 s wns 0.139
 11-30 03:49:29 lane 2 (32-39,96-103): start ('model', 'cnv-w2a2', 'V80', 4, 200) attempt 1
+11-30 03:51:14 lane 0: done ('layer', 'thresholding', 1, 3, 'V80', 200): ok steps {'synth': 298.5, 'place': 235.0, 'route': 1924.4, 'bitstream': 356.3} total 3064.0 s wns 0.285
+11-30 03:51:23 lane 0 (0-7,64-71): start ('layer', 'swg', 1, 3, 'V80', 200) attempt 1
+11-30 04:01:16 lane 0: done ('model', 'cnv-w2a2', 'V80', 0.25, 200): ok steps {'synth': 991.8, 'place': 283.5, 'route': 1377.7, 'bitstream': 396.5} total 3287.0 s wns 0.002
+11-30 04:01:25 lane 0 (16-23,80-87): start ('model', 'cnv-w1a2', 'V80', 0.25, 300) attempt 1
+11-30 04:11:46 lane 4: done ('model', 'cnv-w2a2', 'V80', 0.5, 200): ok steps {'synth': 1129.8, 'place': 292.9, 'route': 1308.9, 'bitstream': 376.0} total 3353.4 s wns 0.044
+11-30 04:11:55 lane 4 (8-15,72-79): start ('model', 'cnv-w1a2', 'V80', 0.5, 300) attempt 1
+11-30 04:14:13 lane 1: done ('model', 'cnv-w2a2', 'V80', 1, 200): ok steps {'synth': 1155.1, 'place': 308.8, 'route': 1400.2, 'bitstream': 379.1} total 3496.6 s wns 0.002
+11-30 04:14:22 lane 1 (24-31,88-95): start ('model', 'cnv-w1a2', 'V80', 1, 300) attempt 1
+11-30 04:15:58 lane 0: done ('layer', 'mvau', 3, 3, 'U55C', 100): ok steps {'synth': 1136.2, 'place': 1307.9, 'route': 824.5, 'bitstream': 353.5} total 4164.9 s wns 1.131
+11-30 04:16:07 lane 0 (48-55,112-119): start ('layer', 'vvau', 3, 3, 'U55C', 100) attempt 1
+11-30 04:40:49 lane 0: done ('layer', 'swg', 1, 3, 'V80', 200): ok steps {'synth': 209.2, 'place': 227.9, 'route': 1874.2, 'bitstream': 350.0} total 2896.9 s wns 0.371
+11-30 04:40:59 lane 0 (0-7,64-71): start ('layer', 'mvau', 1, 3, 'V80', 300) attempt 1
+11-30 04:41:58 lane 3: done ('model', 'cnv-w2a2', 'V80', 2, 200): ok steps {'synth': 1155.1, 'place': 280.5, 'route': 1299.3, 'bitstream': 385.5} total 3397.6 s wns 0.106
+11-30 04:42:08 lane 3 (40-47,104-111): start ('model', 'cnv-w1a2', 'V80', 2, 300) attempt 1
