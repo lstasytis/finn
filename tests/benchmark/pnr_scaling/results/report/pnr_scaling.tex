@@ -6,10 +6,10 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-11-30 18:36}
+\date{2026-11-30 19:37}
 \begin{document}
 \maketitle
-\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 424 of 504 points finished.
+\noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 428 of 504 points finished.
 
 \section{The shell is not in the measurement}
 \noindent\texttt{test\_shell\_time\_excluded}: the same model built against a fresh shell library (A, cold: shell and static design built), again (B, warm) and at another size (C).
@@ -191,13 +191,13 @@ cnv-w1a1 & V80 & 200 & 5 & 19k--88k & 0.21 & 0.11 & 0.65 & 0.13 & 0.83 & 0.80 \\
 cnv-w1a1 & V80 & 300 & 5 & 19k--95k & 0.28 & 0.13 & 0.51 & 0.16 & 0.97 & 0.97 \\
 cnv-w1a2 & U55C & 100 & 6 & 19k--114k & 0.26 & 0.49 & 0.54 & 0.32 & 0.99 & 0.99 \\
 cnv-w1a2 & U55C & 200 & 6 & 20k--111k & 0.20 & 0.45 & 0.49 & 0.27 & 0.99 & 0.98 \\
-cnv-w1a2 & U55C & 300 & 5 & 20k--69k & 0.17 & 0.46 & 0.48 & 0.27 & 0.76 & 0.70 \\
+cnv-w1a2 & U55C & 300 & 6 & 20k--114k & 0.21 & 0.49 & 0.52 & 0.31 & 0.90 & 0.85 \\
 cnv-w1a2 & V80 & 100 & 5 & 20k--69k & 0.23 & 0.14 & 0.83 & 0.15 & 0.37 & 0.38 \\
 cnv-w1a2 & V80 & 200 & 5 & 21k--67k & 0.08 & 0.03 & -0.01 & 0.04 & 0.23 & 0.22 \\
 cnv-w1a2 & V80 & 300 & 5 & 21k--72k & 0.38 & 0.32 & 1.01 & 0.33 & 0.99 & 0.98 \\
 cnv-w2a2 & U55C & 100 & 6 & 21k--168k & 0.26 & 0.52 & 0.57 & 0.34 & 0.97 & 0.96 \\
-cnv-w2a2 & U55C & 200 & 5 & 21k--107k & 0.03 & 0.22 & 0.20 & 0.09 & 0.34 & 0.32 \\
-cnv-w2a2 & U55C & 300 & 5 & 21k--109k & 0.11 & 0.42 & 0.43 & 0.22 & 0.88 & 0.88 \\
+cnv-w2a2 & U55C & 200 & 6 & 21k--193k & 0.12 & 0.32 & 0.32 & 0.18 & 0.83 & 0.80 \\
+cnv-w2a2 & U55C & 300 & 6 & 21k--190k & 0.23 & 0.45 & 0.47 & 0.31 & 0.96 & 0.97 \\
 cnv-w2a2 & V80 & 100 & 5 & 22k--94k & 0.24 & 0.08 & 0.69 & 0.10 & 0.72 & 0.71 \\
 cnv-w2a2 & V80 & 200 & 5 & 22k--94k & 0.05 & -0.00 & -0.15 & 0.01 & 0.05 & 0.05 \\
 cnv-w2a2 & V80 & 300 & 5 & 22k--95k & 0.37 & 0.19 & 0.68 & 0.23 & 0.80 & 0.80 \\
@@ -210,7 +210,7 @@ gtsrb & V80 & 300 & 5 & 20k--101k & 0.33 & 0.24 & 0.59 & 0.26 & 0.88 & 0.89 \\
 kws & U55C & 100 & 6 & 6k--41k & 0.09 & 0.36 & 0.43 & 0.16 & 0.89 & 0.88 \\
 kws & U55C & 200 & 6 & 6k--39k & 0.17 & 0.47 & 0.55 & 0.25 & 1.00 & 1.00 \\
 kws & U55C & 300 & 6 & 6k--40k & 0.42 & 0.75 & 0.85 & 0.53 & 0.92 & 0.96 \\
-kws & V80 & 100 & 5 & 7k--24k & 0.14 & 0.09 & 0.55 & 0.10 & 0.67 & 0.65 \\
+kws & V80 & 100 & 6 & 7k--41k & 0.15 & 0.08 & 0.54 & 0.10 & 0.85 & 0.83 \\
 kws & V80 & 200 & 5 & 7k--24k & 0.07 & 0.06 & 0.34 & 0.07 & 0.57 & 0.57 \\
 kws & V80 & 300 & 5 & 7k--26k & 0.09 & 0.04 & 0.47 & 0.05 & 0.42 & 0.41 \\
 lfc-w1a1 & U55C & 100 & 6 & 13k--158k & 0.21 & 0.44 & 0.47 & 0.27 & 0.98 & 0.99 \\
@@ -268,8 +268,8 @@ vgg10-radioml & V80 & 300 & 5 & 26k--192k & 0.75 & 0.27 & 0.81 & 0.42 & 1.00 & 0
 
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
-U55C & 435 & 0.4 / 0.6 / 3.8 & 1.3 / 2.8 / 154.5 & 0.2 / 0.3 / 2.8 & 2.0 / 3.7 / 158.3 \\
-V80 & 341 & 2.5 / 5.6 / 12.0 & 0.7 / 2.3 / 35.3 & 5.2 / 13.8 / 28.3 & 8.6 / 23.2 / 63.8 \\
+U55C & 438 & 0.4 / 0.6 / 3.8 & 1.3 / 2.8 / 154.5 & 0.2 / 0.3 / 2.8 & 2.0 / 3.7 / 158.3 \\
+V80 & 343 & 2.5 / 5.6 / 12.0 & 0.7 / 2.3 / 35.3 & 5.2 / 13.8 / 28.3 & 8.6 / 23.2 / 63.8 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -465,6 +465,7 @@ swg & U55C & SIMD 256 & 6 bit & 200 & 14.1 & 0 & 1.5 & 8.8 & 2.8 & 4.1 & 0.648 &
 swg & U55C & SIMD 256 & 6 bit & 300 & 14.0 & 0 & 1.4 & 10.4 & 2.7 & 4.3 & 0.247 & ok \\
 swg & V80 & SIMD 256 & 6 bit & 100 & 12.8 & 0 & 3.5 & 3.7 & 35.2 & 5.9 & 3.261 & ok \\
 swg & V80 & SIMD 256 & 6 bit & 200 & 12.7 & 0 & 3.5 & 4.1 & 29.2 & 5.8 & 0.371 & ok \\
+swg & V80 & SIMD 256 & 6 bit & 300 & 13.1 & 0 & 3.5 & 4.5 & 34.8 & 6.0 & -0.213 & timing\_failed \\
 swg & U55C & SIMD 256 & 8 bit & 100 & 17.1 & 0 & 1.4 & 8.2 & 2.8 & 3.9 & 2.010 & ok \\
 swg & U55C & SIMD 256 & 8 bit & 200 & 17.3 & 0 & 1.4 & 7.9 & 2.9 & 3.8 & 0.335 & ok \\
 swg & U55C & SIMD 256 & 8 bit & 300 & 17.2 & 0 & 1.4 & 11.6 & 3.0 & 4.0 & 0.162 & ok \\
@@ -879,6 +880,7 @@ cnv-w1a2 & U55C & 4 & 200 & 65.1 & 0 & 12.6 & 10.5 & 5.1 & 4.7 & 37.5 & 0.339 & 
 cnv-w1a2 & U55C & 4 & 300 & 69.4 & 0 & 7.3 & 15.4 & 9.2 & 5.3 & 41.8 & 0.001 & ok \\
 cnv-w1a2 & U55C & 8 & 100 & 113.6 & 0 & 8.8 & 13.5 & 6.8 & 4.9 & 39.0 & 1.336 & ok \\
 cnv-w1a2 & U55C & 8 & 200 & 110.9 & 0 & 9.9 & 13.0 & 6.3 & 4.8 & 38.8 & 0.231 & ok \\
+cnv-w1a2 & U55C & 8 & 300 & 113.5 & 0 & 10.5 & 17.3 & 12.0 & 4.7 & 49.4 & -0.186 & timing\_failed \\
 cnv-w1a2 & V80 & 0.25 & 100 & 20.5 & 0 & 16.7 & 3.6 & 18.5 & 6.1 & 48.9 & 0.559 & ok \\
 cnv-w1a2 & V80 & 0.25 & 200 & 20.7 & 0 & 16.4 & 4.2 & 21.9 & 6.3 & 52.8 & 0.035 & ok \\
 cnv-w1a2 & V80 & 0.25 & 300 & 21.0 & 0 & 16.4 & 4.6 & 21.7 & 6.3 & 53.0 & -1.336 & timing\_failed \\
@@ -910,6 +912,8 @@ cnv-w2a2 & U55C & 4 & 100 & 96.7 & 0 & 9.9 & 12.9 & 6.3 & 5.8 & 39.9 & 0.595 & o
 cnv-w2a2 & U55C & 4 & 200 & 107.4 & 0 & 9.5 & 13.9 & 6.8 & 5.0 & 40.2 & 0.208 & ok \\
 cnv-w2a2 & U55C & 4 & 300 & 109.5 & 0 & 8.2 & 15.2 & 10.1 & 5.0 & 43.5 & 0.025 & ok \\
 cnv-w2a2 & U55C & 8 & 100 & 167.6 & 0 & 15.1 & 14.3 & 8.6 & 5.4 & 48.8 & 0.564 & ok \\
+cnv-w2a2 & U55C & 8 & 200 & 192.6 & 0 & 15.0 & 17.2 & 10.1 & 5.1 & 53.3 & 0.134 & ok \\
+cnv-w2a2 & U55C & 8 & 300 & 189.6 & 0 & 13.4 & 22.5 & 15.5 & 5.2 & 62.4 & -0.065 & timing\_failed \\
 cnv-w2a2 & V80 & 0.25 & 100 & 22.0 & 0 & 16.3 & 3.7 & 20.4 & 6.2 & 50.5 & 1.673 & ok \\
 cnv-w2a2 & V80 & 0.25 & 200 & 22.1 & 0 & 16.5 & 4.7 & 23.0 & 6.6 & 54.8 & 0.002 & ok \\
 cnv-w2a2 & V80 & 0.25 & 300 & 22.1 & 0 & 16.5 & 4.5 & 23.2 & 6.3 & 54.5 & -1.378 & timing\_failed \\
@@ -970,6 +974,7 @@ kws & V80 & 2 & 300 & 12.6 & 0 & 8.2 & 3.5 & 9.9 & 6.0 & 31.4 & 0.072 & ok \\
 kws & V80 & 4 & 100 & 23.5 & 0 & 8.4 & 3.7 & 10.6 & 6.8 & 33.8 & 0.873 & ok \\
 kws & V80 & 4 & 200 & 23.7 & 0 & 8.2 & 3.5 & 10.1 & 6.2 & 31.9 & 0.570 & ok \\
 kws & V80 & 4 & 300 & 26.3 & 0 & 8.4 & 3.8 & 10.8 & 6.3 & 33.3 & 0.009 & ok \\
+kws & V80 & 8 & 100 & 40.9 & 0 & 9.2 & 4.2 & 11.2 & 6.1 & 35.1 & 0.598 & ok \\
 gtsrb & U55C & 0.25 & 100 & 20.9 & 0 & 5.4 & 8.6 & 2.9 & 4.1 & 24.8 & 1.777 & ok \\
 gtsrb & U55C & 0.25 & 200 & 20.9 & 0 & 5.4 & 13.7 & 5.6 & 4.1 & 32.6 & -0.139 & timing\_failed \\
 gtsrb & U55C & 0.25 & 300 & 20.7 & 0 & 5.9 & 13.9 & 5.5 & 4.5 & 33.6 & -1.650 & timing\_failed \\
