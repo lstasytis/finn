@@ -2028,3 +2028,15 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-30 16:25:15 lane 0 (48-55,112-119): start ('layer', 'thresholding', 4, 2, 'U55C', 100) attempt 1
 11-30 16:29:53 lane 0: done ('layer', 'mvau', 2, 2, 'V80', 300): timing_failed steps {'synth': 431.5, 'place': 503.6, 'route': 1227.2, 'bitstream': 402.7} total 2883.3 s wns -0.028
 11-30 16:30:03 lane 0 (0-7,64-71): start ('layer', 'vvau', 2, 2, 'V80', 300) attempt 1
+11-30 16:58:30 lane 2: done ('model', 'lfc-w1a2', 'U55C', 8, 200): ok steps {'synth': 905.1, 'place': 740.7, 'route': 409.5, 'bitstream': 269.2} total 2594.2 s wns 0.165
+11-30 16:58:40 lane 2 (32-39,96-103): start ('model', 'cnv-w1a2', 'U55C', 8, 100) attempt 1
+11-30 17:00:48 lane 3: done ('model', 'mobilenet_v1', 'U55C', 8, 300): timing_failed steps {'synth': 1752.3, 'place': 3019.3, 'route': 2492.2, 'bitstream': 486.7} total 8450.8 s wns -1.642
+11-30 17:00:58 lane 3 (40-47,104-111): start ('model', 'cnv-w2a2', 'U55C', 8, 100) attempt 1
+11-30 17:20:25 lane 0: done ('model', 'lfc-w1a2', 'U55C', 8, 300): ok steps {'synth': 447.0, 'place': 1073.5, 'route': 714.9, 'bitstream': 334.9} total 2880.4 s wns 0.016
+11-30 17:20:35 lane 0 (16-23,80-87): start ('model', 'cnv-w1a2', 'U55C', 8, 200) attempt 1
+11-30 17:26:50 lane 0: done ('layer', 'vvau', 2, 2, 'V80', 300): timing_failed steps {'synth': 269.4, 'place': 295.8, 'route': 2122.3, 'bitstream': 374.1} total 3334.6 s wns -0.368
+11-30 17:27:00 lane 0 (0-7,64-71): start ('layer', 'thresholding', 2, 2, 'V80', 300) attempt 1
+11-30 17:32:15 lane 1: done ('model', 'resnet50', 'U55C', 8, 200): ok steps {'synth': 2447.6, 'place': 3311.3, 'route': 2568.2, 'bitstream': 645.5} total 9900.9 s wns 0.027
+11-30 17:32:25 lane 1 (24-31,88-95): start ('model', 'cnv-w2a2', 'U55C', 8, 200) attempt 1
+11-30 17:35:49 lane 0: done ('layer', 'thresholding', 4, 2, 'U55C', 100): ok steps {'synth': 1766.8, 'place': 1119.4, 'route': 578.1, 'bitstream': 294.0} total 4160.8 s wns 2.853
+11-30 17:35:59 lane 0 (48-55,112-119): start ('layer', 'swg', 4, 2, 'U55C', 100) attempt 1
