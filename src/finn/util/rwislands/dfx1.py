@@ -298,6 +298,17 @@ def rm_tcl(d, files, part, static_dir, rp, steps, threads):
         "{NAME =~ %s/* && TYPE == SIGNAL && FLAT_PIN_COUNT >= 5000}]; "
         'puts "DFX1 hf_nets [llength $hf]"; '
         "if {[llength $hf]} {set_property CLOCK_BUFFER_TYPE NONE $hf}}" % cell,
+        # and for a control net that only becomes high-fanout inside opt_design: synthesis leaves it
+        # behind a few inverters of some thousand loads each, opt_design pushes the inverters into the
+        # loads and then buffers the merged net (wide sliding window: 7 inverters, 29487 loads)
+        "catch {set hi [get_nets -quiet -hier -top_net_of_hierarchical_group -filter "
+        "{NAME =~ %s/* && TYPE == SIGNAL && FLAT_PIN_COUNT >= 1000}]; "
+        "set iv [get_cells -quiet -of [get_pins -quiet -leaf -of $hi -filter {DIRECTION == OUT}] "
+        "-filter {REF_NAME == LUT1}]; set un {}; "
+        "if {[llength $iv]} {set un [get_nets -quiet -segments [get_nets -quiet -of "
+        "[get_pins -quiet -of $iv -filter {DIRECTION == IN}]]]}; "
+        'puts "DFX1 hf_inv_nets [llength $un]"; '
+        "if {[llength $un]} {set_property CLOCK_BUFFER_TYPE NONE $un}}" % cell,
         # what the model build may change: nothing outside the partition
         'puts "DFX1 static_cells [llength [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME !~ %s/*"]]"' % cell,
         'puts "DFX1 rm_cells [llength [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME =~ %s/*"]]"' % cell,
