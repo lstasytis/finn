@@ -1916,3 +1916,17 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-30 04:40:59 lane 0 (0-7,64-71): start ('layer', 'mvau', 1, 3, 'V80', 300) attempt 1
 11-30 04:41:58 lane 3: done ('model', 'cnv-w2a2', 'V80', 2, 200): ok steps {'synth': 1155.1, 'place': 280.5, 'route': 1299.3, 'bitstream': 385.5} total 3397.6 s wns 0.106
 11-30 04:42:08 lane 3 (40-47,104-111): start ('model', 'cnv-w1a2', 'V80', 2, 300) attempt 1
+11-30 04:50:22 lane 0: done ('layer', 'vvau', 3, 3, 'U55C', 100): ok steps {'synth': 302.8, 'place': 718.5, 'route': 323.7, 'bitstream': 292.6} total 1950.5 s wns 1.303
+11-30 04:50:32 lane 0 (48-55,112-119): start ('layer', 'thresholding', 3, 3, 'U55C', 100) attempt 1
+11-30 04:57:01 lane 2: done ('model', 'cnv-w2a2', 'V80', 4, 200): ok steps {'synth': 1187.4, 'place': 320.0, 'route': 1377.0, 'bitstream': 408.3} total 3596.3 s wns 0.15
+11-30 04:57:11 lane 2 (32-39,96-103): start ('model', 'cnv-w1a2', 'V80', 4, 300) attempt 1
+11-30 05:02:36 lane 0: done ('model', 'cnv-w1a2', 'V80', 0.25, 300): timing_failed steps {'synth': 981.9, 'place': 278.3, 'route': 1304.6, 'bitstream': 377.7} total 3179.0 s wns -1.336
+11-30 05:02:46 lane 0 (16-23,80-87): start ('model', 'cnv-w2a2', 'V80', 0.25, 300) attempt 1
+11-30 05:15:48 lane 4: done ('model', 'cnv-w1a2', 'V80', 0.5, 300): timing_failed steps {'synth': 1167.6, 'place': 290.9, 'route': 1341.0, 'bitstream': 393.7} total 3439.2 s wns -1.32
+11-30 05:15:58 lane 4 (8-15,72-79): start ('model', 'cnv-w2a2', 'V80', 0.5, 300) attempt 1
+11-30 05:18:56 lane 1: done ('model', 'cnv-w1a2', 'V80', 1, 300): timing_failed steps {'synth': 1148.9, 'place': 317.7, 'route': 1461.1, 'bitstream': 399.5} total 3584.3 s wns -0.565
+11-30 05:19:05 lane 1 (24-31,88-95): start ('model', 'cnv-w2a2', 'V80', 1, 300) attempt 1
+11-30 05:26:37 lane 0: done ('layer', 'mvau', 1, 3, 'V80', 300): timing_failed steps {'synth': 332.5, 'place': 383.4, 'route': 1319.8, 'bitstream': 358.9} total 2669.5 s wns -0.029
+11-30 05:26:47 lane 0 (0-7,64-71): start ('layer', 'vvau', 1, 3, 'V80', 300) attempt 1
+11-30 05:38:51 lane 0: done ('layer', 'thresholding', 3, 3, 'U55C', 100): ok steps {'synth': 762.8, 'place': 867.9, 'route': 484.7, 'bitstream': 340.3} total 2825.3 s wns 1.332
+11-30 05:39:01 lane 0 (48-55,112-119): start ('layer', 'swg', 3, 3, 'U55C', 100) attempt 1
