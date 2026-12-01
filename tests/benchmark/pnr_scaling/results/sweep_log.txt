@@ -2146,3 +2146,9 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-01 08:23:04 lane 0 (16-23,80-87): start ('model', 'cnv-w1a2', 'V80', 8, 200) attempt 1
 12-01 08:32:34 lane 4: done ('model', 'resnet50', 'V80', 8, 200): ok steps {'synth': 8441.6, 'place': 1720.2, 'route': 3929.0, 'bitstream': 1037.1} total 16219.8 s wns 0.002
 12-01 08:32:45 lane 4 (8-15,72-79): start ('model', 'cnv-w2a2', 'V80', 8, 200) attempt 1
+12-01 08:42:44 lane 0: done ('layer', 'mvau', 4, 0, 'V80', 100): ok steps {'synth': 1542.4, 'place': 669.1, 'route': 1605.9, 'bitstream': 524.5} total 4949.7 s wns 2.365
+12-01 08:42:55 lane 0 (0-7,64-71): start ('layer', 'vvau', 4, 0, 'V80', 100) attempt 1
+12-01 08:47:27 lane 2: done ('model', 'cnv-w1a2', 'V80', 8, 100): ok steps {'synth': 1311.7, 'place': 385.6, 'route': 2006.7, 'bitstream': 467.8} total 4520.5 s wns 1.882
+12-01 08:47:38 lane 2 (32-39,96-103): start ('model', 'cnv-w1a2', 'V80', 8, 300) attempt 1
+12-01 09:28:11 lane 1: done ('model', 'cnv-w2a2', 'V80', 8, 100): ok steps {'synth': 1337.9, 'place': 441.1, 'route': 2175.1, 'bitstream': 480.9} total 4847.6 s wns 0.733
+12-01 09:28:22 lane 1 (24-31,88-95): start ('model', 'cnv-w2a2', 'V80', 8, 300) attempt 1
