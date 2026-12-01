@@ -2142,3 +2142,7 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-01 07:23:58 lane 2 (32-39,96-103): start ('model', 'cnv-w1a2', 'V80', 8, 100) attempt 1
 12-01 07:33:14 lane 1: done ('model', 'lfc-w1a2', 'V80', 8, 200): ok steps {'synth': 1621.7, 'place': 312.0, 'route': 960.8, 'bitstream': 415.1} total 3612.3 s wns 0.159
 12-01 07:33:26 lane 1 (24-31,88-95): start ('model', 'cnv-w2a2', 'V80', 8, 100) attempt 1
+12-01 08:22:53 lane 0: done ('model', 'lfc-w1a2', 'V80', 8, 300): timing_failed steps {'synth': 1479.8, 'place': 513.6, 'route': 1431.7, 'bitstream': 436.2} total 4193.9 s wns -0.717
+12-01 08:23:04 lane 0 (16-23,80-87): start ('model', 'cnv-w1a2', 'V80', 8, 200) attempt 1
+12-01 08:32:34 lane 4: done ('model', 'resnet50', 'V80', 8, 200): ok steps {'synth': 8441.6, 'place': 1720.2, 'route': 3929.0, 'bitstream': 1037.1} total 16219.8 s wns 0.002
+12-01 08:32:45 lane 4 (8-15,72-79): start ('model', 'cnv-w2a2', 'V80', 8, 200) attempt 1
