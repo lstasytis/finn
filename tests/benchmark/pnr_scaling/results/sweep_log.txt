@@ -2206,3 +2206,5 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-01 22:11:13 lane 0 (48-55,112-119): start ('layer', 'vvau', 4, 3, 'U55C', 300) attempt 1
 12-01 22:11:17 lane 0: done ('layer', 'vvau', 4, 3, 'U55C', 300): failed_before_flow steps None total None s wns None
 12-01 22:11:27 lane 0 (48-55,112-119): start ('layer', 'thresholding', 4, 3, 'U55C', 300) attempt 1
+12-01 22:39:04 lane 0: done ('layer', 'swg', 2, 3, 'V80', 100): ok steps {'synth': 216.0, 'place': 219.1, 'route': 1700.2, 'bitstream': 345.1} total 2721.1 s wns 1.631
+12-01 22:39:14 lane 0 (0-7,64-71): start ('layer', 'mvau', 2, 3, 'V80', 200) attempt 1
