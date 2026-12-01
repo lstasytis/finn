@@ -2090,3 +2090,9 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 11-30 23:04:51 lane 1 (24-31,88-95): start ('model', 'gtsrb', 'V80', 8, 200) attempt 1
 11-30 23:24:26 lane 0: done ('layer', 'swg', 3, 1, 'V80', 100): ok steps {'synth': 225.6, 'place': 225.2, 'route': 2108.8, 'bitstream': 381.6} total 3200.1 s wns 2.602
 11-30 23:24:37 lane 0 (0-7,64-71): start ('layer', 'mvau', 3, 1, 'V80', 200) attempt 1
+12-01 00:04:41 lane 0: done ('model', 'lfc-w1a1', 'V80', 8, 200): ok steps {'synth': 3500.4, 'place': 413.6, 'route': 1065.8, 'bitstream': 449.7} total 5773.3 s wns 0.196
+12-01 00:04:51 lane 0 (16-23,80-87): start ('model', 'vgg10-radioml', 'V80', 8, 200) attempt 1
+12-01 00:39:13 lane 0: done ('layer', 'mvau', 3, 1, 'V80', 200): ok steps {'synth': 1048.3, 'place': 682.5, 'route': 1685.2, 'bitstream': 478.4} total 4403.3 s wns 0.544
+12-01 00:39:24 lane 0 (0-7,64-71): start ('layer', 'vvau', 3, 1, 'V80', 200) attempt 1
+12-01 00:40:56 lane 2: done ('model', 'vgg10-radioml', 'V80', 8, 100): ok steps {'synth': 2370.2, 'place': 2007.9, 'route': 2932.4, 'bitstream': 795.6} total 9340.8 s wns 1.847
+12-01 00:41:06 lane 2 (32-39,96-103): start ('model', 'gtsrb', 'V80', 8, 300) attempt 1
