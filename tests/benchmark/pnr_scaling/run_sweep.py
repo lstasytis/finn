@@ -250,6 +250,8 @@ def main():
     ap.add_argument("--redo-failed", action="store_true")
     ap.add_argument("--layers", nargs="*", default=None,
                     help="single-layer sweep (layer_scaling.py) instead of the models: layer kinds (default all)")
+    ap.add_argument("--only", nargs="+", default=None, metavar="KIND:PAR:WIDTH",
+                    help="--layers: only these cells, e.g. mvau:4:1 (with --boards / --clocks; for --redo-failed)")
     ap.add_argument("--name", default="sweep", help="name of this driver's pid file (<name>.pid)")
     ap.add_argument("--keep", action="store_true", help="keep the intermediates of every point")
     args = ap.parse_args()
@@ -265,6 +267,8 @@ def main():
     else:
         queue = model_queue(args)
     queue = [j for j in queue if j not in done]
+    if args.only and args.layers is not None:
+        queue = [j for j in queue if "%s:%d:%d" % j[1:4] in args.only]
     if args.layers is None:
         # a model that is fully unfolded at a smaller scale: the same design, not built again
         same = [j for j in queue if ps.saturated_as(j[1], j[2], j[3]) is not None]
