@@ -262,6 +262,12 @@ def record_dir(d):
     if (r.get("static") or {}).get("variant"):
         # a static design variant (rwislands.dfx1.static_margin), absent for the default
         rec["static_variant"] = r["static"]["variant"]
+        mt = os.path.join(d, "islands", "work", "rm", "module_timing.rpt")
+        if os.path.isfile(mt):
+            import re
+
+            m = re.search(r"Slack[^:]*:\s+(-?[\d.]+)ns", open(mt, errors="ignore").read())
+            rec["module_wns"] = float(m.group(1)) if m else None
     rec["flow_total_s"] = r.get("total_s")
     rec["partial"] = dfx.get("partial")
     rec["full_bitfile"] = dfx.get("full_bitfile")

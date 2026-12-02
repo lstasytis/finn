@@ -90,8 +90,9 @@ def variant_tex(suffix, vrows, rows, lrows):
          r"tables above keep the original rows; here each re-run next to its original. Worst path: "
          r"``static'' = in the static design, ``module'' = in the reconfigurable module. %d of %d re-runs meet "
          r"timing." % (tex_escape(", ".join(names)), ok, len(vrows)), "",
-         r"{\footnotesize\begin{longtable}{lllrrrrrrl}\toprule",
-         r"point & board & MHz & WNS orig. & WNS var. & worst path var. & P\&R orig. & P\&R var. [min] & total var. [min] & status var. \\\midrule\endhead"]
+         r"WNS module: the module's own worst path (variant runs from the start of the re-runs).", "",
+         r"{\footnotesize\begin{longtable}{lllrrrrrrrl}\toprule",
+         r"point & board & MHz & WNS orig. & WNS var. & worst path var. & WNS module & P\&R orig. & P\&R var. [min] & total var. [min] & status var. \\\midrule\endhead"]
     for k in sorted(vrows, key=str):
         r = vrows[k]
         if k[0] == "layer":
@@ -102,9 +103,10 @@ def variant_tex(suffix, vrows, rows, lrows):
             name = "%s %gx" % (k[1], k[3])
         w = ps.worst_path(r.get("dir") or "") or {}
         fin = r["status"] in FINAL
-        L.append(r"%s & %s & %d & %s & %s & %s & %s & %s & %s & %s \\" % (
+        L.append(r"%s & %s & %d & %s & %s & %s & %s & %s & %s & %s & %s \\" % (
             tex_escape(name), r["board"], r["mhz"], num(o.get("wns") if o else None, "%.3f"), num(r.get("wns"), "%.3f"),
-            w.get("where", "--"), num(pnr_min(o) if o and o["status"] in FINAL else None), num(pnr_min(r) if fin else None),
+            w.get("where", "--"), num(r.get("module_wns"), "%.3f"),
+            num(pnr_min(o) if o and o["status"] in FINAL else None), num(pnr_min(r) if fin else None),
             num(sum(seg(r).values()) if fin else None), tex_escape(r["status"])))
     L += [r"\bottomrule\end{longtable}}", ""]
     return L

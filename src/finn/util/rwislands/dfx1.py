@@ -446,6 +446,11 @@ def rm_tcl(d, files, part, static_dir, rp, steps, threads):
         steps["route"], "stamp route",
         "report_route_status -file %s/route_status.rpt" % d,
         "report_timing_summary -file %s/timing_summary.rpt" % d,
+    ] + ([
+        # (static design variant: the module's own worst path too - with the static design's margin
+        # the overall worst path of a small module can still be a static one)
+        "report_timing -setup -max_paths 1 -nworst 1 -cells [get_cells %s] -file %s/module_timing.rpt" % (cell, d),
+    ] if static_margin() else []) + [
         "report_utilization -file %s/utilization.rpt -cells [get_cells %s]" % (d, cell),
         "report_utilization -hierarchical -hierarchical_depth 4 -format xml -file %s/synth_report.xml" % d,
         "stamp reports",
