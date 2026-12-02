@@ -2269,3 +2269,10 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-02 18:04:58 sweep: 56 points to run (2 done), 2 lanes
 12-02 18:05:59 lane 0 (32-39,96-103): start ('layer', 'mvau', 0, 0, 'V80', 300) attempt 1
 12-02 18:06:01 lane 1 (40-47,104-111): start ('layer', 'vvau', 0, 0, 'V80', 300) attempt 1
+12-02 18:37:20 lane 0: done ('layer', 'mvau', 4, 1, 'V80', 100): ok steps {'synth': 1525.2, 'place': 975.1, 'route': 2101.6, 'bitstream': 529.7} total 5812.7 s wns 1.112
+12-02 18:37:31 lane 0 (0-7,64-71): start ('layer', 'vvau', 4, 1, 'V80', 100) attempt 1
+12-02 18:52:57 lane 1: done ('layer', 'vvau', 0, 0, 'V80', 300): ok steps {'synth': 226.0, 'place': 199.1, 'route': 1747.5, 'bitstream': 338.2} total 2748.8 s wns 0.11
+12-02 18:53:07 lane 1 (40-47,104-111): start ('layer', 'mvau', 0, 1, 'V80', 300) attempt 1
+12-02 19:02:15 lane 0: done ('layer', 'mvau', 0, 0, 'V80', 300): ok steps {'synth': 243.7, 'place': 189.2, 'route': 775.7, 'bitstream': 344.2} total 1783.4 s wns 0.302
+12-02 19:02:15 lane 0: ('layer', 'mvau', 0, 0, 'V80', 300) built its shell, repeating
+12-02 19:02:15 lane 0 (32-39,96-103): start ('layer', 'mvau', 0, 0, 'V80', 300) attempt 2
