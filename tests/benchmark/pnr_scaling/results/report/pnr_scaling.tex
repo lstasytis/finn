@@ -6,7 +6,7 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-12-02 15:10}
+\date{2026-12-02 16:10}
 \begin{document}
 \maketitle
 \noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 457 of 504 points finished.
@@ -269,7 +269,7 @@ vgg10-radioml & V80 & 300 & 6 & 26k--309k & 0.81 & 0.34 & 0.89 & 0.49 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 454 & 0.4 / 0.6 / 3.8 & 1.3 / 2.9 / 231.9 & 0.2 / 0.3 / 2.8 & 2.0 / 3.9 / 232.8 \\
-V80 & 418 & 2.5 / 6.1 / 16.0 & 0.7 / 2.4 / 44.4 & 5.2 / 14.3 / 28.3 & 8.6 / 25.8 / 81.4 \\
+V80 & 419 & 2.5 / 6.1 / 16.0 & 0.7 / 2.4 / 44.4 & 5.2 / 14.3 / 28.3 & 8.6 / 25.8 / 81.4 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -613,6 +613,7 @@ thresholding & U55C & PE 512 & 6 bit & 200 & 52.1 & 0 & 7.3 & 11.7 & 6.5 & 4.8 &
 thresholding & U55C & PE 512 & 6 bit & 300 & 51.9 & 0 & 7.5 & 13.5 & 6.1 & 4.5 & 0.049 & ok \\
 thresholding & V80 & PE 512 & 6 bit & 100 & 50.5 & 0 & 12.3 & 5.9 & 32.2 & 6.6 & 2.398 & ok \\
 thresholding & V80 & PE 512 & 6 bit & 200 & 50.6 & 0 & 12.2 & 6.0 & 35.3 & 6.9 & 0.371 & ok \\
+thresholding & V80 & PE 512 & 6 bit & 300 & 51.3 & 0 & 12.4 & 6.8 & 35.5 & 6.8 & -0.368 & timing\_failed \\
 thresholding & U55C & PE 512 & 8 bit & 100 & 74.4 & 0 & 12.7 & 14.5 & 8.1 & 5.7 & 1.332 & ok \\
 thresholding & U55C & PE 512 & 8 bit & 200 & 74.7 & 0 & 15.9 & 16.9 & 8.7 & 6.4 & 0.280 & ok \\
 thresholding & U55C & PE 512 & 8 bit & 300 & 74.8 & 0 & 12.5 & 23.2 & 8.5 & 5.3 & 0.004 & ok \\
