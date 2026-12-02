@@ -259,6 +259,9 @@ def record_dir(d):
     rec["static_status"] = (r.get("static") or {}).get("status")
     rec["static_s"] = (r.get("static") or {}).get("static_s")
     rec["static_key"] = (r.get("static") or {}).get("key")
+    if (r.get("static") or {}).get("variant"):
+        # a static design variant (rwislands.dfx1.static_margin), absent for the default
+        rec["static_variant"] = r["static"]["variant"]
     rec["flow_total_s"] = r.get("total_s")
     rec["partial"] = dfx.get("partial")
     rec["full_bitfile"] = dfx.get("full_bitfile")
@@ -290,6 +293,30 @@ def route_phases(d, route_s=None):
     init, check = ph[0][1], ph[-1][1] - ph[-2][1]
     total = route_s if route_s else ph[-1][1]
     return {"init": round(init, 1), "core": round(max(0.0, total - init - check), 1), "check": round(check, 1)}
+
+
+def worst_path(d):
+    """The worst setup path of a point's module build (<d>/islands/work/rm/timing_summary.rpt):
+    {"slack", "source", "destination", "where"}; where = "static" if no cell of the path is in the
+    reconfigurable partition (the static design limits the point; also for encrypted, <hidden>
+    shell IP), else "module". None without a report."""
+    import re
+
+    f = os.path.join(d, "islands", "work", "rm", "timing_summary.rpt")
+    if not os.path.isfile(f):
+        return None
+    t = open(f, errors="ignore").read()
+    i = t.find("Max Delay Paths")
+    j = t.find("Min Delay Paths", i)
+    if i < 0:
+        return None
+    p = t[i:j if j > 0 else len(t)]
+    m = re.search(r"Slack[^:]*:\s+(-?[\d.]+)ns.*?Source:\s+(\S+).*?Destination:\s+(\S+)", p, re.S)
+    if not m:
+        return None
+    rm = re.search(r"^\s+\S+\s+.*\sreconfigurable\s", p, re.M) is not None
+    return {"slack": float(m.group(1)), "source": m.group(2), "destination": m.group(3),
+            "where": "module" if rm else "static"}
 
 
 def append_result(rec, path=None):

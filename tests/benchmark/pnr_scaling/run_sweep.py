@@ -16,6 +16,12 @@ pnr_scaling.tex + figures) is regenerated.
 Several drivers (different --name, disjoint --lanes) may run the same queue: a point is claimed
 (<base>/claims) by the driver that starts it and skipped by the others.
 
+A variant of points that exist already (e.g. the static design with timing margin): --tag <t>
+(run directories <point><t>, rows tagged <t>, claims in <base>/claims_<t>), --results-suffix <s>
+(rows in results_<s>.jsonl, apart from the sweep's), --static-margin <ns> (FINN_RWI_STATIC_MARGIN
+for the points, rwislands.dfx1.static_margin), --only to pick the points. Without these options
+the driver behaves as before.
+
 A point whose run had to build the shell or the static design (first point of a board / clock /
 interface) is repeated: its synthesis shared the lane with the shell build. Finished points
 (results.jsonl) are skipped on a restart. Never kills anything it did not start; `touch
@@ -62,17 +68,18 @@ def job_key(r):
     return ("model", r["model"], r["board"], r["scale"], r["mhz"])
 
 
-def results_file(layers):
-    return ls.layer_results() if layers else os.path.join(ps.base_dir(), "results.jsonl")
+def results_file(layers, suffix=""):
+    return ls.layer_results(suffix) if layers else os.path.join(ps.base_dir(), "results%s.jsonl" % ("_" + suffix if suffix else ""))
 
 
-def done_points(redo_failed, layers=False):
+def done_points(redo_failed, layers=False, tag="", suffix=""):
+    """Finished points of the results file (suffix) among the rows of the given tag ("": untagged)."""
     done = {}
-    f = results_file(layers)
+    f = results_file(layers, suffix)
     if os.path.isfile(f):
         for line in open(f):
             r = json.loads(line)
-            if r.get("tag"):
+            if (r.get("tag") or "") != tag:
                 continue
             clean = r.get("shell_status") == "cached" and r.get("static_status") == "cached"
             if (r["status"] in FINAL and clean) or (r["status"] not in FINAL and not redo_failed):
@@ -80,10 +87,10 @@ def done_points(redo_failed, layers=False):
     return done
 
 
-def claim(job):
+def claim(job, tag=""):
     """Several drivers may work on one queue: a point belongs to the driver whose pid is in its
-    claim file (claims of dead drivers are taken over)."""
-    d = os.path.join(ps.base_dir(), "claims")
+    claim file (claims of dead drivers are taken over). A tagged variant has its own claims."""
+    d = os.path.join(ps.base_dir(), "claims" + ("_" + tag if tag else ""))
     os.makedirs(d, exist_ok=True)
     f = os.path.join(d, "_".join(str(x) for x in job))
     for _ in (1, 2):
@@ -141,13 +148,14 @@ def model_queue(args):
 def run_point(job, cpus, lane, args):
     if job[0] == "layer":
         _, kind, i_par, i_width, board, mhz = job
-        d = ls.layer_dir(kind, i_par, i_width, board, mhz)
-        call = "ls.build_layer_point(%r, %r, %r, %r, %r, workers=%d, timeout=%d)" % (
-            kind, i_par, i_width, board, mhz, args.workers, args.timeout)
+        d = ls.layer_dir(kind, i_par, i_width, board, mhz, args.tag)
+        call = "ls.build_layer_point(%r, %r, %r, %r, %r, workers=%d, timeout=%d, tag=%r)" % (
+            kind, i_par, i_width, board, mhz, args.workers, args.timeout, args.tag)
     else:
         _, model, board, scale, mhz = job
-        d = ps.point_dir(model, board, scale, mhz)
-        call = "ps.build_point(%r, %r, %r, %r, workers=%d, timeout=%d)" % (model, board, scale, mhz, args.workers, args.timeout)
+        d = ps.point_dir(model, board, scale, mhz, args.tag)
+        call = "ps.build_point(%r, %r, %r, %r, workers=%d, timeout=%d, tag=%r)" % (
+            model, board, scale, mhz, args.workers, args.timeout, args.tag)
     # the point's own FINN build directory (generated code, HLS projects): removed afterwards;
     # the device maps are shared
     fb = os.path.join(d + "_fb")
@@ -159,6 +167,8 @@ def run_point(job, cpus, lane, args):
     env = dict(os.environ, PNR_SCALING_DIR=ps.base_dir(), FINN_BUILD_DIR=fb,
                DYNARAPID_VIVADO_SLOTS=str(args.slots), DYNARAPID_VIVADO_SLOTS_DIR=os.path.join(ps.base_dir(), "slots_cpus_" + cpus.replace(",", "_")),
                DYNARAPID_MIN_FREE_GB=str(args.min_free_gb), FINN_RWI_RM_TIMEOUT=str(args.rm_timeout))
+    if args.static_margin:
+        env["FINN_RWI_STATIC_MARGIN"] = repr(args.static_margin)
     code = ("import json, sys, pnr_scaling as ps, layer_scaling as ls\n"
             "r = %s\n"
             "r['lane'] = %r; r['load1'] = __import__('os').getloadavg()[0]\n"
@@ -172,10 +182,12 @@ def run_point(job, cpus, lane, args):
     if rec is None:
         rec = ps.record_dir(d)
         if job[0] == "layer":
-            rec.update(layer=kind, i_par=i_par, i_width=i_width, board=board, mhz=mhz, tag="")
+            rec.update(layer=kind, i_par=i_par, i_width=i_width, board=board, mhz=mhz, tag=args.tag)
         else:
-            rec.update(model=model, board=board, scale=scale, mhz=mhz, tag="")
+            rec.update(model=model, board=board, scale=scale, mhz=mhz, tag=args.tag)
         rec.update(status="driver_error", error=p.stdout[-600:])
+    if args.static_margin:
+        rec.setdefault("static_variant", "margin%g" % args.static_margin)
     # keep logs, reports, the netlist and the bitstreams; drop the bulky intermediates
     shutil.rmtree(fb, ignore_errors=True)
     for sub in ("iplib", "partitions", os.path.join("islands", "work", "synth"), os.path.join("islands", "work", "components")):
@@ -207,9 +219,9 @@ def worker(lane, cpus, queue, args):
             if not queue or any(os.path.exists(os.path.join(ps.base_dir(), f)) for f in ("STOP_ALL", args.name + ".stop")):
                 return
             job = queue.pop(0)
-            if job in done_points(args.redo_failed, job[0] == "layer"):
+            if job in done_points(args.redo_failed, job[0] == "layer", args.tag, args.results_suffix):
                 continue
-            mine = claim(job)
+            mine = claim(job, args.tag)
             if mine is None:
                 continue
         while mem_avail_gb() < args.min_free_gb + 60:
@@ -220,9 +232,9 @@ def worker(lane, cpus, queue, args):
                 rec = run_point(job, cpus, lane, args)
             except Exception as e:  # noqa: BLE001
                 keys = ("layer", "i_par", "i_width", "board", "mhz") if job[0] == "layer" else ("model", "board", "scale", "mhz")
-                rec = dict(zip(keys, job[1:]), status="driver_error", error=str(e)[:300], tag="")
+                rec = dict(zip(keys, job[1:]), status="driver_error", error=str(e)[:300], tag=args.tag)
             with lock:
-                ps.append_result(rec, results_file(job[0] == "layer"))
+                ps.append_result(rec, results_file(job[0] == "layer", args.results_suffix))
             log("lane %d: done %s: %s steps %s total %s s wns %s" % (lane, job, rec.get("status"), rec.get("steps_s"),
                                                                  rec.get("total_s"), rec.get("wns")))
             built = rec.get("shell_status") == "built" or rec.get("static_status") == "built"
@@ -251,14 +263,19 @@ def main():
     ap.add_argument("--layers", nargs="*", default=None,
                     help="single-layer sweep (layer_scaling.py) instead of the models: layer kinds (default all)")
     ap.add_argument("--only", nargs="+", default=None, metavar="KIND:PAR:WIDTH",
-                    help="--layers: only these cells, e.g. mvau:4:1 (with --boards / --clocks; for --redo-failed)")
+                    help="--layers: only these cells, e.g. mvau:4:1 (with --boards / --clocks; for --redo-failed); "
+                         "models: MODEL:SCALE, e.g. tfc-w1a1:0.25")
+    ap.add_argument("--tag", default="", help="variant: suffix of the run directories, tag of the rows, own claims")
+    ap.add_argument("--results-suffix", default="", help="variant: rows to results_<suffix>.jsonl (and done from there)")
+    ap.add_argument("--static-margin", type=float, default=0.0,
+                    help="FINN_RWI_STATIC_MARGIN of the points (ns; the static design variant, rwislands.dfx1)")
     ap.add_argument("--name", default="sweep", help="name of this driver's pid file (<name>.pid)")
     ap.add_argument("--keep", action="store_true", help="keep the intermediates of every point")
     args = ap.parse_args()
     os.makedirs(ps.base_dir(), exist_ok=True)
     with open(os.path.join(ps.base_dir(), args.name + ".pid"), "w") as f:
         f.write(str(os.getpid()))
-    done = done_points(args.redo_failed, args.layers is not None)
+    done = done_points(args.redo_failed, args.layers is not None, args.tag, args.results_suffix)
     if args.layers is not None:
         # small cells first: diagonals of the (parallelism, width) grid, per clock, per board
         kinds = args.layers or list(ls.LAYERS)
@@ -269,6 +286,8 @@ def main():
     queue = [j for j in queue if j not in done]
     if args.only and args.layers is not None:
         queue = [j for j in queue if "%s:%d:%d" % j[1:4] in args.only]
+    elif args.only:
+        queue = [j for j in queue if "%s:%g" % (j[1], j[3]) in args.only]
     if args.layers is None:
         # a model that is fully unfolded at a smaller scale: the same design, not built again
         same = [j for j in queue if ps.saturated_as(j[1], j[2], j[3]) is not None]

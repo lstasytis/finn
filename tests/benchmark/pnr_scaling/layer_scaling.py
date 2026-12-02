@@ -201,17 +201,19 @@ def layer_model(kind, i_par, i_width, board):
     return f
 
 
-def layer_dir(kind, i_par, i_width, board, mhz):
-    return os.path.join(ps.base_dir(), "layers", "runs", board, "clk%d" % mhz, "%s_p%d_w%d" % (kind, i_par, i_width))
+def layer_dir(kind, i_par, i_width, board, mhz, tag=""):
+    """tag: suffix of the run directory (a repeat or a variant; the untagged run stays)."""
+    return os.path.join(ps.base_dir(), "layers", "runs", board, "clk%d" % mhz, "%s_p%d_w%d%s" % (kind, i_par, i_width, tag))
 
 
-def build_layer_point(kind, i_par, i_width, board, mhz, workers=16, timeout=None):
-    rec = ps.build_model(layer_model(kind, i_par, i_width, board), layer_dir(kind, i_par, i_width, board, mhz), board, mhz,
-                         workers, timeout=timeout)
+def build_layer_point(kind, i_par, i_width, board, mhz, workers=16, timeout=None, tag=""):
+    rec = ps.build_model(layer_model(kind, i_par, i_width, board), layer_dir(kind, i_par, i_width, board, mhz, tag), board,
+                         mhz, workers, timeout=timeout)
     rec.update(layer=kind, i_par=i_par, i_width=i_width, par=LAYERS[kind]["par"][i_par],
-               width=LAYERS[kind]["width"][i_width], board=board, mhz=mhz, tag="")
+               width=LAYERS[kind]["width"][i_width], board=board, mhz=mhz, tag=tag)
     return rec
 
 
-def layer_results():
-    return os.path.join(ps.base_dir(), "layers", "results.jsonl")
+def layer_results(suffix=""):
+    """suffix: the results of a variant (results_<suffix>.jsonl), kept apart from the sweep's."""
+    return os.path.join(ps.base_dir(), "layers", "results%s.jsonl" % ("_" + suffix if suffix else ""))

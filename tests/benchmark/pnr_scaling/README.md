@@ -60,6 +60,16 @@ python make_report.py               # report/pnr_scaling.tex + report/fig/<model
 clock builds the shell and is repeated automatically (`shell_status` / `static_status` say
 `cached` for every row that is used).
 
+Static design with timing margin (V80 300 MHz): the grey box of the default static design drives
+the partition outputs with constants, so static paths behind them are not timed when the static
+design is built, and on the V80 at 300 MHz one of them (shell reset -> IODMA register-slice clock
+enables) then limits every module (-0.368 / -0.291 ns). `FINN_RWI_STATIC_MARGIN=<ns>`
+(`rwislands.dfx1.static_margin`, its own static key; unset = the default) builds a variant that
+times and re-routes those paths with extra uncertainty. `margin_rerun.py list | statics | run`
+re-runs every point whose worst path is in the static design against it: run directories
+`<point>_m0p3`, rows in `results_v80margin.jsonl` / `layers/results_v80margin.jsonl` (field
+`static_variant`), a section of their own in the report; the original rows stay as they are.
+
 ## Files
 
 | file | |
@@ -68,4 +78,5 @@ clock builds the shell and is repeated automatically (`shell_status` / `static_s
 | `test_pnr_scaling.py` | `test_shell_time_excluded[board]`, `test_pnr_scaling_point[...]` |
 | `run_sweep.py` | lane-pinned sweep driver |
 | `make_report.py` | LaTeX tables, stacked-bar figures, growth fits |
+| `margin_rerun.py` | re-runs against the static design with timing margin |
 | `conftest.py` | import path |

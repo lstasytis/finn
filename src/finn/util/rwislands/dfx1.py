@@ -64,9 +64,43 @@ def rp_ranges(part, dev=None):
     return pblock_ranges(sites) + pblock_ranges(lag)
 
 
-def static_key(shell_dir, part, ranges):
+def static_margin():
+    """FINN_RWI_STATIC_MARGIN=<ns> (opt-in static variant, unset / 0: the default static design).
+
+    The grey box drives every partition output with a constant, and Vivado's timer propagates it:
+    a static path through logic that a partition output also feeds (the IODMA register slices'
+    clock enables behind the shell reset, V80) is not timed in the static build, and it is locked
+    unseen. With a module (or the black box) in the partition the path is timed: on the V80 at
+    300 MHz every model then failed at the same -0.368 ns on a static path. The variant: the grey
+    box outputs are driven by an unclocked register during the static build, so those paths are
+    timed; place / route / phys_opt run with <ns> extra setup uncertainty on the kernel clock; after
+    place_design the shell's fabric placement and routing are unlocked and the nets of the static
+    paths below the margin unrouted (re-routed; the post-route phys_opt_design may move cells); the uncertainty (before the reports) and the
+    constant grey box outputs (before the bitstream) are restored, nothing is left in the locked
+    checkpoint but the re-implemented static logic (static_timing_bb.rpt: its timing). The
+    partition (pblock, ports, grey box placement) is that of the default; only static logic moves.
+    Returns the margin in ns (0.0 = default)."""
+    v = os.environ.get("FINN_RWI_STATIC_MARGIN", "").strip()
+    return float(v) if v else 0.0
+
+
+STATIC_MARGIN_VERSION = 5  # (1, 2: shell unlocked before place_design, never finished; 3, 4: every
+# net of the paths below the margin / below MARGIN_TARGET re-routed, hung on shell38d26fc40d7b)
+MARGIN_TARGET = 0.15  # ns at the nominal clock: static paths below it are re-routed
+
+
+def static_variant(margin=None):
+    """Name of the static variant ("" = default), e.g. "margin0.3"."""
+    margin = static_margin() if margin is None else margin
+    return "margin%g" % margin if margin else ""
+
+
+def static_key(shell_dir, part, ranges, margin=0.0):
     sig = {"version": DFX1_VERSION, "vivado": vivado_version(), "shell": os.path.basename(shell_dir), "part": part,
            "ranges": ranges}
+    if margin:
+        # (only in the variant's key: the default keys stay those of the existing static designs)
+        sig["static_margin"] = [margin, STATIC_MARGIN_VERSION]
     return "dfx" + hashlib.sha1(json.dumps(sig, sort_keys=True).encode()).hexdigest()[:12]
 
 
@@ -164,7 +198,83 @@ def _bitstream_cmd(part, path, cell=None):
     return "write_bitstream -force %s%s.bit" % ("-cell %s " % cell if cell else "-no_partial_bitfile ", path)
 
 
-def static_tcl(shell_dir, part, odir, ranges, ports, threads=16):
+# static_margin(): before place_design. $rp = the partition cell, $kclk = the kernel clock net
+_MARGIN_PRE = r"""
+proc margin_pre {rp kclk m} {
+    set t0 [clock milliseconds]
+    # grey box outputs (LUT1 INIT 0 on a constant) driven by an unclocked register instead: not a
+    # constant any more, so the timer sees the static logic behind them, and no path starts there.
+    # (No timing exception: none can be removed again, and the checkpoint would keep it)
+    set outs [get_cells -quiet -hier -filter "NAME =~ $rp/gb_* && REF_NAME == LUT1 && INIT == 2'h0"]
+    set_property DONT_TOUCH 0 [get_cells -quiet $rp/gb_*]
+    set gnd [get_nets -of [get_pins $rp/gb_clk/CE]]
+    create_cell -reference FDCE $rp/gb_src
+    connect_net -hier -net $gnd -objects [get_pins [list $rp/gb_src/C $rp/gb_src/CE $rp/gb_src/CLR $rp/gb_src/D]]
+    set qn [create_net $rp/gb_q]
+    connect_net -hier -net $qn -objects [get_pins $rp/gb_src/Q]
+    set ip [get_pins -of $outs -filter {REF_PIN_NAME == I0}]
+    disconnect_net -objects $ip
+    connect_net -hier -net $qn -objects $ip
+    set_property INIT 2'h2 $outs
+    set clk [get_clocks -of_objects $kclk]
+    set_clock_uncertainty -setup $m $clk
+    puts "STATIC_MARGIN pre: [llength $outs] grey-box outputs, +$m ns on $clk, [expr {([clock milliseconds] - $t0) / 1000.0}] s"
+    return [list $outs $clk]
+}
+# after place_design (the shell placed as locked, the kernel clock placed for the partition): the
+# shell's fabric cells (not the PS, NoC, clock buffers, BRAMs, macros: IS_BEL_FIXED 0 on a LUT6_2
+# fails, Vivado 12-1405) and routes are unlocked, for the post-route phys_opt_design; the nets of
+# every static path below <target> ns at the nominal clock are unrouted (the router keeps routed
+# ones, and routes these with the margin). (Shell unlocked before place_design: the placer moved
+# its cells, CE pins became unroutable, the router hung in "Verifying routed nets"; the whole shell
+# unrouted: the same; every path below the margin (shell38d26fc40d7b: 188 nets): three smartconnect
+# CE / WE nets unroutable, the same hang)
+proc margin_unroute {rp m target} {
+    set t0 [clock milliseconds]
+    set sc [get_cells -quiet -hier -filter "IS_PRIMITIVE && NAME !~ $rp/* && IS_LOC_FIXED && PRIMITIVE_LEVEL == LEAF && (PRIMITIVE_GROUP == CLB || PRIMITIVE_GROUP == REGISTER)"]
+    set_property IS_BEL_FIXED 0 $sc
+    set_property IS_LOC_FIXED 0 $sc
+    set sn [get_nets -quiet -hier -filter "TYPE == SIGNAL && IS_ROUTE_FIXED"]
+    set_property IS_ROUTE_FIXED 0 $sn
+    puts "STATIC_MARGIN unlock: [llength $sc] static cells, [llength $sn] nets"
+    set p [get_timing_paths -quiet -setup -max_paths 20000 -nworst 1 -slack_lesser_than [expr {$target - $m}]]
+    set n [get_nets -quiet -of $p -filter {TYPE == SIGNAL && ROUTE_STATUS != UNROUTED}]
+    # high-fanout clock enables / write enables stay routed unless a path through them fails at the
+    # nominal clock: re-routed in the static design, one of them may not route again (smartconnect
+    # r_shelf, shell38d26fc40d7b: "Unroutable connection ... CKEN", the router then hangs)
+    set bad [dict create]
+    foreach net [get_nets -quiet -of [get_timing_paths -quiet -setup -max_paths 20000 -nworst 1 -slack_lesser_than [expr {-$m}]]] {
+        dict set bad $net 1
+    }
+    set keep {}
+    set held {}
+    foreach net $n {
+        if {![dict exists $bad $net] && [get_property FLAT_PIN_COUNT $net] > 33 &&
+            [llength [get_pins -quiet -leaf -of $net -filter {REF_PIN_NAME == CE || REF_PIN_NAME == WE}]]} {
+            lappend held $net
+        } else {
+            lappend keep $net
+        }
+    }
+    if {[llength $keep]} { route_design -unroute -nets $keep }
+    puts "STATIC_MARGIN unroute: [llength $p] paths below $target ns, [llength $keep] nets unrouted, [llength $held] enable nets kept: $held, [expr {([clock milliseconds] - $t0) / 1000.0}] s"
+}
+# after the last route: the nominal clock (the reports then show the static design's own margin,
+# with the grey box outputs still live)
+proc margin_clock {state} {
+    set_clock_uncertainty -setup 0 [lindex $state 1]
+}
+# before the bitstream: the grey box outputs constant low again, as in the default (the unclocked
+# register and its net stay inside the partition and leave with the grey box at update_design)
+proc margin_greybox {rp state} {
+    set_property INIT 2'h0 [lindex $state 0]
+    set_property DONT_TOUCH 1 [get_cells -quiet $rp/gb_*]
+    puts "STATIC_MARGIN grey box restored"
+}
+"""
+
+
+def static_tcl(shell_dir, part, odir, ranges, ports, threads=16, margin=0.0):
     rp = open(os.path.join(shell_dir, "rp_cell.txt")).read().strip()
     versal = is_versal_part(part)
     t = ["set_param general.maxThreads %d" % threads] + _HDR + [
@@ -205,14 +315,23 @@ def static_tcl(shell_dir, part, odir, ranges, ports, threads=16):
             "set_property IS_ROUTE_FIXED 0 $kclk",
             "route_design -unroute -nets $kclk",
         ]
+    m = []  # (static_margin(): the variant's extra steps; empty for the default)
+    if margin:
+        m = [_MARGIN_PRE, "set mstate [margin_pre %s $kclk %g]" % (rp, margin), "stamp margin_pre"]
+    t += m + ["place_design", "stamp place"]
+    if margin:
+        t += ["margin_unroute %s %g %g" % (rp, margin, MARGIN_TARGET), "stamp margin_unroute"]
+    t += ["route_design", "stamp route"]
+    if margin:
+        t += ["phys_opt_design", "stamp phys_opt_routed", "margin_clock $mstate"]
     t += [
-        "place_design",
-        "stamp place",
-        "route_design",
-        "stamp route",
         "report_route_status -file %s/static_route.rpt" % odir,
         "report_timing_summary -file %s/static_timing.rpt" % odir,
         "report_drc -ruledeck default -file %s/static_drc.rpt" % odir,
+    ]
+    if margin:
+        t += ["margin_greybox %s $mstate" % rp]
+    t += [
         # the full configuration with the grey box (programmed once; every model then as a partial)
         _bitstream_cmd(part, "%s/static_full" % odir),
         "stamp bitstream",
@@ -220,6 +339,11 @@ def static_tcl(shell_dir, part, odir, ranges, ports, threads=16):
         # clock routing stays in the partition (and in the abstract shell) as fixed static routing,
         # on the sites a model then uses (VGG10 0.25x: route_design ended with 496 node overlaps)
         "update_design -cell %s -black_box" % rp,
+    ]
+    if margin:
+        # the static design as every model build sees it (partition a black box: nothing masked)
+        t += ["report_timing_summary -file %s/static_timing_bb.rpt" % odir, "stamp report_bb"]
+    t += [
         "lock_design -level routing",
         "write_checkpoint -force %s/static_routed.dcp" % odir,
         "stamp write",
@@ -229,11 +353,13 @@ def static_tcl(shell_dir, part, odir, ranges, ports, threads=16):
 
 def build_static(shell_dir, part, lib, threads=16, dev=None):
     """The static design of a shell with its single reconfigurable partition (cached in
-    lib/<key>). Returns (dir, info); info["status"]: cached | built | static_failed."""
+    lib/<key>). Returns (dir, info); info["status"]: cached | built | static_failed.
+    FINN_RWI_STATIC_MARGIN: the margin variant (static_margin), its own key."""
     import fcntl
 
     ranges = rp_ranges(part, dev)
-    key = static_key(shell_dir, part, ranges)
+    margin = static_margin()
+    key = static_key(shell_dir, part, ranges, margin)
     odir = os.path.join(lib, key)
     os.makedirs(lib, exist_ok=True)
     with open(os.path.join(lib, key + ".lock"), "w") as lock:
@@ -248,13 +374,15 @@ def build_static(shell_dir, part, lib, threads=16, dev=None):
         ports = json.load(open(os.path.join(shell_dir, "ports.json")))
         with open(os.path.join(odir, "greybox.v"), "w") as f:
             f.write(grey_box(CORE_MODULE, ["input clk", "input rst"] + boundary_ports(ports)[0]) + "\n")
-        tcl, rp = static_tcl(shell_dir, part, odir, ranges, ports, threads)
+        tcl, rp = static_tcl(shell_dir, part, odir, ranges, ports, threads, margin)
         with open(os.path.join(odir, "static.tcl"), "w") as f:
             f.write(tcl)
         rc, sec = run_vivado(os.path.join(odir, "static.tcl"), os.path.join(odir, "static.log"), odir)
         log = open(os.path.join(odir, "static.log"), errors="ignore").read()
         info = {"key": key, "rp": rp, "rc": rc, "static_s": sec, "built_s": sec,
                 "stamps": {k: float(v) for k, v in re.findall(r"^STAMP (\w+) ([\d.]+)", log, re.M)}}
+        if margin:
+            info.update(variant=static_variant(margin), margin_ns=margin, margin_version=STATIC_MARGIN_VERSION)
         ext = ".pdi" if is_versal_part(part) else ".bit"
         ok = rc == 0 and all(os.path.isfile(os.path.join(odir, f)) for f in ("static_routed.dcp", "static_full" + ext))
         info["status"] = "built" if ok else "static_failed"

@@ -57,6 +57,35 @@ def main():
     print()
     print(table("Single layers (5 parallelism x %d width steps)" % len(ls.WIDTHS), list(ls.LAYERS),
                 lambda k, b, mhz: [("layer", k, ip, iw, b, mhz) for ip, iw in cells], rs.done_points(False, True), run_l))
+    variant()
+
+
+def variant():
+    """Re-runs against the static design with timing margin (margin_rerun.py), if any: per point
+    kind, re-run / to re-run (the points whose original worst path is in the static design), and
+    how many of the re-runs meet timing now."""
+    import margin_rerun as mr
+
+    files = [rs.results_file(x, mr.SUFFIX) for x in (False, True)]
+    if not any(os.path.isfile(f) for f in files):
+        return
+    todo = mr.static_limited()
+    done = {}
+    for layers in (True, False):
+        for j, st in rs.done_points(False, layers, mr.TAG, mr.SUFFIX).items():
+            done[j] = st
+    out = ["", "**V80 300 MHz, variant: static design with timing margin (%s, separate rows; the tables above "
+           "keep the originals)**" % mr.TAG.strip("_"), "", "| | re-run / to re-run | met timing |", "|---|---|---|"]
+    groups = {}
+    for k, r in todo:
+        j = ("layer", r["layer"], r["i_par"], r["i_width"], r["board"], r["mhz"]) if k == "layer" else \
+            ("model", r["model"], r["board"], r["scale"], r["mhz"])
+        groups.setdefault(r["layer"] if k == "layer" else r["model"], []).append(j)
+    for n in sorted(groups):
+        js = groups[n]
+        out.append("| %s | %d/%d | %d |" % (n, sum(1 for j in js if done.get(j) in rs.FINAL), len(js),
+                                            sum(1 for j in js if done.get(j) == "ok")))
+    print("\n".join(out))
 
 
 if __name__ == "__main__":
