@@ -2454,3 +2454,11 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-03 19:50:14 lane 0 (32-39,96-103): start ('model', 'cybersecurity-mlp', 'V80', 0.5, 300) attempt 1
 12-03 20:45:23 lane 0: done ('layer', 'mvau', 4, 2, 'V80', 100): ok steps {'synth': 1006.2, 'place': 1114.5, 'route': 1714.8, 'bitstream': 473.6} total 4870.3 s wns 0.007
 12-03 20:45:33 lane 0 (0-7,64-71): start ('layer', 'vvau', 4, 2, 'V80', 100) attempt 1
+12-03 21:21:46 lane 1: done ('model', 'vgg10-radioml', 'V80', 0.25, 300): ok steps {'synth': 1973.1, 'place': 293.2, 'route': 1166.0, 'bitstream': 372.0} total 4106.9 s wns 0.301
+12-03 21:21:46 lane 1: ('model', 'vgg10-radioml', 'V80', 0.25, 300) built its shell, repeating
+12-03 21:21:46 lane 1 (40-47,104-111): start ('model', 'vgg10-radioml', 'V80', 0.25, 300) attempt 2
+12-03 21:43:05 lane 0: done ('model', 'cybersecurity-mlp', 'V80', 0.5, 300): ok steps {'synth': 295.0, 'place': 173.8, 'route': 503.0, 'bitstream': 332.1} total 1528.0 s wns 0.034
+12-03 21:43:05 lane 0: ('model', 'cybersecurity-mlp', 'V80', 0.5, 300) built its shell, repeating
+12-03 21:43:05 lane 0 (32-39,96-103): start ('model', 'cybersecurity-mlp', 'V80', 0.5, 300) attempt 2
+12-03 21:44:19 lane 0: done ('layer', 'vvau', 4, 2, 'V80', 100): ok steps {'synth': 483.7, 'place': 391.3, 'route': 1866.6, 'bitstream': 381.4} total 3453.7 s wns 2.163
+12-03 21:44:29 lane 0 (0-7,64-71): start ('layer', 'thresholding', 4, 2, 'V80', 100) attempt 1
