@@ -6,7 +6,7 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-12-03 14:10}
+\date{2026-12-03 15:10}
 \begin{document}
 \maketitle
 \noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 457 of 504 points finished.
@@ -269,7 +269,7 @@ vgg10-radioml & V80 & 300 & 6 & 26k--309k & 0.81 & 0.34 & 0.89 & 0.49 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 454 & 0.4 / 0.6 / 3.8 & 1.3 / 2.9 / 231.9 & 0.2 / 0.3 / 2.8 & 2.0 / 3.9 / 232.8 \\
-V80 & 438 & 2.5 / 6.3 / 16.0 & 0.7 / 2.5 / 44.4 & 5.2 / 14.4 / 28.3 & 8.6 / 27.2 / 81.4 \\
+V80 & 440 & 2.5 / 6.4 / 16.0 & 0.7 / 2.5 / 44.4 & 5.2 / 14.4 / 28.3 & 8.6 / 27.5 / 81.4 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -516,6 +516,7 @@ swg & U55C & SIMD 512 & 8 bit & 100 & 21.7 & 0 & 1.5 & 8.4 & 2.9 & 3.7 & 1.571 &
 swg & U55C & SIMD 512 & 8 bit & 200 & 22.0 & 0 & 1.5 & 13.8 & 7.9 & 4.6 & 0.325 & ok \\
 swg & U55C & SIMD 512 & 8 bit & 300 & 21.8 & 0 & 1.4 & 10.3 & 7.9 & 4.5 & 0.158 & ok \\
 swg & V80 & SIMD 512 & 8 bit & 100 & 19.8 & 0 & 3.6 & 3.8 & 30.0 & 5.8 & 0.776 & ok \\
+swg & V80 & SIMD 512 & 8 bit & 200 & 19.8 & 0 & 3.6 & 3.9 & 30.4 & 5.8 & 0.360 & ok \\
 swg & U55C & SIMD 512, par. window & 2 bit & 100 & 15.7 & 0 & 1.6 & 8.7 & 2.9 & 4.0 & 1.832 & ok \\
 swg & U55C & SIMD 512, par. window & 2 bit & 200 & 16.0 & 0 & 1.5 & 8.8 & 3.0 & 4.2 & 0.497 & ok \\
 swg & U55C & SIMD 512, par. window & 2 bit & 300 & 15.9 & 0 & 1.5 & 10.8 & 3.2 & 4.3 & 0.296 & ok \\
@@ -628,6 +629,7 @@ thresholding & U55C & PE 512 & 8 bit & 100 & 74.4 & 0 & 12.7 & 14.5 & 8.1 & 5.7 
 thresholding & U55C & PE 512 & 8 bit & 200 & 74.7 & 0 & 15.9 & 16.9 & 8.7 & 6.4 & 0.280 & ok \\
 thresholding & U55C & PE 512 & 8 bit & 300 & 74.8 & 0 & 12.5 & 23.2 & 8.5 & 5.3 & 0.004 & ok \\
 thresholding & V80 & PE 512 & 8 bit & 100 & 73.4 & 0 & 23.1 & 7.7 & 37.9 & 7.5 & 0.824 & ok \\
+thresholding & V80 & PE 512 & 8 bit & 200 & 73.3 & 0 & 21.0 & 8.6 & 35.7 & 7.5 & 0.299 & ok \\
 thresholding & U55C & PE 1024 & 2 bit & 100 & 16.1 & 0 & 5.1 & 9.1 & 3.0 & 4.4 & 3.116 & ok \\
 thresholding & U55C & PE 1024 & 2 bit & 200 & 16.2 & 0 & 4.1 & 8.9 & 2.9 & 4.1 & 0.965 & ok \\
 thresholding & U55C & PE 1024 & 2 bit & 300 & 16.2 & 0 & 4.2 & 9.7 & 2.9 & 4.3 & 0.400 & ok \\
@@ -762,7 +764,7 @@ vvau & U55C & PE 256 x SIMD 9 & 8 bit & 300 & & & & & & & & failed\_before\_flow
 \bottomrule\end{longtable}}
 
 \section{Variant: static design with timing margin (margin0.3)}
-\noindent Points whose worst setup path lay in the static design, built again against the static design variant margin0.3 (\texttt{FINN\_RWI\_STATIC\_MARGIN}, \texttt{rwislands.dfx1.static\_margin}): the default V80 static designs were locked with static paths that their own build could not time (the grey box drives the partition outputs with constants), which then limited every module. The figures and tables above keep the original rows; here each re-run next to its original. Worst path: ``static'' = in the static design, ``module'' = in the reconfigurable module. 48 of 48 re-runs meet timing.
+\noindent Points whose worst setup path lay in the static design, built again against the static design variant margin0.3 (\texttt{FINN\_RWI\_STATIC\_MARGIN}, \texttt{rwislands.dfx1.static\_margin}): the default V80 static designs were locked with static paths that their own build could not time (the grey box drives the partition outputs with constants), which then limited every module. The figures and tables above keep the original rows; here each re-run next to its original. Worst path: ``static'' = in the static design, ``module'' = in the reconfigurable module. 52 of 52 re-runs meet timing.
 
 WNS module: the module's own worst path (variant runs from the start of the re-runs).
 
@@ -777,6 +779,7 @@ mvau PE 64 x SIMD 32, 2 bit & V80 & 300 & 0.095 & 0.203 & module & 0.203 & 20.4 
 mvau PE 64 x SIMD 32, 4 bit & V80 & 300 & 0.078 & 0.213 & module & 0.213 & 30.1 & 28.7 & 50.1 & ok \\
 mvau PE 64 x SIMD 64, 2 bit & V80 & 300 & 0.095 & 0.302 & static & 0.473 & 24.6 & 23.5 & 46.8 & ok \\
 mvau PE 64 x SIMD 64, 4 bit & V80 & 300 & 0.078 & 0.240 & module & 0.240 & 37.6 & 35.1 & 64.1 & ok \\
+mvau PE 128 x SIMD 64, 2 bit & V80 & 300 & 0.095 & 0.230 & module & 0.230 & 32.4 & 31.3 & 65.5 & ok \\
 swg SIMD 32, 2 bit & V80 & 300 & -0.368 & 0.126 & module & -- & 36.5 & 32.2 & 45.2 & ok \\
 swg SIMD 32, 4 bit & V80 & 300 & -0.368 & 0.086 & module & 0.086 & 36.5 & 32.3 & 45.4 & ok \\
 swg SIMD 32, 6 bit & V80 & 300 & -0.368 & 0.014 & module & 0.014 & 41.0 & 33.0 & 46.1 & ok \\
@@ -790,6 +793,7 @@ swg SIMD 256, 4 bit & V80 & 300 & -0.368 & 0.007 & module & 0.007 & 44.5 & 33.0 
 swg SIMD 256, 6 bit & V80 & 300 & -0.213 & 0.007 & module & 0.007 & 39.3 & 34.3 & 47.8 & ok \\
 swg SIMD 512, 2 bit & V80 & 300 & -0.368 & 0.159 & module & 0.159 & 36.7 & 32.4 & 45.7 & ok \\
 swg SIMD 512, 4 bit & V80 & 300 & -0.368 & 0.022 & module & 0.022 & 37.3 & 33.5 & 46.8 & ok \\
+swg SIMD 512, par. window, 2 bit & V80 & 300 & -0.368 & 0.044 & module & 0.044 & 35.9 & 33.3 & 46.9 & ok \\
 thresholding PE 16, 2 bit & V80 & 300 & -0.368 & 0.286 & static & -- & 37.3 & 32.2 & 45.2 & ok \\
 thresholding PE 16, 4 bit & V80 & 300 & -0.368 & 0.243 & module & 0.243 & 37.0 & 32.0 & 45.0 & ok \\
 thresholding PE 16, 6 bit & V80 & 300 & -0.368 & 0.235 & module & 0.235 & 39.4 & 30.5 & 43.5 & ok \\
@@ -803,6 +807,7 @@ thresholding PE 256, 4 bit & V80 & 300 & -0.368 & 0.286 & static & 0.457 & 38.0 
 thresholding PE 256, 6 bit & V80 & 300 & -0.368 & 0.194 & module & 0.194 & 40.8 & 35.4 & 53.2 & ok \\
 thresholding PE 512, 2 bit & V80 & 300 & -0.368 & 0.267 & module & 0.267 & 35.8 & 32.9 & 47.5 & ok \\
 thresholding PE 512, 4 bit & V80 & 300 & -0.368 & 0.286 & static & 0.319 & 38.6 & 34.4 & 52.9 & ok \\
+thresholding PE 1024, 2 bit & V80 & 300 & -0.368 & 0.286 & static & 0.287 & 35.9 & 33.3 & 50.4 & ok \\
 vvau PE 16 x SIMD 1, 2 bit & V80 & 300 & -0.368 & 0.110 & module & 0.110 & 38.7 & 32.4 & 45.8 & ok \\
 vvau PE 16 x SIMD 1, 4 bit & V80 & 300 & -0.368 & 0.273 & module & 0.273 & 35.4 & 32.4 & 45.8 & ok \\
 vvau PE 16 x SIMD 1, 6 bit & V80 & 300 & -0.368 & 0.132 & module & 0.132 & 40.2 & 32.1 & 45.7 & ok \\
@@ -816,6 +821,7 @@ vvau PE 128 x SIMD 3, 4 bit & V80 & 300 & -0.368 & 0.286 & static & 0.374 & 35.8
 vvau PE 128 x SIMD 3, 6 bit & V80 & 300 & -0.368 & 0.286 & static & 0.292 & 40.3 & 33.9 & 48.4 & ok \\
 vvau PE 256 x SIMD 3, 2 bit & V80 & 300 & -0.368 & 0.260 & module & 0.260 & 37.1 & 33.6 & 48.6 & ok \\
 vvau PE 256 x SIMD 3, 4 bit & V80 & 300 & -0.368 & 0.234 & module & 0.234 & 39.1 & 33.3 & 48.5 & ok \\
+vvau PE 256 x SIMD 9, 2 bit & V80 & 300 & -0.368 & 0.123 & module & 0.123 & 39.5 & 36.0 & 53.5 & ok \\
 \bottomrule\end{longtable}}
 
 \section{All points}
