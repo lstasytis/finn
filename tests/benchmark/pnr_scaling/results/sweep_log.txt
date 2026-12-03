@@ -2435,3 +2435,14 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-03 17:49:20 sweep: 16 points to run (0 done), 2 lanes
 12-03 17:50:21 lane 0 (32-39,96-103): start ('model', 'kws', 'V80', 0.25, 300) attempt 1
 12-03 17:50:23 lane 1 (40-47,104-111): start ('model', 'lfc-w1a1', 'V80', 0.25, 300) attempt 1
+12-03 18:29:39 lane 1: done ('model', 'lfc-w1a1', 'V80', 0.25, 300): timing_failed steps {'synth': 491.3, 'place': 252.2, 'route': 725.6, 'bitstream': 340.5} total 2043.9 s wns -0.122
+12-03 18:29:50 lane 1 (40-47,104-111): start ('model', 'lfc-w1a2', 'V80', 0.25, 300) attempt 1
+12-03 18:30:34 lane 0: done ('layer', 'thresholding', 3, 3, 'V80', 300): timing_failed steps {'synth': 1267.9, 'place': 560.9, 'route': 2347.0, 'bitstream': 449.1} total 5006.4 s wns -0.368
+12-03 18:30:44 lane 0 (0-7,64-71): start ('layer', 'swg', 3, 3, 'V80', 300) attempt 1
+12-03 18:39:04 lane 0: done ('model', 'kws', 'V80', 0.25, 300): ok steps {'synth': 463.5, 'place': 185.8, 'route': 509.0, 'bitstream': 335.0} total 1719.6 s wns 0.345
+12-03 18:39:04 lane 0: ('model', 'kws', 'V80', 0.25, 300) built its shell, repeating
+12-03 18:39:04 lane 0 (32-39,96-103): start ('model', 'kws', 'V80', 0.25, 300) attempt 2
+12-03 19:05:07 lane 1: done ('model', 'lfc-w1a2', 'V80', 0.25, 300): ok steps {'synth': 485.8, 'place': 183.6, 'route': 595.1, 'bitstream': 341.6} total 1835.6 s wns 0.198
+12-03 19:05:18 lane 1 (40-47,104-111): start ('model', 'tfc-w1a1', 'V80', 0.25, 300) attempt 1
+12-03 19:09:00 lane 0: done ('model', 'kws', 'V80', 0.25, 300): ok steps {'synth': 469.6, 'place': 185.9, 'route': 510.5, 'bitstream': 334.2} total 1721.6 s wns 0.345
+12-03 19:09:11 lane 0 (32-39,96-103): start ('model', 'tfc-w2a2', 'V80', 0.25, 300) attempt 1
