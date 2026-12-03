@@ -6,7 +6,7 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-12-03 15:10}
+\date{2026-12-03 16:10}
 \begin{document}
 \maketitle
 \noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 457 of 504 points finished.
@@ -764,7 +764,7 @@ vvau & U55C & PE 256 x SIMD 9 & 8 bit & 300 & & & & & & & & failed\_before\_flow
 \bottomrule\end{longtable}}
 
 \section{Variant: static design with timing margin (margin0.3)}
-\noindent Points whose worst setup path lay in the static design, built again against the static design variant margin0.3 (\texttt{FINN\_RWI\_STATIC\_MARGIN}, \texttt{rwislands.dfx1.static\_margin}): the default V80 static designs were locked with static paths that their own build could not time (the grey box drives the partition outputs with constants), which then limited every module. The figures and tables above keep the original rows; here each re-run next to its original. Worst path: ``static'' = in the static design, ``module'' = in the reconfigurable module. 52 of 52 re-runs meet timing.
+\noindent Points whose worst setup path lay in the static design, built again against the static design variant margin0.3 (\texttt{FINN\_RWI\_STATIC\_MARGIN}, \texttt{rwislands.dfx1.static\_margin}): the default V80 static designs were locked with static paths that their own build could not time (the grey box drives the partition outputs with constants), which then limited every module. The figures and tables above keep the original rows; here each re-run next to its original. Worst path: ``static'' = in the static design, ``module'' = in the reconfigurable module. 54 of 54 re-runs meet timing.
 
 WNS module: the module's own worst path (variant runs from the start of the re-runs).
 
@@ -805,6 +805,7 @@ thresholding PE 64, 8 bit & V80 & 300 & -0.368 & 0.138 & module & 0.138 & 37.6 &
 thresholding PE 256, 2 bit & V80 & 300 & -0.368 & 0.231 & module & 0.231 & 36.8 & 30.7 & 44.3 & ok \\
 thresholding PE 256, 4 bit & V80 & 300 & -0.368 & 0.286 & static & 0.457 & 38.0 & 32.7 & 48.1 & ok \\
 thresholding PE 256, 6 bit & V80 & 300 & -0.368 & 0.194 & module & 0.194 & 40.8 & 35.4 & 53.2 & ok \\
+thresholding PE 256, 8 bit & V80 & 300 & -0.368 & 0.133 & module & 0.133 & 39.3 & 37.5 & 59.3 & ok \\
 thresholding PE 512, 2 bit & V80 & 300 & -0.368 & 0.267 & module & 0.267 & 35.8 & 32.9 & 47.5 & ok \\
 thresholding PE 512, 4 bit & V80 & 300 & -0.368 & 0.286 & static & 0.319 & 38.6 & 34.4 & 52.9 & ok \\
 thresholding PE 1024, 2 bit & V80 & 300 & -0.368 & 0.286 & static & 0.287 & 35.9 & 33.3 & 50.4 & ok \\
@@ -819,6 +820,7 @@ vvau PE 64 x SIMD 1, 8 bit & V80 & 300 & -0.368 & 0.147 & module & 0.147 & 36.1 
 vvau PE 128 x SIMD 3, 2 bit & V80 & 300 & -0.368 & 0.151 & module & 0.151 & 41.4 & 31.8 & 45.9 & ok \\
 vvau PE 128 x SIMD 3, 4 bit & V80 & 300 & -0.368 & 0.286 & static & 0.374 & 35.8 & 31.9 & 46.2 & ok \\
 vvau PE 128 x SIMD 3, 6 bit & V80 & 300 & -0.368 & 0.286 & static & 0.292 & 40.3 & 33.9 & 48.4 & ok \\
+vvau PE 128 x SIMD 3, 8 bit & V80 & 300 & -0.368 & 0.286 & static & 0.417 & 36.4 & 34.1 & 48.7 & ok \\
 vvau PE 256 x SIMD 3, 2 bit & V80 & 300 & -0.368 & 0.260 & module & 0.260 & 37.1 & 33.6 & 48.6 & ok \\
 vvau PE 256 x SIMD 3, 4 bit & V80 & 300 & -0.368 & 0.234 & module & 0.234 & 39.1 & 33.3 & 48.5 & ok \\
 vvau PE 256 x SIMD 9, 2 bit & V80 & 300 & -0.368 & 0.123 & module & 0.123 & 39.5 & 36.0 & 53.5 & ok \\
