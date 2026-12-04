@@ -6,7 +6,7 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Bitstream generation time versus model size, the cost of the shell, and what parallel flows save\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-12-04 18:09}
+\date{2026-12-04 19:09}
 \begin{document}
 \maketitle
 \noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 457 of 504 points finished.
@@ -394,7 +394,7 @@ vgg10-radioml & V80 & 300 & 6 & 26k--309k & 0.81 & 0.34 & 0.89 & 0.49 & 1.00 & 0
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule
 board & points & init & core & DFX check & route total \\\midrule
 U55C & 454 & 0.4 / 0.6 / 3.8 & 1.3 / 2.9 / 231.9 & 0.2 / 0.3 / 2.8 & 2.0 / 3.9 / 232.8 \\
-V80 & 460 & 2.5 / 6.8 / 16.0 & 0.7 / 2.6 / 44.4 & 5.2 / 14.5 / 28.3 & 8.6 / 28.2 / 81.4 \\
+V80 & 461 & 2.5 / 6.8 / 16.0 & 0.7 / 2.6 / 44.4 & 5.2 / 14.5 / 28.3 & 8.6 / 28.2 / 81.4 \\
 \bottomrule\end{tabular}\end{table}
 
 \section{Single layers}
@@ -552,6 +552,7 @@ mvau & U55C & PE 128 x SIMD 64 & 8 bit & 100 & 270.8 & 4096 & 56.6 & 42.0 & 76.7
 mvau & U55C & PE 128 x SIMD 64 & 8 bit & 200 & & & & & & & & rm\_failed \\
 mvau & U55C & PE 128 x SIMD 64 & 8 bit & 300 & 271.5 & 4096 & 41.9 & 70.6 & 45.9 & 6.8 & -2.387 & timing\_failed \\
 mvau & V80 & PE 128 x SIMD 64 & 8 bit & 100 & 73.7 & 2816 & 18.5 & 20.3 & 33.8 & 8.5 & 0.001 & ok \\
+mvau & V80 & PE 128 x SIMD 64 & 8 bit & 200 & 73.7 & 2816 & 18.9 & 24.4 & 47.8 & 8.2 & -0.144 & timing\_failed \\
 swg & U55C & SIMD 32 & 2 bit & 100 & 7.5 & 0 & 1.4 & 7.4 & 2.1 & 3.5 & 3.205 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 200 & 7.6 & 0 & 1.6 & 9.8 & 2.9 & 4.3 & 0.965 & ok \\
 swg & U55C & SIMD 32 & 2 bit & 300 & 7.5 & 0 & 1.4 & 10.8 & 2.6 & 4.1 & 0.363 & ok \\
