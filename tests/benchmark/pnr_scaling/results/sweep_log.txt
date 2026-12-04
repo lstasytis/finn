@@ -2484,3 +2484,7 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-04 01:52:43 lane 0 (0-7,64-71): start ('layer', 'vvau', 4, 2, 'V80', 200) attempt 1
 12-04 02:08:32 lane 0: done ('model', 'vgg10-radioml', 'V80', 1.0, 300): ok steps {'synth': 2233.4, 'place': 547.0, 'route': 1366.0, 'bitstream': 439.0} total 5049.3 s wns 0.301
 12-04 02:08:42 lane 0 (32-39,96-103): start ('model', 'vgg10-radioml', 'V80', 4.0, 300) attempt 1
+12-04 02:40:27 lane 1: done ('model', 'vgg10-radioml', 'V80', 2.0, 300): ok steps {'synth': 2221.8, 'place': 906.6, 'route': 1657.9, 'bitstream': 515.3} total 5968.8 s wns 0.301
+12-04 02:40:37 lane 1 (40-47,104-111): start ('model', 'vgg10-radioml', 'V80', 8.0, 300) attempt 1
+12-04 02:50:59 lane 0: done ('layer', 'vvau', 4, 2, 'V80', 200): ok steps {'synth': 474.7, 'place': 405.3, 'route': 1834.2, 'bitstream': 380.3} total 3420.3 s wns 0.297
+12-04 02:51:09 lane 0 (0-7,64-71): start ('layer', 'thresholding', 4, 2, 'V80', 200) attempt 1
