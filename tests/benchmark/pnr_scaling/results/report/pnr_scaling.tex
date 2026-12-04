@@ -6,7 +6,7 @@
 \usepackage{longtable}
 \usepackage{float}
 \title{Bitstream generation time versus model size, the cost of the shell, and what parallel flows save\\\large single DFX island in a pre-built shell, U55C and V80}
-\date{2026-12-04 14:10}
+\date{2026-12-04 15:09}
 \begin{document}
 \maketitle
 \noindent Every point is one model at one folding scale (throughput target relative to its committed folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the locked static design that was placed, routed and written as a bitstream beforehand. The times are the model's own: out-of-context synthesis of its nodes and the netlist link, \texttt{opt\_design} + \texttt{place\_design} + \texttt{phys\_opt\_design}, \texttt{route\_design}, and the partial bitstream; ``other'' is the rest of that Vivado session (opening the static checkpoint, reading the module, reports). One CPU lane of 8 cores / 16 threads per point. 457 of 504 points finished.
