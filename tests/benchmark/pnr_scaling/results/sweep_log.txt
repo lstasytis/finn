@@ -2491,3 +2491,10 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-04 04:04:48 lane 0: done ('model', 'vgg10-radioml', 'V80', 4.0, 300): ok steps {'synth': 2213.5, 'place': 1276.0, 'route': 1915.5, 'bitstream': 599.7} total 6886.2 s wns 0.193
 12-04 04:24:56 lane 0: done ('layer', 'thresholding', 4, 2, 'V80', 200): ok steps {'synth': 2083.7, 'place': 508.4, 'route': 2103.1, 'bitstream': 450.2} total 5553.5 s wns 0.371
 12-04 04:25:06 lane 0 (0-7,64-71): start ('layer', 'swg', 4, 2, 'V80', 200) attempt 1
+12-04 05:10:43 lane 1: done ('model', 'vgg10-radioml', 'V80', 8.0, 300): ok steps {'synth': 2291.2, 'place': 2067.5, 'route': 2527.4, 'bitstream': 756.6} total 8921.1 s wns 0.223
+12-04 05:11:03 sweep: finished
+12-04 05:11:03 sweep: 7 points to run (58 done), 2 lanes
+12-04 05:12:04 lane 0 (32-39,96-103): start ('layer', 'mvau', 4, 1, 'V80', 300) attempt 1
+12-04 05:12:06 lane 1 (40-47,104-111): start ('layer', 'vvau', 4, 1, 'V80', 300) attempt 1
+12-04 05:17:28 lane 0: done ('layer', 'swg', 4, 2, 'V80', 200): ok steps {'synth': 318.5, 'place': 292.5, 'route': 1834.3, 'bitstream': 363.2} total 3069.7 s wns 0.371
+12-04 05:17:39 lane 0 (0-7,64-71): start ('layer', 'mvau', 4, 2, 'V80', 300) attempt 1
