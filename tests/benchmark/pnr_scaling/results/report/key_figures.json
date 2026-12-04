@@ -1,0 +1,262 @@
+{
+ "pooled": {
+  "U55C": {
+   "points": 228,
+   "slope_min_per_klut": 0.29209509910339465,
+   "intercept_min": 18.15632512902424,
+   "r2_linear": 0.8774396035992847,
+   "r2_exponential": 0.8308127957147821,
+   "power": 0.48919669128004767,
+   "max_share": 80.20833333333333,
+   "max_lut_share": 45.31006395855584,
+   "bins": [
+    {
+     "lo": 0,
+     "hi": 10,
+     "points": 154,
+     "models": [
+      "cnv-w1a1",
+      "cnv-w1a2",
+      "cnv-w2a2",
+      "cybersecurity-mlp",
+      "gtsrb",
+      "kws",
+      "lfc-w1a1",
+      "lfc-w1a2",
+      "tfc-w1a1",
+      "tfc-w1a2",
+      "tfc-w2a2",
+      "vgg10-radioml"
+     ],
+     "total_min": 28.39833333333333,
+     "klut": 31.656,
+     "pnr_min_per_100klut": 40.66715255991803,
+     "total_min_per_100klut": 84.63865183104677,
+     "met": 133,
+     "resource": [
+      "bram",
+      "dsp",
+      "lut"
+     ]
+    },
+    {
+     "lo": 10,
+     "hi": 20,
+     "points": 26,
+     "models": [
+      "cnv-w1a1",
+      "cnv-w2a2",
+      "gtsrb",
+      "lfc-w1a1",
+      "lfc-w1a2",
+      "tfc-w1a2",
+      "vgg10-radioml"
+     ],
+     "total_min": 48.00666666666667,
+     "klut": 134.304,
+     "pnr_min_per_100klut": 23.139984956040575,
+     "total_min_per_100klut": 39.8494623655914,
+     "met": 21,
+     "resource": [
+      "bram",
+      "dsp",
+      "lut"
+     ]
+    },
+    {
+     "lo": 20,
+     "hi": 40,
+     "points": 21,
+     "models": [
+      "lfc-w1a1",
+      "mobilenet_v1",
+      "vgg10-radioml"
+     ],
+     "total_min": 59.32833333333333,
+     "klut": 122.526,
+     "pnr_min_per_100klut": 22.699388504936994,
+     "total_min_per_100klut": 44.53561388777336,
+     "met": 12,
+     "resource": [
+      "bram",
+      "dsp"
+     ]
+    },
+    {
+     "lo": 40,
+     "hi": 60,
+     "points": 6,
+     "models": [
+      "mobilenet_v1",
+      "vgg10-radioml"
+     ],
+     "total_min": 131.555,
+     "klut": 450.174,
+     "pnr_min_per_100klut": 22.621070970655012,
+     "total_min_per_100klut": 36.1668775212026,
+     "met": 5,
+     "resource": [
+      "bram",
+      "dsp"
+     ]
+    },
+    {
+     "lo": 60,
+     "hi": 101,
+     "points": 21,
+     "models": [
+      "lfc-w1a1",
+      "resnet50"
+     ],
+     "total_min": 103.485,
+     "klut": 264.75,
+     "pnr_min_per_100klut": 20.650364374398794,
+     "total_min_per_100klut": 39.30388777352678,
+     "met": 14,
+     "resource": [
+      "bram"
+     ]
+    }
+   ]
+  },
+  "V80": {
+   "points": 228,
+   "slope_min_per_klut": 0.44993762653726993,
+   "intercept_min": 31.68124144386224,
+   "r2_linear": 0.8485746650346025,
+   "r2_exponential": 0.7524705072287019,
+   "power": 0.47684067936908064,
+   "max_share": 38.05309734513274,
+   "max_lut_share": 21.605790985033067,
+   "bins": [
+    {
+     "lo": 0,
+     "hi": 10,
+     "points": 177,
+     "models": [
+      "cnv-w1a1",
+      "cnv-w1a2",
+      "cnv-w2a2",
+      "cybersecurity-mlp",
+      "gtsrb",
+      "kws",
+      "lfc-w1a1",
+      "lfc-w1a2",
+      "tfc-w1a1",
+      "tfc-w1a2",
+      "tfc-w2a2",
+      "vgg10-radioml"
+     ],
+     "total_min": 53.325,
+     "klut": 38.074,
+     "pnr_min_per_100klut": 57.132292036445385,
+     "total_min_per_100klut": 128.98395326480812,
+     "met": 124,
+     "resource": [
+      "bram",
+      "dsp",
+      "lut"
+     ]
+    },
+    {
+     "lo": 10,
+     "hi": 20,
+     "points": 19,
+     "models": [
+      "lfc-w1a1",
+      "mobilenet_v1",
+      "resnet50",
+      "vgg10-radioml"
+     ],
+     "total_min": 108.28333333333333,
+     "klut": 133.495,
+     "pnr_min_per_100klut": 26.846920825836165,
+     "total_min_per_100klut": 75.81751646499848,
+     "met": 11,
+     "resource": [
+      "bram",
+      "dsp"
+     ]
+    },
+    {
+     "lo": 20,
+     "hi": 40,
+     "points": 32,
+     "models": [
+      "lfc-w1a1",
+      "mobilenet_v1",
+      "resnet50",
+      "vgg10-radioml"
+     ],
+     "total_min": 191.78333333333336,
+     "klut": 274.337,
+     "pnr_min_per_100klut": 24.60067885722192,
+     "total_min_per_100klut": 62.38963778499657,
+     "met": 22,
+     "resource": [
+      "bram",
+      "dsp"
+     ]
+    },
+    {
+     "lo": 40,
+     "hi": 60,
+     "points": 0
+    },
+    {
+     "lo": 60,
+     "hi": 101,
+     "points": 0
+    }
+   ]
+  }
+ },
+ "shell": {
+  "U55C": {
+   "shell_s": 1611.2421028614044,
+   "static_s": 814.9868385791779,
+   "shell_builds": 1,
+   "static_builds": 20,
+   "shell_range": [
+    1611.2421028614044,
+    1611.2421028614044
+   ],
+   "static_range": [
+    766.4539136886597,
+    1082.798177242279
+   ],
+   "model_min": [
+    18.786666666666665,
+    33.62666666666667,
+    254.165
+   ],
+   "fixed_min": 5.2733333333333325,
+   "fixed_share": 0.16489839956842295,
+   "points": 228,
+   "cheaper_than_shell": 146
+  },
+  "V80": {
+   "shell_s": 965.7207336425781,
+   "static_s": 1667.8623230457306,
+   "shell_builds": 10,
+   "static_builds": 22,
+   "shell_range": [
+    793.5312581062317,
+    1748.193782567978
+   ],
+   "static_range": [
+    1037.632755279541,
+    2803.982412815094
+   ],
+   "model_min": [
+    25.776666666666667,
+    57.10166666666667,
+    288.60166666666663
+   ],
+   "fixed_min": 22.595000000000002,
+   "fixed_share": 0.3634015641595057,
+   "points": 228,
+   "cheaper_than_shell": 72
+  }
+ }
+}

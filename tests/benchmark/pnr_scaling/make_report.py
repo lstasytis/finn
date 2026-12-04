@@ -21,6 +21,7 @@ import json
 import math
 import os
 
+import key_figures as kf
 import pnr_scaling as ps
 
 # categorical slots 1-4 of the validated default palette (fixed order = stack order), neutral
@@ -313,13 +314,180 @@ def num(v, fmt="%.1f"):
     return "--" if v is None else fmt % v
 
 
-def write_tex(base, out, rows, fit, lrows=None, variants=None):
+def key_tex(rows, pooled, cost, flows):
+    """The argument in three steps, each with its key figure: (1) the whole synthesis-to-bitstream
+    time grows with the model size, (2) what the shell costs next to it, (3) what the parallel
+    flows save."""
+    L = []
+    med = lambda v: sorted(v)[len(v) // 2]  # noqa: E731
+    # ---- summary
+    S = [r"\section*{Summary}", r"\begin{itemize}\setlength\itemsep{2pt}"]
+    for b, e in pooled.items():
+        S.append(r"\item \textbf{%s, scaling:} over %d builds the time from synthesis to the partial bitstream grows "
+                 r"linearly with the module size: %.0f min + %.1f min per 100 kLUT ($R^2_{lin}$ = %.2f, exponential fit "
+                 r"%.2f, power-law exponent %.2f). The largest build uses %.0f\,\%% of the device's LUTs and %.0f\,\%% of "
+                 r"its scarcest resource." % (b, e["points"], e["intercept_min"], 100 * e["slope_min_per_klut"], e["r2_linear"],
+                                              e["r2_exponential"], e["power"], e["max_lut_share"], e["max_share"]))
+    for b, c in cost.items():
+        S.append(r"\item \textbf{%s, shell:} shell + static DFX design cost %.0f min once; a model build takes %.0f--%.0f "
+                 r"min (median %.0f), of which a median %.0f min (%.0f\,\%%) is the recurring price of building inside the "
+                 r"locked static design." % (b, (c["shell_s"] + c["static_s"]) / 60, c["model_min"][0], c["model_min"][2],
+                                             c["model_min"][1], c["fixed_min"], 100 * c["fixed_share"]))
+    if flows:
+        bars = kf.flow_bars(flows)
+        rng = lambda f: [b[2] / b[3] for b in bars if b[0] == f and not b[4]]  # noqa: E731
+        pairs = kf.bench_pairs(flows)
+        sp = [p["baseline_s"] / p["islands_s"] for p in pairs]
+        S.append(r"\item \textbf{Parallel flows (U55C):} island flow %.1f--%.1fx, DFX tile overlay %.1f--%.1fx, nested-DFX "
+                 r"pages %.1f--%.1fx over the single-run baseline of each experiment (the baselines differ, see "
+                 r"Section~\ref{sec:flows}). Under machine load on the finn-examples models the island flow's median "
+                 r"speedup is %.2fx over %d pairs (%d of them faster than the baseline)."
+                 % (min(rng("islands")), max(rng("islands")), min(rng("overlay")), max(rng("overlay")), min(rng("nested")),
+                    max(rng("nested")), med(sp), len(sp), sum(1 for x in sp if x > 1)))
+    L += S + [r"\end{itemize}", ""]
+    # ---- 1 scaling
+    L += [r"\section{The whole bitstream generation scales with the model size}\label{sec:scaling}",
+          r"\noindent Figure~\ref{fig:scaling} pools every finished model build (one point per model, folding scale and "
+          r"clock; a scale whose folding saturates is counted once). Left: time from synthesis to the partial bitstream "
+          r"over the LUTs of the implemented module, with one linear fit per board. Right: the same times over the "
+          r"largest share the module takes of any device resource (LUT, FF, BRAM, DSP, URAM; relative to the whole "
+          r"device, the reconfigurable partition itself is smaller).", "",
+          r"\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig/key_scaling.pdf}",
+          r"\caption{Synthesis-to-bitstream time of every model build. Filled: timing met; hollow: not met (on the V80 at "
+          r"300 MHz mostly a path of the static design, see the variant section). The dashed line marks 60\,\% of the "
+          r"device.}\label{fig:scaling}\end{figure}", "",
+          r"\begin{table}[H]\centering\small",
+          r"\caption{Builds binned by the largest share of a device resource. Median over the builds of a bin; P\&R = "
+          r"place + route.}\label{tab:bins}",
+          r"\begin{tabular}{llrrrrrl}\toprule",
+          r"board & device share & builds & kLUT & total [min] & total / 100 kLUT & P\&R / 100 kLUT & timing met \\\midrule"]
+    over60 = {}
+    for b, e in pooled.items():
+        for x in e["bins"]:
+            name = r"%d--%d\,\%%" % (x["lo"], min(x["hi"], 100))
+            if not x["points"]:
+                L.append(r"%s & %s & 0 & -- & -- & -- & -- & -- \\" % (b, name))
+                continue
+            L.append(r"%s & %s & %d & %.0f & %.0f & %.0f & %.0f & %d of %d \\" % (
+                b, name, x["points"], x["klut"], x["total_min"], x["total_min_per_100klut"], x["pnr_min_per_100klut"],
+                x["met"], x["points"]))
+            if x["lo"] >= 60:
+                over60[b] = x
+    L += [r"\bottomrule\end{tabular}\end{table}", ""]
+    txt = [r"\noindent\textbf{Reading.} On both boards the linear fit explains the pooled times at least as well as an "
+           r"exponential one and the power-law exponent is below one: the fixed part of a build (opening the static "
+           r"design, the router's device database, the DFX check, the bitstream) dominates small modules, so the time "
+           r"per LUT falls with size (Table~\ref{tab:bins}). No step shows a super-linear regime in the measured range."]
+    if over60:
+        for b, x in over60.items():
+            txt.append(r"On the %s, %d builds exceed 60\,\%% of a device resource (%s; the resource is %s, not LUTs): they "
+                       r"lie on the same line as the smaller builds (median %.0f min per 100 kLUT against the board's fit) "
+                       r"and %d of %d meet timing." % (b, x["points"], tex_escape(", ".join(x["models"])),
+                                                       "/".join(k.upper() for k in x["resource"]), x["total_min_per_100klut"],
+                                                       x["met"], x["points"]))
+    else:
+        txt.append(r"No build exceeds 60\,\% of a device resource.")
+    txt.append(r"\textbf{Limit of the evidence:} no build exceeds %s of the device's LUTs, so a breakdown at 60\,\%% and more "
+               r"of the \emph{logic} is neither shown nor excluded by this sweep; the 8x foldings of the largest models are "
+               r"the upper end. Showing it needs larger foldings (16x and up), a smaller device, or a smaller partition."
+               % " / ".join(r"%.0f\,\%% (%s)" % (e["max_lut_share"], b) for b, e in pooled.items()))
+    L += [" ".join(txt), ""]
+    # ---- 2 shell
+    L += [r"\section{What the shell costs next to the model}\label{sec:shell}",
+          r"\noindent The static part is built once per board, clock and IODMA width: the shell (block design to a routed "
+          r"checkpoint) and from it the static DFX design (grey box in the partition, locked routing, full bitstream). "
+          r"Figure~\ref{fig:shell} puts that one-time cost above the model builds at the committed folding.", "",
+          r"\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig/key_shell.pdf}",
+          r"\caption{One-time shell cost and the per-model build (synthesis to partial bitstream), 100 MHz, committed "
+          r"folding (1x). Models in the order of their U55C build time.}\label{fig:shell}\end{figure}", "",
+          r"\begin{table}[H]\centering\small",
+          r"\caption{Shell cost (median over the runs that built one, range in brackets) and model builds (all scales and "
+          r"clocks). ``Recurring'': per build, opening the static design, the router's device database with the static "
+          r"routes and the DFX check; it does not depend on the model. All times in minutes.}\label{tab:shell}",
+          r"{\footnotesize\begin{tabular}{lrrrrrr}\toprule",
+          r"board & shell & static design & once, total & build min / med. / max & recurring & builds $<$ shell \\\midrule"]
+    for b, c in cost.items():
+        L.append(r"%s & %.0f (%.0f--%.0f) & %.0f (%.0f--%.0f) & %.0f & %.0f / %.0f / %.0f & %.0f (%.0f\,\%%) & %d of %d \\" % (
+            b, c["shell_s"] / 60, c["shell_range"][0] / 60, c["shell_range"][1] / 60, c["static_s"] / 60,
+            c["static_range"][0] / 60, c["static_range"][1] / 60, (c["shell_s"] + c["static_s"]) / 60, c["model_min"][0],
+            c["model_min"][1], c["model_min"][2], c["fixed_min"], 100 * c["fixed_share"], c["cheaper_than_shell"], c["points"]))
+    L += [r"\bottomrule\end{tabular}}\end{table}", "",
+          r"\noindent\textbf{Reading.} Building the shell costs as much as one small-to-medium model build, and it is paid "
+          r"once: over the %d builds of this sweep it is a negligible share. The shell's lasting cost is the recurring "
+          r"part of every build, which sets the floor for small models; for the large models the build is synthesis, "
+          r"placement and routing of the model itself, which is what the parallel flows of Section~\ref{sec:flows} attack."
+          % sum(c["points"] for c in cost.values()), ""]
+    # ---- 3 flows
+    if flows:
+        L += [r"\section{Time saved by parallel flows: island flow and nested DFX}\label{sec:flows}",
+              r"\noindent Three ways to split the build into parallel parts were measured on the U55C with the shell cached. "
+              r"\emph{Island flow} (\texttt{finn.util.rwislands}): the accelerator is cut into islands that are placed and "
+              r"routed out of context in parallel, stitched with RapidWright, and finished by one global route and "
+              r"bitstream. \emph{DFX tile overlay}: the static design holds a grid of reconfigurable tiles linked through "
+              r"static anchors; only the used tiles are implemented, in parallel, with no global step. \emph{Nested-DFX "
+              r"pages} (PRflow): the partition is subdivided into pages, each implemented in its abstract shell.", "",
+              r"\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig/key_flows.pdf}",
+              r"\caption{Wall-clock speedup. Island flow and overlay: against one global Vivado run in the same shell (whole "
+              r"flow, quiet 48-thread lane, baseline 8 threads). Nested DFX: against the single DFX island of this report "
+              r"in the same static design (best page count up to 4, one 8-core lane, layer synthesis parallel in both). "
+              r"Hatched: timing not met.}\label{fig:flows}\end{figure}", "",
+              r"\begin{table}[H]\centering\small\caption{Nested-DFX pages against the single DFX island (U55C, 100 MHz). "
+              r"Wall = parallel wall-clock including the shared synthesis step; sum = Vivado time summed over the pages.}",
+              r"\begin{tabular}{lrrrrrl}\toprule",
+              r"model & pages & wall [min] & sum [min] & vs single island & vs 1 page & note \\\midrule"]
+        for n in flows["nested"]:
+            one = next(p["wall_s"] for p in n["pages"] if p["n"] == 1)
+            L.append(r"%s & single island & %.1f & & 1.00x & & \\" % (tex_escape(n["model"]), n["single_island_s"] / 60))
+            for p in n["pages"]:
+                L.append(r" & %d & %.1f & %.1f & %.2fx & %.2fx & %s \\" % (
+                    p["n"], p["wall_s"] / 60, p["sum_s"] / 60, n["single_island_s"] / p["wall_s"], one / p["wall_s"],
+                    "more than 4 pages run in waves" if p["n"] > 4 else ""))
+            L.append(r"\multicolumn{7}{l}{\footnotesize %s} \\" % tex_escape(n["note"]))
+        L += [r"\bottomrule\end{tabular}\end{table}", ""]
+        pairs = kf.bench_pairs(flows)
+        fails = [b for b in flows["bench"] if b["islands_status"] not in FINAL]
+        sp = sorted(p["baseline_s"] / p["islands_s"] for p in pairs)
+        L += [r"\noindent\textbf{Island flow on the finn-examples models, under load.} The same island flow was run on the "
+              r"committed foldings (``small'' and full) next to FINN's normal Vivado build, on a machine busy with another "
+              r"campaign (load about 100 of 128 threads, both flows with the same thread cap), every island build checked "
+              r"with \texttt{verify\_accel}. Of %d island builds %d produced a bitstream; over the %d pairs with a baseline "
+              r"the speedup is %.2fx at the median (%.2f--%.2fx), %d pairs are slower than the baseline; %d island builds "
+              r"failed (%s)." % (len(flows["bench"]), len(flows["bench"]) - len(fails), len(sp), med(sp), sp[0], sp[-1],
+                                 sum(1 for x in sp if x < 1), len(fails),
+                                 tex_escape(", ".join(sorted({b["islands_status"] for b in fails})))), "",
+              r"{\footnotesize\begin{longtable}{llrrrrrrl}\toprule",
+              r"model & board & MHz & threads & islands & baseline [min] & island flow [min] & speedup & island flow status \\\midrule\endhead"]
+        for b in flows["bench"]:
+            both = b in pairs
+            st = b["islands_status"] + ("" if b["islands_status"] != "ok" else (", verified" if b["verified"] else ", not verified"))
+            L.append(r"%s & %s & %d & %s & %s & %s & %s & %s & %s \\" % (
+                tex_escape(b["model"]), b["board"], b["mhz"], b["threads"], b["islands_n"],
+                num(b["baseline_s"] and b["baseline_s"] / 60), num(b["islands_s"] and b["islands_s"] / 60),
+                ("%.2fx" % (b["baseline_s"] / b["islands_s"])) if both else "--", tex_escape(st)))
+        L += [r"\bottomrule\end{longtable}}", "",
+              r"\noindent\textbf{Reading.} (1) Every parallel flow saves time on the large builds, and the saving grows with "
+              r"the build: the island flow roughly halves it, limited by its serial end (stitch, global route with the fixed "
+              r"database build, full bitstream); the overlay, which has no global step, reaches the largest factors and is "
+              r"the only flow that also closed 300 MHz where the single run did not. (2) Nested-DFX pages remove the serial "
+              r"end like the overlay, but with the pages of this experiment the slowest page still carries most of the "
+              r"model: the gain over a single DFX island is about 2.3--2.4x at 4 pages, of which part is run-to-run "
+              r"difference of the reference (against the 1-page run of the same flow it is 1.2--1.8x). (3) On small models "
+              r"and on a loaded machine the island flow's gain shrinks to the fixed costs it cannot remove, and it has "
+              r"failures the single run does not have. \textbf{The three groups are not one controlled comparison:} "
+              r"baselines, thread budgets and machine load differ as stated; the nested-DFX MobileNet configuration is not "
+              r"a functional accelerator and the cost of the overlays (tiles, pages) is not included.", "",
+              r"\noindent Sources: %s." % tex_escape("; ".join("%s: %s" % kv for kv in flows["_sources"].items())), ""]
+    return L
+
+
+def write_tex(base, out, rows, fit, lrows=None, variants=None, key=None):
     models = [m for m in ps.MODELS if any(k[0] == m for k in rows)]
     L = [r"% generated by tests/benchmark/pnr_scaling/make_report.py -- do not edit",
          r"\documentclass[a4paper,10pt]{article}",
          r"\usepackage[margin=18mm]{geometry}", r"\usepackage{graphicx}", r"\usepackage{booktabs}",
          r"\usepackage{longtable}", r"\usepackage{float}",
-         r"\title{Place-and-route time versus model size\\\large single DFX island in a pre-built shell, U55C and V80}",
+         r"\title{Bitstream generation time versus model size, the cost of the shell, and what parallel flows save\\"
+         r"\large single DFX island in a pre-built shell, U55C and V80}",
          r"\date{%s}" % __import__("time").strftime("%Y-%m-%d %H:%M"), r"\begin{document}", r"\maketitle",
          r"\noindent Every point is one model at one folding scale (throughput target relative to its committed "
          r"folding, FINN's folding search without relaxation), implemented as a single reconfigurable module in the "
@@ -331,6 +499,9 @@ def write_tex(base, out, rows, fit, lrows=None, variants=None):
          r"%d of %d points finished." % (sum(1 for r in rows.values() if r["status"] in FINAL),
                                           len(ps.MODELS) * len(ps.BOARDS) * len(ps.SCALES) * len(ps.CLOCKS_MHZ)),
          ""]
+    if key:
+        L += key_tex(rows, *key)
+        L += [r"\clearpage", r"\part*{Detailed results}", ""]
     proof = []
     for b in ps.BOARDS:
         f = os.path.join(base, "proof", b, "proof.json")
@@ -473,7 +644,18 @@ def main():
                     heatmaps(kind, b, lrows, os.path.join(out, "fig", "layer_%s_%s" % (kind, b)))
     fit = fits(rows)
     json.dump(fit, open(os.path.join(out, "scaling_fit.json"), "w"), indent=1)
-    write_tex(base, out, rows, fit, lrows, {v: load_variant(base, v) for v in VARIANTS})
+    for r in rows.values():
+        if r["status"] in FINAL:
+            route_split(r)
+    pooled, cost, flows = kf.pooled(rows), kf.shell_cost(base, rows, lrows), kf.load_flows()
+    json.dump({"pooled": pooled, "shell": cost}, open(os.path.join(out, "key_figures.json"), "w"), indent=1)
+    if pooled:
+        kf.fig_scaling(rows, pooled, os.path.join(out, "fig", "key_scaling"))
+    if cost:
+        kf.fig_shell(rows, cost, os.path.join(out, "fig", "key_shell"))
+    if flows:
+        kf.fig_flows(flows, os.path.join(out, "fig", "key_flows"))
+    write_tex(base, out, rows, fit, lrows, {v: load_variant(base, v) for v in VARIANTS}, key=(pooled, cost, flows))
     print("%d points -> %s" % (len(rows), os.path.join(out, "pnr_scaling.tex")))
 
 
