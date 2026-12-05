@@ -2565,3 +2565,5 @@ Wed Nov 25 09:43:14 AM Europe 2026 ==== flow v5 (grey box next to its static par
 12-05 07:12:54 sweep: finished
 12-05 07:12:55 sweep: 1 points to run (70 done), 2 lanes
 12-05 07:13:55 lane 0 (32-39,96-103): start ('layer', 'swg', 4, 3, 'V80', 300) attempt 1
+12-05 08:13:59 lane 0: done ('layer', 'swg', 4, 3, 'V80', 300): ok steps {'synth': 389.1, 'place': 388.5, 'route': 2088.9, 'bitstream': 370.6} total 3533.6 s wns 0.001
+12-05 08:14:23 sweep: finished
