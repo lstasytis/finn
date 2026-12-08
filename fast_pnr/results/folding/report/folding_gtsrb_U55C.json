@@ -1,0 +1,3513 @@
+{
+ "model": "gtsrb",
+ "board": "U55C",
+ "device": {
+  "part": "xcu55c-fsvh2892-2L-e",
+  "lut": 1303680,
+  "ff": 2607360,
+  "bram": 2016,
+  "dsp": 9024,
+  "uram": 960
+ },
+ "methods": {
+  "manual": {
+   "info": {
+    "bench": "gtsrb",
+    "board": "U55C",
+    "config_board": "AUP-ZU3_8GB",
+    "method": "manual",
+    "folding_config": "/home/lstasytis/finn/build/wt/pr-folding/tests/benchmark/gtsrb/folding_config/gtsrb_folding_config_AUP-ZU3_8GB.json",
+    "target_fps": null,
+    "clk_ns": 10.0,
+    "seed": null,
+    "fifo": "characterize",
+    "last_model": "phase_optimize_hardware.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 821.1,
+    "est_fps": 8138.020833333333,
+    "est_cycles": 12288,
+    "est_bottleneck": "MVAU_hls_5",
+    "est_res": {
+     "BRAM_18K": 327.0,
+     "LUT": 81916.0,
+     "URAM": 0.0,
+     "DSP": 0.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "Thresholding_rtl_0",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_0",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_0",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 3",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_1",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 8, SIMD 27",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_2",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_1",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 64",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_3",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 8, SIMD 576",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_2",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_0",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 8",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_3",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_4",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 576",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_5",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_4",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 16",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_6",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 4, SIMD 576",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_7",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_5",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_1",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 2",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_8",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_6",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_9",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_4",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 288",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_7",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_10",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_5",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 48",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_11",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_6",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 16",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_12",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_7",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 32",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_13",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_8",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 2",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "LabelSelect_hls_0",
+     "op": "LabelSelect_hls",
+     "fifos": 2,
+     "folding": "PE 1",
+     "mem": ""
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 35,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "node00": {
+     "label": "1: Thr 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: DWC 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: SWG 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: DWC 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node04": {
+     "label": "5: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node05": {
+     "label": "6: DWC 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node06": {
+     "label": "7: SWG 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node07": {
+     "label": "8: DWC 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node08": {
+     "label": "9: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node09": {
+     "label": "10: SWG 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node10": {
+     "label": "11: Pool 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node11": {
+     "label": "12: SWG 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node12": {
+     "label": "13: DWC 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node13": {
+     "label": "14: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node14": {
+     "label": "15: DWC 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node15": {
+     "label": "16: SWG 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node16": {
+     "label": "17: DWC 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node17": {
+     "label": "18: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node18": {
+     "label": "19: DWC 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node19": {
+     "label": "20: SWG 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node20": {
+     "label": "21: Pool 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node21": {
+     "label": "22: DWC 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node22": {
+     "label": "23: SWG 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node23": {
+     "label": "24: DWC 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node24": {
+     "label": "25: MVAU 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node25": {
+     "label": "26: SWG 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node26": {
+     "label": "27: DWC 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node27": {
+     "label": "28: MVAU 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node28": {
+     "label": "29: DWC 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node29": {
+     "label": "30: MVAU 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node30": {
+     "label": "31: DWC 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node31": {
+     "label": "32: MVAU 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node32": {
+     "label": "33: DWC 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node33": {
+     "label": "34: MVAU 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node34": {
+     "label": "35: LabelSel 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. DWC 0)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. SWG 0)",
+     "n_nodes": 3,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.451
+      }
+     },
+     "mhz": 100,
+     "wns": 5.451,
+     "whs": 0.011,
+     "steps_s": {
+      "synth": 87.8,
+      "place": 138.6,
+      "route": 29.3,
+      "bitstream": 24.8
+     },
+     "other_s": 38.6,
+     "util": {
+      "lut": 4552.0,
+      "ff": 7305.0,
+      "bram": 9.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre03",
+     "route_s": {
+      "init": 9.0,
+      "core": 19.3,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4585.0,
+       "lutram": 416.0,
+       "ff": 7304.0,
+       "carry": 118.0,
+       "bram": 9.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1774.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     }
+    },
+    "pre04": {
+     "label": "1--4 (.. DWC 1)",
+     "n_nodes": 4,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.325
+      }
+     },
+     "mhz": 100,
+     "wns": 5.325,
+     "whs": 0.003,
+     "steps_s": {
+      "synth": 96.2,
+      "place": 145.6,
+      "route": 33.0,
+      "bitstream": 26.0
+     },
+     "other_s": 39.7,
+     "util": {
+      "lut": 6365.0,
+      "ff": 8053.0,
+      "bram": 9.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre04",
+     "route_s": {
+      "init": 9.0,
+      "core": 22.0,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 6435.0,
+       "lutram": 912.0,
+       "ff": 8051.0,
+       "carry": 122.0,
+       "bram": 9.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1774.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     }
+    },
+    "pre05": {
+     "label": "1--5 (.. MVAU 0)",
+     "n_nodes": 5,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.788
+      }
+     },
+     "mhz": 100,
+     "wns": 3.788,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 146.5,
+      "place": 157.8,
+      "route": 74.0,
+      "bitstream": 29.3
+     },
+     "other_s": 43.9,
+     "util": {
+      "lut": 10037.0,
+      "ff": 12399.0,
+      "bram": 12.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre05",
+     "route_s": {
+      "init": 9.0,
+      "core": 62.0,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10231.0,
+       "lutram": 1798.0,
+       "ff": 12397.0,
+       "carry": 356.0,
+       "bram": 12.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2250.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     }
+    },
+    "pre06": {
+     "label": "1--6 (.. DWC 2)",
+     "n_nodes": 6,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.914
+      }
+     },
+     "mhz": 100,
+     "wns": 3.914,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 151.7,
+      "place": 158.6,
+      "route": 46.5,
+      "bitstream": 29.3
+     },
+     "other_s": 44.1,
+     "util": {
+      "lut": 10216.0,
+      "ff": 12633.0,
+      "bram": 12.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre06",
+     "route_s": {
+      "init": 9.0,
+      "core": 35.5,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10422.0,
+       "lutram": 1880.0,
+       "ff": 12631.0,
+       "carry": 358.0,
+       "bram": 12.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2250.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     }
+    },
+    "pre07": {
+     "label": "1--7 (.. SWG 1)",
+     "n_nodes": 7,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.617
+      }
+     },
+     "mhz": 100,
+     "wns": 3.617,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 154.2,
+      "place": 165.0,
+      "route": 61.2,
+      "bitstream": 30.6
+     },
+     "other_s": 45.5,
+     "util": {
+      "lut": 11178.0,
+      "ff": 14403.0,
+      "bram": 16.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre07",
+     "route_s": {
+      "init": 10.0,
+      "core": 48.2,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 11524.0,
+       "lutram": 2305.0,
+       "ff": 14401.0,
+       "carry": 368.0,
+       "bram": 16.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     }
+    },
+    "pre08": {
+     "label": "1--8 (.. DWC 3)",
+     "n_nodes": 8,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.497
+      }
+     },
+     "mhz": 100,
+     "wns": 3.497,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 159.2,
+      "place": 185.0,
+      "route": 58.4,
+      "bitstream": 34.2
+     },
+     "other_s": 48.2,
+     "util": {
+      "lut": 15189.0,
+      "ff": 16715.0,
+      "bram": 16.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre08",
+     "route_s": {
+      "init": 10.0,
+      "core": 45.4,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 15492.0,
+       "lutram": 3625.0,
+       "ff": 16713.0,
+       "carry": 371.0,
+       "bram": 16.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     }
+    },
+    "pre09": {
+     "label": "1--9 (.. MVAU 1)",
+     "n_nodes": 9,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.671
+      }
+     },
+     "mhz": 100,
+     "wns": 1.671,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 234.2,
+      "place": 242.5,
+      "route": 114.6,
+      "bitstream": 52.2
+     },
+     "other_s": 65.2,
+     "util": {
+      "lut": 30342.0,
+      "ff": 45776.0,
+      "bram": 17.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre09",
+     "route_s": {
+      "init": 12.0,
+      "core": 97.6,
+      "check": 5.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 35339.0,
+       "lutram": 12770.0,
+       "ff": 45774.0,
+       "carry": 537.0,
+       "bram": 17.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       60,
+       179
+      ],
+      "capacity": {
+       "slice": 8880,
+       "slicem": 4320,
+       "bram": 96,
+       "dsp": 528,
+       "uram": 96
+      }
+     }
+    },
+    "pre10": {
+     "label": "1--10 (.. SWG 2)",
+     "n_nodes": 10,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 0.627
+      }
+     },
+     "mhz": 100,
+     "wns": 0.627,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 233.9,
+      "place": 244.5,
+      "route": 100.7,
+      "bitstream": 54.6
+     },
+     "other_s": 66.1,
+     "util": {
+      "lut": 30680.0,
+      "ff": 45912.0,
+      "bram": 17.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_pre10",
+     "route_s": {
+      "init": 12.0,
+      "core": 83.7,
+      "check": 5.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 35631.0,
+       "lutram": 12840.0,
+       "ff": 45910.0,
+       "carry": 554.0,
+       "bram": 17.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       85,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 8940,
+       "slicem": 4140,
+       "bram": 96,
+       "dsp": 540,
+       "uram": 64
+      }
+     }
+    },
+    "pre11": {
+     "label": "1--11 (.. Pool 0)",
+     "n_nodes": 11,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre12": {
+     "label": "1--12 (.. SWG 3)",
+     "n_nodes": 12,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre13": {
+     "label": "1--13 (.. DWC 4)",
+     "n_nodes": 13,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre14": {
+     "label": "1--14 (.. MVAU 2)",
+     "n_nodes": 14,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre15": {
+     "label": "1--15 (.. DWC 5)",
+     "n_nodes": 15,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre16": {
+     "label": "1--16 (.. SWG 4)",
+     "n_nodes": 16,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre17": {
+     "label": "1--17 (.. DWC 6)",
+     "n_nodes": 17,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre18": {
+     "label": "1--18 (.. MVAU 3)",
+     "n_nodes": 18,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre19": {
+     "label": "1--19 (.. DWC 7)",
+     "n_nodes": 19,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre20": {
+     "label": "1--20 (.. SWG 5)",
+     "n_nodes": 20,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre21": {
+     "label": "1--21 (.. Pool 1)",
+     "n_nodes": 21,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre22": {
+     "label": "1--22 (.. DWC 8)",
+     "n_nodes": 22,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre23": {
+     "label": "1--23 (.. SWG 6)",
+     "n_nodes": 23,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre24": {
+     "label": "1--24 (.. DWC 9)",
+     "n_nodes": 24,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre25": {
+     "label": "1--25 (.. MVAU 4)",
+     "n_nodes": 25,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre26": {
+     "label": "1--26 (.. SWG 7)",
+     "n_nodes": 26,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre27": {
+     "label": "1--27 (.. DWC 10)",
+     "n_nodes": 27,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre28": {
+     "label": "1--28 (.. MVAU 5)",
+     "n_nodes": 28,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre29": {
+     "label": "1--29 (.. DWC 11)",
+     "n_nodes": 29,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre30": {
+     "label": "1--30 (.. MVAU 6)",
+     "n_nodes": 30,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre31": {
+     "label": "1--31 (.. DWC 12)",
+     "n_nodes": 31,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre32": {
+     "label": "1--32 (.. MVAU 7)",
+     "n_nodes": 32,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre33": {
+     "label": "1--33 (.. DWC 13)",
+     "n_nodes": 33,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre34": {
+     "label": "1--34 (.. MVAU 8)",
+     "n_nodes": 34,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    }
+   },
+   "split": null,
+   "connected": {}
+  },
+  "target": {
+   "info": {
+    "bench": "gtsrb",
+    "board": "U55C",
+    "config_board": "AUP-ZU3_8GB",
+    "method": "target",
+    "folding_config": null,
+    "target_fps": 8138,
+    "clk_ns": 10.0,
+    "seed": 1,
+    "fifo": "characterize",
+    "last_model": "phase_optimize_hardware.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 273.6,
+    "est_fps": 8311.170212765957,
+    "est_cycles": 12032,
+    "est_bottleneck": "ConvolutionInputGenerator_rtl_6",
+    "est_res": {
+     "BRAM_18K": 273.0,
+     "LUT": 59091.0,
+     "URAM": 1.0,
+     "DSP": 0.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "Thresholding_rtl_0",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_0",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_0",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 3",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_1",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 16, SIMD 9",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_2",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_1",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 64",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_3",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 16, SIMD 192",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_4",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_2",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_0",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 8",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_3",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_5",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 16, SIMD 64",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_4",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 16",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_6",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 4, SIMD 384",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_7",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_5",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_1",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 2",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_8",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_6",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_9",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_4",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 288",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_7",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_10",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_5",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 72",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_11",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_6",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 16",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_12",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_7",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 32",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_13",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_8",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 2",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "LabelSelect_hls_0",
+     "op": "LabelSelect_hls",
+     "fifos": 2,
+     "folding": "PE 1",
+     "mem": ""
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 35,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "node00": {
+     "label": "1: Thr 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: DWC 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: SWG 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: DWC 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node04": {
+     "label": "5: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node05": {
+     "label": "6: DWC 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node06": {
+     "label": "7: SWG 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node07": {
+     "label": "8: DWC 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node08": {
+     "label": "9: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node09": {
+     "label": "10: DWC 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node10": {
+     "label": "11: SWG 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node11": {
+     "label": "12: Pool 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node12": {
+     "label": "13: SWG 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node13": {
+     "label": "14: DWC 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node14": {
+     "label": "15: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node15": {
+     "label": "16: SWG 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node16": {
+     "label": "17: DWC 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node17": {
+     "label": "18: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node18": {
+     "label": "19: DWC 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node19": {
+     "label": "20: SWG 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node20": {
+     "label": "21: Pool 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node21": {
+     "label": "22: DWC 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node22": {
+     "label": "23: SWG 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node23": {
+     "label": "24: DWC 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node24": {
+     "label": "25: MVAU 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node25": {
+     "label": "26: SWG 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node26": {
+     "label": "27: DWC 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node27": {
+     "label": "28: MVAU 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node28": {
+     "label": "29: DWC 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node29": {
+     "label": "30: MVAU 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node30": {
+     "label": "31: DWC 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node31": {
+     "label": "32: MVAU 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node32": {
+     "label": "33: DWC 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node33": {
+     "label": "34: MVAU 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node34": {
+     "label": "35: LabelSel 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. DWC 0)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. SWG 0)",
+     "n_nodes": 3,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.451
+      }
+     },
+     "mhz": 100,
+     "wns": 5.451,
+     "whs": 0.011,
+     "steps_s": {
+      "synth": 90.9,
+      "place": 138.8,
+      "route": 28.9,
+      "bitstream": 25.0
+     },
+     "other_s": 38.8,
+     "util": {
+      "lut": 4552.0,
+      "ff": 7305.0,
+      "bram": 9.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre03",
+     "route_s": {
+      "init": 9.0,
+      "core": 17.9,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4585.0,
+       "lutram": 416.0,
+       "ff": 7304.0,
+       "carry": 118.0,
+       "bram": 9.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1774.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     }
+    },
+    "pre04": {
+     "label": "1--4 (.. DWC 1)",
+     "n_nodes": 4,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.932
+      }
+     },
+     "mhz": 100,
+     "wns": 4.932,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 96.5,
+      "place": 144.0,
+      "route": 42.9,
+      "bitstream": 24.9
+     },
+     "other_s": 38.9,
+     "util": {
+      "lut": 4856.0,
+      "ff": 7519.0,
+      "bram": 11.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre04",
+     "route_s": {
+      "init": 9.0,
+      "core": 31.9,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4906.0,
+       "lutram": 416.0,
+       "ff": 7517.0,
+       "carry": 122.0,
+       "bram": 11.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1774.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     }
+    },
+    "pre05": {
+     "label": "1--5 (.. MVAU 0)",
+     "n_nodes": 5,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.88
+      }
+     },
+     "mhz": 100,
+     "wns": 4.88,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 135.5,
+      "place": 155.6,
+      "route": 44.3,
+      "bitstream": 27.8
+     },
+     "other_s": 43.9,
+     "util": {
+      "lut": 8396.0,
+      "ff": 11343.0,
+      "bram": 14.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre05",
+     "route_s": {
+      "init": 10.0,
+      "core": 32.3,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 8558.0,
+       "lutram": 1248.0,
+       "ff": 11341.0,
+       "carry": 282.0,
+       "bram": 14.5,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2250.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     }
+    },
+    "pre06": {
+     "label": "1--6 (.. DWC 2)",
+     "n_nodes": 6,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.942
+      }
+     },
+     "mhz": 100,
+     "wns": 4.942,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 150.2,
+      "place": 154.5,
+      "route": 41.4,
+      "bitstream": 28.4
+     },
+     "other_s": 42.9,
+     "util": {
+      "lut": 8504.0,
+      "ff": 11513.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre06",
+     "route_s": {
+      "init": 9.0,
+      "core": 30.4,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 8669.0,
+       "lutram": 1248.0,
+       "ff": 11511.0,
+       "carry": 286.0,
+       "bram": 15.5,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2250.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     }
+    },
+    "pre07": {
+     "label": "1--7 (.. SWG 1)",
+     "n_nodes": 7,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.497
+      }
+     },
+     "mhz": 100,
+     "wns": 3.497,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 150.7,
+      "place": 159.9,
+      "route": 46.2,
+      "bitstream": 30.7
+     },
+     "other_s": 44.5,
+     "util": {
+      "lut": 9553.0,
+      "ff": 13283.0,
+      "bram": 19.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre07",
+     "route_s": {
+      "init": 10.0,
+      "core": 33.2,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 9771.0,
+       "lutram": 1673.0,
+       "ff": 13281.0,
+       "carry": 296.0,
+       "bram": 19.5,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     }
+    },
+    "pre08": {
+     "label": "1--8 (.. DWC 3)",
+     "n_nodes": 8,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.497
+      }
+     },
+     "mhz": 100,
+     "wns": 3.497,
+     "whs": 0.006,
+     "steps_s": {
+      "synth": 156.2,
+      "place": 157.0,
+      "route": 54.2,
+      "bitstream": 31.0
+     },
+     "other_s": 45.0,
+     "util": {
+      "lut": 10072.0,
+      "ff": 13866.0,
+      "bram": 25.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre08",
+     "route_s": {
+      "init": 10.0,
+      "core": 41.2,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10304.0,
+       "lutram": 1673.0,
+       "ff": 13864.0,
+       "carry": 302.0,
+       "bram": 25.5,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     }
+    },
+    "pre09": {
+     "label": "1--9 (.. MVAU 1)",
+     "n_nodes": 9,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 0.574
+      }
+     },
+     "mhz": 100,
+     "wns": 0.574,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 171.7,
+      "place": 215.5,
+      "route": 97.9,
+      "bitstream": 42.4
+     },
+     "other_s": 57.2,
+     "util": {
+      "lut": 20896.0,
+      "ff": 33520.0,
+      "bram": 26.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre09",
+     "route_s": {
+      "init": 11.0,
+      "core": 82.9,
+      "check": 4.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 24395.0,
+       "lutram": 7807.0,
+       "ff": 33518.0,
+       "carry": 483.0,
+       "bram": 26.0,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     }
+    },
+    "pre10": {
+     "label": "1--10 (.. DWC 4)",
+     "n_nodes": 10,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.626
+      }
+     },
+     "mhz": 100,
+     "wns": 2.626,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 173.9,
+      "place": 213.5,
+      "route": 88.8,
+      "bitstream": 42.6
+     },
+     "other_s": 57.4,
+     "util": {
+      "lut": 20921.0,
+      "ff": 33577.0,
+      "bram": 26.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre10",
+     "route_s": {
+      "init": 11.0,
+      "core": 73.8,
+      "check": 4.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 24452.0,
+       "lutram": 7807.0,
+       "ff": 33578.0,
+       "carry": 487.0,
+       "bram": 26.5,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     }
+    },
+    "pre11": {
+     "label": "1--11 (.. SWG 2)",
+     "n_nodes": 11,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.251
+      }
+     },
+     "mhz": 100,
+     "wns": 1.251,
+     "whs": 0.004,
+     "steps_s": {
+      "synth": 184.2,
+      "place": 212.6,
+      "route": 83.0,
+      "bitstream": 43.0
+     },
+     "other_s": 57.4,
+     "util": {
+      "lut": 21228.0,
+      "ff": 33716.0,
+      "bram": 27.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_pre11",
+     "route_s": {
+      "init": 11.0,
+      "core": 68.0,
+      "check": 4.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 24744.0,
+       "lutram": 7877.0,
+       "ff": 33714.0,
+       "carry": 504.0,
+       "bram": 27.0,
+       "dsp": 0.0,
+       "uram": 1.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     }
+    },
+    "pre12": {
+     "label": "1--12 (.. Pool 0)",
+     "n_nodes": 12,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre13": {
+     "label": "1--13 (.. SWG 3)",
+     "n_nodes": 13,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre14": {
+     "label": "1--14 (.. DWC 5)",
+     "n_nodes": 14,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre15": {
+     "label": "1--15 (.. MVAU 2)",
+     "n_nodes": 15,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre16": {
+     "label": "1--16 (.. SWG 4)",
+     "n_nodes": 16,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre17": {
+     "label": "1--17 (.. DWC 6)",
+     "n_nodes": 17,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre18": {
+     "label": "1--18 (.. MVAU 3)",
+     "n_nodes": 18,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre19": {
+     "label": "1--19 (.. DWC 7)",
+     "n_nodes": 19,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre20": {
+     "label": "1--20 (.. SWG 5)",
+     "n_nodes": 20,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre21": {
+     "label": "1--21 (.. Pool 1)",
+     "n_nodes": 21,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre22": {
+     "label": "1--22 (.. DWC 8)",
+     "n_nodes": 22,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre23": {
+     "label": "1--23 (.. SWG 6)",
+     "n_nodes": 23,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre24": {
+     "label": "1--24 (.. DWC 9)",
+     "n_nodes": 24,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre25": {
+     "label": "1--25 (.. MVAU 4)",
+     "n_nodes": 25,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre26": {
+     "label": "1--26 (.. SWG 7)",
+     "n_nodes": 26,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre27": {
+     "label": "1--27 (.. DWC 10)",
+     "n_nodes": 27,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre28": {
+     "label": "1--28 (.. MVAU 5)",
+     "n_nodes": 28,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre29": {
+     "label": "1--29 (.. DWC 11)",
+     "n_nodes": 29,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre30": {
+     "label": "1--30 (.. MVAU 6)",
+     "n_nodes": 30,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre31": {
+     "label": "1--31 (.. DWC 12)",
+     "n_nodes": 31,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre32": {
+     "label": "1--32 (.. MVAU 7)",
+     "n_nodes": 32,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre33": {
+     "label": "1--33 (.. DWC 13)",
+     "n_nodes": 33,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre34": {
+     "label": "1--34 (.. MVAU 8)",
+     "n_nodes": 34,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    }
+   },
+   "split": null,
+   "connected": {}
+  },
+  "maximize": {
+   "info": {
+    "bench": "gtsrb",
+    "board": "U55C",
+    "config_board": "AUP-ZU3_8GB",
+    "method": "maximize",
+    "folding_config": null,
+    "target_fps": null,
+    "clk_ns": 10.0,
+    "seed": 1,
+    "fifo": "characterize",
+    "last_model": "phase_optimize_hardware.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 1421.2,
+    "est_fps": 21258.503401360544,
+    "est_cycles": 4704,
+    "est_bottleneck": "MVAU_hls_1",
+    "est_res": {
+     "BRAM_18K": 509.0,
+     "LUT": 124260.0,
+     "URAM": 0.0,
+     "DSP": 0.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "Thresholding_rtl_0",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_0",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_0",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 3",
+     "mem": "distributed"
+    },
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 16, SIMD 27",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_1",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_1",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 64",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_2",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 32, SIMD 192",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_3",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_2",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 16",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_0",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 16",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_4",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_3",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 32",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_5",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 16, SIMD 144",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_6",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_4",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 32",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_7",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 32, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_8",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_5",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 4",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_1",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 4",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_6",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 4",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_9",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_4",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 288",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_7",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_10",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_5",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 144",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_11",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_6",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 32",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_12",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_7",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_13",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_8",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 8",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "LabelSelect_hls_0",
+     "op": "LabelSelect_hls",
+     "fifos": 2,
+     "folding": "PE 1",
+     "mem": ""
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 35,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "node00": {
+     "label": "1: Thr 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: DWC 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: SWG 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node04": {
+     "label": "5: DWC 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node05": {
+     "label": "6: SWG 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node06": {
+     "label": "7: DWC 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node07": {
+     "label": "8: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node08": {
+     "label": "9: DWC 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node09": {
+     "label": "10: SWG 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node10": {
+     "label": "11: Pool 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node11": {
+     "label": "12: DWC 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node12": {
+     "label": "13: SWG 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node13": {
+     "label": "14: DWC 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node14": {
+     "label": "15: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node15": {
+     "label": "16: DWC 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node16": {
+     "label": "17: SWG 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node17": {
+     "label": "18: DWC 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node18": {
+     "label": "19: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node19": {
+     "label": "20: DWC 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node20": {
+     "label": "21: SWG 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node21": {
+     "label": "22: Pool 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node22": {
+     "label": "23: SWG 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node23": {
+     "label": "24: DWC 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node24": {
+     "label": "25: MVAU 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node25": {
+     "label": "26: SWG 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node26": {
+     "label": "27: DWC 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node27": {
+     "label": "28: MVAU 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node28": {
+     "label": "29: DWC 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node29": {
+     "label": "30: MVAU 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node30": {
+     "label": "31: DWC 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node31": {
+     "label": "32: MVAU 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node32": {
+     "label": "33: DWC 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node33": {
+     "label": "34: MVAU 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node34": {
+     "label": "35: LabelSel 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. DWC 0)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. SWG 0)",
+     "n_nodes": 3,
+     "tried": {}
+    },
+    "pre04": {
+     "label": "1--4 (.. MVAU 0)",
+     "n_nodes": 4,
+     "tried": {}
+    },
+    "pre05": {
+     "label": "1--5 (.. DWC 1)",
+     "n_nodes": 5,
+     "tried": {}
+    },
+    "pre06": {
+     "label": "1--6 (.. SWG 1)",
+     "n_nodes": 6,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.324
+      }
+     },
+     "mhz": 100,
+     "wns": 3.324,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 199.4,
+      "place": 171.4,
+      "route": 61.6,
+      "bitstream": 34.6
+     },
+     "other_s": 49.1,
+     "util": {
+      "lut": 16396.0,
+      "ff": 17799.0,
+      "bram": 33.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_pre06",
+     "route_s": {
+      "init": 10.0,
+      "core": 48.6,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 16945.0,
+       "lutram": 2189.0,
+       "ff": 17797.0,
+       "carry": 591.0,
+       "bram": 33.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     }
+    },
+    "pre07": {
+     "label": "1--7 (.. DWC 2)",
+     "n_nodes": 7,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.247
+      }
+     },
+     "mhz": 100,
+     "wns": 3.247,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 198.1,
+      "place": 172.5,
+      "route": 59.8,
+      "bitstream": 35.8
+     },
+     "other_s": 49.2,
+     "util": {
+      "lut": 15110.0,
+      "ff": 17894.0,
+      "bram": 41.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_pre07",
+     "route_s": {
+      "init": 10.0,
+      "core": 46.8,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 15711.0,
+       "lutram": 2189.0,
+       "ff": 17892.0,
+       "carry": 596.0,
+       "bram": 41.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       45,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 6000,
+       "slicem": 2880,
+       "bram": 72,
+       "dsp": 360,
+       "uram": 48
+      }
+     }
+    },
+    "pre08": {
+     "label": "1--8 (.. MVAU 1)",
+     "n_nodes": 8,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.53
+      }
+     },
+     "mhz": 100,
+     "wns": 1.53,
+     "whs": 0.005,
+     "steps_s": {
+      "synth": 227.4,
+      "place": 254.9,
+      "route": 168.0,
+      "bitstream": 65.6
+     },
+     "other_s": 73.2,
+     "util": {
+      "lut": 37427.0,
+      "ff": 56217.0,
+      "bram": 42.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_pre08",
+     "route_s": {
+      "init": 13.0,
+      "core": 149.0,
+      "check": 6.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 44142.0,
+       "lutram": 14493.0,
+       "ff": 56215.0,
+       "carry": 936.0,
+       "bram": 42.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 11760,
+       "slicem": 5520,
+       "bram": 96,
+       "dsp": 720,
+       "uram": 128
+      }
+     }
+    },
+    "pre09": {
+     "label": "1--9 (.. DWC 3)",
+     "n_nodes": 9,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 0.653
+      }
+     },
+     "mhz": 100,
+     "wns": 0.653,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 230.2,
+      "place": 254.8,
+      "route": 132.8,
+      "bitstream": 66.3
+     },
+     "other_s": 73.4,
+     "util": {
+      "lut": 37546.0,
+      "ff": 56304.0,
+      "bram": 42.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_pre09",
+     "route_s": {
+      "init": 13.0,
+      "core": 113.8,
+      "check": 6.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 44303.0,
+       "lutram": 14573.0,
+       "ff": 56302.0,
+       "carry": 938.0,
+       "bram": 42.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 11760,
+       "slicem": 5520,
+       "bram": 96,
+       "dsp": 720,
+       "uram": 128
+      }
+     }
+    },
+    "pre10": {
+     "label": "1--10 (.. SWG 2)",
+     "n_nodes": 10,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 0.584
+      }
+     },
+     "mhz": 100,
+     "wns": 0.584,
+     "whs": 0.009,
+     "steps_s": {
+      "synth": 237.0,
+      "place": 255.4,
+      "route": 136.7,
+      "bitstream": 67.3
+     },
+     "other_s": 73.5,
+     "util": {
+      "lut": 37946.0,
+      "ff": 56453.0,
+      "bram": 42.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_pre10",
+     "route_s": {
+      "init": 13.0,
+      "core": 116.7,
+      "check": 7.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 44691.0,
+       "lutram": 14733.0,
+       "ff": 56451.0,
+       "carry": 952.0,
+       "bram": 42.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 11760,
+       "slicem": 5520,
+       "bram": 96,
+       "dsp": 720,
+       "uram": 128
+      }
+     }
+    },
+    "pre11": {
+     "label": "1--11 (.. Pool 0)",
+     "n_nodes": 11,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre12": {
+     "label": "1--12 (.. DWC 4)",
+     "n_nodes": 12,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre13": {
+     "label": "1--13 (.. SWG 3)",
+     "n_nodes": 13,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre14": {
+     "label": "1--14 (.. DWC 5)",
+     "n_nodes": 14,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre15": {
+     "label": "1--15 (.. MVAU 2)",
+     "n_nodes": 15,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre16": {
+     "label": "1--16 (.. DWC 6)",
+     "n_nodes": 16,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre17": {
+     "label": "1--17 (.. SWG 4)",
+     "n_nodes": 17,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre18": {
+     "label": "1--18 (.. DWC 7)",
+     "n_nodes": 18,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre19": {
+     "label": "1--19 (.. MVAU 3)",
+     "n_nodes": 19,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre20": {
+     "label": "1--20 (.. DWC 8)",
+     "n_nodes": 20,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre21": {
+     "label": "1--21 (.. SWG 5)",
+     "n_nodes": 21,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre22": {
+     "label": "1--22 (.. Pool 1)",
+     "n_nodes": 22,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre23": {
+     "label": "1--23 (.. SWG 6)",
+     "n_nodes": 23,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre24": {
+     "label": "1--24 (.. DWC 9)",
+     "n_nodes": 24,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre25": {
+     "label": "1--25 (.. MVAU 4)",
+     "n_nodes": 25,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre26": {
+     "label": "1--26 (.. SWG 7)",
+     "n_nodes": 26,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre27": {
+     "label": "1--27 (.. DWC 10)",
+     "n_nodes": 27,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre28": {
+     "label": "1--28 (.. MVAU 5)",
+     "n_nodes": 28,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre29": {
+     "label": "1--29 (.. DWC 11)",
+     "n_nodes": 29,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre30": {
+     "label": "1--30 (.. MVAU 6)",
+     "n_nodes": 30,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre31": {
+     "label": "1--31 (.. DWC 12)",
+     "n_nodes": 31,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre32": {
+     "label": "1--32 (.. MVAU 7)",
+     "n_nodes": 32,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre33": {
+     "label": "1--33 (.. DWC 13)",
+     "n_nodes": 33,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    },
+    "pre34": {
+     "label": "1--34 (.. MVAU 8)",
+     "n_nodes": 34,
+     "tried": {
+      "100": {
+       "status": "failed_before_flow",
+       "wns": null
+      }
+     },
+     "problem": "failed_before_flow"
+    }
+   },
+   "split": null,
+   "connected": {}
+  }
+ },
+ "rp_fit": 0.5
+}

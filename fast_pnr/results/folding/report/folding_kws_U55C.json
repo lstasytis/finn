@@ -1936,7 +1936,96 @@
      ]
     }
    },
-   "connected": {}
+   "connected": {
+    "1": {
+     "mhz": 100,
+     "wns": 3.909,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 19.7,
+        "open_abstract": 9.5,
+        "read_rm": 13.3,
+        "opt": 7.9,
+        "place": 147.9,
+        "phys_opt": 1.6,
+        "route": 42.2,
+        "reports": 4.1,
+        "bitstream": 28.3,
+        "write": 2.6
+       },
+       "wns": 4.595,
+       "whs": 0.011,
+       "ok": true,
+       "vivado_s": 282.49974155426025,
+       "steps_s": {
+        "link": 19.7,
+        "place": 157.4,
+        "route": 42.2,
+        "bitstream": 28.3
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 21.4,
+        "open_abstract": 9.2,
+        "read_rm": 14.1,
+        "opt": 8.5,
+        "place": 152.2,
+        "phys_opt": 2.4,
+        "route": 53.7,
+        "reports": 5.1,
+        "bitstream": 34.3,
+        "write": 3.4
+       },
+       "wns": 3.909,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 309.4671139717102,
+       "steps_s": {
+        "link": 21.4,
+        "place": 163.1,
+        "route": 53.7,
+        "bitstream": 34.3
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "synth_wall_s": 111.7879045009613,
+     "tiles_rect": [
+      [
+       93,
+       107,
+       61,
+       178
+      ],
+      [
+       61,
+       90,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      24
+     ]
+    },
+    "2": {
+     "problem": "overlay_plan_failed (link edge 0 (b) overflows: stream StreamingDataflowPartition)"
+    },
+    "3": {
+     "problem": "overlay_plan_failed (link edge 1 (b) overflows: stream StreamingDataflowPartition)"
+    }
+   }
   },
   "target": {
    "info": {
@@ -3782,7 +3871,210 @@
      ]
     }
    },
-   "connected": {}
+   "connected": {
+    "1": {
+     "mhz": 100,
+     "wns": 4.337,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 17.2,
+        "open_abstract": 9.5,
+        "read_rm": 11.4,
+        "opt": 6.0,
+        "place": 122.8,
+        "phys_opt": 0.8,
+        "route": 24.5,
+        "reports": 2.8,
+        "bitstream": 25.0,
+        "write": 1.3
+       },
+       "wns": 5.907,
+       "whs": 0.004,
+       "ok": true,
+       "vivado_s": 226.5589883327484,
+       "steps_s": {
+        "link": 17.2,
+        "place": 129.6,
+        "route": 24.5,
+        "bitstream": 25.0
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 19.3,
+        "open_abstract": 9.1,
+        "read_rm": 12.2,
+        "opt": 6.8,
+        "place": 132.8,
+        "phys_opt": 1.6,
+        "route": 38.7,
+        "reports": 3.9,
+        "bitstream": 28.2,
+        "write": 2.2
+       },
+       "wns": 4.337,
+       "whs": 0.011,
+       "ok": true,
+       "vivado_s": 260.0123541355133,
+       "steps_s": {
+        "link": 19.3,
+        "place": 141.2,
+        "route": 38.7,
+        "bitstream": 28.2
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "synth_wall_s": 88.4299750328064,
+     "tiles_rect": [
+      [
+       94,
+       107,
+       61,
+       178
+      ],
+      [
+       76,
+       91,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      16
+     ]
+    },
+    "2": {
+     "mhz": 100,
+     "wns": 4.03,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 17.6,
+        "open_abstract": 9.5,
+        "read_rm": 11.5,
+        "opt": 6.1,
+        "place": 120.0,
+        "phys_opt": 0.8,
+        "route": 24.6,
+        "reports": 2.8,
+        "bitstream": 24.3,
+        "write": 1.2
+       },
+       "wns": 5.714,
+       "whs": 0.012,
+       "ok": true,
+       "vivado_s": 225.80729174613953,
+       "steps_s": {
+        "link": 17.6,
+        "place": 126.9,
+        "route": 24.6,
+        "bitstream": 24.3
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 18.5,
+        "open_abstract": 9.0,
+        "read_rm": 11.2,
+        "opt": 6.0,
+        "place": 123.5,
+        "phys_opt": 1.0,
+        "route": 29.0,
+        "reports": 3.1,
+        "bitstream": 24.5,
+        "write": 1.5
+       },
+       "wns": 5.511,
+       "whs": 0.004,
+       "ok": true,
+       "vivado_s": 234.45885848999023,
+       "steps_s": {
+        "link": 18.5,
+        "place": 130.5,
+        "route": 29.0,
+        "bitstream": 24.5
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 17.9,
+        "open_abstract": 9.1,
+        "read_rm": 10.8,
+        "opt": 5.6,
+        "place": 116.8,
+        "phys_opt": 0.9,
+        "route": 26.5,
+        "reports": 3.0,
+        "bitstream": 24.8,
+        "write": 1.2
+       },
+       "wns": 4.03,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 223.85264205932617,
+       "steps_s": {
+        "link": 17.9,
+        "place": 123.3,
+        "route": 26.5,
+        "bitstream": 24.8
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "synth_wall_s": 93.5993378162384,
+     "tiles_rect": [
+      [
+       94,
+       107,
+       61,
+       178
+      ],
+      [
+       83,
+       91,
+       61,
+       178
+      ],
+      [
+       70,
+       80,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      16,
+      48
+     ]
+    },
+    "3": {
+     "problem": "overlay_plan_failed (link edge 0 (f) overflows: stream StreamingDataflowPartition)"
+    }
+   }
   },
   "maximize": {
    "info": {
@@ -5441,7 +5733,207 @@
      ]
     }
    },
-   "connected": {}
+   "connected": {
+    "1": {
+     "mhz": 100,
+     "wns": 2.065,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 22.3,
+        "open_abstract": 9.5,
+        "read_rm": 14.7,
+        "opt": 8.9,
+        "place": 160.9,
+        "phys_opt": 2.3,
+        "route": 74.8,
+        "reports": 4.9,
+        "bitstream": 32.9,
+        "write": 3.4
+       },
+       "wns": 2.065,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 342.4322018623352,
+       "steps_s": {
+        "link": 22.3,
+        "place": 172.1,
+        "route": 74.8,
+        "bitstream": 32.9
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 21.6,
+        "open_abstract": 9.2,
+        "read_rm": 13.5,
+        "opt": 7.7,
+        "place": 146.0,
+        "phys_opt": 2.1,
+        "route": 70.4,
+        "reports": 4.9,
+        "bitstream": 33.1,
+        "write": 3.0
+       },
+       "wns": 2.881,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 319.37673258781433,
+       "steps_s": {
+        "link": 21.6,
+        "place": 155.8,
+        "route": 70.4,
+        "bitstream": 33.1
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "synth_wall_s": 109.52479553222656,
+     "tiles_rect": [
+      [
+       86,
+       107,
+       61,
+       178
+      ],
+      [
+       56,
+       83,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      24
+     ]
+    },
+    "2": {
+     "mhz": 100,
+     "wns": 2.374,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 17.3,
+        "open_abstract": 9.4,
+        "read_rm": 11.5,
+        "opt": 6.1,
+        "place": 121.1,
+        "phys_opt": 0.8,
+        "route": 26.1,
+        "reports": 3.0,
+        "bitstream": 25.4,
+        "write": 1.4
+       },
+       "wns": 5.768,
+       "whs": 0.003,
+       "ok": true,
+       "vivado_s": 227.33762502670288,
+       "steps_s": {
+        "link": 17.3,
+        "place": 128.0,
+        "route": 26.1,
+        "bitstream": 25.4
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 20.7,
+        "open_abstract": 9.2,
+        "read_rm": 13.6,
+        "opt": 7.9,
+        "place": 145.3,
+        "phys_opt": 1.9,
+        "route": 64.2,
+        "reports": 4.4,
+        "bitstream": 31.1,
+        "write": 2.9
+       },
+       "wns": 2.374,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 306.4799613952637,
+       "steps_s": {
+        "link": 20.7,
+        "place": 155.1,
+        "route": 64.2,
+        "bitstream": 31.1
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 20.9,
+        "open_abstract": 9.2,
+        "read_rm": 13.7,
+        "opt": 7.9,
+        "place": 151.1,
+        "phys_opt": 2.2,
+        "route": 53.2,
+        "reports": 4.7,
+        "bitstream": 32.4,
+        "write": 3.0
+       },
+       "wns": 3.178,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 303.6230139732361,
+       "steps_s": {
+        "link": 20.9,
+        "place": 161.2,
+        "route": 53.2,
+        "bitstream": 32.4
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "synth_wall_s": 110.6033399105072,
+     "tiles_rect": [
+      [
+       94,
+       107,
+       61,
+       178
+      ],
+      [
+       70,
+       91,
+       61,
+       178
+      ],
+      [
+       42,
+       67,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      280,
+      24
+     ]
+    }
+   }
   }
  },
  "rp_fit": 0.5

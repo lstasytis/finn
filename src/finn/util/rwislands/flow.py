@@ -1391,8 +1391,7 @@ def _overlay_build(accel, g, dcps, synth, dev, work, part, shell_dir, shell_lib,
         # a given plan: <json file {node name: tile}>; every node not named (IODMAs, the width
         # converters next to them) is in tile 0, as the boundary nodes must be
         given = json.load(open(os.environ["FINN_RWI_OVERLAY_PLAN"]))
-        short = {n: re.sub(r"^StreamingDataflowPartition_\d+_", "", n) for n in names}
-        where = {n: 0 if n in boundary else int(given.get(n, given.get(short[n], 0))) for n in names}
+        where = {n: 0 if n in boundary else int(given.get(n, 0)) for n in names}
         util = {"given": True, "nodes_per_tile": [sum(1 for v in where.values() if v == t) for t in range(len(tiles))]}
     elif plan_dp:
         where, util = ov.plan_overlay_dp(names, node_res, g, dev, tiles, boundary, hard=kn["hard"] / 100.0,

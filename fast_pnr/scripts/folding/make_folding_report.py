@@ -253,11 +253,11 @@ def fig_incremental(data, method):
     L.append("\\legend{%s}" % ", ".join(STEP_NAMES[s] for s in STEPS))
     L += ["\\end{axis}",
           "\\begin{axis}[width=0.62\\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, "
-          "ylabel={LUTs}, xmin=%.1f, xmax=%.1f]" % (pts[0][0] - 0.6, pts[-1][0] + 0.6),
-          "\\addplot[black, mark=*, mark size=1.5pt] coordinates {%s};" % " ".join("(%d,%.0f)" % (k, p["util"]["lut"]) for k, p in pts),
+          "ylabel={device LUTs (\\%%)}, xmin=%.1f, xmax=%.1f]" % (pts[0][0] - 0.6, pts[-1][0] + 0.6),
+          "\\addplot[black, mark=*, mark size=1.5pt] coordinates {%s};" % " ".join("(%d,%.3f)" % (k, 100.0 * p["util"]["lut"] / data["device"]["lut"]) for k, p in pts),
           "\\end{axis}", "\\end{tikzpicture}",
           "\\caption{%s, %s: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = %d: the whole "
-          "model); line: its LUTs (right axis).}" % (esc(data["model"]), esc(fb.METHOD_NAMES[method]), len(m["nodes"])),
+          "model); line: its LUTs in percent of the device (right axis).}" % (esc(data["model"]), esc(fb.METHOD_NAMES[method]), len(m["nodes"])),
           "\\end{figure}"]
     return L
 
@@ -282,11 +282,11 @@ def fig_nodes(data, method):
     L.append("\\legend{%s}" % ", ".join(STEP_NAMES[s] for s in STEPS))
     L += ["\\end{axis}",
           "\\begin{axis}[width=0.62\\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, "
-          "ylabel={LUTs}, xmin=0.4, xmax=%.1f]" % (n + 0.6),
-          "\\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {%s};" % " ".join("(%d,%.0f)" % (k, p["util"]["lut"]) for k, p in pts),
+          "ylabel={device LUTs (\\%%)}, xmin=0.4, xmax=%.1f]" % (n + 0.6),
+          "\\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {%s};" % " ".join("(%d,%.3f)" % (k, 100.0 * p["util"]["lut"] / data["device"]["lut"]) for k, p in pts),
           "\\end{axis}", "\\end{tikzpicture}",
           "\\caption{%s, %s: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of "
-          "the build (right axis).}" % (esc(data["model"]), esc(fb.METHOD_NAMES[method])),
+          "the build in percent of the device (right axis).}" % (esc(data["model"]), esc(fb.METHOD_NAMES[method])),
           "\\end{figure}"]
     return L
 
@@ -501,6 +501,8 @@ def make(model, board, out_dir):
           + ("The reconfigurable partition is sized to the piece: the smallest rectangle of a fixed ladder next to the shell "
              "that holds the piece's synthesized resources at %.0f\\,\\%% LUT / FF utilization, and the piece is implemented in "
              "the partition's abstract shell, so place, route and partial bitstream cost what the piece's region costs. "
+             "The builds with fitted partitions have not been checked in simulation yet (the flow with the whole-region "
+             "partition was, on other models). "
              % (100 * fb.RP_FIT) if fb.RP_FIT else "") +
           "Timed "
           "are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), "
@@ -552,6 +554,13 @@ def main():
     models = args.models or sorted(m for m in fb.MODELS if os.path.isdir(os.path.join(fb.base_dir(), "front", args.board, m)))
     for model in models:
         print(make(model, args.board, args.out))
+    try:  # the same data as the evaluation section of the paper
+        import make_folding_paper
+
+        print(make_folding_paper.make([m for m in fb.MODELS if os.path.isdir(os.path.join(fb.base_dir(), "front", args.board, m))],
+                                      args.board, os.path.join(fb.results_dir(), "paper")))
+    except Exception as e:  # noqa: BLE001
+        print("paper not written: %s" % e)
 
 
 if __name__ == "__main__":

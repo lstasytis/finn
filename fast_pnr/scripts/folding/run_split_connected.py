@@ -94,7 +94,9 @@ def prepare(model, board, method, cuts):
         return None
     ns = fb.nodes(model, board, method)
     segs = plan["segments"][str(cuts)]
-    where = {g: t for t, (a, b) in enumerate(segs) for i in range(a, b + 1) for g in ns[i][2]}
+    # the accelerator's node names: the model is dataflow partition 1 (0 and 2: the DMAs with their
+    # width converters, which carry the same short names as the model's)
+    where = {"StreamingDataflowPartition_1_" + g: t for t, (a, b) in enumerate(segs) for i in range(a, b + 1) for g in ns[i][2]}
     m = ModelWrapper(fb.frontend_model(model, board, method))
     by = {n.name: n for n in m.graph.node}
     widths = []

@@ -13,11 +13,11 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: kws on the U55C}
-\noindent Generated 2026-12-08 06:41; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{c65f2ae6a}, Vivado 2024.2.
+\noindent Generated 2026-12-08 09:55; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{893ac1bd2}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{kws\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
-\paragraph{How it is built and timed.} Every build is one reconfigurable module in a pre-built, locked static design (shell with XDMA and the DMA interface; built once per clock, interface width and partition size, not timed). The reconfigurable partition is sized to the piece: the smallest rectangle of a fixed ladder next to the shell that holds the piece's synthesized resources at 50\,\% LUT / FF utilization, and the piece is implemented in the partition's abstract shell, so place, route and partial bitstream cost what the piece's region costs. Timed are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), opt/place/phys-opt (place), route, partial bitstream. One build per 8-core CPU lane, 8 place-and-route threads, Vivado default directives. Every build contains, besides its nodes, the input and output DMA and their width converters; this fixed part is in every row.
+\paragraph{How it is built and timed.} Every build is one reconfigurable module in a pre-built, locked static design (shell with XDMA and the DMA interface; built once per clock, interface width and partition size, not timed). The reconfigurable partition is sized to the piece: the smallest rectangle of a fixed ladder next to the shell that holds the piece's synthesized resources at 50\,\% LUT / FF utilization, and the piece is implemented in the partition's abstract shell, so place, route and partial bitstream cost what the piece's region costs. The builds with fitted partitions have not been checked in simulation yet (the flow with the whole-region partition was, on other models). Timed are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), opt/place/phys-opt (place), route, partial bitstream. One build per 8-core CPU lane, 8 place-and-route threads, Vivado default directives. Every build contains, besides its nodes, the input and output DMA and their width converters; this fixed part is in every row.
 
 \paragraph{Clock.} A time only counts if the build meets its clock (setup and hold). Builds start at 100\,MHz; one that misses is repeated at 80, 66, 50, 40\,MHz until it meets. The MHz column says which clock a row is from.
 
@@ -228,11 +228,11 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,28.6) (3,29.1) (4,38.9) (5,38.6) (6,42.0) (7,42.0) (8,41.2) (9,41.3)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,10248) (3,10252) (4,17779) (5,17814) (6,25418) (7,25412) (8,25210) (9,25191)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=9.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,0.198) (2,0.786) (3,0.786) (4,1.364) (5,1.366) (6,1.950) (7,1.949) (8,1.934) (9,1.932)};
 \end{axis}
 \end{tikzpicture}
-\caption{kws, manual folding: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 9: the whole model); line: its LUTs (right axis).}
+\caption{kws, manual folding: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 9: the whole model); line: its LUTs in percent of the device (right axis).}
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
@@ -243,11 +243,11 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,29.1) (3,24.8) (4,31.0) (5,25.0) (6,30.9) (7,24.8) (8,24.2) (9,22.6)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
-\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,9933) (3,4589) (4,12515) (5,4589) (6,12511) (7,4589) (8,4808) (9,2121)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=9.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,0.198) (2,0.762) (3,0.352) (4,0.960) (5,0.352) (6,0.960) (7,0.352) (8,0.369) (9,0.163)};
 \end{axis}
 \end{tikzpicture}
-\caption{kws, manual folding: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build (right axis).}
+\caption{kws, manual folding: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}
 \end{figure}
 \clearpage
 \subsection*{optimizer, target = manual throughput}
@@ -336,11 +336,11 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \addplot[fill=cbitstream, draw=none] coordinates {(1,22.7) (2,23.0) (3,27.2) (4,27.1) (5,30.2) (6,29.7) (7,32.3) (8,30.8) (9,30.7)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,2670) (3,7752) (4,8010) (5,9223) (6,9333) (7,10312) (8,10075) (9,10061)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=9.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,0.198) (2,0.205) (3,0.595) (4,0.614) (5,0.707) (6,0.716) (7,0.791) (8,0.773) (9,0.772)};
 \end{axis}
 \end{tikzpicture}
-\caption{kws, optimizer, target = manual throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 9: the whole model); line: its LUTs (right axis).}
+\caption{kws, optimizer, target = manual throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 9: the whole model); line: its LUTs in percent of the device (right axis).}
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
@@ -351,11 +351,11 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \addplot[fill=cbitstream, draw=none] coordinates {(1,22.7) (2,22.7) (3,26.9) (4,24.8) (5,27.7) (6,25.1) (7,27.9) (8,24.8) (9,22.5)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
-\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,2364) (3,7387) (4,4830) (5,5487) (6,4136) (7,5493) (8,3592) (9,2121)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=9.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,0.198) (2,0.181) (3,0.567) (4,0.370) (5,0.421) (6,0.317) (7,0.421) (8,0.276) (9,0.163)};
 \end{axis}
 \end{tikzpicture}
-\caption{kws, optimizer, target = manual throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build (right axis).}
+\caption{kws, optimizer, target = manual throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}
 \end{figure}
 \clearpage
 \subsection*{optimizer, maximize throughput}
@@ -440,11 +440,11 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,23.9) (3,33.6) (4,41.3) (5,50.3) (6,45.0) (7,44.4) (8,44.2)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=8.6]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2558) (2,4377) (3,15070) (4,22573) (5,27366) (6,27480) (7,28074) (8,27713)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=8.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,0.196) (2,0.336) (3,1.156) (4,1.731) (5,2.099) (6,2.108) (7,2.153) (8,2.126)};
 \end{axis}
 \end{tikzpicture}
-\caption{kws, optimizer, maximize throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 8: the whole model); line: its LUTs (right axis).}
+\caption{kws, optimizer, maximize throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 8: the whole model); line: its LUTs in percent of the device (right axis).}
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
@@ -455,11 +455,11 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,23.3) (3,33.5) (4,31.2) (5,28.5) (6,25.3) (7,25.2) (8,23.0)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=8.6]
-\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,2558) (2,4088) (3,14979) (4,12444) (5,9480) (6,4997) (7,4704) (8,2564)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=8.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,0.196) (2,0.314) (3,1.149) (4,0.955) (5,0.727) (6,0.383) (7,0.361) (8,0.197)};
 \end{axis}
 \end{tikzpicture}
-\caption{kws, optimizer, maximize throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build (right axis).}
+\caption{kws, optimizer, maximize throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}
 \end{figure}
 \clearpage
 \subsection*{Split into independently placed and routed partitions}
@@ -501,5 +501,40 @@ maximize & 3 & 1--2 $|$ 3 $|$ 4 $|$ 5--8 & 4377 $|$ 14979 $|$ 12444 $|$ 9836 & 1
 \end{axis}
 \end{tikzpicture}
 \caption{kws: speedup of place + route when the model is split into partitions built in parallel (independent builds).}
+\end{figure}
+\paragraph{Connected partitions.} The same cuts as one design: a static overlay (not timed, cached) holds one reconfigurable partition per model partition, sized to it, side by side next to the shell, and the AXI stream of every cut runs through pipeline registers of the static design between neighbouring partitions (the output stream returns the same way to the first partition, which holds both DMAs). The node synthesis is shared; then every partition is linked, placed, routed and written as a partial bitstream on its own, all at once (two CPU lanes per build, up to 8 threads per partition).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrllrrr}
+\toprule
+ & & clock & WNS & partitions & place + route (s) & slowest & whole & speedup \\
+method & cuts & (MHz) & (ns) & (nodes) & per partition & (s) & model (s) & P\&R \\
+\midrule
+manual & 1 & 100 & 3.909 & 1--3 $|$ 4--9 & 200 $|$ 217 & 217 & 265 & 1.22 \\
+manual & 2 & \multicolumn{7}{l}{overlay\_plan\_failed (link edge 0 (b) overflows: stream StreamingDataflowPartition)} \\
+manual & 3 & \multicolumn{7}{l}{overlay\_plan\_failed (link edge 1 (b) overflows: stream StreamingDataflowPartition)} \\
+target & 1 & 100 & 4.337 & 1--2 $|$ 3--9 & 154 $|$ 180 & 180 & 190 & 1.05 \\
+target & 2 & 100 & 4.030 & 1--2 $|$ 3--3 $|$ 4--9 & 152 $|$ 160 $|$ 150 & 160 & 190 & 1.19 \\
+target & 3 & \multicolumn{7}{l}{overlay\_plan\_failed (link edge 0 (f) overflows: stream StreamingDataflowPartition)} \\
+maximize & 1 & 100 & 2.065 & 1--3 $|$ 4--8 & 247 $|$ 226 & 247 & 294 & 1.19 \\
+maximize & 2 & 100 & 2.374 & 1--2 $|$ 3--3 $|$ 4--8 & 154 $|$ 219 $|$ 214 & 219 & 294 & 1.34 \\
+\bottomrule
+\end{tabular}
+\caption{kws: connected partitions. Place + route per partition (opt, place, phys-opt, route in the partition's abstract shell); speedup = whole model's place + route (single fitted partition) / slowest partition.}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\textwidth, height=6.5cm, xlabel={partitions}, ylabel={speedup of place + route (parallel)}, xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, legend pos=north west, legend style={font=\small}, grid=major, grid style={gray!20}]
+\addplot[gray, dashed, domain=1:4] {x};
+\addlegendentry{ideal}
+\addplot[color=cplace, mark=*, mark size=1.8pt] coordinates {(1,1.00) (2,1.22)};
+\addlegendentry{manual}
+\addplot[color=csynth, mark=square*, mark size=1.8pt] coordinates {(1,1.00) (2,1.05) (3,1.19)};
+\addlegendentry{target}
+\addplot[color=croute, mark=triangle*, mark size=1.8pt] coordinates {(1,1.00) (2,1.19) (3,1.34)};
+\addlegendentry{maximize}
+\end{axis}
+\end{tikzpicture}
+\caption{kws: speedup of place + route with connected partitions.}
 \end{figure}
 \end{document}

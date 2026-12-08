@@ -1,0 +1,300 @@
+{
+ "model": "cybersecurity-mlp",
+ "board": "U55C",
+ "device": {
+  "part": "xcu55c-fsvh2892-2L-e",
+  "lut": 1303680,
+  "ff": 2607360,
+  "bram": 2016,
+  "dsp": 9024,
+  "uram": 960
+ },
+ "methods": {
+  "manual": {
+   "info": {
+    "bench": "cybersecurity-mlp",
+    "board": "U55C",
+    "config_board": "AUP-ZU3_8GB",
+    "method": "manual",
+    "folding_config": "/home/lstasytis/finn/build/wt/pr-folding/tests/benchmark/cybersecurity-mlp/folding_config/cybersecurity_folding_config_AUP-ZU3_8GB.json",
+    "target_fps": null,
+    "clk_ns": 10.0,
+    "seed": null,
+    "fifo": "characterize",
+    "last_model": "step_generate_estimate_reports.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 3080.7,
+    "est_fps": 100000000.0,
+    "est_cycles": 1,
+    "est_bottleneck": "MVAU_hls_0",
+    "est_res": {
+     "BRAM_18K": 0.0,
+     "LUT": 585640.0,
+     "URAM": 0.0,
+     "DSP": 0.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 600",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 2,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 4,
+     "tried": {}
+    },
+    "node00": {
+     "label": "1: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. MVAU 1)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. MVAU 2)",
+     "n_nodes": 3,
+     "tried": {}
+    }
+   },
+   "split": null,
+   "connected": {}
+  },
+  "target": {
+   "info": {
+    "bench": "cybersecurity-mlp",
+    "board": "U55C",
+    "config_board": "AUP-ZU3_8GB",
+    "method": "target",
+    "folding_config": null,
+    "target_fps": 100000000,
+    "clk_ns": 10.0,
+    "seed": 1,
+    "fifo": "characterize",
+    "last_model": "phase_optimize_hardware.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 3286.3,
+    "est_fps": 100000000.0,
+    "est_cycles": 1,
+    "est_bottleneck": "MVAU_hls_0",
+    "est_res": {
+     "BRAM_18K": 0.0,
+     "LUT": 585640.0,
+     "URAM": 0.0,
+     "DSP": 0.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 600",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 2,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 4,
+     "tried": {}
+    },
+    "node00": {
+     "label": "1: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. MVAU 1)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. MVAU 2)",
+     "n_nodes": 3,
+     "tried": {}
+    }
+   },
+   "split": null,
+   "connected": {}
+  },
+  "maximize": {
+   "info": {
+    "bench": "cybersecurity-mlp",
+    "board": "U55C",
+    "config_board": "AUP-ZU3_8GB",
+    "method": "maximize",
+    "folding_config": null,
+    "target_fps": null,
+    "clk_ns": 10.0,
+    "seed": 1,
+    "fifo": "characterize",
+    "last_model": "step_generate_estimate_reports.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 3244.3,
+    "est_fps": 100000000.0,
+    "est_cycles": 1,
+    "est_bottleneck": "MVAU_hls_0",
+    "est_res": {
+     "BRAM_18K": 0.0,
+     "LUT": 585640.0,
+     "URAM": 0.0,
+     "DSP": 0.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 600",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 64, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 2,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_embedded / auto / lut"
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 4,
+     "tried": {}
+    },
+    "node00": {
+     "label": "1: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. MVAU 1)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. MVAU 2)",
+     "n_nodes": 3,
+     "tried": {}
+    }
+   },
+   "split": null,
+   "connected": {}
+  }
+ },
+ "rp_fit": 0.5
+}
