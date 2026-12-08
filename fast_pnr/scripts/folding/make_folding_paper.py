@@ -83,7 +83,7 @@ def grouped_axis(data, kind, legend, xlabels, height="3.7cm"):
              "font=\\scriptsize, rotate=30, anchor=north east, yshift=-1.6ex}}, " % (
                  ", ".join(str(g + 1) for g in range(len(lay))), ", ".join("{%s}" % esc(R.short(n)) for n in lay))) if xlabels else ""
     L = ["\\begin{tikzpicture}",
-         "\\begin{axis}[ybar stacked, bar width=0.22, width=\\columnwidth, height=%s, scale only axis=false, "
+         "\\begin{axis}[ybar stacked, bar width=0.22, width=0.87\\columnwidth, height=%s, scale only axis=false, "
          "ylabel={time (s)}, ylabel style={font=\\footnotesize}, tick label style={font=\\scriptsize}, "
          "xtick={%s}, xticklabels={%s}, x tick label style={font=\\tiny}, xtick style={draw=none}, %s"
          "ymin=0, %s, axis y line*=left, axis x line*=bottom, %s]" % (
@@ -95,10 +95,10 @@ def grouped_axis(data, kind, legend, xlabels, height="3.7cm"):
     if legend:
         L.append("\\legend{%s}" % ", ".join(R.STEP_NAMES[s] for s in STEPS))
     L += ["\\end{axis}",
-          "\\begin{axis}[width=\\columnwidth, height=%s, axis y line*=right, axis x line=none, ymin=0, %s, "
+          "\\begin{axis}[width=0.87\\columnwidth, height=%s, axis y line*=right, axis x line=none, ymin=0, %s, "
           "ylabel={device LUTs (\\%%)}, ylabel style={font=\\footnotesize}, tick label style={font=\\scriptsize}]" % (height, xr),
           "\\addplot[black, only marks, mark=*, mark size=0.9pt] coordinates {%s};" % " ".join(
-              "(%.2f,%.3f)" % (x, 100.0 * p["util"]["lut"] / data["device"]["lut"]) for x, _, p in bars),
+              "(%.2f,%.3f)" % (x, 100.0 * p.get("own", p["util"])["lut"] / data["device"]["lut"]) for x, _, p in bars),
           "\\end{axis}", "\\end{tikzpicture}"]
     return L
 
@@ -116,7 +116,8 @@ def fig_layers(data, kind, place="t"):
     return (["\\begin{figure}[%s]\\centering" % place] + a +
             ["\\caption{%s, %s, for the three foldings (H = hand-tuned, T = optimizer matching the hand-tuned "
              "throughput, M = optimizer maximizing throughput). Stacked: synthesis, place, route, partial bitstream. "
-             "Dots: LUTs of the build in percent of the device (right axis).%s}" % (model, what, extra),
+             "Dots: LUTs of the layers in the build in percent of the device (right axis); every build additionally "
+             "contains an input and an output DMA.%s}" % (model, what, extra),
              "\\label{fig:%s-%s}" % ("alone" if kind == "node" else "incr", data["model"]), "\\end{figure}"])
 
 
@@ -150,7 +151,8 @@ def fig_split(datas):
     L = ["\\begin{figure}[t]\\centering", "\\begin{tikzpicture}",
          "\\begin{axis}[width=\\columnwidth, height=5.2cm, xlabel={partitions}, ylabel={speedup of place + route}, "
          "xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, label style={font=\\footnotesize}, tick label style={font=\\scriptsize}, "
-         "legend pos=north west, legend style={font=\\scriptsize}, grid=major, grid style={gray!20}]",
+         "ymax=4.2, legend style={at={(0.5,-0.28)}, anchor=north, legend columns=2, font=\\scriptsize, draw=none}, legend cell align=left, "
+         "grid=major, grid style={gray!20}]",
          "\\addplot[gray, dashed, domain=1:4] {x};", "\\addlegendentry{ideal}"]
     n = 0
     many = len(datas) > 1

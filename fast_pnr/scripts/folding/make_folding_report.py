@@ -60,6 +60,28 @@ def piece_label(meta, ns, piece, idx):
     return "1--%d (.. %s)" % (len(idx), short(ns[idx[-1]][0]))
 
 
+def own_util(d):
+    """(own, dma) synthesized resources of a build dir: its model nodes (dataflow partition 1) and
+    the rest (DMAs and their width converters), from the per-component synthesis utilization and
+    the instances of the module netlist. None if the build's files are gone."""
+    import re
+
+    try:
+        syn = json.load(open(os.path.join(d, "islands", "rwislands_zynq.json")))["synth"]
+        v = open(os.path.join(d, "islands", "work", "rm", "island_0.v")).read()
+    except (OSError, ValueError, KeyError):
+        return None
+    own, dma = dict.fromkeys(fb.RES, 0.0), dict.fromkeys(fb.RES, 0.0)
+    for comp, inst in re.findall(r"^\s+(\w+) (StreamingDataflowPartition_\d+_\w+) \($", v, re.M):
+        u = (syn.get(comp) or {}).get("util")
+        if u is None:
+            return None
+        t = own if inst.startswith("StreamingDataflowPartition_1_") else dma
+        for k in fb.RES:
+            t[k] += u.get(k, 0.0)
+    return own, dma
+
+
 def collect(model, board):
     """Everything the report of a model shows: per method the frontend's facts and, per piece, the
     row that counts (valid at the highest clock) or why there is none."""
@@ -91,6 +113,9 @@ def collect(model, board):
                 p.update(mhz=b["mhz"], wns=b["wns"], whs=b.get("whs"), steps_s=b["steps_s"], other_s=b.get("other_s"),
                          util={k: (b.get("util") or {}).get(k) or 0.0 for k in fb.RES}, dir=b.get("dir"),
                          route_s=b.get("route_s"), rp=b.get("rp"))
+                od = own_util(b.get("dir") or "")
+                if od:
+                    p["own"], p["dma"] = od
                 o = fb.best(old.get((model, board, method, piece), {}))
                 if o is not None:
                     p["whole_region"] = {"steps_s": o["steps_s"], "total_s": round(total(o), 1)}
@@ -208,11 +233,17 @@ def table_pieces(data, method, kind):
     if kind == "pre":  # the incremental series runs from the first node to the whole model
         names = ["node00"] + names + ["full"]
     what = "single nodes" if kind == "node" else "incremental build (first k nodes)"
+    # every build also holds the DMAs and their width converters (their size depends on the stream
+    # widths at the piece's ends): the single nodes are given with their own synthesized resources,
+    # which add up to the whole model's
+    singles = [m["pieces"][n_] for n_ in names]
+    own = kind == "node" and "own" in full and all("own" in p or "util" not in p for p in singles)
+    net = lambda p, k: pct(p["own"][k] / full["own"][k] if full["own"][k] else None) if own else pct(p["rel_util"][k])  # noqa: E731
     A = ["\\begin{table}[H]\\centering\\small", "\\begin{tabular}{lr" + "r" * len(res) + "rrrrr}", "\\toprule",
          " & & \\multicolumn{%d}{c}{resources (\\%% of whole model)} & \\multicolumn{5}{c}{Vivado time (s)} \\\\" % len(res),
          "nodes & MHz & " + " & ".join(RES_NAMES[k] for k in res) + " & synth. & place & route & bitstr. & sum \\\\", "\\midrule"]
     B = ["\\begin{table}[H]\\centering\\small", "\\begin{tabular}{lrrrrrrrrrrr}", "\\toprule",
-         " & LUT & \\multicolumn{5}{c}{time (\\% of whole model)} & \\multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\\\",
+         " & build LUT & \\multicolumn{5}{c}{time (\\% of whole model)} & \\multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\\\",
          "nodes & (\\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\\\", "\\midrule"]
     for name in names:
         p = m["pieces"][name]
@@ -224,17 +255,24 @@ def table_pieces(data, method, kind):
             A.append("%s & \\multicolumn{%d}{l}{%s} \\\\" % (lab, 6 + len(res), why))
             B.append("%s & \\multicolumn{11}{l}{%s} \\\\" % (lab, why))
             continue
-        A.append("%s & %d & %s & %s & %.0f \\\\" % (lab, p["mhz"], " & ".join(pct(p["rel_util"][k]) for k in res),
+        A.append("%s & %d & %s & %s & %.0f \\\\" % (lab, p["mhz"], " & ".join(net(p, k) for k in res),
                                                   " & ".join("%.0f" % p["steps_s"][s] for s in STEPS), p["total_s"]))
         keys = STEPS + ("total",)
         B.append("%s & %s & %s & %s \\\\" % (lab, pct(p["rel_util"]["lut"]), " & ".join(pct(p["rel_time"][k], 0) for k in keys),
                                            " & ".join(num(p["norm_time"][k], "%.1f") for k in keys)))
     cap = "%s, %s, %s" % (esc(data["model"]), esc(fb.METHOD_NAMES[method]), what)
+    note = ""
+    if own:
+        dl = [p["dma"]["lut"] for p in singles if "dma" in p]
+        note = (" Resources are the node's own after synthesis (with its FIFOs), relative to the whole model's nodes, so "
+                "the rows add up to about 100\\,\\%%. Every build also contains the input and output DMA and their width "
+                "converters, %.0f to %.0f LUTs depending on the stream widths at the node's ends; the times are those of "
+                "the build, DMAs included." % (min(dl), max(dl)))
     A += ["\\bottomrule", "\\end{tabular}", "\\caption{%s: resources relative to the whole model's (100\\,\\%% = the whole model "
-          "of this folding) and time per step.}" % cap, "\\end{table}"]
+          "of this folding) and time per step.%s}" % (cap, note), "\\end{table}"]
     B += ["\\bottomrule", "\\end{tabular}", "\\caption{%s: time relative to the whole model's, and that relative time divided "
           "by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the "
-          "LUTs).}" % cap, "\\end{table}"]
+          "LUTs). Build LUT: all LUTs of the build, DMAs included%s.}" % (cap, " (so the single-node rows add up to more than 100\\,\\%)" if kind == "node" else ""), "\\end{table}"]
     return A + B
 
 

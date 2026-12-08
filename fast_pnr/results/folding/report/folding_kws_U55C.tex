@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: kws on the U55C}
-\noindent Generated 2026-12-08 09:55; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{893ac1bd2}, Vivado 2024.2.
+\noindent Generated 2026-12-08 10:09; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{c50d5090a}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{kws\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
@@ -149,23 +149,23 @@ maximize & 1: Thr 0 & 2558 & 12000 & 73 / 341 / 93 / 212 & 718 & 73 / 114 / 29 /
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 100 & 10.2 & 13.8 & 6.9 & 74 & 115 & 24 & 23 & 235 \\
-2: MVAU 0 & 100 & 39.4 & 42.2 & 43.1 & 111 & 140 & 55 & 29 & 335 \\
-3: DWC 0 & 100 & 18.2 & 22.0 & 22.2 & 74 & 134 & 29 & 25 & 262 \\
-4: MVAU 1 & 100 & 49.7 & 48.2 & 52.8 & 119 & 159 & 46 & 31 & 356 \\
-5: DWC 1 & 100 & 18.2 & 22.0 & 22.2 & 76 & 134 & 29 & 25 & 264 \\
-6: MVAU 2 & 100 & 49.7 & 48.4 & 52.8 & 109 & 162 & 52 & 31 & 354 \\
-7: DWC 2 & 100 & 18.2 & 22.0 & 22.2 & 74 & 134 & 28 & 25 & 261 \\
-8: MVAU 3 & 100 & 19.1 & 20.7 & 15.3 & 87 & 136 & 29 & 24 & 276 \\
-9: LabelSel 0 & 100 & 8.4 & 11.0 & 4.2 & 72 & 112 & 22 & 23 & 229 \\
+1: Thr 0 & 100 & 1.3 & 2.7 & 2.9 & 74 & 115 & 24 & 23 & 235 \\
+2: MVAU 0 & 100 & 28.9 & 30.3 & 31.9 & 111 & 140 & 55 & 29 & 335 \\
+3: DWC 0 & 100 & 0.9 & 0.9 & 0.0 & 74 & 134 & 29 & 25 & 262 \\
+4: MVAU 1 & 100 & 32.8 & 30.2 & 31.9 & 119 & 159 & 46 & 31 & 356 \\
+5: DWC 1 & 100 & 0.9 & 0.9 & 0.0 & 76 & 134 & 29 & 25 & 264 \\
+6: MVAU 2 & 100 & 32.8 & 30.4 & 31.9 & 109 & 162 & 52 & 31 & 354 \\
+7: DWC 2 & 100 & 0.9 & 0.9 & 0.0 & 74 & 134 & 28 & 25 & 261 \\
+8: MVAU 3 & 100 & 2.6 & 4.6 & 1.4 & 87 & 136 & 29 & 24 & 276 \\
+9: LabelSel 0 & 100 & 0.4 & 0.4 & 0.0 & 72 & 112 & 22 & 23 & 229 \\
 \bottomrule
 \end{tabular}
-\caption{kws, manual folding, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\caption{kws, manual folding, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step. Resources are the node's own after synthesis (with its FIFOs), relative to the whole model's nodes, so the rows add up to about 100\,\%. Every build also contains the input and output DMA and their width converters, 2116 to 5035 LUTs depending on the stream widths at the node's ends; the times are those of the build, DMAs included.}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
 1: Thr 0 & 10.2 & 42 & 63 & 28 & 56 & 49 & 4.1 & 6.2 & 2.8 & 5.4 & 4.8 \\
@@ -179,7 +179,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 9: LabelSel 0 & 8.4 & 41 & 62 & 27 & 55 & 47 & 4.9 & 7.3 & 3.2 & 6.5 & 5.6 \\
 \bottomrule
 \end{tabular}
-\caption{kws, manual folding, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
+\caption{kws, manual folding, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrr}
@@ -203,7 +203,7 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
 1 (Thr 0) & 10.2 & 42 & 63 & 28 & 56 & 49 & 4.1 & 6.2 & 2.8 & 5.4 & 4.8 \\
@@ -217,7 +217,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--9 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
-\caption{kws, manual folding, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
+\caption{kws, manual folding, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
@@ -257,23 +257,23 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 100 & 25.6 & 25.1 & 7.7 & 73 & 114 & 24 & 23 & 234 \\
-2: DWC 0 & 100 & 23.5 & 19.6 & 3.1 & 73 & 116 & 24 & 23 & 236 \\
-3: MVAU 0 & 100 & 73.4 & 68.2 & 47.7 & 99 & 138 & 42 & 27 & 306 \\
-4: DWC 1 & 100 & 48.0 & 40.7 & 24.6 & 76 & 136 & 30 & 25 & 268 \\
-5: MVAU 1 & 100 & 54.5 & 50.8 & 64.6 & 91 & 142 & 35 & 28 & 296 \\
-6: DWC 2 & 100 & 41.1 & 40.4 & 35.4 & 76 & 140 & 30 & 25 & 272 \\
-7: MVAU 2 & 100 & 54.6 & 50.8 & 64.6 & 89 & 141 & 34 & 28 & 292 \\
-8: MVAU 3 & 100 & 35.7 & 36.7 & 29.2 & 88 & 139 & 28 & 25 & 279 \\
-9: LabelSel 0 & 100 & 21.1 & 19.9 & 4.6 & 72 & 112 & 22 & 22 & 229 \\
+1: Thr 0 & 100 & 3.8 & 5.6 & 3.2 & 73 & 114 & 24 & 23 & 234 \\
+2: DWC 0 & 100 & 0.2 & 0.1 & 0.0 & 73 & 116 & 24 & 23 & 236 \\
+3: MVAU 0 & 100 & 56.4 & 51.4 & 35.5 & 99 & 138 & 42 & 27 & 306 \\
+4: DWC 1 & 100 & 2.6 & 2.4 & 0.0 & 76 & 136 & 30 & 25 & 268 \\
+5: MVAU 1 & 100 & 15.5 & 16.2 & 29.0 & 91 & 142 & 35 & 28 & 296 \\
+6: DWC 2 & 100 & 2.1 & 1.9 & 0.0 & 76 & 140 & 30 & 25 & 272 \\
+7: MVAU 2 & 100 & 15.5 & 16.2 & 29.0 & 89 & 141 & 34 & 28 & 292 \\
+8: MVAU 3 & 100 & 7.6 & 7.9 & 3.2 & 88 & 139 & 28 & 25 & 279 \\
+9: LabelSel 0 & 100 & 1.2 & 0.9 & 0.0 & 72 & 112 & 22 & 22 & 229 \\
 \bottomrule
 \end{tabular}
-\caption{kws, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\caption{kws, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step. Resources are the node's own after synthesis (with its FIFOs), relative to the whole model's nodes, so the rows add up to about 100\,\%. Every build also contains the input and output DMA and their width converters, 2116 to 4728 LUTs depending on the stream widths at the node's ends; the times are those of the build, DMAs included.}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
 1: Thr 0 & 25.6 & 47 & 78 & 54 & 74 & 62 & 1.8 & 3.1 & 2.1 & 2.9 & 2.4 \\
@@ -287,7 +287,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 9: LabelSel 0 & 21.1 & 46 & 77 & 51 & 73 & 61 & 2.2 & 3.7 & 2.4 & 3.5 & 2.9 \\
 \bottomrule
 \end{tabular}
-\caption{kws, optimizer, target = manual throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
+\caption{kws, optimizer, target = manual throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrr}
@@ -311,7 +311,7 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
 1 (Thr 0) & 25.6 & 47 & 78 & 54 & 74 & 62 & 1.8 & 3.1 & 2.1 & 2.9 & 2.4 \\
@@ -325,7 +325,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--9 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
-\caption{kws, optimizer, target = manual throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
+\caption{kws, optimizer, target = manual throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
@@ -365,22 +365,22 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 100 & 9.2 & 12.7 & 6.8 & 73 & 114 & 29 & 23 & 238 \\
-2: DWC 0 & 100 & 14.8 & 12.7 & 2.7 & 77 & 127 & 27 & 23 & 255 \\
-3: MVAU 0 & 100 & 54.1 & 50.6 & 44.6 & 124 & 158 & 68 & 34 & 383 \\
-4: MVAU 1 & 100 & 44.9 & 44.0 & 51.4 & 120 & 160 & 49 & 31 & 359 \\
-5: MVAU 2 & 100 & 34.2 & 40.3 & 51.4 & 102 & 150 & 47 & 28 & 327 \\
-6: DWC 1 & 100 & 18.0 & 22.1 & 32.4 & 76 & 143 & 34 & 25 & 278 \\
-7: MVAU 3 & 100 & 17.0 & 23.5 & 23.0 & 87 & 145 & 30 & 25 & 286 \\
-8: LabelSel 0 & 100 & 9.3 & 10.9 & 2.7 & 72 & 123 & 25 & 23 & 244 \\
+1: Thr 0 & 100 & 1.1 & 2.5 & 2.8 & 73 & 114 & 29 & 23 & 238 \\
+2: DWC 0 & 100 & 1.2 & 2.1 & 0.0 & 77 & 127 & 27 & 23 & 255 \\
+3: MVAU 0 & 100 & 45.6 & 39.9 & 33.8 & 124 & 158 & 68 & 34 & 383 \\
+4: MVAU 1 & 100 & 28.4 & 27.1 & 31.0 & 120 & 160 & 49 & 31 & 359 \\
+5: MVAU 2 & 100 & 20.4 & 23.1 & 31.0 & 102 & 150 & 47 & 28 & 327 \\
+6: DWC 1 & 100 & 0.2 & 0.2 & 0.0 & 76 & 143 & 34 & 25 & 278 \\
+7: MVAU 3 & 100 & 2.8 & 4.7 & 1.4 & 87 & 145 & 30 & 25 & 286 \\
+8: LabelSel 0 & 100 & 1.4 & 1.5 & 0.0 & 72 & 123 & 25 & 23 & 244 \\
 \bottomrule
 \end{tabular}
-\caption{kws, optimizer, maximize throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\caption{kws, optimizer, maximize throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step. Resources are the node's own after synthesis (with its FIFOs), relative to the whole model's nodes, so the rows add up to about 100\,\%. Every build also contains the input and output DMA and their width converters, 2201 to 5051 LUTs depending on the stream widths at the node's ends; the times are those of the build, DMAs included.}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
 1: Thr 0 & 9.2 & 45 & 60 & 28 & 52 & 48 & 4.8 & 6.5 & 3.1 & 5.6 & 5.2 \\
@@ -393,7 +393,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 8: LabelSel 0 & 9.3 & 44 & 65 & 25 & 52 & 49 & 4.8 & 7.0 & 2.7 & 5.6 & 5.3 \\
 \bottomrule
 \end{tabular}
-\caption{kws, optimizer, maximize throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
+\caption{kws, optimizer, maximize throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrr}
@@ -416,7 +416,7 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
 1 (Thr 0) & 9.2 & 45 & 60 & 28 & 52 & 48 & 4.8 & 6.5 & 3.1 & 5.6 & 5.2 \\
@@ -429,7 +429,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--8 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
-\caption{kws, optimizer, maximize throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
+\caption{kws, optimizer, maximize throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
