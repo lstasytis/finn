@@ -35,12 +35,12 @@ METHOD_NAMES = {"manual": "manual folding", "target": "optimizer, target = manua
 FIFO_STRATEGIES = ("characterize", "largefifo_rtlsim")
 # a point that misses its clock is repeated at the next one
 CLOCKS_MHZ = (100, 80, 66, 50, 40)
+# the reconfigurable partition: sized to the piece (dfx1.rp_fit: the smallest rectangle of a ladder
+# that holds the piece at this LUT / FF utilization, implemented in its abstract shell), or with
+# FOLDING_RP_FIT=0 the first runs' partition over the whole island region (results.jsonl)
+RP_FIT = float(os.environ.get("FOLDING_RP_FIT", "0.5"))
 # models: pnr_scaling.MODELS (benchmark, board of the committed = maximal manual folding)
 MODELS = ps.MODELS
-# attributes of generated IP (the frontend's FIFO characterization leaves them): the build
-# generates its own
-IP_ATTRS = ("code_gen_dir_ipgen", "ipgen_path", "ip_path", "ip_vlnv", "code_gen_dir_cppsim", "executable_path",
-            "rtlsim_so")
 # device totals for the absolute utilization (%): LUT, FF, BRAM36, DSP, URAM
 DEVICE = {
     "U55C": {"part": "xcu55c-fsvh2892-2L-e", "lut": 1303680, "ff": 2607360, "bram": 2016, "dsp": 9024, "uram": 960},
@@ -57,8 +57,9 @@ def results_dir():
     return os.path.join(ps.results_dir(), "folding")
 
 
-def results_file():
-    return os.path.join(results_dir(), "results.jsonl")
+def results_file(fit=None):
+    fit = RP_FIT if fit is None else fit
+    return os.path.join(results_dir(), "results_fit.jsonl" if fit else "results.jsonl")
 
 
 def log(msg):
@@ -110,7 +111,7 @@ def folding_env(fb, workers):
                 NUM_DEFAULT_WORKERS=str(workers))
 
 
-def frontend(model, board, method, workers=16, timeout=None):
+def frontend(model, board, method, workers=16, timeout=2 * 3600):
     """The folded model of (model, board, method). target: the optimizer aims at the estimated
     throughput of the manual folding (built first if missing). Returns the model file."""
     out = frontend_model(model, board, method)
@@ -199,62 +200,104 @@ def piece_nodes(model, board, method, piece):
         return list(range(n))
     if piece.startswith("node"):
         return [int(piece[4:])]
+    if piece.startswith("seg"):  # segment of a split: nodes a..b
+        a, b = piece[3:].split("_")
+        return list(range(int(a), int(b) + 1))
     return list(range(int(piece[3:])))
 
 
-def extract(src, keep, dst):
-    """Cut the graph nodes `keep` (names) out of the dataflow model file src: tensors that enter
-    the cut become graph inputs, tensors that leave it (or are graph outputs) graph outputs.
-    Generated IP of the frontend is forgotten. Saves dst."""
-    from onnx import TensorProto, helper
-    from qonnx.core.modelwrapper import ModelWrapper
-    from qonnx.custom_op.registry import getCustomOp
-    from qonnx.transformation.general import RemoveUnusedTensors
+# --- split into independently built partitions ----------------------------------------------------
 
-    m = ModelWrapper(src)
-    keep = set(keep)
-    inits = {i.name for i in m.graph.initializer}
-    kept = [n for n in m.graph.node if n.name in keep]
-    assert len(kept) == len(keep), "unknown nodes in %s" % sorted(keep - {n.name for n in kept})
-    produced = {o for n in kept for o in n.output}
-    consumed_out = {i for n in m.graph.node if n.name not in keep for i in n.input}
-    gout = {o.name for o in m.graph.output}
-    ins, outs = [], []
-    for n in kept:
-        for i in n.input:
-            if i and i not in produced and i not in inits and i not in ins:
-                ins.append(i)
-        for o in n.output:
-            if (o in consumed_out or o in gout) and o not in outs:
-                outs.append(o)
-    vi = lambda t: helper.make_tensor_value_info(t, TensorProto.FLOAT, m.get_tensor_shape(t))  # noqa: E731
-    new_in, new_out = [vi(t) for t in ins], [vi(t) for t in outs]
-    for n in [n for n in m.graph.node if n.name not in keep]:
-        m.graph.node.remove(n)
-    del m.graph.input[:]
-    del m.graph.output[:]
-    m.graph.input.extend(new_in)
-    m.graph.output.extend(new_out)
-    for v in [v for v in m.graph.value_info if v.name in ins or v.name in outs]:
-        m.graph.value_info.remove(v)
-    m = m.transform(RemoveUnusedTensors())
-    for n in m.graph.node:
-        inst = getCustomOp(n)
-        # the cut tensors carry the data types of the nodes at the cut
-        for k, t in enumerate(n.input):
-            if t in ins:
-                m.set_tensor_datatype(t, inst.get_input_datatype(k))
-        for k, t in enumerate(n.output):
-            if t in outs:
-                m.set_tensor_datatype(t, inst.get_output_datatype(k))
-        have = {a.name for a in n.attribute}
-        for a in IP_ATTRS:
-            if a in have:
-                inst.set_nodeattr(a, "")
+SPLIT_CUTS = (1, 2, 3)
+
+
+def segment_name(a, b, n):
+    """The piece of the nodes a..b (inclusive) of n: an existing piece where it is one."""
+    if a == 0 and b == n - 1:
+        return "full"
+    if a == b:
+        return "node%02d" % a
+    if a == 0:
+        return "pre%02d" % (b + 1)
+    return "seg%02d_%02d" % (a, b)
+
+
+def node_luts(model, board, method):
+    """LUTs each node adds to the model: differences of the incremental builds (first k nodes),
+    None while one of them has no valid row. The first value contains the build's DMAs."""
+    res = load_results()
+    n = len(nodes(model, board, method))
+    names = ["node00"] + ["pre%02d" % k for k in range(2, n)] + ["full"]
+    rows = [best(res.get((model, board, method, p), {})) for p in names]
+    if any(r is None for r in rows):
+        return None
+    luts = [r["util"]["lut"] for r in rows]
+    return [luts[0]] + [max(0.0, b - a) for a, b in zip(luts, luts[1:])]
+
+
+def balanced_cuts(w, parts):
+    """The chain w cut into `parts` contiguous segments with the smallest largest segment:
+    [(a, b)] inclusive."""
+    n = len(w)
+    pre = [0.0]
+    for x in w:
+        pre.append(pre[-1] + x)
+    best_ = {(0, 0): (0.0, [])}
+    for k in range(1, parts + 1):
+        for j in range(k, n + 1):
+            c = None
+            for i in range(k - 1, j):
+                if (k - 1, i) in best_:
+                    v = max(best_[(k - 1, i)][0], pre[j] - pre[i])
+                    if c is None or v < c[0]:
+                        c = (v, best_[(k - 1, i)][1] + [(i, j - 1)])
+            if c:
+                best_[(k, j)] = c
+    return best_[(parts, n)][1]
+
+
+def split_plan(model, board, method):
+    """{"weights": LUTs per node, "splits": {cuts: [piece names of the segments]}} of a folding,
+    fixed once the incremental builds are there (results/folding/splits/), None before."""
+    f = os.path.join(results_dir(), "splits", "%s_%s_%s.json" % (model, board, method))
+    if os.path.isfile(f):
+        return json.load(open(f))
+    w = node_luts(model, board, method)
+    if w is None:
+        return None
+    n = len(w)
+    plan = {"weights": w, "splits": {}, "segments": {}}
+    for c in SPLIT_CUTS:
+        if c + 1 > n:
+            continue
+        segs = balanced_cuts(w, c + 1)
+        plan["splits"][str(c)] = [segment_name(a, b, n) for a, b in segs]
+        plan["segments"][str(c)] = segs
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    json.dump(plan, open(f, "w"), indent=1)
+    return plan
+
+
+def split_pieces(model, board, method):
+    """The segment pieces that are not pieces of the base set."""
+    plan = split_plan(model, board, method)
+    if not plan:
+        return []
+    return sorted({p for ps_ in plan["splits"].values() for p in ps_ if p.startswith("seg")})
+
+
+def extract(src, keep, dst):
+    """Cut the graph nodes `keep` (names) out of the dataflow model file src with the
+    transformation subgraph.ExtractSubgraph. Saves dst."""
+    from qonnx.core.modelwrapper import ModelWrapper
+    from subgraph import ExtractSubgraph
+
+    t = ExtractSubgraph(keep)
+    m = ModelWrapper(src).transform(t)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     m.save(dst + ".%d.tmp" % os.getpid())
     os.replace(dst + ".%d.tmp" % os.getpid(), dst)
-    return {"inputs": ins, "outputs": outs, "graph_nodes": len(m.graph.node)}
+    return {"inputs": t.inputs, "outputs": t.outputs, "graph_nodes": len(m.graph.node)}
 
 
 def piece_model(model, board, method, piece):
@@ -270,14 +313,16 @@ def piece_model(model, board, method, piece):
 
 
 def piece_dir(model, board, method, piece, mhz):
-    return os.path.join(base_dir(), "runs", board, "clk%d" % mhz, "%s_%s_%s" % (model, method, piece))
+    return os.path.join(base_dir(), "runs_fit" if RP_FIT else "runs", board, "clk%d" % mhz,
+                        "%s_%s_%s" % (model, method, piece))
 
 
 def piece_meta(model, board, method, piece):
     ns = nodes(model, board, method)
     idx = piece_nodes(model, board, method, piece)
     return {"model": model, "board": board, "method": method, "piece": piece,
-            "kind": "full" if piece == "full" else "node" if piece.startswith("node") else "prefix",
+            "kind": "full" if piece == "full" else "node" if piece.startswith("node") else
+            "segment" if piece.startswith("seg") else "prefix",
             "n_nodes": len(idx), "last_node": ns[idx[-1]][0], "last_op": ns[idx[-1]][1],
             "graph_nodes": sum(len(ns[i][2]) for i in idx)}
 
@@ -285,8 +330,28 @@ def piece_meta(model, board, method, piece):
 def build_piece(model, board, method, piece, mhz, workers=16, timeout=None):
     """The timed build of a piece at a clock: one row (pnr_scaling.record_dir + what the piece is)."""
     fm, embedded = ps.hls_buildable(piece_model(model, board, method, piece))
-    rec = ps.build_model(fm, piece_dir(model, board, method, piece, mhz), board, mhz, workers, timeout=timeout)
-    rec.update(piece_meta(model, board, method, piece), mhz=mhz)
+    d = piece_dir(model, board, method, piece, mhz)
+    # earlier rows of this piece at this clock: every module build that failed (routing in a
+    # partition filled to RP_FIT) lowers the fill by 0.7
+    before = []
+    if os.path.isfile(results_file()):
+        for line in open(results_file()):
+            r = json.loads(line)
+            if (r["model"], r["board"], r["method"], r["piece"], r["mhz"]) == (model, board, method, piece, mhz):
+                before.append(r.get("status"))
+    fit = round(RP_FIT * 0.7 ** before.count("rm_failed"), 4)
+    if fit:
+        os.environ["FINN_RWI_RP_FIT"] = str(fit)
+    else:
+        os.environ.pop("FINN_RWI_RP_FIT", None)
+    rec = ps.build_model(fm, d, board, mhz, workers, timeout=timeout)
+    rec.update(piece_meta(model, board, method, piece), mhz=mhz, rp_fit=fit, attempt=len(before))
+    try:
+        r = json.load(open(os.path.join(d, "islands", "rwislands_zynq.json")))
+        rec["rp"] = r.get("rp_fit")
+        rec["static_dcp"] = r.get("static_dcp")
+    except (OSError, ValueError):
+        pass
     if embedded:
         rec["weights_embedded"] = embedded
     return rec

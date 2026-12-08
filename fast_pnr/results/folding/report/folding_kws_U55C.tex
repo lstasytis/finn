@@ -6,17 +6,18 @@
 \usepackage{xcolor}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
+\pgfplotsset{scaled ticks=false, tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={}}}
 \definecolor{csynth}{HTML}{2A78D6}
 \definecolor{cplace}{HTML}{EB6834}
 \definecolor{croute}{HTML}{1BAF7A}
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: kws on the U55C}
-\noindent Generated 2026-12-07 15:07; 49 of 49 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{d8a0d86b7}, Vivado 2024.2.
+\noindent Generated 2026-12-08 06:41; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{c65f2ae6a}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{kws\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
-\paragraph{How it is built and timed.} Every build is one reconfigurable module in a pre-built, locked static design (shell with XDMA and the DMA interface; built once per clock and interface width, not timed). Timed are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), opt/place/phys-opt (place), route, partial bitstream. One build per 8-core CPU lane, 8 place-and-route threads, Vivado default directives. Every build contains, besides its nodes, the input and output DMA and their width converters; this fixed part is in every row.
+\paragraph{How it is built and timed.} Every build is one reconfigurable module in a pre-built, locked static design (shell with XDMA and the DMA interface; built once per clock, interface width and partition size, not timed). The reconfigurable partition is sized to the piece: the smallest rectangle of a fixed ladder next to the shell that holds the piece's synthesized resources at 50\,\% LUT / FF utilization, and the piece is implemented in the partition's abstract shell, so place, route and partial bitstream cost what the piece's region costs. Timed are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), opt/place/phys-opt (place), route, partial bitstream. One build per 8-core CPU lane, 8 place-and-route threads, Vivado default directives. Every build contains, besides its nodes, the input and output DMA and their width converters; this fixed part is in every row.
 
 \paragraph{Clock.} A time only counts if the build meets its clock (setup and hold). Builds start at 100\,MHz; one that misses is repeated at 80, 66, 50, 40\,MHz until it meets. The MHz column says which clock a row is from.
 
@@ -37,9 +38,9 @@ maximize & largefifo\_rtlsim & 490 & 204082 & Thr 0 & 8 & 9 & 165 \\
 \toprule
 method & clock (MHz) & WNS (ns) & LUT & FF & BRAM36 & DSP & URAM \\
 \midrule
-manual & 100 & 2.587 & 25238 (1.94\,\%) & 29242 (1.12\,\%) & 36.0 (1.79\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
-target & 100 & 0.525 & 10084 (0.77\,\%) & 16078 (0.62\,\%) & 32.5 (1.61\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
-maximize & 100 & 2.253 & 27759 (2.13\,\%) & 31814 (1.22\,\%) & 37.0 (1.84\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
+manual & 100 & 3.348 & 25191 (1.93\,\%) & 29242 (1.12\,\%) & 36.0 (1.79\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
+target & 100 & 4.195 & 10061 (0.77\,\%) & 16078 (0.62\,\%) & 32.5 (1.61\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
+maximize & 100 & 2.150 & 27713 (2.13\,\%) & 31811 (1.22\,\%) & 37.0 (1.84\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
 \bottomrule
 \end{tabular}
 \caption{Whole model: resources of the placed and routed module, absolute and in percent of the device (U55C: 1303680 LUT, 2607360 FF, 2016 BRAM36, 9024 DSP, 960 URAM). Clock: the highest of the ladder that the build meets.}
@@ -49,27 +50,43 @@ maximize & 100 & 2.253 & 27759 (2.13\,\%) & 31814 (1.22\,\%) & 37.0 (1.84\,\%) &
 \toprule
 method & synthesis & place & route & bitstream & sum & (other) \\
 \midrule
-manual & 169 & 434 & 154 & 209 & 966 & 218 \\
-target & 156 & 414 & 123 & 203 & 896 & 202 \\
-maximize & 161 & 446 & 187 & 213 & 1007 & 217 \\
+manual & 175 & 182 & 84 & 41 & 482 & 54 \\
+target & 155 & 146 & 44 & 31 & 375 & 43 \\
+maximize & 164 & 191 & 103 & 44 & 501 & 56 \\
 \bottomrule
 \end{tabular}
 \caption{Whole model: Vivado time per step in seconds. Other: the rest of the module's Vivado session (opening the static design, reading the netlist, reports), not in the sum.}
 \end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrlrlrr}
+\toprule
+ & & & partition & \multicolumn{2}{c}{partition = whole region} & \multicolumn{2}{c}{partition sized to the piece} & \\
+method & piece & LUTs & (LUTs) & synth./place/route/bitstr. & sum & synth./place/route/bitstr. & sum & gain \\
+\midrule
+manual & whole model & 25191 & 60960 & 169 / 434 / 154 / 209 & 966 & 175 / 182 / 84 / 41 & 482 & 2.0 \\
+manual & 9: LabelSel 0 & 2121 & 12000 & 75 / 323 / 92 / 212 & 701 & 72 / 112 / 22 / 23 & 229 & 3.1 \\
+target & whole model & 10061 & 35520 & 156 / 414 / 123 / 203 & 896 & 155 / 146 / 44 / 31 & 375 & 2.4 \\
+target & 9: LabelSel 0 & 2121 & 12000 & 72 / 322 / 91 / 212 & 697 & 72 / 112 / 22 / 22 & 229 & 3.0 \\
+maximize & whole model & 27713 & 60960 & 161 / 446 / 187 / 213 & 1007 & 164 / 191 / 103 / 44 & 501 & 2.0 \\
+maximize & 1: Thr 0 & 2558 & 12000 & 73 / 341 / 93 / 212 & 718 & 73 / 114 / 29 / 23 & 238 & 3.0 \\
+\bottomrule
+\end{tabular}
+\caption{Effect of the partition size on the time (s) of the same piece: the first runs used one partition over nearly the whole device for every piece; now the partition is the smallest rectangle of a ladder that holds the piece at 50\,\% LUT / FF utilization. Whole model and the smallest single node of each folding.}
+\end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
 \begin{axis}[width=0.8\textwidth, height=7cm, xlabel={LUTs of the build}, ylabel={Vivado time (s), sum of the four steps}, xmin=0, ymin=0, legend pos=south east, legend style={font=\small}, grid=major, grid style={gray!20}]
-\addplot[only marks, mark=*, color=cplace, mark size=1.8pt] coordinates {(2127,700.6) (2589,703.4) (4655,793.8) (4655,794.7) (4655,797.4) (4867,806.8) (10005,834.6) (10408,862.4) (10412,856.3) (12594,875.3) (12597,864.9) (17936,942.4) (17984,939.3) (25238,966.2) (25266,963.3) (25525,970.2) (25536,969.1)};
+\addplot[only marks, mark=*, color=cplace, mark size=1.8pt] coordinates {(2121,228.6) (2576,235.1) (4589,261.2) (4589,262.4) (4589,264.0) (4808,276.4) (9933,335.1) (10248,347.8) (10252,357.1) (11998,362.4) (12106,354.7) (12511,353.6) (12515,355.6) (17779,399.3) (17814,411.3) (19958,427.6) (25191,481.7) (25210,463.2) (25412,470.0) (25418,482.2)};
 \addlegendentry{manual}
-\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(2127,696.8) (2367,704.7) (2589,702.8) (2678,746.9) (3618,793.9) (4225,783.5) (4896,801.3) (5618,816.1) (5630,814.9) (7489,828.0) (7939,851.0) (8208,850.7) (9387,897.3) (9453,881.3) (10084,895.9) (10107,891.3) (10644,906.9)};
+\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(2121,229.1) (2364,236.4) (2576,233.5) (2670,239.7) (3592,279.0) (4136,271.6) (4830,267.8) (5487,295.9) (5493,291.7) (6850,318.2) (7387,305.6) (7752,320.7) (8010,336.0) (9223,371.9) (9333,377.8) (9720,369.0) (10061,375.3) (10075,396.8) (10312,387.2)};
 \addlegendentry{target}
-\addplot[only marks, mark=triangle*, color=croute, mark size=1.8pt] coordinates {(2568,723.4) (2569,718.4) (4105,766.5) (4387,791.3) (4712,821.6) (5236,798.6) (9553,837.6) (12543,874.3) (15071,931.9) (15133,888.4) (22665,1003.8) (27536,1017.5) (27759,1006.9) (27919,990.5) (27936,1016.1)};
+\addplot[only marks, mark=triangle*, color=croute, mark size=1.8pt] coordinates {(2558,238.5) (2564,243.8) (4088,255.0) (4377,263.9) (4704,286.5) (4997,278.3) (9480,327.1) (9836,335.1) (12444,359.3) (14979,382.8) (15070,404.5) (17782,421.1) (22573,461.6) (27366,494.2) (27480,531.0) (27713,501.4) (28074,519.4)};
 \addlegendentry{maximize}
 \end{axis}
 \end{tikzpicture}
 \caption{kws: every build (whole models, single nodes, prefixes) of the three foldings, time over size.}
 \end{figure}
-\paragraph{Fixed part of a build.} manual: about 4188 LUTs and 5494 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2127 LUTs and takes 701\,s; target: about 3559 LUTs and 5067 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2127 LUTs and takes 697\,s; maximize: about 4094 LUTs and 5307 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2568 LUTs and takes 718\,s. Relative resources of small pieces therefore add up to more than 100\,\%, and their time per LUT is dominated by the fixed cost of a build.
+\paragraph{Fixed part of a build.} manual: about 4130 LUTs and 5494 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2121 LUTs and takes 229\,s; target: about 3491 LUTs and 5067 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2121 LUTs and takes 229\,s; maximize: about 4014 LUTs and 5307 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2558 LUTs and takes 238\,s. Relative resources of small pieces therefore add up to more than 100\,\%, and their time per LUT is dominated by the fixed cost of a build.
 
 \begin{table}[H]\centering\small
 \begin{tabular}{rlllr}
@@ -132,15 +149,15 @@ maximize & 161 & 446 & 187 & 213 & 1007 & 217 \\
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 100 & 10.3 & 13.8 & 6.9 & 72 & 324 & 94 & 214 & 703 \\
-2: MVAU 0 & 100 & 39.6 & 42.2 & 43.1 & 112 & 410 & 115 & 198 & 835 \\
-3: DWC 0 & 100 & 18.4 & 22.0 & 22.2 & 74 & 402 & 104 & 217 & 797 \\
-4: MVAU 1 & 100 & 49.9 & 48.2 & 52.8 & 121 & 430 & 125 & 200 & 875 \\
-5: DWC 1 & 100 & 18.4 & 22.0 & 22.2 & 74 & 401 & 104 & 216 & 795 \\
-6: MVAU 2 & 100 & 49.9 & 48.4 & 52.8 & 108 & 432 & 122 & 203 & 865 \\
-7: DWC 2 & 100 & 18.4 & 22.0 & 22.2 & 74 & 400 & 104 & 217 & 794 \\
-8: MVAU 3 & 100 & 19.3 & 20.7 & 15.3 & 87 & 399 & 106 & 215 & 807 \\
-9: LabelSel 0 & 100 & 8.4 & 11.0 & 4.2 & 75 & 323 & 92 & 212 & 701 \\
+1: Thr 0 & 100 & 10.2 & 13.8 & 6.9 & 74 & 115 & 24 & 23 & 235 \\
+2: MVAU 0 & 100 & 39.4 & 42.2 & 43.1 & 111 & 140 & 55 & 29 & 335 \\
+3: DWC 0 & 100 & 18.2 & 22.0 & 22.2 & 74 & 134 & 29 & 25 & 262 \\
+4: MVAU 1 & 100 & 49.7 & 48.2 & 52.8 & 119 & 159 & 46 & 31 & 356 \\
+5: DWC 1 & 100 & 18.2 & 22.0 & 22.2 & 76 & 134 & 29 & 25 & 264 \\
+6: MVAU 2 & 100 & 49.7 & 48.4 & 52.8 & 109 & 162 & 52 & 31 & 354 \\
+7: DWC 2 & 100 & 18.2 & 22.0 & 22.2 & 74 & 134 & 28 & 25 & 261 \\
+8: MVAU 3 & 100 & 19.1 & 20.7 & 15.3 & 87 & 136 & 29 & 24 & 276 \\
+9: LabelSel 0 & 100 & 8.4 & 11.0 & 4.2 & 72 & 112 & 22 & 23 & 229 \\
 \bottomrule
 \end{tabular}
 \caption{kws, manual folding, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -151,15 +168,15 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
  & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 10.3 & 43 & 75 & 61 & 102 & 73 & 4.2 & 7.3 & 5.9 & 10.0 & 7.1 \\
-2: MVAU 0 & 39.6 & 66 & 94 & 75 & 95 & 86 & 1.7 & 2.4 & 1.9 & 2.4 & 2.2 \\
-3: DWC 0 & 18.4 & 44 & 93 & 67 & 104 & 83 & 2.4 & 5.0 & 3.6 & 5.6 & 4.5 \\
-4: MVAU 1 & 49.9 & 71 & 99 & 81 & 96 & 91 & 1.4 & 2.0 & 1.6 & 1.9 & 1.8 \\
-5: DWC 1 & 18.4 & 44 & 92 & 67 & 104 & 82 & 2.4 & 5.0 & 3.6 & 5.6 & 4.5 \\
-6: MVAU 2 & 49.9 & 64 & 100 & 79 & 97 & 90 & 1.3 & 2.0 & 1.6 & 1.9 & 1.8 \\
-7: DWC 2 & 18.4 & 43 & 92 & 67 & 104 & 82 & 2.4 & 5.0 & 3.6 & 5.6 & 4.5 \\
-8: MVAU 3 & 19.3 & 52 & 92 & 68 & 103 & 84 & 2.7 & 4.8 & 3.5 & 5.3 & 4.3 \\
-9: LabelSel 0 & 8.4 & 44 & 74 & 59 & 101 & 73 & 5.2 & 8.8 & 7.0 & 12.0 & 8.6 \\
+1: Thr 0 & 10.2 & 42 & 63 & 28 & 56 & 49 & 4.1 & 6.2 & 2.8 & 5.4 & 4.8 \\
+2: MVAU 0 & 39.4 & 63 & 77 & 66 & 70 & 70 & 1.6 & 2.0 & 1.7 & 1.8 & 1.8 \\
+3: DWC 0 & 18.2 & 42 & 74 & 35 & 60 & 54 & 2.3 & 4.1 & 1.9 & 3.3 & 3.0 \\
+4: MVAU 1 & 49.7 & 68 & 88 & 55 & 75 & 74 & 1.4 & 1.8 & 1.1 & 1.5 & 1.5 \\
+5: DWC 1 & 18.2 & 43 & 74 & 35 & 61 & 55 & 2.4 & 4.1 & 1.9 & 3.3 & 3.0 \\
+6: MVAU 2 & 49.7 & 62 & 89 & 62 & 75 & 73 & 1.3 & 1.8 & 1.2 & 1.5 & 1.5 \\
+7: DWC 2 & 18.2 & 42 & 74 & 34 & 60 & 54 & 2.3 & 4.1 & 1.8 & 3.3 & 3.0 \\
+8: MVAU 3 & 19.1 & 49 & 75 & 35 & 59 & 57 & 2.6 & 3.9 & 1.8 & 3.1 & 3.0 \\
+9: LabelSel 0 & 8.4 & 41 & 62 & 27 & 55 & 47 & 4.9 & 7.3 & 3.2 & 6.5 & 5.6 \\
 \bottomrule
 \end{tabular}
 \caption{kws, manual folding, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
@@ -170,15 +187,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (Thr 0) & 100 & 10.3 & 13.8 & 6.9 & 72 & 324 & 94 & 214 & 703 \\
-1--2 (.. MVAU 0) & 100 & 41.2 & 45.4 & 47.2 & 117 & 428 & 118 & 200 & 862 \\
-1--3 (.. DWC 0) & 100 & 41.3 & 45.5 & 47.2 & 114 & 418 & 121 & 202 & 856 \\
-1--4 (.. MVAU 1) & 100 & 71.1 & 72.7 & 77.8 & 143 & 448 & 141 & 210 & 942 \\
-1--5 (.. DWC 1) & 100 & 71.3 & 72.8 & 77.8 & 144 & 442 & 149 & 204 & 939 \\
-1--6 (.. MVAU 2) & 100 & 101.1 & 100.2 & 108.3 & 156 & 448 & 158 & 209 & 970 \\
-1--7 (.. DWC 2) & 100 & 101.2 & 100.4 & 108.3 & 158 & 443 & 156 & 212 & 969 \\
-1--8 (.. MVAU 3) & 100 & 100.1 & 100.1 & 101.4 & 164 & 435 & 154 & 211 & 963 \\
-1--9 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 169 & 434 & 154 & 209 & 966 \\
+1 (Thr 0) & 100 & 10.2 & 13.8 & 6.9 & 74 & 115 & 24 & 23 & 235 \\
+1--2 (.. MVAU 0) & 100 & 40.7 & 45.4 & 47.2 & 116 & 150 & 53 & 29 & 348 \\
+1--3 (.. DWC 0) & 100 & 40.7 & 45.5 & 47.2 & 124 & 147 & 58 & 29 & 357 \\
+1--4 (.. MVAU 1) & 100 & 70.6 & 72.7 & 77.8 & 135 & 170 & 55 & 39 & 399 \\
+1--5 (.. DWC 1) & 100 & 70.7 & 72.8 & 77.8 & 141 & 169 & 63 & 39 & 411 \\
+1--6 (.. MVAU 2) & 100 & 100.9 & 100.2 & 108.3 & 158 & 186 & 96 & 42 & 482 \\
+1--7 (.. DWC 2) & 100 & 100.9 & 100.4 & 108.3 & 156 & 185 & 87 & 42 & 470 \\
+1--8 (.. MVAU 3) & 100 & 100.1 & 100.1 & 101.4 & 158 & 184 & 81 & 41 & 463 \\
+1--9 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 175 & 182 & 84 & 41 & 482 \\
 \bottomrule
 \end{tabular}
 \caption{kws, manual folding, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -189,14 +206,14 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
  & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (Thr 0) & 10.3 & 43 & 75 & 61 & 102 & 73 & 4.2 & 7.3 & 5.9 & 10.0 & 7.1 \\
-1--2 (.. MVAU 0) & 41.2 & 69 & 99 & 77 & 96 & 89 & 1.7 & 2.4 & 1.9 & 2.3 & 2.2 \\
-1--3 (.. DWC 0) & 41.3 & 68 & 96 & 78 & 97 & 89 & 1.6 & 2.3 & 1.9 & 2.3 & 2.1 \\
-1--4 (.. MVAU 1) & 71.1 & 85 & 103 & 91 & 101 & 98 & 1.2 & 1.5 & 1.3 & 1.4 & 1.4 \\
-1--5 (.. DWC 1) & 71.3 & 85 & 102 & 97 & 98 & 97 & 1.2 & 1.4 & 1.4 & 1.4 & 1.4 \\
-1--6 (.. MVAU 2) & 101.1 & 92 & 103 & 102 & 100 & 100 & 0.9 & 1.0 & 1.0 & 1.0 & 1.0 \\
-1--7 (.. DWC 2) & 101.2 & 94 & 102 & 101 & 101 & 100 & 0.9 & 1.0 & 1.0 & 1.0 & 1.0 \\
-1--8 (.. MVAU 3) & 100.1 & 97 & 100 & 99 & 101 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
+1 (Thr 0) & 10.2 & 42 & 63 & 28 & 56 & 49 & 4.1 & 6.2 & 2.8 & 5.4 & 4.8 \\
+1--2 (.. MVAU 0) & 40.7 & 66 & 83 & 64 & 69 & 72 & 1.6 & 2.0 & 1.6 & 1.7 & 1.8 \\
+1--3 (.. DWC 0) & 40.7 & 71 & 81 & 69 & 70 & 74 & 1.7 & 2.0 & 1.7 & 1.7 & 1.8 \\
+1--4 (.. MVAU 1) & 70.6 & 77 & 94 & 66 & 94 & 83 & 1.1 & 1.3 & 0.9 & 1.3 & 1.2 \\
+1--5 (.. DWC 1) & 70.7 & 80 & 93 & 75 & 93 & 85 & 1.1 & 1.3 & 1.1 & 1.3 & 1.2 \\
+1--6 (.. MVAU 2) & 100.9 & 90 & 103 & 114 & 102 & 100 & 0.9 & 1.0 & 1.1 & 1.0 & 1.0 \\
+1--7 (.. DWC 2) & 100.9 & 89 & 102 & 104 & 102 & 98 & 0.9 & 1.0 & 1.0 & 1.0 & 1.0 \\
+1--8 (.. MVAU 3) & 100.1 & 90 & 101 & 97 & 100 & 96 & 0.9 & 1.0 & 1.0 & 1.0 & 1.0 \\
 1--9 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
@@ -204,18 +221,33 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, enlarge x limits=0.08]
-\addplot[fill=csynth, draw=none] coordinates {(1,72.4) (2,116.9) (3,114.4) (4,143.3) (5,143.5) (6,155.7) (7,158.3) (8,163.8) (9,169.0)};
-\addplot[fill=cplace, draw=none] coordinates {(1,323.6) (2,427.5) (3,418.2) (4,448.4) (5,442.3) (6,447.9) (7,443.2) (8,434.9) (9,433.8)};
-\addplot[fill=croute, draw=none] coordinates {(1,93.9) (2,118.3) (3,121.2) (4,140.6) (5,149.1) (6,157.9) (7,156.0) (8,153.6) (9,154.5)};
-\addplot[fill=cbitstream, draw=none] coordinates {(1,213.5) (2,199.7) (3,202.5) (4,210.1) (5,204.4) (6,208.7) (7,211.6) (8,211.0) (9,208.9)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=0.4, xmax=9.6]
+\addplot[fill=csynth, draw=none] coordinates {(1,73.5) (2,115.7) (3,123.9) (4,135.1) (5,140.9) (6,158.3) (7,156.1) (8,157.6) (9,175.3)};
+\addplot[fill=cplace, draw=none] coordinates {(1,114.9) (2,150.1) (3,146.6) (4,170.2) (5,169.2) (6,186.4) (7,185.0) (8,183.5) (9,181.6)};
+\addplot[fill=croute, draw=none] coordinates {(1,23.7) (2,53.4) (3,57.5) (4,55.1) (5,62.6) (6,95.5) (7,86.9) (8,80.9) (9,83.5)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,28.6) (3,29.1) (4,38.9) (5,38.6) (6,42.0) (7,42.0) (8,41.2) (9,41.3)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, enlarge x limits=0.08, xmin=1, xmax=9]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2589) (2,10408) (3,10412) (4,17936) (5,17984) (6,25525) (7,25536) (8,25266) (9,25238)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,10248) (3,10252) (4,17779) (5,17814) (6,25418) (7,25412) (8,25210) (9,25191)};
 \end{axis}
 \end{tikzpicture}
 \caption{kws, manual folding: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 9: the whole model); line: its LUTs (right axis).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={1, 2, 3, 4, 5, 6, 7, 8, 9}, xticklabels={{Thr 0}, {MVAU 0}, {DWC 0}, {MVAU 1}, {DWC 1}, {MVAU 2}, {DWC 2}, {MVAU 3}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=9.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(1,73.5) (2,111.2) (3,74.3) (4,119.4) (5,75.8) (6,109.0) (7,74.4) (8,86.6) (9,71.8)};
+\addplot[fill=cplace, draw=none] coordinates {(1,114.9) (2,139.7) (3,134.3) (4,158.9) (5,134.3) (6,162.1) (7,134.0) (8,136.3) (9,111.9)};
+\addplot[fill=croute, draw=none] coordinates {(1,23.7) (2,55.1) (3,29.0) (4,46.3) (5,28.9) (6,51.6) (7,28.0) (8,29.3) (9,22.3)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,29.1) (3,24.8) (4,31.0) (5,25.0) (6,30.9) (7,24.8) (8,24.2) (9,22.6)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,9933) (3,4589) (4,12515) (5,4589) (6,12511) (7,4589) (8,4808) (9,2121)};
+\end{axis}
+\end{tikzpicture}
+\caption{kws, manual folding: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build (right axis).}
 \end{figure}
 \clearpage
 \subsection*{optimizer, target = manual throughput}
@@ -225,15 +257,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 100 & 25.7 & 25.1 & 7.7 & 73 & 324 & 94 & 212 & 703 \\
-2: DWC 0 & 100 & 23.5 & 19.6 & 3.1 & 73 & 316 & 100 & 215 & 705 \\
-3: MVAU 0 & 100 & 74.3 & 68.2 & 47.7 & 98 & 399 & 113 & 217 & 828 \\
-4: DWC 1 & 100 & 48.6 & 40.7 & 24.6 & 75 & 406 & 106 & 214 & 801 \\
-5: MVAU 1 & 100 & 55.8 & 50.8 & 64.6 & 89 & 413 & 116 & 197 & 815 \\
-6: DWC 2 & 100 & 41.9 & 40.4 & 35.4 & 76 & 402 & 106 & 199 & 784 \\
-7: MVAU 2 & 100 & 55.7 & 50.8 & 64.6 & 91 & 414 & 114 & 198 & 816 \\
-8: MVAU 3 & 100 & 35.9 & 36.7 & 29.2 & 89 & 384 & 103 & 218 & 794 \\
-9: LabelSel 0 & 100 & 21.1 & 19.9 & 4.6 & 72 & 322 & 91 & 212 & 697 \\
+1: Thr 0 & 100 & 25.6 & 25.1 & 7.7 & 73 & 114 & 24 & 23 & 234 \\
+2: DWC 0 & 100 & 23.5 & 19.6 & 3.1 & 73 & 116 & 24 & 23 & 236 \\
+3: MVAU 0 & 100 & 73.4 & 68.2 & 47.7 & 99 & 138 & 42 & 27 & 306 \\
+4: DWC 1 & 100 & 48.0 & 40.7 & 24.6 & 76 & 136 & 30 & 25 & 268 \\
+5: MVAU 1 & 100 & 54.5 & 50.8 & 64.6 & 91 & 142 & 35 & 28 & 296 \\
+6: DWC 2 & 100 & 41.1 & 40.4 & 35.4 & 76 & 140 & 30 & 25 & 272 \\
+7: MVAU 2 & 100 & 54.6 & 50.8 & 64.6 & 89 & 141 & 34 & 28 & 292 \\
+8: MVAU 3 & 100 & 35.7 & 36.7 & 29.2 & 88 & 139 & 28 & 25 & 279 \\
+9: LabelSel 0 & 100 & 21.1 & 19.9 & 4.6 & 72 & 112 & 22 & 22 & 229 \\
 \bottomrule
 \end{tabular}
 \caption{kws, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -244,15 +276,15 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
  & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 25.7 & 47 & 78 & 76 & 105 & 78 & 1.8 & 3.0 & 3.0 & 4.1 & 3.1 \\
-2: DWC 0 & 23.5 & 47 & 76 & 82 & 106 & 79 & 2.0 & 3.3 & 3.5 & 4.5 & 3.4 \\
-3: MVAU 0 & 74.3 & 63 & 96 & 92 & 107 & 92 & 0.8 & 1.3 & 1.2 & 1.4 & 1.2 \\
-4: DWC 1 & 48.6 & 48 & 98 & 86 & 106 & 89 & 1.0 & 2.0 & 1.8 & 2.2 & 1.8 \\
-5: MVAU 1 & 55.8 & 57 & 100 & 94 & 97 & 91 & 1.0 & 1.8 & 1.7 & 1.7 & 1.6 \\
-6: DWC 2 & 41.9 & 49 & 97 & 86 & 98 & 87 & 1.2 & 2.3 & 2.1 & 2.3 & 2.1 \\
-7: MVAU 2 & 55.7 & 58 & 100 & 92 & 98 & 91 & 1.0 & 1.8 & 1.7 & 1.8 & 1.6 \\
-8: MVAU 3 & 35.9 & 57 & 93 & 84 & 107 & 89 & 1.6 & 2.6 & 2.3 & 3.0 & 2.5 \\
-9: LabelSel 0 & 21.1 & 46 & 78 & 74 & 104 & 78 & 2.2 & 3.7 & 3.5 & 4.9 & 3.7 \\
+1: Thr 0 & 25.6 & 47 & 78 & 54 & 74 & 62 & 1.8 & 3.1 & 2.1 & 2.9 & 2.4 \\
+2: DWC 0 & 23.5 & 47 & 80 & 55 & 74 & 63 & 2.0 & 3.4 & 2.4 & 3.1 & 2.7 \\
+3: MVAU 0 & 73.4 & 64 & 94 & 97 & 88 & 81 & 0.9 & 1.3 & 1.3 & 1.2 & 1.1 \\
+4: DWC 1 & 48.0 & 49 & 93 & 69 & 81 & 71 & 1.0 & 1.9 & 1.4 & 1.7 & 1.5 \\
+5: MVAU 1 & 54.5 & 59 & 97 & 79 & 90 & 79 & 1.1 & 1.8 & 1.5 & 1.7 & 1.4 \\
+6: DWC 2 & 41.1 & 49 & 96 & 69 & 82 & 72 & 1.2 & 2.3 & 1.7 & 2.0 & 1.8 \\
+7: MVAU 2 & 54.6 & 57 & 97 & 77 & 91 & 78 & 1.1 & 1.8 & 1.4 & 1.7 & 1.4 \\
+8: MVAU 3 & 35.7 & 57 & 95 & 63 & 81 & 74 & 1.6 & 2.7 & 1.8 & 2.3 & 2.1 \\
+9: LabelSel 0 & 21.1 & 46 & 77 & 51 & 73 & 61 & 2.2 & 3.7 & 2.4 & 3.5 & 2.9 \\
 \bottomrule
 \end{tabular}
 \caption{kws, optimizer, target = manual throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
@@ -263,15 +295,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (Thr 0) & 100 & 25.7 & 25.1 & 7.7 & 73 & 324 & 94 & 212 & 703 \\
-1--2 (.. DWC 0) & 100 & 26.6 & 25.5 & 7.7 & 75 & 366 & 95 & 211 & 747 \\
-1--3 (.. MVAU 0) & 100 & 78.7 & 74.5 & 52.3 & 110 & 413 & 114 & 214 & 851 \\
-1--4 (.. DWC 1) & 100 & 81.4 & 76.5 & 52.3 & 117 & 411 & 117 & 206 & 851 \\
-1--5 (.. MVAU 1) & 100 & 93.7 & 87.4 & 92.3 & 124 & 434 & 122 & 202 & 881 \\
-1--6 (.. DWC 2) & 100 & 93.1 & 90.1 & 80.0 & 154 & 418 & 127 & 198 & 897 \\
-1--7 (.. MVAU 2) & 100 & 105.6 & 101.0 & 120.0 & 151 & 425 & 128 & 203 & 907 \\
-1--8 (.. MVAU 3) & 100 & 100.2 & 100.2 & 101.5 & 153 & 418 & 121 & 199 & 891 \\
-1--9 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 156 & 414 & 123 & 203 & 896 \\
+1 (Thr 0) & 100 & 25.6 & 25.1 & 7.7 & 73 & 114 & 24 & 23 & 234 \\
+1--2 (.. DWC 0) & 100 & 26.5 & 25.5 & 7.7 & 75 & 117 & 25 & 23 & 240 \\
+1--3 (.. MVAU 0) & 100 & 77.0 & 74.5 & 52.3 & 110 & 143 & 41 & 27 & 321 \\
+1--4 (.. DWC 1) & 100 & 79.6 & 76.5 & 52.3 & 116 & 149 & 44 & 27 & 336 \\
+1--5 (.. MVAU 1) & 100 & 91.7 & 87.4 & 92.3 & 125 & 154 & 63 & 30 & 372 \\
+1--6 (.. DWC 2) & 100 & 92.8 & 90.1 & 80.0 & 151 & 148 & 49 & 30 & 378 \\
+1--7 (.. MVAU 2) & 100 & 102.5 & 101.0 & 120.0 & 151 & 156 & 48 & 32 & 387 \\
+1--8 (.. MVAU 3) & 100 & 100.1 & 100.2 & 101.5 & 152 & 150 & 65 & 31 & 397 \\
+1--9 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 155 & 146 & 44 & 31 & 375 \\
 \bottomrule
 \end{tabular}
 \caption{kws, optimizer, target = manual throughput, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -282,14 +314,14 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
  & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (Thr 0) & 25.7 & 47 & 78 & 76 & 105 & 78 & 1.8 & 3.0 & 3.0 & 4.1 & 3.1 \\
-1--2 (.. DWC 0) & 26.6 & 48 & 88 & 77 & 104 & 83 & 1.8 & 3.3 & 2.9 & 3.9 & 3.1 \\
-1--3 (.. MVAU 0) & 78.7 & 70 & 100 & 93 & 106 & 95 & 0.9 & 1.3 & 1.2 & 1.3 & 1.2 \\
-1--4 (.. DWC 1) & 81.4 & 75 & 99 & 95 & 102 & 95 & 0.9 & 1.2 & 1.2 & 1.2 & 1.2 \\
-1--5 (.. MVAU 1) & 93.7 & 79 & 105 & 99 & 100 & 98 & 0.8 & 1.1 & 1.1 & 1.1 & 1.0 \\
-1--6 (.. DWC 2) & 93.1 & 98 & 101 & 103 & 98 & 100 & 1.1 & 1.1 & 1.1 & 1.1 & 1.1 \\
-1--7 (.. MVAU 2) & 105.6 & 96 & 103 & 104 & 100 & 101 & 0.9 & 1.0 & 1.0 & 0.9 & 1.0 \\
-1--8 (.. MVAU 3) & 100.2 & 98 & 101 & 99 & 98 & 99 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
+1 (Thr 0) & 25.6 & 47 & 78 & 54 & 74 & 62 & 1.8 & 3.1 & 2.1 & 2.9 & 2.4 \\
+1--2 (.. DWC 0) & 26.5 & 48 & 80 & 58 & 75 & 64 & 1.8 & 3.0 & 2.2 & 2.8 & 2.4 \\
+1--3 (.. MVAU 0) & 77.0 & 71 & 98 & 94 & 89 & 85 & 0.9 & 1.3 & 1.2 & 1.1 & 1.1 \\
+1--4 (.. DWC 1) & 79.6 & 75 & 102 & 100 & 88 & 90 & 0.9 & 1.3 & 1.3 & 1.1 & 1.1 \\
+1--5 (.. MVAU 1) & 91.7 & 81 & 106 & 143 & 98 & 99 & 0.9 & 1.2 & 1.6 & 1.1 & 1.1 \\
+1--6 (.. DWC 2) & 92.8 & 98 & 101 & 112 & 97 & 101 & 1.1 & 1.1 & 1.2 & 1.0 & 1.1 \\
+1--7 (.. MVAU 2) & 102.5 & 98 & 107 & 109 & 105 & 103 & 1.0 & 1.0 & 1.1 & 1.0 & 1.0 \\
+1--8 (.. MVAU 3) & 100.1 & 98 & 102 & 147 & 100 & 106 & 1.0 & 1.0 & 1.5 & 1.0 & 1.1 \\
 1--9 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
@@ -297,18 +329,33 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, enlarge x limits=0.08]
-\addplot[fill=csynth, draw=none] coordinates {(1,72.7) (2,74.6) (3,109.6) (4,117.1) (5,123.8) (6,153.6) (7,150.6) (8,153.0) (9,156.2)};
-\addplot[fill=cplace, draw=none] coordinates {(1,323.7) (2,366.0) (3,412.7) (4,411.1) (5,433.5) (6,418.5) (7,425.3) (8,417.6) (9,413.9)};
-\addplot[fill=croute, draw=none] coordinates {(1,94.0) (2,95.2) (3,114.3) (4,116.6) (5,122.3) (6,126.9) (7,128.0) (8,121.4) (9,123.1)};
-\addplot[fill=cbitstream, draw=none] coordinates {(1,212.4) (2,211.1) (3,214.4) (4,205.9) (5,201.7) (6,198.3) (7,203.0) (8,199.3) (9,202.7)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=0.4, xmax=9.6]
+\addplot[fill=csynth, draw=none] coordinates {(1,72.8) (2,74.6) (3,109.7) (4,116.0) (5,125.0) (6,151.4) (7,151.1) (8,151.9) (9,154.9)};
+\addplot[fill=cplace, draw=none] coordinates {(1,114.3) (2,116.9) (3,142.6) (4,149.0) (5,154.1) (6,147.8) (7,155.9) (8,149.5) (9,145.9)};
+\addplot[fill=croute, draw=none] coordinates {(1,23.7) (2,25.2) (3,41.2) (4,43.9) (5,62.6) (6,48.9) (7,47.9) (8,64.6) (9,43.8)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,22.7) (2,23.0) (3,27.2) (4,27.1) (5,30.2) (6,29.7) (7,32.3) (8,30.8) (9,30.7)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, enlarge x limits=0.08, xmin=1, xmax=9]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2589) (2,2678) (3,7939) (4,8208) (5,9453) (6,9387) (7,10644) (8,10107) (9,10084)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,2670) (3,7752) (4,8010) (5,9223) (6,9333) (7,10312) (8,10075) (9,10061)};
 \end{axis}
 \end{tikzpicture}
 \caption{kws, optimizer, target = manual throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 9: the whole model); line: its LUTs (right axis).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={1, 2, 3, 4, 5, 6, 7, 8, 9}, xticklabels={{Thr 0}, {DWC 0}, {MVAU 0}, {DWC 1}, {MVAU 1}, {DWC 2}, {MVAU 2}, {MVAU 3}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=9.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(1,72.8) (2,72.9) (3,98.6) (4,76.3) (5,91.3) (6,76.4) (7,89.0) (8,87.8) (9,71.9)};
+\addplot[fill=cplace, draw=none] coordinates {(1,114.3) (2,116.5) (3,137.7) (4,136.4) (5,142.2) (6,139.8) (7,141.0) (8,138.9) (9,112.5)};
+\addplot[fill=croute, draw=none] coordinates {(1,23.7) (2,24.3) (3,42.4) (4,30.3) (5,34.7) (6,30.3) (7,33.8) (8,27.5) (9,22.2)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,22.7) (2,22.7) (3,26.9) (4,24.8) (5,27.7) (6,25.1) (7,27.9) (8,24.8) (9,22.5)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=9.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,2576) (2,2364) (3,7387) (4,4830) (5,5487) (6,4136) (7,5493) (8,3592) (9,2121)};
+\end{axis}
+\end{tikzpicture}
+\caption{kws, optimizer, target = manual throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build (right axis).}
 \end{figure}
 \clearpage
 \subsection*{optimizer, maximize throughput}
@@ -318,14 +365,14 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 100 & 9.3 & 12.7 & 6.8 & 73 & 341 & 93 & 212 & 718 \\
-2: DWC 0 & 100 & 14.8 & 12.7 & 2.7 & 75 & 383 & 98 & 210 & 766 \\
-3: MVAU 0 & 100 & 54.5 & 50.6 & 44.6 & 123 & 415 & 146 & 204 & 888 \\
-4: MVAU 1 & 100 & 45.2 & 44.0 & 51.4 & 119 & 428 & 125 & 202 & 874 \\
-5: MVAU 2 & 100 & 34.4 & 40.3 & 51.4 & 101 & 408 & 126 & 202 & 838 \\
-6: DWC 1 & 100 & 18.9 & 22.1 & 32.4 & 78 & 413 & 108 & 199 & 799 \\
-7: MVAU 3 & 100 & 17.0 & 23.5 & 23.0 & 90 & 410 & 104 & 218 & 822 \\
-8: LabelSel 0 & 100 & 9.3 & 10.9 & 2.7 & 72 & 341 & 99 & 210 & 723 \\
+1: Thr 0 & 100 & 9.2 & 12.7 & 6.8 & 73 & 114 & 29 & 23 & 238 \\
+2: DWC 0 & 100 & 14.8 & 12.7 & 2.7 & 77 & 127 & 27 & 23 & 255 \\
+3: MVAU 0 & 100 & 54.1 & 50.6 & 44.6 & 124 & 158 & 68 & 34 & 383 \\
+4: MVAU 1 & 100 & 44.9 & 44.0 & 51.4 & 120 & 160 & 49 & 31 & 359 \\
+5: MVAU 2 & 100 & 34.2 & 40.3 & 51.4 & 102 & 150 & 47 & 28 & 327 \\
+6: DWC 1 & 100 & 18.0 & 22.1 & 32.4 & 76 & 143 & 34 & 25 & 278 \\
+7: MVAU 3 & 100 & 17.0 & 23.5 & 23.0 & 87 & 145 & 30 & 25 & 286 \\
+8: LabelSel 0 & 100 & 9.3 & 10.9 & 2.7 & 72 & 123 & 25 & 23 & 244 \\
 \bottomrule
 \end{tabular}
 \caption{kws, optimizer, maximize throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -336,14 +383,14 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
  & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1: Thr 0 & 9.3 & 45 & 76 & 50 & 99 & 71 & 4.9 & 8.3 & 5.4 & 10.7 & 7.7 \\
-2: DWC 0 & 14.8 & 47 & 86 & 53 & 98 & 76 & 3.1 & 5.8 & 3.6 & 6.7 & 5.1 \\
-3: MVAU 0 & 54.5 & 77 & 93 & 78 & 96 & 88 & 1.4 & 1.7 & 1.4 & 1.8 & 1.6 \\
-4: MVAU 1 & 45.2 & 74 & 96 & 67 & 95 & 87 & 1.6 & 2.1 & 1.5 & 2.1 & 1.9 \\
-5: MVAU 2 & 34.4 & 63 & 92 & 68 & 95 & 83 & 1.8 & 2.7 & 2.0 & 2.8 & 2.4 \\
-6: DWC 1 & 18.9 & 49 & 93 & 58 & 93 & 79 & 2.6 & 4.9 & 3.1 & 4.9 & 4.2 \\
-7: MVAU 3 & 17.0 & 56 & 92 & 56 & 102 & 82 & 3.3 & 5.4 & 3.3 & 6.0 & 4.8 \\
-8: LabelSel 0 & 9.3 & 45 & 76 & 53 & 99 & 72 & 4.9 & 8.3 & 5.8 & 10.7 & 7.8 \\
+1: Thr 0 & 9.2 & 45 & 60 & 28 & 52 & 48 & 4.8 & 6.5 & 3.1 & 5.6 & 5.2 \\
+2: DWC 0 & 14.8 & 47 & 67 & 27 & 53 & 51 & 3.2 & 4.5 & 1.8 & 3.6 & 3.4 \\
+3: MVAU 0 & 54.1 & 75 & 83 & 66 & 76 & 76 & 1.4 & 1.5 & 1.2 & 1.4 & 1.4 \\
+4: MVAU 1 & 44.9 & 73 & 84 & 47 & 71 & 72 & 1.6 & 1.9 & 1.1 & 1.6 & 1.6 \\
+5: MVAU 2 & 34.2 & 62 & 79 & 45 & 64 & 65 & 1.8 & 2.3 & 1.3 & 1.9 & 1.9 \\
+6: DWC 1 & 18.0 & 47 & 75 & 33 & 57 & 56 & 2.6 & 4.2 & 1.8 & 3.2 & 3.1 \\
+7: MVAU 3 & 17.0 & 53 & 76 & 29 & 57 & 57 & 3.1 & 4.5 & 1.7 & 3.4 & 3.4 \\
+8: LabelSel 0 & 9.3 & 44 & 65 & 25 & 52 & 49 & 4.8 & 7.0 & 2.7 & 5.6 & 5.3 \\
 \bottomrule
 \end{tabular}
 \caption{kws, optimizer, maximize throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs).}
@@ -354,14 +401,14 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
  & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
 nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (Thr 0) & 100 & 9.3 & 12.7 & 6.8 & 73 & 341 & 93 & 212 & 718 \\
-1--2 (.. DWC 0) & 100 & 15.8 & 15.7 & 6.8 & 83 & 391 & 101 & 216 & 791 \\
-1--3 (.. MVAU 0) & 100 & 54.3 & 53.5 & 48.6 & 131 & 417 & 175 & 209 & 932 \\
-1--4 (.. MVAU 1) & 100 & 81.6 & 78.1 & 78.4 & 146 & 452 & 198 & 209 & 1004 \\
-1--5 (.. MVAU 2) & 100 & 99.2 & 98.6 & 108.1 & 153 & 455 & 195 & 215 & 1018 \\
-1--6 (.. DWC 1) & 100 & 100.6 & 101.4 & 118.9 & 157 & 451 & 189 & 220 & 1016 \\
-1--7 (.. MVAU 3) & 100 & 100.6 & 99.4 & 100.0 & 160 & 433 & 185 & 213 & 990 \\
-1--8 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 161 & 446 & 187 & 213 & 1007 \\
+1 (Thr 0) & 100 & 9.2 & 12.7 & 6.8 & 73 & 114 & 29 & 23 & 238 \\
+1--2 (.. DWC 0) & 100 & 15.8 & 15.7 & 6.8 & 84 & 128 & 27 & 24 & 264 \\
+1--3 (.. MVAU 0) & 100 & 54.4 & 53.5 & 48.6 & 137 & 160 & 74 & 34 & 404 \\
+1--4 (.. MVAU 1) & 100 & 81.5 & 78.1 & 78.4 & 139 & 184 & 97 & 41 & 462 \\
+1--5 (.. MVAU 2) & 100 & 98.7 & 98.6 & 108.1 & 153 & 191 & 99 & 50 & 494 \\
+1--6 (.. DWC 1) & 100 & 99.2 & 101.4 & 118.9 & 157 & 204 & 124 & 45 & 531 \\
+1--7 (.. MVAU 3) & 100 & 101.3 & 99.3 & 100.0 & 166 & 192 & 117 & 44 & 519 \\
+1--8 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 164 & 191 & 103 & 44 & 501 \\
 \bottomrule
 \end{tabular}
 \caption{kws, optimizer, maximize throughput, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -372,13 +419,13 @@ nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
  & LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (Thr 0) & 9.3 & 45 & 76 & 50 & 99 & 71 & 4.9 & 8.3 & 5.4 & 10.7 & 7.7 \\
-1--2 (.. DWC 0) & 15.8 & 51 & 88 & 54 & 101 & 79 & 3.3 & 5.5 & 3.4 & 6.4 & 5.0 \\
-1--3 (.. MVAU 0) & 54.3 & 81 & 94 & 94 & 98 & 93 & 1.5 & 1.7 & 1.7 & 1.8 & 1.7 \\
-1--4 (.. MVAU 1) & 81.6 & 90 & 101 & 106 & 98 & 100 & 1.1 & 1.2 & 1.3 & 1.2 & 1.2 \\
-1--5 (.. MVAU 2) & 99.2 & 95 & 102 & 105 & 101 & 101 & 1.0 & 1.0 & 1.1 & 1.0 & 1.0 \\
-1--6 (.. DWC 1) & 100.6 & 97 & 101 & 101 & 103 & 101 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
-1--7 (.. MVAU 3) & 100.6 & 99 & 97 & 99 & 100 & 98 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
+1 (Thr 0) & 9.2 & 45 & 60 & 28 & 52 & 48 & 4.8 & 6.5 & 3.1 & 5.6 & 5.2 \\
+1--2 (.. DWC 0) & 15.8 & 52 & 67 & 27 & 54 & 53 & 3.3 & 4.3 & 1.7 & 3.4 & 3.3 \\
+1--3 (.. MVAU 0) & 54.4 & 84 & 84 & 71 & 76 & 81 & 1.5 & 1.5 & 1.3 & 1.4 & 1.5 \\
+1--4 (.. MVAU 1) & 81.5 & 85 & 97 & 94 & 93 & 92 & 1.0 & 1.2 & 1.2 & 1.1 & 1.1 \\
+1--5 (.. MVAU 2) & 98.7 & 94 & 100 & 97 & 114 & 99 & 0.9 & 1.0 & 1.0 & 1.2 & 1.0 \\
+1--6 (.. DWC 1) & 99.2 & 96 & 107 & 121 & 102 & 106 & 1.0 & 1.1 & 1.2 & 1.0 & 1.1 \\
+1--7 (.. MVAU 3) & 101.3 & 102 & 101 & 113 & 100 & 104 & 1.0 & 1.0 & 1.1 & 1.0 & 1.0 \\
 1--8 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
@@ -386,17 +433,73 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, enlarge x limits=0.08]
-\addplot[fill=csynth, draw=none] coordinates {(1,73.0) (2,82.9) (3,130.6) (4,145.6) (5,153.0) (6,156.7) (7,159.9) (8,161.2)};
-\addplot[fill=cplace, draw=none] coordinates {(1,340.7) (2,390.8) (3,417.4) (4,451.6) (5,454.6) (6,451.2) (7,432.6) (8,445.8)};
-\addplot[fill=croute, draw=none] coordinates {(1,93.2) (2,101.3) (3,175.2) (4,197.8) (5,195.1) (6,188.6) (7,185.2) (8,186.6)};
-\addplot[fill=cbitstream, draw=none] coordinates {(1,211.5) (2,216.3) (3,208.7) (4,208.8) (5,214.8) (6,219.6) (7,212.8) (8,213.3)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=0.4, xmax=8.6]
+\addplot[fill=csynth, draw=none] coordinates {(1,72.9) (2,84.4) (3,137.0) (4,138.6) (5,153.2) (6,157.4) (7,166.3) (8,163.6)};
+\addplot[fill=cplace, draw=none] coordinates {(1,113.6) (2,128.2) (3,160.4) (4,184.4) (5,191.3) (6,204.3) (7,191.9) (8,190.6)};
+\addplot[fill=croute, draw=none] coordinates {(1,29.0) (2,27.4) (3,73.5) (4,97.3) (5,99.4) (6,124.3) (7,116.8) (8,103.0)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,23.9) (3,33.6) (4,41.3) (5,50.3) (6,45.0) (7,44.4) (8,44.2)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, enlarge x limits=0.08, xmin=1, xmax=8]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2569) (2,4387) (3,15071) (4,22665) (5,27536) (6,27936) (7,27919) (8,27759)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=8.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,2558) (2,4377) (3,15070) (4,22573) (5,27366) (6,27480) (7,28074) (8,27713)};
 \end{axis}
 \end{tikzpicture}
 \caption{kws, optimizer, maximize throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 8: the whole model); line: its LUTs (right axis).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={1, 2, 3, 4, 5, 6, 7, 8}, xticklabels={{Thr 0}, {DWC 0}, {MVAU 0}, {MVAU 1}, {MVAU 2}, {DWC 1}, {MVAU 3}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=8.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(1,72.9) (2,77.1) (3,123.5) (4,119.7) (5,101.6) (6,76.5) (7,87.2) (8,72.1)};
+\addplot[fill=cplace, draw=none] coordinates {(1,113.6) (2,127.2) (3,157.6) (4,159.6) (5,150.2) (6,142.8) (7,144.6) (8,123.4)};
+\addplot[fill=croute, draw=none] coordinates {(1,29.0) (2,27.4) (3,68.2) (4,48.8) (5,46.8) (6,33.7) (7,29.5) (8,25.3)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,23.0) (2,23.3) (3,33.5) (4,31.2) (5,28.5) (6,25.3) (7,25.2) (8,23.0)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={LUTs}, xmin=0.4, xmax=8.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,2558) (2,4088) (3,14979) (4,12444) (5,9480) (6,4997) (7,4704) (8,2564)};
+\end{axis}
+\end{tikzpicture}
+\caption{kws, optimizer, maximize throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build (right axis).}
+\end{figure}
+\clearpage
+\subsection*{Split into independently placed and routed partitions}
+\noindent Each folding is cut at 1, 2 and 3 layer boundaries into 2, 3 and 4 partitions; the cuts minimize the largest partition's LUTs (LUTs per node from the incremental builds). Every partition is built on its own (own fitted reconfigurable partition, own synthesis, place, route, partial bitstream), so the partitions of a split can run in parallel: the parallel time is that of the slowest partition. The whole-model row of the same folding is the reference. In this version every partition is built with a DMA at each of its stream ends (as the single-node and incremental builds); the partitions are not yet joined through static pipeline registers into one configuration.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrlllrrrr}
+\toprule
+ & & partitions & LUTs per & place + route (s) & largest & \multicolumn{2}{c}{speedup, parallel} & P\&R CPU \\
+method & cuts & (nodes) & partition & per partition & (\% LUT) & P\&R & all steps & vs.\ whole \\
+\midrule
+manual & 0 & 1--9 & 25191 & 265 & 100 & 1.00 & 1.00 & 1.00 \\
+manual & 1 & 1--3 $|$ 4--9 & 10252 $|$ 19958 & 204 $|$ 236 & 79 & 1.12 & 1.13 & 1.66 \\
+manual & 2 & 1--2 $|$ 3--4 $|$ 5--9 & 10248 $|$ 12106 $|$ 11998 & 204 $|$ 199 $|$ 198 & 48 & 1.30 & 1.33 & 2.26 \\
+manual & 3 & 1 $|$ 2 $|$ 3--4 $|$ 5--9 & 2576 $|$ 9933 $|$ 12106 $|$ 11998 & 139 $|$ 195 $|$ 199 $|$ 198 & 48 & 1.33 & 1.33 & 2.75 \\
+target & 0 & 1--9 & 10061 & 190 & 100 & 1.00 & 1.00 & 1.00 \\
+target & 1 & 1--2 $|$ 3--9 & 2670 $|$ 9720 & 142 $|$ 189 & 97 & 1.01 & 1.02 & 1.74 \\
+target & 2 & 1--2 $|$ 3 $|$ 4--9 & 2670 $|$ 7387 $|$ 6850 & 142 $|$ 180 $|$ 172 & 73 & 1.05 & 1.18 & 2.60 \\
+target & 3 & 1 $|$ 2 $|$ 3 $|$ 4--9 & 2576 $|$ 2364 $|$ 7387 $|$ 6850 & 138 $|$ 141 $|$ 180 $|$ 172 & 73 & 1.05 & 1.18 & 3.32 \\
+maximize & 0 & 1--8 & 27713 & 294 & 100 & 1.00 & 1.00 & 1.00 \\
+maximize & 1 & 1--3 $|$ 4--8 & 15070 $|$ 17782 & 234 $|$ 238 & 64 & 1.23 & 1.19 & 1.61 \\
+maximize & 2 & 1--2 $|$ 3 $|$ 4--8 & 4377 $|$ 14979 $|$ 17782 & 156 $|$ 226 $|$ 238 & 64 & 1.23 & 1.19 & 2.11 \\
+maximize & 3 & 1--2 $|$ 3 $|$ 4 $|$ 5--8 & 4377 $|$ 14979 $|$ 12444 $|$ 9836 & 156 $|$ 226 $|$ 208 $|$ 194 & 54 & 1.30 & 1.31 & 2.67 \\
+\bottomrule
+\end{tabular}
+\caption{kws: splits. Speedup = whole model's time / slowest partition's time, for place + route and for all four steps (synthesis, place, route, bitstream). P\&R CPU: sum of the partitions' place + route time relative to the whole model's (1 = splitting costs no extra work). A perfect split into $n$ partitions would give a speedup of $n$ if the time were proportional to the size.}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\textwidth, height=6.5cm, xlabel={partitions}, ylabel={speedup of place + route (parallel)}, xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, legend pos=north west, legend style={font=\small}, grid=major, grid style={gray!20}]
+\addplot[gray, dashed, domain=1:4] {x};
+\addlegendentry{ideal}
+\addplot[color=cplace, mark=*, mark size=1.8pt] coordinates {(1,1.00) (2,1.12) (3,1.30) (4,1.33)};
+\addlegendentry{manual}
+\addplot[color=csynth, mark=square*, mark size=1.8pt] coordinates {(1,1.00) (2,1.01) (3,1.05) (4,1.05)};
+\addlegendentry{target}
+\addplot[color=croute, mark=triangle*, mark size=1.8pt] coordinates {(1,1.00) (2,1.23) (3,1.23) (4,1.30)};
+\addlegendentry{maximize}
+\end{axis}
+\end{tikzpicture}
+\caption{kws: speedup of place + route when the model is split into partitions built in parallel (independent builds).}
 \end{figure}
 \end{document}

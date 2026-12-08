@@ -64,6 +64,11 @@ def overlay_knobs():
 
 def overlay_tiles(dev, region, kn, anchor):
     """Tile rectangles in snake order; tile 0 (next to the shell) is boundary_rows high."""
+    # FINN_RWI_OVERLAY_TILES=<json [[x0, x1, y0, y1], ...]>: these tile rectangles as they are (in
+    # link order, tile 0 next to the shell, neighbours separated by a gap for the anchors) - a
+    # model cut into chosen partitions (fast_pnr/scripts/folding, split experiment)
+    if os.environ.get("FINN_RWI_OVERLAY_TILES"):
+        return [tuple(t) for t in json.loads(os.environ["FINN_RWI_OVERLAY_TILES"])]
     tiles = grid_tiles(dev, region, cols=kn["cols"], rows=kn["rows"], order=kn["order"],
                        start="right" if anchor is not None else "origin", align="cr", crs=kn.get("crs", 1))
     if kn["boundary_rows"] > kn["rows"] and tiles:

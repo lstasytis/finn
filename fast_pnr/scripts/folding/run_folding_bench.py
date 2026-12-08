@@ -36,6 +36,7 @@ import run_sweep as rs
 HERE = os.path.dirname(os.path.abspath(__file__))
 lock = threading.Lock()
 FINAL = ("ok", "timing_failed")
+RETRY = ("static_failed", "rm_failed")
 
 
 def next_clock(rows, clocks, redo_failed):
@@ -52,7 +53,8 @@ def next_clock(rows, clocks, redo_failed):
             if r["status"] == "ok" and (r.get("wns") or 0) >= 0 and built:
                 return mhz  # only the shell build disqualifies it: again at this clock
             continue  # timing missed: the next lower clock
-        return mhz if redo_failed else None
+        # a failed static design or module build: again (other partition / Vivado crash), 3 times
+        return mhz if redo_failed or (r.get("status") in RETRY and r.get("attempt", 0) < 3) else None
     return None
 
 
@@ -138,8 +140,8 @@ def worker(lane, cpus, queue, args):
                 fb.log("lane %d: done %s at %d MHz: %s steps %s total %s s wns %s shell %s static %s" % (
                     lane, job, mhz, rec.get("status"), rec.get("steps_s"), rec.get("total_s"), rec.get("wns"),
                     rec.get("shell_status"), rec.get("static_status")))
-                if rec.get("status") not in FINAL:
-                    break  # a failure other than timing: one attempt per driver run
+                if rec.get("status") not in FINAL + RETRY:
+                    break  # another failure: one attempt per driver run
                 report()
         finally:
             os.remove(mine)
@@ -160,6 +162,8 @@ def main():
     ap.add_argument("--rm-timeout", type=int, default=12 * 3600)
     ap.add_argument("--redo-failed", action="store_true")
     ap.add_argument("--frontend-only", action="store_true")
+    ap.add_argument("--split", action="store_true",
+                    help="the segments of the 1-3 cut splits (folding_bench.split_plan; needs the incremental builds)")
     ap.add_argument("--name", default="folding")
     ap.add_argument("--keep", action="store_true")
     args = ap.parse_args()
@@ -198,10 +202,10 @@ def main():
         for method in args.methods:
             if not os.path.isfile(fb.frontend_model(model, args.board, method)):
                 continue
-            ps_ = fb.pieces(model, args.board, method)
+            ps_ = fb.split_pieces(model, args.board, method) if args.split else fb.pieces(model, args.board, method)
             if args.pieces:
                 ps_ = [p for p in ps_ if p in args.pieces]
-            order = {"full": 0, "pre": 1, "nod": 2}
+            order = {"full": 0, "pre": 1, "nod": 2, "seg": 1}
             ps_.sort(key=lambda p: (order[p[:3] if p != "full" else "full"], -int(p[-2:]) if p != "full" else 0))
             per.append([(model, args.board, method, p) for p in ps_])
         for i in range(max((len(x) for x in per), default=0)):

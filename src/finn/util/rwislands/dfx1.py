@@ -48,15 +48,80 @@ def is_versal_part(part):
     return is_versal(part.lower())
 
 
-def rp_ranges(part, dev=None):
+def rp_fit():
+    """FINN_RWI_RP_FIT=<utilization, e.g. 0.5> (opt-in, unset / 0: the partition spans the whole
+    island region). The partition is sized to the module: the smallest rectangle of a fixed ladder
+    (fit_rect) next to the shell that holds the module's synthesized resources at this LUT / FF
+    utilization. Every rectangle is its own static design (cached, own key through its ranges);
+    place, route and the partial bitstream of a small module then cost what a small partition
+    costs, not what the device costs. The module is implemented in the partition's abstract
+    shell (FINN_RWI_RP_ABSTRACT=0: in the full static checkpoint)."""
+    v = os.environ.get("FINN_RWI_RP_FIT", "").strip()
+    return float(v) if v else 0.0
+
+
+# the ladder of fit_rect: widths in tile columns (growing away from the shell), heights in rows
+# around the shell's middle (multiples of the 60-row clock regions of UltraScale+)
+FIT_WIDTHS = (6, 8, 12, 16, 24, 32, 48, 64, 80)
+FIT_CR_ROWS = 60
+
+
+def fit_rect(part, dev, need, fit):
+    """(rectangle (x0, x1, y0, y1), its capacity, index in the ladder) of the smallest ladder
+    rectangle holding `need` ({"lut", "ff", "lutram", "bram", "dsp", "uram"}), None if none does
+    (then the whole island region). First rectangle of the island region only (next to the
+    shell, one SLR)."""
+    from finn.util.rwislands.device import capacity
+    from finn.util.rwislands.flow import island_region
+
+    X0, X1, Y0, Y1 = island_region(part, dev)[0][0]
+    mid = (Y0 + Y1 + 1) // 2
+    spans = []
+    lo = hi = mid - mid % FIT_CR_ROWS
+    hi += FIT_CR_ROWS - 1
+    while True:
+        spans.append((max(lo, Y0), min(hi, Y1)))
+        if lo <= Y0 and hi >= Y1:
+            break
+        if lo > Y0:
+            lo -= FIT_CR_ROWS
+        if len(spans) % 2 == 0 and hi < Y1:
+            hi += FIT_CR_ROWS
+        elif lo <= Y0:
+            hi += FIT_CR_ROWS
+    cands = []
+    for y0, y1 in spans:
+        for w in FIT_WIDTHS + (X1 - X0 + 1,):
+            if w > X1 - X0 + 1:
+                continue
+            rect = (X1 - w + 1, X1, y0, y1)
+            cap = capacity(dev.sites_in(*rect))
+            ok = (need.get("lut", 0) <= fit * 8 * cap["slice"] and need.get("ff", 0) <= fit * 16 * cap["slice"]
+                  and need.get("lutram", 0) <= fit * 8 * cap["slicem"] and 1.25 * need.get("bram", 0) <= cap["bram"]
+                  and 1.25 * need.get("dsp", 0) <= cap["dsp"] and need.get("uram", 0) <= cap["uram"]
+                  # the partition pins are placed one per slice (place_greybox)
+                  and need.get("pins", 0) + 128 <= cap["slice"])
+            if ok:
+                cands.append((cap["slice"], w * (y1 - y0 + 1), rect, cap))
+    if not cands:
+        return None
+    _, _, rect, cap = min(cands)
+    return rect, cap
+
+
+def rp_ranges(part, dev=None, need=None):
     """pblock ranges of the reconfigurable partition: every site of the island region (the
     rectangles next to the shell, rwislands.flow.island_region), plus the SLR crossings between
-    its rectangles."""
+    its rectangles. With rp_fit() and the module's resources (need): the sites of fit_rect."""
     if part.lower() in VERSAL_RP_REGION:
         return list(VERSAL_RP_REGION[part.lower()])
     from finn.util.rwislands.flow import island_region
 
     dev = dev or load_device(part)
+    if rp_fit() and need is not None:
+        fr = fit_rect(part, dev, need, rp_fit())
+        if fr is not None:
+            return pblock_ranges(dev.sites_in(*fr[0]))
     region, first = island_region(part, dev)
     rects = list(region) + list(first)
     sites = [s for r in rects for s in dev.sites_in(*r)]
@@ -351,13 +416,13 @@ def static_tcl(shell_dir, part, odir, ranges, ports, threads=16, margin=0.0):
     return "\n".join(t) + "\n", rp
 
 
-def build_static(shell_dir, part, lib, threads=16, dev=None):
+def build_static(shell_dir, part, lib, threads=16, dev=None, need=None):
     """The static design of a shell with its single reconfigurable partition (cached in
     lib/<key>). Returns (dir, info); info["status"]: cached | built | static_failed.
     FINN_RWI_STATIC_MARGIN: the margin variant (static_margin), its own key."""
     import fcntl
 
-    ranges = rp_ranges(part, dev)
+    ranges = rp_ranges(part, dev, need)
     margin = static_margin()
     key = static_key(shell_dir, part, ranges, margin)
     odir = os.path.join(lib, key)
@@ -375,6 +440,9 @@ def build_static(shell_dir, part, lib, threads=16, dev=None):
         with open(os.path.join(odir, "greybox.v"), "w") as f:
             f.write(grey_box(CORE_MODULE, ["input clk", "input rst"] + boundary_ports(ports)[0]) + "\n")
         tcl, rp = static_tcl(shell_dir, part, odir, ranges, ports, threads, margin)
+        if rp_fit() and need is not None:
+            # the partition's abstract shell: the static logic and routing a module build needs
+            tcl += "write_abstract_shell -force -cell %s %s/abstract_shell.dcp\nstamp abstract\n" % (rp, odir)
         with open(os.path.join(odir, "static.tcl"), "w") as f:
             f.write(tcl)
         rc, sec = run_vivado(os.path.join(odir, "static.tcl"), os.path.join(odir, "static.log"), odir)
@@ -390,6 +458,15 @@ def build_static(shell_dir, part, lib, threads=16, dev=None):
         if ok:
             json.dump(info, open(info_f, "w"), indent=1)
         return odir, info
+
+
+def static_dcp(static_dir):
+    """The checkpoint a module is implemented in: the partition's abstract shell where the static
+    design has one (fitted partitions, rp_fit) and FINN_RWI_RP_ABSTRACT is not 0."""
+    a = os.path.join(static_dir, "abstract_shell.dcp")
+    if os.path.isfile(a) and os.environ.get("FINN_RWI_RP_ABSTRACT", "1") != "0":
+        return a
+    return os.path.join(static_dir, "static_routed.dcp")
 
 
 def rm_tcl(d, files, part, static_dir, rp, steps, threads):
@@ -410,7 +487,7 @@ def rm_tcl(d, files, part, static_dir, rp, steps, threads):
         # shell: there the boundary nets between the shell's cells and the module could not be
         # routed, route_design ended with ~500 node overlaps inside the shell's region on the U55C;
         # for a partition of this size the abstract shell is hardly smaller anyway)
-        "open_checkpoint %s/static_routed.dcp" % static_dir,
+        "open_checkpoint %s" % static_dcp(static_dir),
         "stamp open_static",
         "read_checkpoint -cell %s %s/rm_synth.dcp" % (cell, d),
         "stamp read_rm",
@@ -484,9 +561,20 @@ def dfx1_build(accel, g, dcps, synth, dev, work, part, shell_dir, shell_lib, out
     from finn.util.rwislands.flow import timing_summary
 
     t0 = time.time()
+    need = None
+    if rp_fit():
+        need = {}
+        for n in accel.graph.node:
+            for k, v in (synth[dcps[n.name]].get("util") or {}).items():
+                need[k] = need.get(k, 0.0) + v
+        _, bi, bo = boundary_ports(json.load(open(os.path.join(shell_dir, "ports.json"))))
+        need["pins"] = float(sum(w for _, w in bi + bo) + 2)
+        fr = fit_rect(part, dev, need, rp_fit()) if part.lower() not in VERSAL_RP_REGION else None
+        res["rp_fit"] = {"fit": rp_fit(), "need": need, "rect": fr[0] if fr else None, "capacity": fr[1] if fr else None}
     sdir, sinfo = build_static(shell_dir, part, os.path.join(os.path.dirname(shell_dir), "dfx"),
-                               threads=max(1, min(16, cpus)), dev=dev)
+                               threads=max(1, min(16, cpus)), dev=dev, need=need)
     res["static"] = sinfo
+    res["static_dcp"] = os.path.basename(static_dcp(sdir))
     res["static_s"] = time.time() - t0
     stamp("static")
     if sinfo["status"] not in ("built", "cached"):

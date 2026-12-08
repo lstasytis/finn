@@ -107,33 +107,67 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.587
+       "wns": 3.348
       }
      },
      "mhz": 100,
-     "wns": 2.587,
-     "whs": 0.003,
+     "wns": 3.348,
+     "whs": 0.009,
      "steps_s": {
-      "synth": 169.0,
-      "place": 433.8,
-      "route": 154.5,
-      "bitstream": 208.9
+      "synth": 175.3,
+      "place": 181.6,
+      "route": 83.5,
+      "bitstream": 41.3
      },
-     "other_s": 218.0,
+     "other_s": 53.5,
      "util": {
-      "lut": 25238.0,
+      "lut": 25191.0,
       "ff": 29242.0,
       "bram": 36.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_full",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_full",
      "route_s": {
-      "init": 27.0,
-      "core": 115.5,
-      "check": 12.0
+      "init": 11.0,
+      "core": 69.5,
+      "check": 3.0
      },
-     "total_s": 966.2,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 26754.0,
+       "lutram": 2369.0,
+       "ff": 29260.0,
+       "carry": 1611.0,
+       "bram": 36.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 169.0,
+       "place": 433.8,
+       "route": 154.5,
+       "bitstream": 208.9
+      },
+      "total_s": 966.2
+     },
+     "total_s": 481.7,
      "rel_util": {
       "lut": 1.0,
       "ff": 1.0,
@@ -146,14 +180,14 @@
       "place": 1.0,
       "route": 1.0,
       "bitstream": 1.0,
-      "total": 1.0000000000000002
+      "total": 1.0
      },
      "norm_time": {
       "synth": 1.0,
       "place": 1.0,
       "route": 1.0,
       "bitstream": 1.0,
-      "total": 1.0000000000000002
+      "total": 1.0
      }
     },
     "node00": {
@@ -162,53 +196,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.494
+       "wns": 4.939
       }
      },
      "mhz": 100,
-     "wns": 3.494,
-     "whs": 0.002,
+     "wns": 4.939,
+     "whs": 0.005,
      "steps_s": {
-      "synth": 72.4,
-      "place": 323.6,
-      "route": 93.9,
-      "bitstream": 213.5
+      "synth": 73.5,
+      "place": 114.9,
+      "route": 23.7,
+      "bitstream": 23.0
      },
-     "other_s": 193.2,
+     "other_s": 35.5,
      "util": {
-      "lut": 2589.0,
+      "lut": 2576.0,
       "ff": 4041.0,
       "bram": 2.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node00",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node00",
      "route_s": {
-      "init": 21.0,
-      "core": 62.9,
-      "check": 10.0
+      "init": 9.0,
+      "core": 13.7,
+      "check": 1.0
      },
-     "total_s": 703.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2634.0,
+       "lutram": 328.0,
+       "ff": 4039.0,
+       "carry": 127.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 72.4,
+       "place": 323.6,
+       "route": 93.9,
+       "bitstream": 213.5
+      },
+      "total_s": 703.4
+     },
+     "total_s": 235.1,
      "rel_util": {
-      "lut": 0.10258340597511689,
+      "lut": 0.1022587432019372,
       "ff": 0.13819164215853907,
       "bram": 0.06944444444444445,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.42840236686390537,
-      "place": 0.7459658828953435,
-      "route": 0.6077669902912621,
-      "bitstream": 1.0220201053135471,
-      "total": 0.7280066238873939
+      "synth": 0.41928123217341695,
+      "place": 0.6327092511013216,
+      "route": 0.2838323353293413,
+      "bitstream": 0.5569007263922519,
+      "total": 0.48806310981938966
      },
      "norm_time": {
-      "synth": 4.176137093438101,
-      "place": 7.27179874565959,
-      "route": 5.9246130942336315,
-      "bitstream": 9.962820941638974,
-      "total": 7.096728919918905
+      "synth": 4.100199347702075,
+      "place": 6.187336469135634,
+      "route": 2.775629021460185,
+      "bitstream": 5.445996195088205,
+      "total": 4.772825232709723
      }
     },
     "node01": {
@@ -217,53 +285,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.036
+       "wns": 4.773
       }
      },
      "mhz": 100,
-     "wns": 4.036,
-     "whs": 0.01,
+     "wns": 4.773,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 112.1,
-      "place": 409.6,
-      "route": 115.3,
-      "bitstream": 197.6
+      "synth": 111.2,
+      "place": 139.7,
+      "route": 55.1,
+      "bitstream": 29.1
      },
-     "other_s": 202.4,
+     "other_s": 41.9,
      "util": {
-      "lut": 10005.0,
+      "lut": 9933.0,
       "ff": 12327.0,
       "bram": 15.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node01",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node01",
      "route_s": {
-      "init": 23.0,
-      "core": 82.3,
-      "check": 10.0
+      "init": 9.0,
+      "core": 44.1,
+      "check": 2.0
      },
-     "total_s": 834.6,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10052.0,
+       "lutram": 699.0,
+       "ff": 12325.0,
+       "carry": 712.0,
+       "bram": 15.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 112.1,
+       "place": 409.6,
+       "route": 115.3,
+       "bitstream": 197.6
+      },
+      "total_s": 834.6
+     },
+     "total_s": 335.1,
      "rel_util": {
-      "lut": 0.39642602424914813,
+      "lut": 0.3943074907705133,
       "ff": 0.4215511934888175,
       "bram": 0.4305555555555556,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.6633136094674555,
-      "place": 0.9442139234670355,
-      "route": 0.7462783171521036,
-      "bitstream": 0.9459071325993298,
-      "total": 0.8637963154626372
+      "synth": 0.6343411294922989,
+      "place": 0.7692731277533039,
+      "route": 0.6598802395209581,
+      "bitstream": 0.7046004842615013,
+      "total": 0.6956611999169608
      },
      "norm_time": {
-      "synth": 1.6732342704387448,
-      "place": 2.381816191950129,
-      "route": 1.8825159588490543,
-      "bitstream": 2.386087377565406,
-      "total": 2.1789596611340367
+      "synth": 1.608747346525773,
+      "place": 1.9509472829189045,
+      "route": 1.6735168744359663,
+      "bitstream": 1.786931521094481,
+      "total": 1.7642606752348897
      }
     },
     "node02": {
@@ -272,53 +374,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.321
+       "wns": 4.479
       }
      },
      "mhz": 100,
-     "wns": 4.321,
-     "whs": 0.01,
+     "wns": 4.479,
+     "whs": 0.009,
      "steps_s": {
-      "synth": 74.1,
-      "place": 402.4,
-      "route": 103.7,
-      "bitstream": 217.2
+      "synth": 74.3,
+      "place": 134.3,
+      "route": 29.0,
+      "bitstream": 24.8
      },
-     "other_s": 199.5,
+     "other_s": 38.3,
      "util": {
-      "lut": 4655.0,
+      "lut": 4589.0,
       "ff": 6439.0,
       "bram": 8.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node02",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node02",
      "route_s": {
-      "init": 22.0,
-      "core": 71.7,
-      "check": 10.0
+      "init": 9.0,
+      "core": 19.0,
+      "check": 1.0
      },
-     "total_s": 797.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4593.0,
+       "lutram": 583.0,
+       "ff": 6437.0,
+       "carry": 85.0,
+       "bram": 8.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1706.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 74.1,
+       "place": 402.4,
+       "route": 103.7,
+       "bitstream": 217.2
+      },
+      "total_s": 797.4
+     },
+     "total_s": 262.4,
      "rel_util": {
-      "lut": 0.1844440922418575,
+      "lut": 0.1821682346869914,
       "ff": 0.22019697695096094,
       "bram": 0.2222222222222222,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4384615384615384,
-      "place": 0.9276164130935914,
-      "route": 0.6711974110032363,
-      "bitstream": 1.0397319291527045,
-      "total": 0.8252949699855103
+      "synth": 0.423844837421563,
+      "place": 0.7395374449339208,
+      "route": 0.3473053892215569,
+      "bitstream": 0.6004842615012107,
+      "total": 0.5447373884160266
      },
      "norm_time": {
-      "synth": 2.3772056514913658,
-      "place": 5.02925521668229,
-      "route": 3.63902905669166,
-      "bitstream": 5.637111584952945,
-      "total": 4.474499345326382
+      "synth": 2.3266670951158406,
+      "place": 4.059639959758204,
+      "route": 1.906509056413214,
+      "bitstream": 3.2963170694000867,
+      "total": 2.990298442272418
      }
     },
     "node03": {
@@ -327,53 +464,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.352
+       "wns": 4.62
       }
      },
      "mhz": 100,
-     "wns": 3.352,
+     "wns": 4.62,
      "whs": 0.01,
      "steps_s": {
-      "synth": 120.7,
-      "place": 429.6,
-      "route": 124.7,
-      "bitstream": 200.3
+      "synth": 119.4,
+      "place": 158.9,
+      "route": 46.3,
+      "bitstream": 31.0
      },
-     "other_s": 206.1,
+     "other_s": 44.0,
      "util": {
-      "lut": 12594.0,
+      "lut": 12515.0,
       "ff": 14089.0,
       "bram": 19.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node03",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node03",
      "route_s": {
-      "init": 24.0,
-      "core": 89.7,
-      "check": 11.0
+      "init": 10.0,
+      "core": 34.3,
+      "check": 2.0
      },
-     "total_s": 875.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 13094.0,
+       "lutram": 1375.0,
+       "ff": 14087.0,
+       "carry": 504.0,
+       "bram": 19.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 120.7,
+       "place": 429.6,
+       "route": 124.7,
+       "bitstream": 200.3
+      },
+      "total_s": 875.3
+     },
+     "total_s": 355.6,
      "rel_util": {
-      "lut": 0.49900943022426497,
+      "lut": 0.4968044142749395,
       "ff": 0.4818069899459681,
       "bram": 0.5277777777777778,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.7142011834319527,
-      "place": 0.9903181189488244,
-      "route": 0.8071197411003237,
-      "bitstream": 0.9588319770224988,
-      "total": 0.905920099358311
+      "synth": 0.6811180832857958,
+      "place": 0.8750000000000001,
+      "route": 0.5544910179640719,
+      "bitstream": 0.7506053268765134,
+      "total": 0.7382188083869629
      },
      "norm_time": {
-      "synth": 1.4312378487736719,
-      "place": 1.9845679439439758,
-      "route": 1.617443864212321,
-      "bitstream": 1.9214706555577121,
-      "total": 1.8154368324285417
+      "synth": 1.3709984527409094,
+      "place": 1.761256492209349,
+      "route": 1.1161153202982768,
+      "bitstream": 1.510866862912205,
+      "total": 1.4859344787915285
      }
     },
     "node04": {
@@ -382,53 +553,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.321
+       "wns": 4.479
       }
      },
      "mhz": 100,
-     "wns": 4.321,
-     "whs": 0.01,
+     "wns": 4.479,
+     "whs": 0.009,
      "steps_s": {
-      "synth": 74.3,
-      "place": 400.6,
-      "route": 103.5,
-      "bitstream": 216.3
+      "synth": 75.8,
+      "place": 134.3,
+      "route": 28.9,
+      "bitstream": 25.0
      },
-     "other_s": 199.7,
+     "other_s": 38.3,
      "util": {
-      "lut": 4655.0,
+      "lut": 4589.0,
       "ff": 6439.0,
       "bram": 8.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node04",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node04",
      "route_s": {
-      "init": 22.0,
-      "core": 71.5,
-      "check": 10.0
+      "init": 9.0,
+      "core": 17.9,
+      "check": 2.0
      },
-     "total_s": 794.7,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4593.0,
+       "lutram": 583.0,
+       "ff": 6437.0,
+       "carry": 85.0,
+       "bram": 8.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1706.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 74.3,
+       "place": 400.6,
+       "route": 103.5,
+       "bitstream": 216.3
+      },
+      "total_s": 794.7
+     },
+     "total_s": 264.0,
      "rel_util": {
-      "lut": 0.1844440922418575,
+      "lut": 0.1821682346869914,
       "ff": 0.22019697695096094,
       "bram": 0.2222222222222222,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.43964497041420114,
-      "place": 0.9234670355002306,
-      "route": 0.6699029126213593,
-      "bitstream": 1.035423647678315,
-      "total": 0.8225005174912028
+      "synth": 0.4324015972618368,
+      "place": 0.7395374449339208,
+      "route": 0.3461077844311377,
+      "bitstream": 0.6053268765133172,
+      "total": 0.5480589578575877
      },
      "norm_time": {
-      "synth": 2.3836218610770374,
-      "place": 5.006758548218007,
-      "route": 3.6320106785688218,
-      "bitstream": 5.6137533877777255,
-      "total": 4.459348670342208
+      "synth": 2.373638839970131,
+      "place": 4.059639959758204,
+      "route": 1.8999348872531683,
+      "bitstream": 3.3229002715726677,
+      "total": 3.008531969359445
      }
     },
     "node05": {
@@ -437,53 +643,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.273
+       "wns": 4.89
       }
      },
      "mhz": 100,
-     "wns": 2.273,
-     "whs": 0.003,
+     "wns": 4.89,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 108.3,
-      "place": 432.2,
-      "route": 121.5,
-      "bitstream": 202.9
+      "synth": 109.0,
+      "place": 162.1,
+      "route": 51.6,
+      "bitstream": 30.9
      },
-     "other_s": 206.3,
+     "other_s": 44.0,
      "util": {
-      "lut": 12597.0,
+      "lut": 12511.0,
       "ff": 14158.0,
       "bram": 19.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node05",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node05",
      "route_s": {
-      "init": 24.0,
-      "core": 86.5,
-      "check": 11.0
+      "init": 10.0,
+      "core": 39.6,
+      "check": 2.0
      },
-     "total_s": 864.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 13100.0,
+       "lutram": 1375.0,
+       "ff": 14156.0,
+       "carry": 505.0,
+       "bram": 19.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 108.3,
+       "place": 432.2,
+       "route": 121.5,
+       "bitstream": 202.9
+      },
+      "total_s": 864.9
+     },
+     "total_s": 353.6,
      "rel_util": {
-      "lut": 0.4991282985973532,
+      "lut": 0.4966456274066135,
       "ff": 0.48416660967102115,
       "bram": 0.5277777777777778,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.6408284023668639,
-      "place": 0.9963116643614568,
-      "route": 0.7864077669902912,
-      "bitstream": 0.971278123504069,
-      "total": 0.8951562823432002
+      "synth": 0.6217912150598973,
+      "place": 0.8926211453744494,
+      "route": 0.6179640718562874,
+      "bitstream": 0.7481840193704601,
+      "total": 0.7340668465850115
      },
      "norm_time": {
-      "synth": 1.2838951511419314,
-      "place": 1.996103340887072,
-      "route": 1.5755623738430555,
-      "bitstream": 1.9459488196392547,
-      "total": 1.7934392517089535
+      "synth": 1.2519816560286046,
+      "place": 1.7972999179224485,
+      "route": 1.2442756721390564,
+      "bitstream": 1.5064745929151353,
+      "total": 1.4780495509809788
      }
     },
     "node06": {
@@ -492,53 +732,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.321
+       "wns": 4.479
       }
      },
      "mhz": 100,
-     "wns": 4.321,
-     "whs": 0.01,
+     "wns": 4.479,
+     "whs": 0.009,
      "steps_s": {
-      "synth": 73.5,
-      "place": 399.6,
-      "route": 103.5,
-      "bitstream": 217.2
+      "synth": 74.4,
+      "place": 134.0,
+      "route": 28.0,
+      "bitstream": 24.8
      },
-     "other_s": 199.5,
+     "other_s": 38.4,
      "util": {
-      "lut": 4655.0,
+      "lut": 4589.0,
       "ff": 6439.0,
       "bram": 8.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node06",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node06",
      "route_s": {
-      "init": 22.0,
-      "core": 71.5,
-      "check": 10.0
+      "init": 9.0,
+      "core": 17.0,
+      "check": 2.0
      },
-     "total_s": 793.8,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4593.0,
+       "lutram": 583.0,
+       "ff": 6437.0,
+       "carry": 85.0,
+       "bram": 8.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1706.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 73.5,
+       "place": 399.6,
+       "route": 103.5,
+       "bitstream": 217.2
+      },
+      "total_s": 793.8
+     },
+     "total_s": 261.2,
      "rel_util": {
-      "lut": 0.1844440922418575,
+      "lut": 0.1821682346869914,
       "ff": 0.22019697695096094,
       "bram": 0.2222222222222222,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4349112426035503,
-      "place": 0.9211618257261411,
-      "route": 0.6699029126213593,
-      "bitstream": 1.0397319291527045,
-      "total": 0.8215690333264335
+      "synth": 0.4244152880775813,
+      "place": 0.7378854625550662,
+      "route": 0.33532934131736525,
+      "bitstream": 0.6004842615012107,
+      "total": 0.5422462113348557
      },
      "norm_time": {
-      "synth": 2.3579570227343507,
-      "place": 4.994260399071182,
-      "route": 3.6320106785688218,
-      "bitstream": 5.637111584952945,
-      "total": 4.454298445347482
+      "synth": 2.3297985447727934,
+      "place": 4.05057151606552,
+      "route": 1.8407673648127583,
+      "bitstream": 3.2963170694000867,
+      "total": 2.976623296957148
      }
     },
     "node07": {
@@ -547,53 +822,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.152
+       "wns": 5.693
       }
      },
      "mhz": 100,
-     "wns": 3.152,
-     "whs": 0.01,
+     "wns": 5.693,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 87.3,
-      "place": 398.8,
-      "route": 105.5,
-      "bitstream": 215.2
+      "synth": 86.6,
+      "place": 136.3,
+      "route": 29.3,
+      "bitstream": 24.2
      },
-     "other_s": 197.4,
+     "other_s": 37.6,
      "util": {
-      "lut": 4867.0,
+      "lut": 4808.0,
       "ff": 6058.0,
       "bram": 5.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node07",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node07",
      "route_s": {
-      "init": 22.0,
-      "core": 72.5,
-      "check": 11.0
+      "init": 9.0,
+      "core": 19.3,
+      "check": 1.0
      },
-     "total_s": 806.8,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4868.0,
+       "lutram": 337.0,
+       "ff": 6098.0,
+       "carry": 108.0,
+       "bram": 5.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 87.3,
+       "place": 398.8,
+       "route": 105.5,
+       "bitstream": 215.2
+      },
+      "total_s": 806.8
+     },
+     "total_s": 276.4,
      "rel_util": {
-      "lut": 0.19284412394009035,
+      "lut": 0.1908618157278393,
       "ff": 0.20716777238219,
       "bram": 0.1527777777777778,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.5165680473372781,
-      "place": 0.9193176579068695,
-      "route": 0.6828478964401294,
-      "bitstream": 1.0301579703207275,
-      "total": 0.8350238045953219
+      "synth": 0.49401026811180826,
+      "place": 0.7505506607929516,
+      "route": 0.3508982035928144,
+      "bitstream": 0.585956416464891,
+      "total": 0.5738011210296865
      },
      "norm_time": {
-      "synth": 2.678681811937174,
-      "place": 4.767154109359682,
-      "route": 3.5409318287150167,
-      "bitstream": 5.34192045509647,
-      "total": 4.3300453627238
+      "synth": 2.588313782030899,
+      "place": 3.932429637278545,
+      "route": 1.8384934789323184,
+      "bitstream": 3.070055758562203,
+      "total": 3.0063693926495074
      }
     },
     "node08": {
@@ -602,53 +911,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.869
+       "wns": 4.939
       }
      },
      "mhz": 100,
-     "wns": 3.869,
-     "whs": 0.003,
+     "wns": 4.939,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 74.6,
-      "place": 322.7,
-      "route": 91.5,
-      "bitstream": 211.8
+      "synth": 71.8,
+      "place": 111.9,
+      "route": 22.3,
+      "bitstream": 22.6
      },
-     "other_s": 192.9,
+     "other_s": 35.1,
      "util": {
-      "lut": 2127.0,
+      "lut": 2121.0,
       "ff": 3206.0,
       "bram": 1.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_node08",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_node08",
      "route_s": {
-      "init": 21.0,
-      "core": 61.5,
-      "check": 9.0
+      "init": 9.0,
+      "core": 13.3,
+      "check": 0.0
      },
-     "total_s": 700.6,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2213.0,
+       "lutram": 299.0,
+       "ff": 3274.0,
+       "carry": 92.0,
+       "bram": 1.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 74.6,
+       "place": 322.7,
+       "route": 91.5,
+       "bitstream": 211.8
+      },
+      "total_s": 700.6
+     },
+     "total_s": 228.6,
      "rel_util": {
-      "lut": 0.08427767651953404,
+      "lut": 0.0841967369298559,
       "ff": 0.10963682374666575,
       "bram": 0.041666666666666664,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4414201183431952,
-      "place": 0.7438911940986629,
-      "route": 0.5922330097087378,
-      "bitstream": 1.0138822403063668,
-      "total": 0.7251086731525564
+      "synth": 0.40958357102110665,
+      "place": 0.6161894273127754,
+      "route": 0.26706586826347306,
+      "bitstream": 0.5472154963680388,
+      "total": 0.47456923396304757
      },
      "norm_time": {
-      "synth": 5.237687328042107,
-      "place": 8.826669467165987,
-      "route": 7.027163469219147,
-      "bitstream": 12.030258571157539,
-      "total": 8.603804745192393
+      "synth": 4.8646014792987735,
+      "place": 7.3184478375465,
+      "route": 3.1719265853018155,
+      "bitstream": 6.499248264501304,
+      "total": 5.636432613278233
      }
     },
     "pre02": {
@@ -657,53 +1000,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.005
+       "wns": 3.696
       }
      },
      "mhz": 100,
-     "wns": 4.005,
+     "wns": 3.696,
      "whs": 0.01,
      "steps_s": {
-      "synth": 116.9,
-      "place": 427.5,
-      "route": 118.3,
-      "bitstream": 199.7
+      "synth": 115.7,
+      "place": 150.1,
+      "route": 53.4,
+      "bitstream": 28.6
      },
-     "other_s": 203.5,
+     "other_s": 42.4,
      "util": {
-      "lut": 10408.0,
+      "lut": 10248.0,
       "ff": 13278.0,
       "bram": 17.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre02",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre02",
      "route_s": {
-      "init": 23.0,
-      "core": 85.3,
-      "check": 10.0
+      "init": 9.0,
+      "core": 42.4,
+      "check": 2.0
      },
-     "total_s": 862.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10440.0,
+       "lutram": 735.0,
+       "ff": 13276.0,
+       "carry": 743.0,
+       "bram": 17.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 116.9,
+       "place": 427.5,
+       "route": 118.3,
+       "bitstream": 199.7
+      },
+      "total_s": 862.4
+     },
+     "total_s": 347.8,
      "rel_util": {
-      "lut": 0.41239400903399637,
+      "lut": 0.40681195665118497,
       "ff": 0.4540729088297654,
       "bram": 0.4722222222222222,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.691715976331361,
-      "place": 0.9854771784232365,
-      "route": 0.7656957928802589,
-      "bitstream": 0.9559597893729056,
-      "total": 0.8925688263299524
+      "synth": 0.6600114090131204,
+      "place": 0.8265418502202643,
+      "route": 0.6395209580838324,
+      "bitstream": 0.692493946731235,
+      "total": 0.7220261573593524
      },
      "norm_time": {
-      "synth": 1.6773181985636902,
-      "place": 2.3896495992549616,
-      "route": 1.8567093025280528,
-      "bitstream": 2.3180739012484044,
-      "total": 2.164359342709006
+      "synth": 1.622399239310062,
+      "place": 2.0317540738581847,
+      "route": 1.5720308796926055,
+      "bitstream": 1.702245805240685,
+      "total": 1.7748400595276586
      }
     },
     "pre03": {
@@ -712,53 +1089,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.534
+       "wns": 3.696
       }
      },
      "mhz": 100,
-     "wns": 3.534,
-     "whs": 0.011,
+     "wns": 3.696,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 114.4,
-      "place": 418.2,
-      "route": 121.2,
-      "bitstream": 202.5
+      "synth": 123.9,
+      "place": 146.6,
+      "route": 57.5,
+      "bitstream": 29.1
      },
-     "other_s": 203.6,
+     "other_s": 42.4,
      "util": {
-      "lut": 10412.0,
-      "ff": 13308.0,
+      "lut": 10252.0,
+      "ff": 13307.0,
       "bram": 17.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre03",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre03",
      "route_s": {
-      "init": 23.0,
-      "core": 88.2,
-      "check": 10.0
+      "init": 9.0,
+      "core": 46.5,
+      "check": 2.0
      },
-     "total_s": 856.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10471.0,
+       "lutram": 735.0,
+       "ff": 13306.0,
+       "carry": 744.0,
+       "bram": 17.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 114.4,
+       "place": 418.2,
+       "route": 121.2,
+       "bitstream": 202.5
+      },
+      "total_s": 856.3
+     },
+     "total_s": 357.1,
      "rel_util": {
-      "lut": 0.41255250019811396,
-      "ff": 0.4550988304493537,
+      "lut": 0.40697074351951096,
+      "ff": 0.45506463306203404,
       "bram": 0.4722222222222222,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.676923076923077,
-      "place": 0.9640387275242046,
-      "route": 0.7844660194174757,
-      "bitstream": 0.9693633317376735,
-      "total": 0.8862554336576278
+      "synth": 0.7067883628066172,
+      "place": 0.8072687224669604,
+      "route": 0.688622754491018,
+      "bitstream": 0.7046004842615013,
+      "total": 0.7413327797384265
      },
      "norm_time": {
-      "synth": 1.6408168090073585,
-      "place": 2.3367661741505836,
-      "route": 1.9014937954339466,
-      "bitstream": 2.34967266292695,
-      "total": 2.1482246095515953
+      "synth": 1.7367055840286278,
+      "place": 1.9836038224410064,
+      "route": 1.6920694311727695,
+      "bitstream": 1.731329574622657,
+      "total": 1.8215874028863344
      }
     },
     "pre04": {
@@ -767,53 +1178,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.907
+       "wns": 3.09
       }
      },
      "mhz": 100,
-     "wns": 3.907,
+     "wns": 3.09,
      "whs": 0.01,
      "steps_s": {
-      "synth": 143.3,
-      "place": 448.4,
-      "route": 140.6,
-      "bitstream": 210.1
+      "synth": 135.1,
+      "place": 170.2,
+      "route": 55.1,
+      "bitstream": 38.9
      },
-     "other_s": 211.8,
+     "other_s": 48.4,
      "util": {
-      "lut": 17936.0,
+      "lut": 17779.0,
       "ff": 21262.0,
       "bram": 28.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre04",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre04",
      "route_s": {
-      "init": 25.0,
-      "core": 104.6,
-      "check": 11.0
+      "init": 10.0,
+      "core": 43.1,
+      "check": 2.0
      },
-     "total_s": 942.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 18604.0,
+       "lutram": 1623.0,
+       "ff": 21260.0,
+       "carry": 1162.0,
+       "bram": 28.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 5880,
+       "slicem": 2760,
+       "bram": 48,
+       "dsp": 360,
+       "uram": 64
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 143.3,
+       "place": 448.4,
+       "route": 140.6,
+       "bitstream": 210.1
+      },
+      "total_s": 942.4
+     },
+     "total_s": 399.3,
      "rel_util": {
-      "lut": 0.7106743799033204,
+      "lut": 0.7057679329919415,
       "ff": 0.7271048491895219,
       "bram": 0.7777777777777778,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.8479289940828403,
-      "place": 1.0336560627017057,
-      "route": 0.9100323624595469,
-      "bitstream": 1.0057443752991861,
-      "total": 0.9753674187538812
+      "synth": 0.7706788362806617,
+      "place": 0.9372246696035242,
+      "route": 0.6598802395209581,
+      "bitstream": 0.9418886198547216,
+      "total": 0.8289391737596015
      },
      "norm_time": {
-      "synth": 1.193132914399126,
-      "place": 1.4544721069617335,
-      "route": 1.2805194449015413,
-      "bitstream": 1.4151971757248472,
-      "total": 1.372453329310351
+      "synth": 1.0919720211905142,
+      "place": 1.3279502025975802,
+      "route": 0.9349818951444095,
+      "bitstream": 1.3345585366308732,
+      "total": 1.1745208800370168
      }
     },
     "pre05": {
@@ -822,53 +1267,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.64
+       "wns": 3.937
       }
      },
      "mhz": 100,
-     "wns": 3.64,
+     "wns": 3.937,
      "whs": 0.01,
      "steps_s": {
-      "synth": 143.5,
-      "place": 442.3,
-      "route": 149.1,
-      "bitstream": 204.4
+      "synth": 140.9,
+      "place": 169.2,
+      "route": 62.6,
+      "bitstream": 38.6
      },
-     "other_s": 211.1,
+     "other_s": 48.6,
      "util": {
-      "lut": 17984.0,
+      "lut": 17814.0,
       "ff": 21292.0,
       "bram": 28.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre05",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre05",
      "route_s": {
-      "init": 25.0,
-      "core": 113.1,
-      "check": 11.0
+      "init": 10.0,
+      "core": 49.6,
+      "check": 3.0
      },
-     "total_s": 939.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 18635.0,
+       "lutram": 1623.0,
+       "ff": 21290.0,
+       "carry": 1163.0,
+       "bram": 28.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 5880,
+       "slicem": 2760,
+       "bram": 48,
+       "dsp": 360,
+       "uram": 64
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 143.5,
+       "place": 442.3,
+       "route": 149.1,
+       "bitstream": 204.4
+      },
+      "total_s": 939.3
+     },
+     "total_s": 411.3,
      "rel_util": {
-      "lut": 0.7125762738727316,
+      "lut": 0.707157318089794,
       "ff": 0.7281307708091102,
       "bram": 0.7777777777777778,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.849112426035503,
-      "place": 1.0195942830797602,
-      "route": 0.9650485436893204,
-      "bitstream": 0.9784585926280517,
-      "total": 0.9721589732974539
+      "synth": 0.8037649743297205,
+      "place": 0.9317180616740087,
+      "route": 0.7497005988023953,
+      "bitstream": 0.9346246973365618,
+      "total": 0.8538509445713099
      },
      "norm_time": {
-      "synth": 1.1916091752826972,
-      "place": 1.4308563454385559,
-      "route": 1.3543091161938983,
-      "bitstream": 1.3731282229062927,
-      "total": 1.3642875983141205
+      "synth": 1.1366140938778482,
+      "place": 1.3175541535662936,
+      "route": 1.060160984867584,
+      "bitstream": 1.3216644633774182,
+      "total": 1.2074412902602374
      }
     },
     "pre06": {
@@ -877,53 +1356,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.005
+       "wns": 3.783
       }
      },
      "mhz": 100,
-     "wns": 4.005,
-     "whs": 0.01,
+     "wns": 3.783,
+     "whs": 0.005,
      "steps_s": {
-      "synth": 155.7,
-      "place": 447.9,
-      "route": 157.9,
-      "bitstream": 208.7
+      "synth": 158.3,
+      "place": 186.4,
+      "route": 95.5,
+      "bitstream": 42.0
      },
-     "other_s": 217.5,
+     "other_s": 54.5,
      "util": {
-      "lut": 25525.0,
+      "lut": 25418.0,
       "ff": 29315.0,
       "bram": 39.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre06",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre06",
      "route_s": {
-      "init": 27.0,
-      "core": 118.9,
-      "check": 12.0
+      "init": 11.0,
+      "core": 81.5,
+      "check": 3.0
      },
-     "total_s": 970.2,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 26774.0,
+       "lutram": 2511.0,
+       "ff": 29313.0,
+       "carry": 1582.0,
+       "bram": 39.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 155.7,
+       "place": 447.9,
+       "route": 157.9,
+       "bitstream": 208.7
+      },
+      "total_s": 970.2
+     },
+     "total_s": 482.2,
      "rel_util": {
-      "lut": 1.011371741025438,
+      "lut": 1.0090111547774998,
       "ff": 1.0024964092743314,
       "bram": 1.0833333333333333,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9213017751479289,
-      "place": 1.032503457814661,
-      "route": 1.0220064724919093,
-      "bitstream": 0.9990426041168022,
-      "total": 1.0041399296211966
+      "synth": 0.9030233884768968,
+      "place": 1.026431718061674,
+      "route": 1.1437125748502994,
+      "bitstream": 1.016949152542373,
+      "total": 1.0010379904504878
      },
      "norm_time": {
-      "synth": 0.91094276987986,
-      "place": 1.0208941143320827,
-      "route": 1.0105151558374459,
-      "bitstream": 0.9878094904093968,
-      "total": 0.9928495022048877
+      "synth": 0.8949587764230666,
+      "place": 1.0172649858246767,
+      "route": 1.1334984449230425,
+      "bitstream": 1.0078671060545645,
+      "total": 0.9920980414445763
      }
     },
     "pre07": {
@@ -932,53 +1445,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.46
+       "wns": 3.322
       }
      },
      "mhz": 100,
-     "wns": 3.46,
+     "wns": 3.322,
      "whs": 0.01,
      "steps_s": {
-      "synth": 158.3,
-      "place": 443.2,
-      "route": 156.0,
-      "bitstream": 211.6
+      "synth": 156.1,
+      "place": 185.0,
+      "route": 86.9,
+      "bitstream": 42.0
      },
-     "other_s": 217.0,
+     "other_s": 54.5,
      "util": {
-      "lut": 25536.0,
+      "lut": 25412.0,
       "ff": 29345.0,
       "bram": 39.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre07",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre07",
      "route_s": {
-      "init": 27.0,
-      "core": 117.0,
-      "check": 12.0
+      "init": 11.0,
+      "core": 72.9,
+      "check": 3.0
      },
-     "total_s": 969.1,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 26805.0,
+       "lutram": 2511.0,
+       "ff": 29343.0,
+       "carry": 1583.0,
+       "bram": 39.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1298.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 158.3,
+       "place": 443.2,
+       "route": 156.0,
+       "bitstream": 211.6
+      },
+      "total_s": 969.1
+     },
+     "total_s": 470.0,
      "rel_util": {
-      "lut": 1.0118075917267613,
+      "lut": 1.008772974475011,
       "ff": 1.0035223308939196,
       "bram": 1.0833333333333333,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9366863905325444,
-      "place": 1.0216689718764407,
-      "route": 1.0097087378640777,
-      "bitstream": 1.0129248444231689,
-      "total": 1.0030014489753676
+      "synth": 0.8904734740444951,
+      "place": 1.0187224669603525,
+      "route": 1.0407185628742515,
+      "bitstream": 1.016949152542373,
+      "total": 0.9757110234585842
      },
      "norm_time": {
-      "synth": 0.9257554481618248,
-      "place": 1.0097462998205518,
-      "route": 0.997925639341071,
-      "bitstream": 1.001104214581451,
-      "total": 0.9912966231688725
+      "synth": 0.882729312319175,
+      "place": 1.0098629649456257,
+      "route": 1.0316677678799493,
+      "bitstream": 1.0081050724734346,
+      "total": 0.9672255781498975
      }
     },
     "pre08": {
@@ -987,56 +1535,408 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.949
+       "wns": 3.976
       }
      },
      "mhz": 100,
-     "wns": 2.949,
+     "wns": 3.976,
      "whs": 0.01,
      "steps_s": {
-      "synth": 163.8,
-      "place": 434.9,
-      "route": 153.6,
-      "bitstream": 211.0
+      "synth": 157.6,
+      "place": 183.5,
+      "route": 80.9,
+      "bitstream": 41.2
      },
-     "other_s": 214.7,
+     "other_s": 53.7,
      "util": {
-      "lut": 25266.0,
+      "lut": 25210.0,
       "ff": 29268.0,
       "bram": 36.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_manual_pre08",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_pre08",
      "route_s": {
-      "init": 27.0,
-      "core": 114.6,
-      "check": 12.0
+      "init": 11.0,
+      "core": 66.9,
+      "check": 3.0
      },
-     "total_s": 963.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 26712.0,
+       "lutram": 2361.0,
+       "ff": 29308.0,
+       "carry": 1605.0,
+       "bram": 36.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 163.8,
+       "place": 434.9,
+       "route": 153.6,
+       "bitstream": 211.0
+      },
+      "total_s": 963.3
+     },
+     "total_s": 463.2,
      "rel_util": {
-      "lut": 1.0011094381488232,
+      "lut": 1.0007542376245484,
       "ff": 1.00088913207031,
       "bram": 1.0138888888888888,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9692307692307693,
-      "place": 1.0025357307514984,
-      "route": 0.9941747572815534,
-      "bitstream": 1.010052656773576,
-      "total": 0.9969985510246326
+      "synth": 0.8990302338847689,
+      "place": 1.0104625550660793,
+      "route": 0.9688622754491019,
+      "bitstream": 0.9975786924939468,
+      "total": 0.9615943533319493
      },
      "norm_time": {
-      "synth": 0.9681566592989058,
-      "place": 1.0014247119728614,
-      "route": 0.9930730042061205,
-      "bitstream": 1.0089333076724256,
-      "total": 0.9958936685965202
+      "synth": 0.8983526625065932,
+      "place": 1.0097010005818963,
+      "route": 0.9681320738134996,
+      "bitstream": 0.9968268481798895,
+      "total": 0.9608696293052414
+     }
+    },
+    "seg02_03": {
+     "label": "3--4",
+     "n_nodes": 2,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.073
+      }
+     },
+     "mhz": 100,
+     "wns": 4.073,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 124.3,
+      "place": 152.5,
+      "route": 46.7,
+      "bitstream": 31.2
+     },
+     "other_s": 43.9,
+     "util": {
+      "lut": 12106.0,
+      "ff": 14393.0,
+      "bram": 19.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_seg02_03",
+     "route_s": {
+      "init": 10.0,
+      "core": 33.7,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 12726.0,
+       "lutram": 1471.0,
+       "ff": 14391.0,
+       "carry": 503.0,
+       "bram": 19.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1706.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "total_s": 354.7,
+     "rel_util": {
+      "lut": 0.48056845698860706,
+      "ff": 0.4922029956911292,
+      "bram": 0.5277777777777778,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.7090701654306902,
+      "place": 0.8397577092511014,
+      "route": 0.5592814371257485,
+      "bitstream": 0.7554479418886199,
+      "total": 0.7363504255760847
+     },
+     "norm_time": {
+      "synth": 1.4754821193924101,
+      "place": 1.7474257767837844,
+      "route": 1.1637913995237676,
+      "bitstream": 1.5719881962759146,
+      "total": 1.5322487667840037
+     }
+    },
+    "seg03_08": {
+     "label": "4--9",
+     "n_nodes": 6,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.616
+      }
+     },
+     "mhz": 100,
+     "wns": 4.616,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 152.5,
+      "place": 173.0,
+      "route": 62.7,
+      "bitstream": 39.4
+     },
+     "other_s": 49.3,
+     "util": {
+      "lut": 19958.0,
+      "ff": 22069.0,
+      "bram": 27.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_seg03_08",
+     "route_s": {
+      "init": 10.0,
+      "core": 50.7,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 21244.0,
+       "lutram": 2121.0,
+       "ff": 22087.0,
+       "carry": 953.0,
+       "bram": 27.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1230.0
+      },
+      "rect": [
+       93,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 5880,
+       "slicem": 2760,
+       "bram": 48,
+       "dsp": 360,
+       "uram": 64
+      }
+     },
+     "total_s": 427.6,
+     "rel_util": {
+      "lut": 0.7922670795125243,
+      "ff": 0.7547021407564463,
+      "bram": 0.75,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.869937250427838,
+      "place": 0.9526431718061674,
+      "route": 0.7508982035928145,
+      "bitstream": 0.953995157384988,
+      "total": 0.8876894332572141
+     },
+     "norm_time": {
+      "synth": 1.0980353379861543,
+      "place": 1.2024268033354626,
+      "route": 0.9477841791114635,
+      "bitstream": 1.2041332803730451,
+      "total": 1.1204421541829082
+     }
+    },
+    "seg04_08": {
+     "label": "5--9",
+     "n_nodes": 5,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.467
+      }
+     },
+     "mhz": 100,
+     "wns": 4.467,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 133.2,
+      "place": 149.6,
+      "route": 48.1,
+      "bitstream": 31.5
+     },
+     "other_s": 43.3,
+     "util": {
+      "lut": 11998.0,
+      "ff": 14389.0,
+      "bram": 16.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_manual_seg04_08",
+     "route_s": {
+      "init": 10.0,
+      "core": 36.1,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 12712.0,
+       "lutram": 1329.0,
+       "ff": 14407.0,
+       "carry": 533.0,
+       "bram": 16.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1230.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "total_s": 362.4,
+     "rel_util": {
+      "lut": 0.4762812115438053,
+      "ff": 0.49206620614185076,
+      "bram": 0.4444444444444444,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.7598402738163148,
+      "place": 0.8237885462555066,
+      "route": 0.5760479041916168,
+      "bitstream": 0.7627118644067797,
+      "total": 0.7523354785135976
+     },
+     "norm_time": {
+      "synth": 1.5953605882402722,
+      "place": 1.7296263767896705,
+      "route": 1.2094701412311235,
+      "bitstream": 1.6013897796525411,
+      "total": 1.5796035205230903
      }
     }
-   }
+   },
+   "split": {
+    "weights": [
+     2576.0,
+     7672.0,
+     4.0,
+     7527.0,
+     35.0,
+     7604.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "splits": {
+     "1": [
+      "pre03",
+      "seg03_08"
+     ],
+     "2": [
+      "pre02",
+      "seg02_03",
+      "seg04_08"
+     ],
+     "3": [
+      "node00",
+      "node01",
+      "seg02_03",
+      "seg04_08"
+     ]
+    },
+    "segments": {
+     "1": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "2": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "3": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       8
+      ]
+     ]
+    }
+   },
+   "connected": {}
   },
   "target": {
    "info": {
@@ -1135,33 +2035,67 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 0.525
+       "wns": 4.195
       }
      },
      "mhz": 100,
-     "wns": 0.525,
-     "whs": 0.003,
+     "wns": 4.195,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 156.2,
-      "place": 413.9,
-      "route": 123.1,
-      "bitstream": 202.7
+      "synth": 154.9,
+      "place": 145.9,
+      "route": 43.8,
+      "bitstream": 30.7
      },
-     "other_s": 201.5,
+     "other_s": 42.8,
      "util": {
-      "lut": 10084.0,
+      "lut": 10061.0,
       "ff": 16078.0,
       "bram": 32.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_full",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_full",
      "route_s": {
-      "init": 24.0,
-      "core": 89.1,
-      "check": 10.0
+      "init": 9.0,
+      "core": 32.8,
+      "check": 2.0
      },
-     "total_s": 895.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10560.0,
+       "lutram": 956.0,
+       "ff": 16096.0,
+       "carry": 624.0,
+       "bram": 32.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 156.2,
+       "place": 413.9,
+       "route": 123.1,
+       "bitstream": 202.7
+      },
+      "total_s": 895.9
+     },
+     "total_s": 375.3,
      "rel_util": {
       "lut": 1.0,
       "ff": 1.0,
@@ -1174,14 +2108,14 @@
       "place": 1.0,
       "route": 1.0,
       "bitstream": 1.0,
-      "total": 1.0000000000000002
+      "total": 1.0
      },
      "norm_time": {
       "synth": 1.0,
       "place": 1.0,
       "route": 1.0,
       "bitstream": 1.0,
-      "total": 1.0000000000000002
+      "total": 1.0
      }
     },
     "node00": {
@@ -1190,53 +2124,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.494
+       "wns": 4.939
       }
      },
      "mhz": 100,
-     "wns": 3.494,
-     "whs": 0.002,
+     "wns": 4.939,
+     "whs": 0.005,
      "steps_s": {
-      "synth": 72.7,
-      "place": 323.7,
-      "route": 94.0,
-      "bitstream": 212.4
+      "synth": 72.8,
+      "place": 114.3,
+      "route": 23.7,
+      "bitstream": 22.7
      },
-     "other_s": 193.8,
+     "other_s": 35.5,
      "util": {
-      "lut": 2589.0,
+      "lut": 2576.0,
       "ff": 4041.0,
       "bram": 2.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node00",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node00",
      "route_s": {
-      "init": 21.0,
-      "core": 64.0,
-      "check": 9.0
+      "init": 9.0,
+      "core": 13.7,
+      "check": 1.0
      },
-     "total_s": 702.8,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2634.0,
+       "lutram": 328.0,
+       "ff": 4039.0,
+       "carry": 127.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 72.7,
+       "place": 323.7,
+       "route": 94.0,
+       "bitstream": 212.4
+      },
+      "total_s": 702.8
+     },
+     "total_s": 233.5,
      "rel_util": {
-      "lut": 0.256743355811186,
+      "lut": 0.2560381671802008,
       "ff": 0.25133723099888045,
       "bram": 0.07692307692307693,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.46542893725992324,
-      "place": 0.782072964484175,
-      "route": 0.7636068237205524,
-      "bitstream": 1.0478539713862853,
-      "total": 0.7844625516240653
+      "synth": 0.46998063266623624,
+      "place": 0.7834132967786155,
+      "route": 0.541095890410959,
+      "bitstream": 0.739413680781759,
+      "total": 0.6221689315214495
      },
      "norm_time": {
-      "synth": 1.8128178460135445,
-      "place": 3.0461273749935964,
-      "route": 2.9742028622626697,
-      "bitstream": 4.081328484920549,
-      "total": 3.055434673842053
+      "synth": 1.835588177505824,
+      "place": 3.0597520104385287,
+      "route": 2.113340742789075,
+      "bitstream": 2.8879041313452163,
+      "total": 2.429985100946158
      }
     },
     "node01": {
@@ -1245,53 +2213,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.341
+       "wns": 5.17
       }
      },
      "mhz": 100,
-     "wns": 4.341,
-     "whs": 0.004,
+     "wns": 5.17,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 73.0,
-      "place": 316.0,
-      "route": 100.4,
-      "bitstream": 215.3
+      "synth": 72.9,
+      "place": 116.5,
+      "route": 24.3,
+      "bitstream": 22.7
      },
-     "other_s": 193.2,
+     "other_s": 35.0,
      "util": {
-      "lut": 2367.0,
+      "lut": 2364.0,
       "ff": 3150.0,
       "bram": 1.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node01",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node01",
      "route_s": {
-      "init": 21.0,
-      "core": 70.4,
-      "check": 9.0
+      "init": 9.0,
+      "core": 15.3,
+      "check": 0.0
      },
-     "total_s": 704.7,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2345.0,
+       "lutram": 340.0,
+       "ff": 3148.0,
+       "carry": 98.0,
+       "bram": 1.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 73.0,
+       "place": 316.0,
+       "route": 100.4,
+       "bitstream": 215.3
+      },
+      "total_s": 704.7
+     },
+     "total_s": 236.4,
      "rel_util": {
-      "lut": 0.2347282824276081,
+      "lut": 0.23496670311102277,
       "ff": 0.19591989053364847,
       "bram": 0.03076923076923077,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.46734955185659416,
-      "place": 0.7634694370620924,
-      "route": 0.8155970755483347,
-      "bitstream": 1.062160828811051,
-      "total": 0.7865833240317002
+      "synth": 0.47062621045836023,
+      "place": 0.798492117888965,
+      "route": 0.5547945205479452,
+      "bitstream": 0.739413680781759,
+      "total": 0.6298960831334932
      },
      "norm_time": {
-      "synth": 1.9910236083320216,
-      "place": 3.2525668793131133,
-      "route": 3.4746433924078612,
-      "bitstream": 4.525065398280793,
-      "total": 3.35103770153598
+      "synth": 2.002948520905906,
+      "place": 3.398320303756716,
+      "route": 2.361162297475836,
+      "bitstream": 3.146887073750117,
+      "total": 2.6807887023714363
      }
     },
     "node02": {
@@ -1300,53 +2302,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.885
+       "wns": 5.019
       }
      },
      "mhz": 100,
-     "wns": 3.885,
+     "wns": 5.019,
      "whs": 0.01,
      "steps_s": {
-      "synth": 98.5,
-      "place": 399.0,
-      "route": 113.1,
-      "bitstream": 217.4
+      "synth": 98.6,
+      "place": 137.7,
+      "route": 42.4,
+      "bitstream": 26.9
      },
-     "other_s": 200.6,
+     "other_s": 40.4,
      "util": {
-      "lut": 7489.0,
+      "lut": 7387.0,
       "ff": 10959.0,
       "bram": 15.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node02",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node02",
      "route_s": {
-      "init": 23.0,
-      "core": 80.1,
-      "check": 10.0
+      "init": 9.0,
+      "core": 32.4,
+      "check": 1.0
      },
-     "total_s": 828.0,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 7488.0,
+       "lutram": 683.0,
+       "ff": 10957.0,
+       "carry": 475.0,
+       "bram": 15.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 98.5,
+       "place": 399.0,
+       "route": 113.1,
+       "bitstream": 217.4
+      },
+      "total_s": 828.0
+     },
+     "total_s": 305.6,
      "rel_util": {
-      "lut": 0.742661642205474,
+      "lut": 0.7342212503727263,
       "ff": 0.6816146286851599,
       "bram": 0.47692307692307695,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.6306017925736236,
-      "place": 0.9640009664170089,
-      "route": 0.9187652315190902,
-      "bitstream": 1.0725209669462261,
-      "total": 0.9242102913271572
+      "synth": 0.6365397030342156,
+      "place": 0.9437971213159697,
+      "route": 0.9680365296803654,
+      "bitstream": 0.8762214983713354,
+      "total": 0.8142819078070876
      },
      "norm_time": {
-      "synth": 0.8491104922302604,
-      "place": 1.2980352176991745,
-      "route": 1.2371249291812665,
-      "bitstream": 1.4441582895828207,
-      "total": 1.2444567469279013
+      "synth": 0.8669589755282582,
+      "place": 1.2854396693596821,
+      "route": 1.318453435104123,
+      "bitstream": 1.19340253081278,
+      "total": 1.109041596649128
      }
     },
     "node03": {
@@ -1355,53 +2391,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.052
+       "wns": 4.479
       }
      },
      "mhz": 100,
-     "wns": 3.052,
-     "whs": 0.01,
+     "wns": 4.479,
+     "whs": 0.002,
      "steps_s": {
-      "synth": 74.9,
-      "place": 405.8,
-      "route": 106.2,
-      "bitstream": 214.4
+      "synth": 76.3,
+      "place": 136.4,
+      "route": 30.3,
+      "bitstream": 24.8
      },
-     "other_s": 200.0,
+     "other_s": 38.2,
      "util": {
-      "lut": 4896.0,
+      "lut": 4830.0,
       "ff": 6541.0,
       "bram": 8.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node03",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node03",
      "route_s": {
-      "init": 22.0,
-      "core": 74.2,
-      "check": 10.0
+      "init": 9.0,
+      "core": 20.3,
+      "check": 1.0
      },
-     "total_s": 801.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4847.0,
+       "lutram": 631.0,
+       "ff": 6539.0,
+       "carry": 85.0,
+       "bram": 8.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1706.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 74.9,
+       "place": 405.8,
+       "route": 106.2,
+       "bitstream": 214.4
+      },
+      "total_s": 801.3
+     },
+     "total_s": 267.8,
      "rel_util": {
-      "lut": 0.4855216184053947,
+      "lut": 0.48007156346287644,
       "ff": 0.40682920761288716,
       "bram": 0.24615384615384617,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4795134443021768,
-      "place": 0.9804300555689781,
-      "route": 0.8627132412672625,
-      "bitstream": 1.0577207696102615,
-      "total": 0.8944078580198683
+      "synth": 0.4925758553905745,
+      "place": 0.9348869088416724,
+      "route": 0.6917808219178083,
+      "bitstream": 0.8078175895765473,
+      "total": 0.7135624833466561
      },
      "norm_time": {
-      "synth": 0.9876253211485193,
-      "place": 2.0193334722952563,
-      "route": 1.7768791513355953,
-      "bitstream": 2.1785245589766906,
-      "total": 1.842158668356281
+      "synth": 1.0260467248622298,
+      "place": 1.9473907225374878,
+      "route": 1.44099520689753,
+      "bitstream": 1.682702436589988,
+      "total": 1.4863669037165024
      }
     },
     "node04": {
@@ -1410,53 +2481,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.067
+       "wns": 4.399
       }
      },
      "mhz": 100,
-     "wns": 3.067,
+     "wns": 4.399,
      "whs": 0.01,
      "steps_s": {
-      "synth": 89.3,
-      "place": 413.0,
-      "route": 115.8,
-      "bitstream": 196.8
+      "synth": 91.3,
+      "place": 142.2,
+      "route": 34.7,
+      "bitstream": 27.7
      },
-     "other_s": 204.0,
+     "other_s": 40.2,
      "util": {
-      "lut": 5630.0,
+      "lut": 5487.0,
       "ff": 8161.0,
       "bram": 21.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node04",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node04",
      "route_s": {
-      "init": 23.0,
-      "core": 81.8,
-      "check": 11.0
+      "init": 9.0,
+      "core": 23.7,
+      "check": 2.0
      },
-     "total_s": 814.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 6022.0,
+       "lutram": 979.0,
+       "ff": 9764.0,
+       "carry": 126.0,
+       "bram": 21.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 89.3,
+       "place": 413.0,
+       "route": 115.8,
+       "bitstream": 196.8
+      },
+      "total_s": 814.9
+     },
+     "total_s": 295.9,
      "rel_util": {
-      "lut": 0.5583101943673145,
+      "lut": 0.5453732233376404,
       "ff": 0.5075880084587635,
       "bram": 0.6461538461538462,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.5717029449423816,
-      "place": 0.9978255617298865,
-      "route": 0.9406986190089358,
-      "bitstream": 0.9708929452392699,
-      "total": 0.9095881236745174
+      "synth": 0.5894125242091671,
+      "place": 0.9746401644962301,
+      "route": 0.7922374429223745,
+      "bitstream": 0.9022801302931596,
+      "total": 0.7884359179323207
      },
      "norm_time": {
-      "synth": 1.023988010088628,
-      "place": 1.7872243276170827,
-      "route": 1.6849031747932697,
-      "bitstream": 1.738984806357513,
-      "total": 1.6291805753346063
+      "synth": 1.0807507574391162,
+      "place": 1.787106742299357,
+      "route": 1.4526518886899964,
+      "bitstream": 1.6544268982831198,
+      "total": 1.4456813869723126
      }
     },
     "node05": {
@@ -1465,53 +2570,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.142
+       "wns": 5.499
       }
      },
      "mhz": 100,
-     "wns": 4.142,
+     "wns": 5.499,
      "whs": 0.01,
      "steps_s": {
       "synth": 76.4,
-      "place": 401.9,
-      "route": 106.4,
-      "bitstream": 198.8
+      "place": 139.8,
+      "route": 30.3,
+      "bitstream": 25.1
      },
-     "other_s": 202.9,
+     "other_s": 39.9,
      "util": {
-      "lut": 4225.0,
+      "lut": 4136.0,
       "ff": 6488.0,
       "bram": 11.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node05",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node05",
      "route_s": {
-      "init": 22.0,
-      "core": 73.4,
-      "check": 11.0
+      "init": 9.0,
+      "core": 19.3,
+      "check": 2.0
      },
-     "total_s": 783.5,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4868.0,
+       "lutram": 596.0,
+       "ff": 8411.0,
+       "carry": 82.0,
+       "bram": 11.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 76.4,
+       "place": 401.9,
+       "route": 106.4,
+       "bitstream": 198.8
+      },
+      "total_s": 783.5
+     },
+     "total_s": 271.6,
      "rel_util": {
-      "lut": 0.4189805632685442,
+      "lut": 0.41109233674585033,
       "ff": 0.40353277770867024,
       "bram": 0.35384615384615387,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.48911651728553146,
-      "place": 0.9710074897318193,
-      "route": 0.8643379366368806,
-      "bitstream": 0.9807597434632462,
-      "total": 0.8745395691483426
+      "synth": 0.4932214331826985,
+      "place": 0.9581905414667581,
+      "route": 0.6917808219178083,
+      "bitstream": 0.8175895765472313,
+      "total": 0.723687716493472
      },
      "norm_time": {
-      "synth": 1.1673966769958104,
-      "place": 2.3175478169125836,
-      "route": 2.0629547344488297,
-      "bitstream": 2.3408239652268343,
-      "total": 2.0873034355720446
+      "synth": 1.1997826013663273,
+      "place": 2.330840192866792,
+      "route": 1.6827869558305293,
+      "bitstream": 1.9888222267025373,
+      "total": 1.7604018654837574
      }
     },
     "node06": {
@@ -1520,53 +2659,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.489
+       "wns": 4.45
       }
      },
      "mhz": 100,
-     "wns": 3.489,
+     "wns": 4.45,
      "whs": 0.01,
      "steps_s": {
-      "synth": 90.6,
-      "place": 413.9,
-      "route": 113.8,
-      "bitstream": 197.8
+      "synth": 89.0,
+      "place": 141.0,
+      "route": 33.8,
+      "bitstream": 27.9
      },
-     "other_s": 204.4,
+     "other_s": 40.4,
      "util": {
-      "lut": 5618.0,
+      "lut": 5493.0,
       "ff": 8162.0,
       "bram": 21.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node06",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node06",
      "route_s": {
-      "init": 23.0,
-      "core": 80.8,
-      "check": 10.0
+      "init": 9.0,
+      "core": 22.8,
+      "check": 2.0
      },
-     "total_s": 816.1,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 6022.0,
+       "lutram": 979.0,
+       "ff": 9765.0,
+       "carry": 126.0,
+       "bram": 21.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 90.6,
+       "place": 413.9,
+       "route": 113.8,
+       "bitstream": 197.8
+      },
+      "total_s": 816.1
+     },
+     "total_s": 291.7,
      "rel_util": {
-      "lut": 0.5571201904006347,
+      "lut": 0.5459695855282775,
       "ff": 0.5076502052494092,
       "bram": 0.6461538461538462,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.5800256081946222,
-      "place": 1.0,
-      "route": 0.9244516653127539,
-      "bitstream": 0.9758263443512581,
-      "total": 0.9109275588793394
+      "synth": 0.5745642349903163,
+      "place": 0.9664153529814942,
+      "route": 0.771689497716895,
+      "bitstream": 0.9087947882736156,
+      "total": 0.7772448707700506
      },
      "norm_time": {
-      "synth": 1.0411139610243094,
-      "place": 1.7949448202207192,
-      "route": 1.6593397281975455,
-      "bitstream": 1.7515544422282106,
-      "total": 1.6350647034067745
+      "synth": 1.0523740703145044,
+      "place": 1.7700900903598786,
+      "route": 1.413429462321078,
+      "bitstream": 1.6645520416568083,
+      "total": 1.423604705045964
      }
     },
     "node07": {
@@ -1575,53 +2748,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.123
+       "wns": 5.407
       }
      },
      "mhz": 100,
-     "wns": 4.123,
-     "whs": 0.003,
+     "wns": 5.407,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 89.3,
-      "place": 383.9,
-      "route": 102.8,
-      "bitstream": 217.9
+      "synth": 87.8,
+      "place": 138.9,
+      "route": 27.5,
+      "bitstream": 24.8
      },
-     "other_s": 200.1,
+     "other_s": 38.7,
      "util": {
-      "lut": 3618.0,
+      "lut": 3592.0,
       "ff": 5903.0,
       "bram": 9.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node07",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node07",
      "route_s": {
-      "init": 22.0,
-      "core": 69.8,
-      "check": 11.0
+      "init": 9.0,
+      "core": 17.5,
+      "check": 1.0
      },
-     "total_s": 793.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4523.0,
+       "lutram": 305.0,
+       "ff": 7868.0,
+       "carry": 103.0,
+       "bram": 9.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1842.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 89.3,
+       "place": 383.9,
+       "route": 102.8,
+       "bitstream": 217.9
+      },
+      "total_s": 793.9
+     },
+     "total_s": 279.0,
      "rel_util": {
-      "lut": 0.35878619595398653,
+      "lut": 0.357022164794752,
       "ff": 0.3671476551809927,
       "bram": 0.2923076923076923,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.5717029449423816,
-      "place": 0.9275187243295482,
-      "route": 0.8350934199837531,
-      "bitstream": 1.0749876665022202,
-      "total": 0.8861480075901329
+      "synth": 0.5668173014848289,
+      "place": 0.952021932830706,
+      "route": 0.6278538812785388,
+      "bitstream": 0.8078175895765473,
+      "total": 0.7434052757793764
      },
      "norm_time": {
-      "synth": 1.5934362898836307,
-      "place": 2.5851572183911453,
-      "route": 2.327551699037083,
-      "bitstream": 2.996179001937089,
-      "total": 2.469849781243477
+      "synth": 1.587624963874962,
+      "place": 2.6665625462721976,
+      "route": 1.7585851613428114,
+      "bitstream": 2.262653888844555,
+      "total": 2.0822384408731365
      }
     },
     "node08": {
@@ -1630,53 +2838,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.869
+       "wns": 4.939
       }
      },
      "mhz": 100,
-     "wns": 3.869,
-     "whs": 0.003,
+     "wns": 4.939,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 72.1,
-      "place": 322.1,
-      "route": 91.1,
-      "bitstream": 211.5
+      "synth": 71.9,
+      "place": 112.5,
+      "route": 22.2,
+      "bitstream": 22.5
      },
-     "other_s": 193.1,
+     "other_s": 35.1,
      "util": {
-      "lut": 2127.0,
+      "lut": 2121.0,
       "ff": 3206.0,
       "bram": 1.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_node08",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_node08",
      "route_s": {
-      "init": 21.0,
-      "core": 61.1,
-      "check": 9.0
+      "init": 9.0,
+      "core": 12.2,
+      "check": 1.0
      },
-     "total_s": 696.8,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2213.0,
+       "lutram": 299.0,
+       "ff": 3274.0,
+       "carry": 92.0,
+       "bram": 1.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 72.1,
+       "place": 322.1,
+       "route": 91.1,
+       "bitstream": 211.5
+      },
+      "total_s": 696.8
+     },
+     "total_s": 229.1,
      "rel_util": {
-      "lut": 0.2109282030940103,
+      "lut": 0.21081403439021967,
       "ff": 0.19940291080980221,
       "bram": 0.046153846153846156,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4615877080665813,
-      "place": 0.7782072964484176,
-      "route": 0.7400487408610885,
-      "bitstream": 1.043413912185496,
-      "total": 0.7777653755999554
+      "synth": 0.46417043253712076,
+      "place": 0.7710760795065112,
+      "route": 0.5068493150684932,
+      "bitstream": 0.7328990228013029,
+      "total": 0.6104449773514521
      },
      "norm_time": {
-      "synth": 2.1883641034994854,
-      "place": 3.6894416442810734,
-      "route": 3.5085338518303795,
-      "bitstream": 4.94677286811403,
-      "total": 3.6873465197696054
+      "synth": 2.2018004345855595,
+      "place": 3.657612652482324,
+      "route": 2.404248448328199,
+      "bitstream": 3.476519127017401,
+      "total": 2.8956562551310507
      }
     },
     "pre02": {
@@ -1685,53 +2927,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.869
+       "wns": 4.784
       }
      },
      "mhz": 100,
-     "wns": 3.869,
-     "whs": 0.003,
+     "wns": 4.784,
+     "whs": 0.01,
      "steps_s": {
       "synth": 74.6,
-      "place": 366.0,
-      "route": 95.2,
-      "bitstream": 211.1
+      "place": 116.9,
+      "route": 25.2,
+      "bitstream": 23.0
      },
-     "other_s": 193.7,
+     "other_s": 35.4,
      "util": {
-      "lut": 2678.0,
+      "lut": 2670.0,
       "ff": 4101.0,
       "bram": 2.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre02",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre02",
      "route_s": {
-      "init": 21.0,
-      "core": 65.2,
-      "check": 9.0
+      "init": 9.0,
+      "core": 15.2,
+      "check": 1.0
      },
-     "total_s": 746.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2733.0,
+       "lutram": 376.0,
+       "ff": 4099.0,
+       "carry": 129.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 74.6,
+       "place": 366.0,
+       "route": 95.2,
+       "bitstream": 211.1
+      },
+      "total_s": 746.9
+     },
+     "total_s": 239.7,
      "rel_util": {
-      "lut": 0.2655692185640619,
+      "lut": 0.26538117483351553,
       "ff": 0.25506903843761664,
       "bram": 0.07692307692307693,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.47759282970550576,
-      "place": 0.884271563179512,
-      "route": 0.7733549959382616,
-      "bitstream": 1.0414405525407007,
-      "total": 0.8336867954012726
+      "synth": 0.4816010329244673,
+      "place": 0.8012337217272104,
+      "route": 0.5753424657534246,
+      "bitstream": 0.749185667752443,
+      "total": 0.6386890487609912
      },
      "norm_time": {
-      "synth": 1.7983741952017624,
-      "place": 3.3297215993660187,
-      "route": 2.9120656381782783,
-      "bitstream": 3.9215409006050876,
-      "total": 3.1392448262981447
+      "synth": 1.8147520570236202,
+      "place": 3.019180701984069,
+      "route": 2.167985223949515,
+      "bitstream": 2.823055057399749,
+      "total": 2.4066855878593008
      }
     },
     "pre03": {
@@ -1740,53 +3016,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.005
+       "wns": 4.279
       }
      },
      "mhz": 100,
-     "wns": 4.005,
+     "wns": 4.279,
      "whs": 0.011,
      "steps_s": {
-      "synth": 109.6,
-      "place": 412.7,
-      "route": 114.3,
-      "bitstream": 214.4
+      "synth": 109.7,
+      "place": 142.6,
+      "route": 41.2,
+      "bitstream": 27.2
      },
-     "other_s": 201.1,
+     "other_s": 40.9,
      "util": {
-      "lut": 7939.0,
+      "lut": 7752.0,
       "ff": 11977.0,
       "bram": 17.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre03",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre03",
      "route_s": {
-      "init": 23.0,
-      "core": 81.3,
-      "check": 10.0
+      "init": 9.0,
+      "core": 30.2,
+      "check": 2.0
      },
-     "total_s": 851.0,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 7929.0,
+       "lutram": 727.0,
+       "ff": 11975.0,
+       "carry": 506.0,
+       "bram": 17.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 109.6,
+       "place": 412.7,
+       "route": 114.3,
+       "bitstream": 214.4
+      },
+      "total_s": 851.0
+     },
+     "total_s": 320.7,
      "rel_util": {
-      "lut": 0.7872867909559699,
+      "lut": 0.7704999503031508,
       "ff": 0.7449309615623834,
       "bram": 0.5230769230769231,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.7016645326504481,
-      "place": 0.9971007489731819,
-      "route": 0.9285134037367994,
-      "bitstream": 1.0577207696102615,
-      "total": 0.9498827994195782
+      "synth": 0.7081988379599742,
+      "place": 0.9773817683344755,
+      "route": 0.9406392694063929,
+      "bitstream": 0.8859934853420195,
+      "total": 0.8545163868904876
      },
      "norm_time": {
-      "synth": 0.8912438779754527,
-      "place": 1.2665025762244069,
-      "route": 1.179383948013841,
-      "bitstream": 1.3435012269492224,
-      "total": 1.2065270373280044
+      "synth": 0.9191419644885578,
+      "place": 1.2685033502596954,
+      "route": 1.2208167814109545,
+      "bitstream": 1.1498942796731242,
+      "total": 1.1090414562055206
      }
     },
     "pre04": {
@@ -1795,53 +3105,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.883
+       "wns": 4.279
       }
      },
      "mhz": 100,
-     "wns": 3.883,
-     "whs": 0.011,
+     "wns": 4.279,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 117.1,
-      "place": 411.1,
-      "route": 116.6,
-      "bitstream": 205.9
+      "synth": 116.0,
+      "place": 149.0,
+      "route": 43.9,
+      "bitstream": 27.1
      },
-     "other_s": 201.5,
+     "other_s": 41.0,
      "util": {
-      "lut": 8208.0,
+      "lut": 8010.0,
       "ff": 12297.0,
       "bram": 17.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre04",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre04",
      "route_s": {
-      "init": 23.0,
-      "core": 82.6,
-      "check": 11.0
+      "init": 9.0,
+      "core": 32.9,
+      "check": 2.0
      },
-     "total_s": 850.7,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 8245.0,
+       "lutram": 823.0,
+       "ff": 12295.0,
+       "carry": 505.0,
+       "bram": 17.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 117.1,
+       "place": 411.1,
+       "route": 116.6,
+       "bitstream": 205.9
+      },
+      "total_s": 850.7
+     },
+     "total_s": 336.0,
      "rel_util": {
-      "lut": 0.813962713209044,
+      "lut": 0.7961435245005467,
       "ff": 0.7648339345689762,
       "bram": 0.5230769230769231,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.7496798975672215,
-      "place": 0.9932350809374246,
-      "route": 0.9471974004874086,
-      "bitstream": 1.0157868771583622,
-      "total": 0.9495479406183728
+      "synth": 0.748870238863783,
+      "place": 1.0212474297464016,
+      "route": 1.0022831050228311,
+      "bitstream": 0.8827361563517916,
+      "total": 0.8952837729816147
      },
      "norm_time": {
-      "synth": 0.9210248644088526,
-      "place": 1.220246412789107,
-      "route": 1.1636864749652813,
-      "bitstream": 1.2479525912847131,
-      "total": 1.1665742486836832
+      "synth": 0.9406221564554957,
+      "place": 1.2827428702470094,
+      "route": 1.258922636658515,
+      "bitstream": 1.1087651022541043,
+      "total": 1.124525597998505
      }
     },
     "pre05": {
@@ -1850,53 +3194,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.02
+       "wns": 4.008
       }
      },
      "mhz": 100,
-     "wns": 2.02,
-     "whs": 0.004,
+     "wns": 4.008,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 123.8,
-      "place": 433.5,
-      "route": 122.3,
-      "bitstream": 201.7
+      "synth": 125.0,
+      "place": 154.1,
+      "route": 62.6,
+      "bitstream": 30.2
      },
-     "other_s": 206.0,
+     "other_s": 43.4,
      "util": {
-      "lut": 9453.0,
+      "lut": 9223.0,
       "ff": 14050.0,
       "bram": 30.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre05",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre05",
      "route_s": {
-      "init": 24.0,
-      "core": 88.3,
-      "check": 10.0
+      "init": 9.0,
+      "core": 51.6,
+      "check": 2.0
      },
-     "total_s": 881.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 9707.0,
+       "lutram": 1219.0,
+       "ff": 15653.0,
+       "carry": 547.0,
+       "bram": 30.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 123.8,
+       "place": 433.5,
+       "route": 122.3,
+       "bitstream": 201.7
+      },
+      "total_s": 881.3
+     },
+     "total_s": 371.9,
      "rel_util": {
-      "lut": 0.9374256247520825,
+      "lut": 0.9167080807076832,
       "ff": 0.8738649085707177,
       "bram": 0.9230769230769231,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.7925736235595391,
-      "place": 1.0473544334380285,
-      "route": 0.9935012185215273,
-      "bitstream": 0.9950666008880118,
-      "total": 0.9837035383413328
+      "synth": 0.8069722401549386,
+      "place": 1.05620287868403,
+      "route": 1.4292237442922375,
+      "bitstream": 0.9837133550488599,
+      "total": 0.9909405808686383
      },
      "norm_time": {
-      "synth": 0.8454789400163326,
-      "place": 1.1172666991208167,
-      "route": 1.0598187123210707,
-      "bitstream": 1.0614885859890735,
-      "total": 1.0493670242921824
+      "synth": 0.8802935821531863,
+      "place": 1.1521692683985716,
+      "route": 1.5590827378644911,
+      "bitstream": 1.0730933606360815,
+      "total": 1.080977250799021
      }
     },
     "pre06": {
@@ -1905,53 +3283,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.005
+       "wns": 4.054
       }
      },
      "mhz": 100,
-     "wns": 4.005,
-     "whs": 0.01,
+     "wns": 4.054,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 153.6,
-      "place": 418.5,
-      "route": 126.9,
-      "bitstream": 198.3
+      "synth": 151.4,
+      "place": 147.8,
+      "route": 48.9,
+      "bitstream": 29.7
      },
-     "other_s": 203.2,
+     "other_s": 42.5,
      "util": {
-      "lut": 9387.0,
+      "lut": 9333.0,
       "ff": 14493.0,
       "bram": 26.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre06",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre06",
      "route_s": {
-      "init": 23.0,
-      "core": 92.9,
-      "check": 11.0
+      "init": 9.0,
+      "core": 37.9,
+      "check": 2.0
      },
-     "total_s": 897.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 9555.0,
+       "lutram": 1031.0,
+       "ff": 14491.0,
+       "carry": 551.0,
+       "bram": 26.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 153.6,
+       "place": 418.5,
+       "route": 126.9,
+       "bitstream": 198.3
+      },
+      "total_s": 897.3
+     },
+     "total_s": 377.8,
      "rel_util": {
-      "lut": 0.9308806029353431,
+      "lut": 0.9276413875360302,
       "ff": 0.9014180868267198,
       "bram": 0.8,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9833546734955186,
-      "place": 1.0111137956028027,
-      "route": 1.0308692120227458,
-      "bitstream": 0.9782930439072522,
-      "total": 1.0015626744056256
+      "synth": 0.9774047772756618,
+      "place": 1.0130226182316655,
+      "route": 1.1164383561643836,
+      "bitstream": 0.9674267100977199,
+      "total": 1.0066613375965894
      },
      "norm_time": {
-      "synth": 1.0563703555479715,
-      "place": 1.086190637568836,
-      "route": 1.1074129257523564,
-      "bitstream": 1.0509328917397178,
-      "total": 1.0759303301061391
+      "synth": 1.0536450727708597,
+      "place": 1.0920412045461039,
+      "route": 1.2035236581345616,
+      "bitstream": 1.0428886885560011,
+      "total": 1.0851837263001485
      }
     },
     "pre07": {
@@ -1960,53 +3372,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.272
+       "wns": 4.282
       }
      },
      "mhz": 100,
-     "wns": 2.272,
-     "whs": 0.004,
+     "wns": 4.282,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 150.6,
-      "place": 425.3,
-      "route": 128.0,
-      "bitstream": 203.0
+      "synth": 151.1,
+      "place": 155.9,
+      "route": 47.9,
+      "bitstream": 32.3
      },
-     "other_s": 208.2,
+     "other_s": 44.8,
      "util": {
-      "lut": 10644.0,
+      "lut": 10312.0,
       "ff": 16246.0,
       "bram": 39.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre07",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre07",
      "route_s": {
-      "init": 24.0,
-      "core": 93.0,
-      "check": 11.0
+      "init": 10.0,
+      "core": 34.9,
+      "check": 3.0
      },
-     "total_s": 906.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 11015.0,
+       "lutram": 1427.0,
+       "ff": 17849.0,
+       "carry": 593.0,
+       "bram": 39.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       45,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 6000,
+       "slicem": 2880,
+       "bram": 72,
+       "dsp": 360,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 150.6,
+       "place": 425.3,
+       "route": 128.0,
+       "bitstream": 203.0
+      },
+      "total_s": 906.9
+     },
+     "total_s": 387.2,
      "rel_util": {
-      "lut": 1.0555335184450614,
+      "lut": 1.0249478183083192,
       "ff": 1.0104490608284613,
       "bram": 1.2,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9641485275288093,
-      "place": 1.0275428847547718,
-      "route": 1.039805036555646,
-      "bitstream": 1.0014800197335965,
-      "total": 1.0122781560442016
+      "synth": 0.9754680438992898,
+      "place": 1.0685400959561344,
+      "route": 1.0936073059360731,
+      "bitstream": 1.0521172638436482,
+      "total": 1.0317079669597655
      },
      "norm_time": {
-      "synth": 0.9134229379557041,
-      "place": 0.973482003933401,
-      "route": 0.9850990218552362,
-      "bitstream": 0.9487903531561056,
-      "total": 0.9590203800779528
+      "synth": 0.9517245917058529,
+      "place": 1.0425312165840448,
+      "route": 1.0669882762822762,
+      "bitstream": 1.0265081256333346,
+      "total": 1.006595602752347
      }
     },
     "pre08": {
@@ -2015,56 +3461,328 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.053
+       "wns": 4.495
       }
      },
      "mhz": 100,
-     "wns": 2.053,
+     "wns": 4.495,
      "whs": 0.01,
      "steps_s": {
-      "synth": 153.0,
-      "place": 417.6,
-      "route": 121.4,
-      "bitstream": 199.3
+      "synth": 151.9,
+      "place": 149.5,
+      "route": 64.6,
+      "bitstream": 30.8
      },
-     "other_s": 201.9,
+     "other_s": 42.7,
      "util": {
-      "lut": 10107.0,
+      "lut": 10075.0,
       "ff": 16104.0,
       "bram": 33.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_target_pre08",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_pre08",
      "route_s": {
-      "init": 23.0,
-      "core": 87.4,
-      "check": 11.0
+      "init": 9.0,
+      "core": 54.6,
+      "check": 1.0
      },
-     "total_s": 891.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10518.0,
+       "lutram": 948.0,
+       "ff": 16144.0,
+       "carry": 618.0,
+       "bram": 33.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 890.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 153.0,
+       "place": 417.6,
+       "route": 121.4,
+       "bitstream": 199.3
+      },
+      "total_s": 891.3
+     },
+     "total_s": 396.8,
      "rel_util": {
-      "lut": 1.0022808409361366,
+      "lut": 1.0013915117781533,
       "ff": 1.0016171165567858,
       "bram": 1.0153846153846153,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9795134443021768,
-      "place": 1.0089393573326892,
-      "route": 0.9861900893582454,
-      "bitstream": 0.9832264430192403,
-      "total": 0.994865498381516
+      "synth": 0.9806326662362814,
+      "place": 1.0246744345442083,
+      "route": 1.4748858447488584,
+      "bitstream": 1.003257328990228,
+      "total": 1.0572875033306688
      },
      "norm_time": {
-      "synth": 0.9772844140044672,
-      "place": 1.0066433639401244,
-      "route": 0.9839458653496137,
-      "bitstream": 0.9809889632339981,
-      "total": 0.9926015321736624
+      "synth": 0.9792700004965982,
+      "place": 1.0232505693249905,
+      "route": 1.4728363755849394,
+      "bitstream": 1.0018632245132193,
+      "total": 1.0558183197032116
+     }
+    },
+    "seg02_08": {
+     "label": "3--9",
+     "n_nodes": 7,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.323
+      }
+     },
+     "mhz": 100,
+     "wns": 4.323,
+     "whs": 0.002,
+     "steps_s": {
+      "synth": 150.2,
+      "place": 144.0,
+      "route": 44.6,
+      "bitstream": 30.2
+     },
+     "other_s": 42.0,
+     "util": {
+      "lut": 9720.0,
+      "ff": 15060.0,
+      "bram": 31.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_seg02_08",
+     "route_s": {
+      "init": 9.0,
+      "core": 34.6,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10119.0,
+       "lutram": 912.0,
+       "ff": 15078.0,
+       "carry": 593.0,
+       "bram": 31.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 754.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "total_s": 369.0,
+     "rel_util": {
+      "lut": 0.966106748832124,
+      "ff": 0.9366836671227765,
+      "bram": 0.9538461538461539,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.9696578437701742,
+      "place": 0.9869773817683344,
+      "route": 1.0182648401826484,
+      "bitstream": 0.9837133550488599,
+      "total": 0.9832134292565947
+     },
+     "norm_time": {
+      "synth": 1.0036756755320702,
+      "place": 1.0216028228365446,
+      "route": 1.0539879173948175,
+      "bitstream": 1.018224286537714,
+      "total": 1.0177068221965637
+     }
+    },
+    "seg03_08": {
+     "label": "4--9",
+     "n_nodes": 6,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.072
+      }
+     },
+     "mhz": 100,
+     "wns": 4.072,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 117.7,
+      "place": 136.0,
+      "route": 35.8,
+      "bitstream": 28.7
+     },
+     "other_s": 39.9,
+     "util": {
+      "lut": 6850.0,
+      "ff": 10322.0,
+      "bram": 23.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_target_seg03_08",
+     "route_s": {
+      "init": 9.0,
+      "core": 24.8,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 7162.0,
+       "lutram": 764.0,
+       "ff": 10340.0,
+       "carry": 204.0,
+       "bram": 23.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1230.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "total_s": 318.2,
+     "rel_util": {
+      "lut": 0.6808468343107047,
+      "ff": 0.6419952730439109,
+      "bram": 0.7230769230769231,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.7598450613298903,
+      "place": 0.932145305003427,
+      "route": 0.817351598173516,
+      "bitstream": 0.9348534201954397,
+      "total": 0.8478550492938982
+     },
+     "norm_time": {
+      "synth": 1.1160293667211716,
+      "place": 1.369096921699194,
+      "route": 1.2004926174049262,
+      "bitstream": 1.3730744905965429,
+      "total": 1.2452948395541474
      }
     }
-   }
+   },
+   "split": {
+    "weights": [
+     2576.0,
+     94.0,
+     5082.0,
+     258.0,
+     1213.0,
+     110.0,
+     979.0,
+     0.0,
+     0.0
+    ],
+    "splits": {
+     "1": [
+      "pre02",
+      "seg02_08"
+     ],
+     "2": [
+      "pre02",
+      "node02",
+      "seg03_08"
+     ],
+     "3": [
+      "node00",
+      "node01",
+      "node02",
+      "seg03_08"
+     ]
+    },
+    "segments": {
+     "1": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "2": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "3": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       8
+      ]
+     ]
+    }
+   },
+   "connected": {}
   },
   "maximize": {
    "info": {
@@ -2156,33 +3874,67 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.253
+       "wns": 2.15
       }
      },
      "mhz": 100,
-     "wns": 2.253,
-     "whs": 0.003,
+     "wns": 2.15,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 161.2,
-      "place": 445.8,
-      "route": 186.6,
-      "bitstream": 213.3
+      "synth": 163.6,
+      "place": 190.6,
+      "route": 103.0,
+      "bitstream": 44.2
      },
-     "other_s": 217.4,
+     "other_s": 55.8,
      "util": {
-      "lut": 27759.0,
-      "ff": 31814.0,
+      "lut": 27713.0,
+      "ff": 31811.0,
       "bram": 37.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_full",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_full",
      "route_s": {
-      "init": 28.0,
-      "core": 145.6,
-      "check": 13.0
+      "init": 11.0,
+      "core": 89.0,
+      "check": 3.0
      },
-     "total_s": 1006.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 30161.0,
+       "lutram": 3265.0,
+       "ff": 31827.0,
+       "carry": 1783.0,
+       "bram": 37.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 161.2,
+       "place": 445.8,
+       "route": 186.6,
+       "bitstream": 213.3
+      },
+      "total_s": 1006.9
+     },
+     "total_s": 501.4,
      "rel_util": {
       "lut": 1.0,
       "ff": 1.0,
@@ -2195,14 +3947,14 @@
       "place": 1.0,
       "route": 1.0,
       "bitstream": 1.0,
-      "total": 0.9999999999999999
+      "total": 1.0
      },
      "norm_time": {
       "synth": 1.0,
       "place": 1.0,
       "route": 1.0,
       "bitstream": 1.0,
-      "total": 0.9999999999999999
+      "total": 1.0
      }
     },
     "node00": {
@@ -2211,53 +3963,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.521
+       "wns": 4.939
       }
      },
      "mhz": 100,
-     "wns": 3.521,
-     "whs": 0.003,
+     "wns": 4.939,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 73.0,
-      "place": 340.7,
-      "route": 93.2,
-      "bitstream": 211.5
+      "synth": 72.9,
+      "place": 113.6,
+      "route": 29.0,
+      "bitstream": 23.0
      },
-     "other_s": 192.7,
+     "other_s": 35.5,
      "util": {
-      "lut": 2569.0,
+      "lut": 2558.0,
       "ff": 4038.0,
       "bram": 2.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node00",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node00",
      "route_s": {
-      "init": 21.0,
-      "core": 63.2,
-      "check": 9.0
+      "init": 9.0,
+      "core": 19.0,
+      "check": 1.0
      },
-     "total_s": 718.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2629.0,
+       "lutram": 328.0,
+       "ff": 4036.0,
+       "carry": 126.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 73.0,
+       "place": 340.7,
+       "route": 93.2,
+       "bitstream": 211.5
+      },
+      "total_s": 718.4
+     },
+     "total_s": 238.5,
      "rel_util": {
-      "lut": 0.09254656147555748,
-      "ff": 0.1269252530332558,
+      "lut": 0.09230325118175585,
+      "ff": 0.12693722297318538,
       "bram": 0.06756756756756757,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4528535980148884,
-      "place": 0.7642440556303275,
-      "route": 0.4994640943193998,
-      "bitstream": 0.9915611814345991,
-      "total": 0.7134770086403813
+      "synth": 0.44559902200489004,
+      "place": 0.5960125918153201,
+      "route": 0.2815533980582524,
+      "bitstream": 0.5203619909502262,
+      "total": 0.47566812923813323
      },
      "norm_time": {
-      "synth": 4.893251470336819,
-      "place": 8.25794112115308,
-      "route": 5.396895209891872,
-      "bitstream": 10.714187168331271,
-      "total": 7.709384306285848
+      "synth": 4.827555002666739,
+      "place": 6.457113743931965,
+      "route": 3.050308569346501,
+      "bitstream": 5.637526135732455,
+      "total": 5.153319337598274
      }
     },
     "node01": {
@@ -2266,53 +4052,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.561
+       "wns": 5.17
       }
      },
      "mhz": 100,
-     "wns": 4.561,
-     "whs": 0.004,
+     "wns": 5.17,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 75.0,
-      "place": 383.3,
-      "route": 98.3,
-      "bitstream": 209.9
+      "synth": 77.1,
+      "place": 127.2,
+      "route": 27.4,
+      "bitstream": 23.3
      },
-     "other_s": 193.9,
+     "other_s": 36.0,
      "util": {
-      "lut": 4105.0,
+      "lut": 4088.0,
       "ff": 4035.0,
       "bram": 1.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node01",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node01",
      "route_s": {
-      "init": 21.0,
-      "core": 68.3,
-      "check": 9.0
+      "init": 9.0,
+      "core": 18.4,
+      "check": 0.0
      },
-     "total_s": 766.5,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4249.0,
+       "lutram": 580.0,
+       "ff": 4033.0,
+       "carry": 100.0,
+       "bram": 1.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 75.0,
+       "place": 383.3,
+       "route": 98.3,
+       "bitstream": 209.9
+      },
+      "total_s": 766.5
+     },
+     "total_s": 255.0,
      "rel_util": {
-      "lut": 0.14787996685759575,
-      "ff": 0.1268309549255045,
+      "lut": 0.1475119979792877,
+      "ff": 0.12684291597246236,
       "bram": 0.02702702702702703,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4652605459057072,
-      "place": 0.8598026020637057,
-      "route": 0.5267952840300107,
-      "bitstream": 0.9840600093764651,
-      "total": 0.7612473929883801
+      "synth": 0.4712713936430318,
+      "place": 0.6673662119622246,
+      "route": 0.26601941747572816,
+      "bitstream": 0.5271493212669683,
+      "total": 0.5085759872357399
      },
      "norm_time": {
-      "synth": 3.146204017977229,
-      "place": 5.814192553151377,
-      "route": 3.562316757463841,
-      "bitstream": 6.65445110847291,
-      "total": 5.147738460892677
+      "synth": 3.1948004236862375,
+      "place": 4.524148686915149,
+      "route": 1.8033747838808352,
+      "bitstream": 3.57360301865741,
+      "total": 3.447692351825846
      }
     },
     "node02": {
@@ -2321,53 +4141,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.317
+       "wns": 2.223
       }
      },
      "mhz": 100,
-     "wns": 2.317,
+     "wns": 2.223,
      "whs": 0.01,
      "steps_s": {
-      "synth": 123.4,
-      "place": 414.9,
-      "route": 146.1,
-      "bitstream": 204.0
+      "synth": 123.5,
+      "place": 157.6,
+      "route": 68.2,
+      "bitstream": 33.5
      },
-     "other_s": 206.8,
+     "other_s": 45.6,
      "util": {
-      "lut": 15133.0,
+      "lut": 14979.0,
       "ff": 16095.0,
       "bram": 16.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node02",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node02",
      "route_s": {
-      "init": 24.0,
-      "core": 111.1,
-      "check": 11.0
+      "init": 10.0,
+      "core": 56.2,
+      "check": 2.0
      },
-     "total_s": 888.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 16014.0,
+       "lutram": 1643.0,
+       "ff": 16093.0,
+       "carry": 1057.0,
+       "bram": 16.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 123.4,
+       "place": 414.9,
+       "route": 146.1,
+       "bitstream": 204.0
+      },
+      "total_s": 888.4
+     },
+     "total_s": 382.8,
      "rel_util": {
-      "lut": 0.5451565258114486,
-      "ff": 0.5059093480857484,
+      "lut": 0.5405044563923068,
+      "ff": 0.5059570588790041,
       "bram": 0.44594594594594594,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.7655086848635236,
-      "place": 0.930686406460296,
-      "route": 0.7829581993569131,
-      "bitstream": 0.9563994374120955,
-      "total": 0.8823120468765517
+      "synth": 0.7548899755501223,
+      "place": 0.8268625393494229,
+      "route": 0.6621359223300971,
+      "bitstream": 0.7579185520361991,
+      "total": 0.7634623055444755
      },
      "norm_time": {
-      "synth": 1.4041998006427379,
-      "place": 1.707191168765701,
-      "route": 1.4362080655487048,
-      "bitstream": 1.7543574957458772,
-      "total": 1.6184563608832483
+      "synth": 1.3966396883917844,
+      "place": 1.5297978204813778,
+      "route": 1.2250332342301877,
+      "bitstream": 1.4022429289391272,
+      "total": 1.4124995576176014
      }
     },
     "node03": {
@@ -2376,53 +4230,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 4.407
+       "wns": 4.777
       }
      },
      "mhz": 100,
-     "wns": 4.407,
+     "wns": 4.777,
      "whs": 0.01,
      "steps_s": {
-      "synth": 119.1,
-      "place": 428.2,
-      "route": 125.1,
-      "bitstream": 201.9
+      "synth": 119.7,
+      "place": 159.6,
+      "route": 48.8,
+      "bitstream": 31.2
      },
-     "other_s": 206.7,
+     "other_s": 43.9,
      "util": {
-      "lut": 12543.0,
+      "lut": 12444.0,
       "ff": 13989.0,
       "bram": 19.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node03",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node03",
      "route_s": {
-      "init": 24.0,
-      "core": 90.1,
-      "check": 11.0
+      "init": 10.0,
+      "core": 35.8,
+      "check": 3.0
      },
-     "total_s": 874.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 12992.0,
+       "lutram": 1279.0,
+       "ff": 13987.0,
+       "carry": 504.0,
+       "bram": 19.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 119.1,
+       "place": 428.2,
+       "route": 125.1,
+       "bitstream": 201.9
+      },
+      "total_s": 874.3
+     },
+     "total_s": 359.3,
      "rel_util": {
-      "lut": 0.4518534529341835,
-      "ff": 0.4397120764443327,
+      "lut": 0.44903114061992566,
+      "ff": 0.4397535443714438,
       "bram": 0.5135135135135135,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.7388337468982631,
-      "place": 0.9605204127411395,
-      "route": 0.6704180064308681,
-      "bitstream": 0.9465541490857946,
-      "total": 0.868308670175787
+      "synth": 0.7316625916870416,
+      "place": 0.8373557187827911,
+      "route": 0.47378640776699027,
+      "bitstream": 0.7058823529411764,
+      "total": 0.7165935380933387
      },
      "norm_time": {
-      "synth": 1.6351180722433936,
-      "place": 2.1257343647677027,
-      "route": 1.4837067241102184,
-      "bitstream": 2.0948255301341443,
-      "total": 1.921659919908289
+      "synth": 1.62942505652708,
+      "place": 1.8648054511915373,
+      "route": 1.0551304016752332,
+      "bitstream": 1.572012025639571,
+      "total": 1.5958660174526436
      }
     },
     "node04": {
@@ -2431,53 +4319,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.03
+       "wns": 2.719
       }
      },
      "mhz": 100,
-     "wns": 3.03,
+     "wns": 2.719,
      "whs": 0.01,
      "steps_s": {
-      "synth": 100.9,
-      "place": 408.3,
-      "route": 126.0,
-      "bitstream": 202.4
+      "synth": 101.6,
+      "place": 150.2,
+      "route": 46.8,
+      "bitstream": 28.5
      },
-     "other_s": 204.6,
+     "other_s": 42.1,
      "util": {
-      "lut": 9553.0,
-      "ff": 12832.0,
+      "lut": 9480.0,
+      "ff": 12830.0,
       "bram": 19.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node04",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node04",
      "route_s": {
-      "init": 24.0,
-      "core": 91.0,
-      "check": 11.0
+      "init": 9.0,
+      "core": 35.8,
+      "check": 2.0
      },
-     "total_s": 837.6,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10095.0,
+       "lutram": 1351.0,
+       "ff": 12830.0,
+       "carry": 325.0,
+       "bram": 19.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 100.9,
+       "place": 408.3,
+       "route": 126.0,
+       "bitstream": 202.4
+      },
+      "total_s": 837.6
+     },
+     "total_s": 327.1,
      "rel_util": {
-      "lut": 0.3441406390720127,
-      "ff": 0.40334443955491295,
+      "lut": 0.34207772525529534,
+      "ff": 0.40331960642545034,
       "bram": 0.5135135135135135,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.6259305210918115,
-      "place": 0.9158815612382234,
-      "route": 0.6752411575562701,
-      "bitstream": 0.9488982653539615,
-      "total": 0.8318601648624491
+      "synth": 0.6210268948655256,
+      "place": 0.7880377754459601,
+      "route": 0.45436893203883494,
+      "bitstream": 0.6447963800904977,
+      "total": 0.6523733546071002
      },
      "norm_time": {
-      "synth": 1.8188218711386572,
-      "place": 2.6613583438094675,
-      "route": 1.962108164200199,
-      "bitstream": 2.757297911437309,
-      "total": 2.417209914834787
+      "synth": 1.8154555208236616,
+      "place": 2.3036804716174992,
+      "route": 1.3282622588177462,
+      "bitstream": 1.8849411478320635,
+      "total": 1.9070910101504819
      }
     },
     "node05": {
@@ -2486,53 +4408,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.489
+       "wns": 5.613
       }
      },
      "mhz": 100,
-     "wns": 3.489,
+     "wns": 5.613,
      "whs": 0.01,
      "steps_s": {
-      "synth": 78.5,
-      "place": 413.4,
-      "route": 108.0,
-      "bitstream": 198.7
+      "synth": 76.5,
+      "place": 142.8,
+      "route": 33.7,
+      "bitstream": 25.3
      },
-     "other_s": 203.8,
+     "other_s": 39.5,
      "util": {
-      "lut": 5236.0,
+      "lut": 4997.0,
       "ff": 7019.0,
       "bram": 12.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node05",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node05",
      "route_s": {
-      "init": 23.0,
-      "core": 74.0,
-      "check": 11.0
+      "init": 9.0,
+      "core": 22.7,
+      "check": 2.0
      },
-     "total_s": 798.6,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 5115.0,
+       "lutram": 795.0,
+       "ff": 7659.0,
+       "carry": 81.0,
+       "bram": 12.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 78.5,
+       "place": 413.4,
+       "route": 108.0,
+       "bitstream": 198.7
+      },
+      "total_s": 798.6
+     },
+     "total_s": 278.3,
      "rel_util": {
-      "lut": 0.18862350949241688,
-      "ff": 0.22062613943546866,
+      "lut": 0.18031248872370367,
+      "ff": 0.2206469460249599,
       "bram": 0.32432432432432434,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4869727047146402,
-      "place": 0.9273216689098249,
-      "route": 0.5787781350482315,
-      "bitstream": 0.9315518049695264,
-      "total": 0.7931274207965041
+      "synth": 0.4676039119804401,
+      "place": 0.7492130115424974,
+      "route": 0.32718446601941753,
+      "bitstream": 0.5723981900452488,
+      "total": 0.555045871559633
      },
      "norm_time": {
-      "synth": 2.581717973677177,
-      "place": 4.9162571060480955,
-      "route": 3.0684305291833187,
-      "bitstream": 4.93868345190013,
-      "total": 4.204817431988189
+      "synth": 2.5932974209953845,
+      "place": 4.155081086427303,
+      "route": 1.8145413461669238,
+      "bitstream": 3.1744788954820855,
+      "total": 3.0782441942229557
      }
     },
     "node06": {
@@ -2541,53 +4497,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.81
+       "wns": 5.451
       }
      },
      "mhz": 100,
-     "wns": 3.81,
+     "wns": 5.451,
      "whs": 0.01,
      "steps_s": {
-      "synth": 89.5,
-      "place": 409.9,
-      "route": 104.1,
-      "bitstream": 218.1
+      "synth": 87.2,
+      "place": 144.6,
+      "route": 29.5,
+      "bitstream": 25.2
      },
-     "other_s": 200.8,
+     "other_s": 38.8,
      "util": {
-      "lut": 4712.0,
+      "lut": 4704.0,
       "ff": 7480.0,
       "bram": 8.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node06",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node06",
      "route_s": {
-      "init": 22.0,
-      "core": 71.1,
-      "check": 11.0
+      "init": 9.0,
+      "core": 19.5,
+      "check": 1.0
      },
-     "total_s": 821.6,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 5147.0,
+       "lutram": 315.0,
+       "ff": 8248.0,
+       "carry": 118.0,
+       "bram": 8.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1774.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 89.5,
+       "place": 409.9,
+       "route": 104.1,
+       "bitstream": 218.1
+      },
+      "total_s": 821.6
+     },
+     "total_s": 286.5,
      "rel_util": {
-      "lut": 0.1697467488021903,
-      "ff": 0.2351166153265858,
+      "lut": 0.16973983329123515,
+      "ff": 0.23513878846939737,
       "bram": 0.22972972972972974,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.5552109181141439,
-      "place": 0.9194706146253925,
-      "route": 0.5578778135048231,
-      "bitstream": 1.0225035161744023,
-      "total": 0.8159698083225742
+      "synth": 0.5330073349633252,
+      "place": 0.7586568730325288,
+      "route": 0.28640776699029125,
+      "bitstream": 0.5701357466063348,
+      "total": 0.5714000797766254
      },
      "norm_time": {
-      "synth": 3.270819158728888,
-      "place": 5.416720032127816,
-      "route": 3.2865301835909135,
-      "bitstream": 6.023700149720974,
-      "total": 4.806983427255164
+      "synth": 3.140142915356852,
+      "place": 4.469527619547295,
+      "route": 1.6873338534442903,
+      "bitstream": 3.3588800904977374,
+      "total": 3.3663287438030656
      }
     },
     "node07": {
@@ -2596,53 +4587,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.048
+       "wns": 2.632
       }
      },
      "mhz": 100,
-     "wns": 3.048,
-     "whs": 0.004,
+     "wns": 2.632,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 72.5,
-      "place": 341.0,
-      "route": 99.4,
-      "bitstream": 210.5
+      "synth": 72.1,
+      "place": 123.4,
+      "route": 25.3,
+      "bitstream": 23.0
      },
-     "other_s": 193.0,
+     "other_s": 35.4,
      "util": {
-      "lut": 2568.0,
+      "lut": 2564.0,
       "ff": 3473.0,
       "bram": 1.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_node07",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_node07",
      "route_s": {
-      "init": 21.0,
-      "core": 69.4,
-      "check": 9.0
+      "init": 9.0,
+      "core": 16.3,
+      "check": 0.0
      },
-     "total_s": 723.4,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2586.0,
+       "lutram": 375.0,
+       "ff": 3486.0,
+       "carry": 97.0,
+       "bram": 1.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 72.5,
+       "place": 341.0,
+       "route": 99.4,
+       "bitstream": 210.5
+      },
+      "total_s": 723.4
+     },
+     "total_s": 243.8,
      "rel_util": {
-      "lut": 0.09251053712309522,
-      "ff": 0.1091657760734268,
+      "lut": 0.09251975607115794,
+      "ff": 0.10917607117034987,
       "bram": 0.02702702702702703,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.4497518610421837,
-      "place": 0.7649170031404217,
-      "route": 0.5326902465166131,
-      "bitstream": 0.9868729488982653,
-      "total": 0.7184427450590922
+      "synth": 0.4407090464547677,
+      "place": 0.6474291710388248,
+      "route": 0.24563106796116504,
+      "bitstream": 0.5203619909502262,
+      "total": 0.48623853211009177
      },
      "norm_time": {
-      "synth": 4.861628469887062,
-      "place": 8.268431109881217,
-      "route": 5.758157536236239,
-      "bitstream": 10.66768153756501,
-      "total": 7.766063925270771
+      "synth": 4.763404759906778,
+      "place": 6.997739710218,
+      "route": 2.6549039728579436,
+      "bitstream": 5.624333796881286,
+      "total": 5.255510312155606
      }
     },
     "pre02": {
@@ -2651,53 +4676,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 3.869
+       "wns": 4.939
       }
      },
      "mhz": 100,
-     "wns": 3.869,
-     "whs": 0.003,
+     "wns": 4.939,
+     "whs": 0.011,
      "steps_s": {
-      "synth": 82.9,
-      "place": 390.8,
-      "route": 101.3,
-      "bitstream": 216.3
+      "synth": 84.4,
+      "place": 128.2,
+      "route": 27.4,
+      "bitstream": 23.9
      },
-     "other_s": 195.1,
+     "other_s": 36.6,
      "util": {
-      "lut": 4387.0,
+      "lut": 4377.0,
       "ff": 4983.0,
       "bram": 2.5,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_pre02",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_pre02",
      "route_s": {
-      "init": 21.0,
-      "core": 71.3,
-      "check": 9.0
+      "init": 9.0,
+      "core": 17.4,
+      "check": 1.0
      },
-     "total_s": 791.3,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4632.0,
+       "lutram": 616.0,
+       "ff": 4981.0,
+       "carry": 130.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 82.9,
+       "place": 390.8,
+       "route": 101.3,
+       "bitstream": 216.3
+      },
+      "total_s": 791.3
+     },
+     "total_s": 263.9,
      "rel_util": {
-      "lut": 0.1580388342519543,
-      "ff": 0.1566291569749167,
+      "lut": 0.15794031681882148,
+      "ff": 0.15664392820093678,
       "bram": 0.06756756756756757,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.5142679900744418,
-      "place": 0.876626289816061,
-      "route": 0.5428724544480171,
-      "bitstream": 1.0140646976090013,
-      "total": 0.7858774456251861
+      "synth": 0.5158924205378974,
+      "place": 0.6726128016789087,
+      "route": 0.26601941747572816,
+      "bitstream": 0.5407239819004525,
+      "total": 0.5263262863980853
      },
      "norm_time": {
-      "synth": 3.254060892745938,
-      "place": 5.546904303397319,
-      "route": 3.435057320041602,
-      "bitstream": 6.416553895812234,
-      "total": 4.972685665171995
+      "synth": 3.2663757483131715,
+      "place": 4.258651718740598,
+      "route": 1.6843034307756124,
+      "bitstream": 3.4235969180733927,
+      "total": 3.3324378284099017
      }
     },
     "pre03": {
@@ -2706,53 +4765,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.357
+       "wns": 1.896
       }
      },
      "mhz": 100,
-     "wns": 2.357,
+     "wns": 1.896,
      "whs": 0.01,
      "steps_s": {
-      "synth": 130.6,
-      "place": 417.4,
-      "route": 175.2,
-      "bitstream": 208.7
+      "synth": 137.0,
+      "place": 160.4,
+      "route": 73.5,
+      "bitstream": 33.6
      },
-     "other_s": 208.3,
+     "other_s": 46.3,
      "util": {
-      "lut": 15071.0,
-      "ff": 17018.0,
+      "lut": 15070.0,
+      "ff": 17019.0,
       "bram": 18.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_pre03",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_pre03",
      "route_s": {
-      "init": 25.0,
-      "core": 139.2,
-      "check": 11.0
+      "init": 10.0,
+      "core": 61.5,
+      "check": 2.0
      },
-     "total_s": 931.9,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 16042.0,
+       "lutram": 1687.0,
+       "ff": 17017.0,
+       "carry": 1086.0,
+       "bram": 18.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 130.6,
+       "place": 417.4,
+       "route": 175.2,
+       "bitstream": 208.7
+      },
+      "total_s": 931.9
+     },
+     "total_s": 404.5,
      "rel_util": {
-      "lut": 0.5429230159587881,
-      "ff": 0.5349217325705664,
+      "lut": 0.5437881138815718,
+      "ff": 0.5350036151016944,
       "bram": 0.4864864864864865,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.8101736972704715,
-      "place": 0.9362943023777478,
-      "route": 0.9389067524115755,
-      "bitstream": 0.9784341303328644,
-      "total": 0.9255139537193364
+      "synth": 0.8374083129584352,
+      "place": 0.8415529905561385,
+      "route": 0.7135922330097088,
+      "bitstream": 0.7601809954751131,
+      "total": 0.8067411248504188
      },
      "norm_time": {
-      "synth": 1.492244155167608,
-      "place": 1.7245433972333557,
-      "route": 1.7293552212987144,
-      "bitstream": 1.8021599776995545,
-      "total": 1.7046872696765352
+      "synth": 1.5399533229606581,
+      "place": 1.5475751842921213,
+      "route": 1.3122615496614507,
+      "bitstream": 1.3979360270472336,
+      "total": 1.4835578495673296
      }
     },
     "pre04": {
@@ -2761,53 +4854,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 1.895
+       "wns": 2.429
       }
      },
      "mhz": 100,
-     "wns": 1.895,
+     "wns": 2.429,
      "whs": 0.01,
      "steps_s": {
-      "synth": 145.6,
-      "place": 451.6,
-      "route": 197.8,
-      "bitstream": 208.8
+      "synth": 138.6,
+      "place": 184.4,
+      "route": 97.3,
+      "bitstream": 41.3
      },
-     "other_s": 214.8,
+     "other_s": 52.5,
      "util": {
-      "lut": 22665.0,
-      "ff": 24841.0,
+      "lut": 22573.0,
+      "ff": 24833.0,
       "bram": 29.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_pre04",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_pre04",
      "route_s": {
-      "init": 26.0,
-      "core": 159.8,
-      "check": 12.0
+      "init": 11.0,
+      "core": 83.3,
+      "check": 3.0
      },
-     "total_s": 1003.8,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 24037.0,
+       "lutram": 2455.0,
+       "ff": 24840.0,
+       "carry": 1504.0,
+       "bram": 29.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 145.6,
+       "place": 451.6,
+       "route": 197.8,
+       "bitstream": 208.8
+      },
+      "total_s": 1003.8
+     },
+     "total_s": 461.6,
      "rel_util": {
-      "lut": 0.8164919485572247,
-      "ff": 0.7808197648833847,
+      "lut": 0.8145274780788799,
+      "ff": 0.7806419163182547,
       "bram": 0.7837837837837838,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9032258064516129,
-      "place": 1.0130103185284882,
-      "route": 1.060021436227224,
-      "bitstream": 0.9789029535864979,
-      "total": 0.9969212434203991
+      "synth": 0.8471882640586798,
+      "place": 0.9674711437565583,
+      "route": 0.9446601941747572,
+      "bitstream": 0.9343891402714931,
+      "total": 0.9206222576785003
      },
      "norm_time": {
-      "synth": 1.1062274503106253,
-      "place": 1.240686231283137,
-      "route": 1.2982631832442757,
-      "bitstream": 1.1989131739954817,
-      "total": 1.2209811072626013
+      "synth": 1.0400978320054133,
+      "place": 1.1877698049406593,
+      "route": 1.159764672890845,
+      "bitstream": 1.1471548418173876,
+      "total": 1.1302531620539706
      }
     },
     "pre05": {
@@ -2816,53 +4943,88 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.099
+       "wns": 2.142
       }
      },
      "mhz": 100,
-     "wns": 2.099,
+     "wns": 2.142,
      "whs": 0.01,
      "steps_s": {
-      "synth": 153.0,
-      "place": 454.6,
-      "route": 195.1,
-      "bitstream": 214.8
+      "synth": 153.2,
+      "place": 191.3,
+      "route": 99.4,
+      "bitstream": 50.3
      },
-     "other_s": 219.7,
+     "other_s": 57.3,
      "util": {
-      "lut": 27536.0,
+      "lut": 27366.0,
       "ff": 31367.0,
       "bram": 40.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_pre05",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_pre05",
      "route_s": {
-      "init": 28.0,
-      "core": 154.1,
-      "check": 13.0
+      "init": 11.0,
+      "core": 85.4,
+      "check": 3.0
      },
-     "total_s": 1017.5,
+     "rp": {
+      "fit": 0.35,
+      "need": {
+       "lut": 29676.0,
+       "lutram": 3319.0,
+       "ff": 31365.0,
+       "carry": 1745.0,
+       "bram": 40.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1298.0
+      },
+      "rect": [
+       77,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 11760,
+       "slicem": 5520,
+       "bram": 96,
+       "dsp": 720,
+       "uram": 128
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 153.0,
+       "place": 454.6,
+       "route": 195.1,
+       "bitstream": 214.8
+      },
+      "total_s": 1017.5
+     },
+     "total_s": 494.2,
      "rel_util": {
-      "lut": 0.991966569400915,
-      "ff": 0.9859495819450557,
+      "lut": 0.9874788005629127,
+      "ff": 0.9860425638929929,
       "bram": 1.0810810810810811,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9491315136476427,
-      "place": 1.0197397936294303,
-      "route": 1.0455519828510182,
-      "bitstream": 1.0070323488045008,
-      "total": 1.010527361207667
+      "synth": 0.9364303178484107,
+      "place": 1.003672612801679,
+      "route": 0.9650485436893205,
+      "bitstream": 1.1380090497737556,
+      "total": 0.9856402074192262
      },
      "norm_time": {
-      "synth": 0.956818045008168,
-      "place": 1.02799814538638,
-      "route": 1.054019374344909,
-      "bitstream": 1.0151877894561352,
-      "total": 1.0187111061796785
+      "synth": 0.9483042241662284,
+      "place": 1.0163991492572144,
+      "route": 0.9772853281905335,
+      "bitstream": 1.1524389679302818,
+      "total": 0.9981380935543747
      }
     },
     "pre06": {
@@ -2871,53 +5033,87 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 1.791
+       "wns": 2.311
       }
      },
      "mhz": 100,
-     "wns": 1.791,
-     "whs": 0.004,
+     "wns": 2.311,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 156.7,
-      "place": 451.2,
-      "route": 188.6,
-      "bitstream": 219.6
+      "synth": 157.4,
+      "place": 204.3,
+      "route": 124.3,
+      "bitstream": 45.0
      },
-     "other_s": 223.4,
+     "other_s": 58.2,
      "util": {
-      "lut": 27936.0,
-      "ff": 32249.0,
+      "lut": 27480.0,
+      "ff": 32247.0,
       "bram": 44.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_pre06",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_pre06",
      "route_s": {
-      "init": 29.0,
-      "core": 145.6,
-      "check": 14.0
+      "init": 12.0,
+      "core": 107.3,
+      "check": 5.0
      },
-     "total_s": 1016.1,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 29830.0,
+       "lutram": 3627.0,
+       "ff": 32891.0,
+       "carry": 1740.0,
+       "bram": 44.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 156.7,
+       "place": 451.2,
+       "route": 188.6,
+       "bitstream": 219.6
+      },
+      "total_s": 1016.1
+     },
+     "total_s": 531.0,
      "rel_util": {
-      "lut": 1.0063763103858208,
-      "ff": 1.0136732256239391,
+      "lut": 0.9915923934615524,
+      "ff": 1.0137059507717456,
       "bram": 1.1891891891891893,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9720843672456576,
-      "place": 1.0121130551816957,
-      "route": 1.0107181136120043,
-      "bitstream": 1.0295358649789028,
-      "total": 1.0091369550104279
+      "synth": 0.9621026894865526,
+      "place": 1.071878279118573,
+      "route": 1.2067961165048544,
+      "bitstream": 1.0180995475113122,
+      "total": 1.0590347028320704
      },
      "norm_time": {
-      "synth": 0.965925327547688,
-      "place": 1.0057003972934098,
-      "route": 1.0043142939488698,
-      "bitstream": 1.0230128177244189,
-      "total": 1.002743153426921
+      "synth": 0.9702602559585456,
+      "place": 1.0809666211504008,
+      "route": 1.2170284125436328,
+      "bitstream": 1.0267319053923214,
+      "total": 1.0680141455453116
      }
     },
     "pre07": {
@@ -2926,56 +5122,327 @@
      "tried": {
       "100": {
        "status": "ok",
-       "wns": 2.339
+       "wns": 2.224
       }
      },
      "mhz": 100,
-     "wns": 2.339,
-     "whs": 0.003,
+     "wns": 2.224,
+     "whs": 0.01,
      "steps_s": {
-      "synth": 159.9,
-      "place": 432.6,
-      "route": 185.2,
-      "bitstream": 212.8
+      "synth": 166.3,
+      "place": 191.9,
+      "route": 116.8,
+      "bitstream": 44.4
      },
-     "other_s": 218.6,
+     "other_s": 56.1,
      "util": {
-      "lut": 27919.0,
-      "ff": 31608.0,
+      "lut": 28074.0,
+      "ff": 31597.0,
       "bram": 37.0,
       "dsp": 0.0,
       "uram": 0.0
      },
-     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs/U55C/clk100/kws_maximize_pre07",
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_pre07",
      "route_s": {
-      "init": 28.0,
-      "core": 144.2,
-      "check": 13.0
+      "init": 11.0,
+      "core": 102.8,
+      "check": 3.0
      },
-     "total_s": 990.5,
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 30279.0,
+       "lutram": 3174.0,
+       "ff": 31606.0,
+       "carry": 1782.0,
+       "bram": 37.0,
+       "dsp": 0.0,
+       "uram": 0.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "whole_region": {
+      "steps_s": {
+       "synth": 159.9,
+       "place": 432.6,
+       "route": 185.2,
+       "bitstream": 212.8
+      },
+      "total_s": 990.5
+     },
+     "total_s": 519.4,
      "rel_util": {
-      "lut": 1.0057638963939624,
-      "ff": 0.9935248632677438,
+      "lut": 1.013026377512359,
+      "ff": 0.9932727672817578,
       "bram": 1.0,
       "dsp": null,
       "uram": null
      },
      "rel_time": {
-      "synth": 0.9919354838709679,
-      "place": 0.9703903095558547,
-      "route": 0.992497320471597,
-      "bitstream": 0.9976558837318331,
-      "total": 0.9837123845466281
+      "synth": 1.0165036674816628,
+      "place": 1.0068205666316894,
+      "route": 1.133980582524272,
+      "bitstream": 1.004524886877828,
+      "total": 1.0358994814519347
      },
      "norm_time": {
-      "synth": 0.9862508362324652,
-      "place": 0.9648291343873695,
-      "route": 0.9868094530237852,
-      "bitstream": 0.9919384532580664,
-      "total": 0.9780748623743634
+      "synth": 1.003432575939279,
+      "place": 0.9938739888531739,
+      "route": 1.1193988702534425,
+      "bitstream": 0.991607828953667,
+      "total": 1.0225789816013915
+     }
+    },
+    "seg03_07": {
+     "label": "4--8",
+     "n_nodes": 5,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.232
+      }
+     },
+     "mhz": 100,
+     "wns": 3.232,
+     "whs": 0.011,
+     "steps_s": {
+      "synth": 144.7,
+      "place": 167.3,
+      "route": 70.7,
+      "bitstream": 38.4
+     },
+     "other_s": 48.0,
+     "util": {
+      "lut": 17782.0,
+      "ff": 20961.0,
+      "bram": 27.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_seg03_07",
+     "route_s": {
+      "init": 10.0,
+      "core": 58.7,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 19116.0,
+       "lutram": 2089.0,
+       "ff": 20974.0,
+       "carry": 783.0,
+       "bram": 27.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1230.0
+      },
+      "rect": [
+       93,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 5880,
+       "slicem": 2760,
+       "bram": 48,
+       "dsp": 360,
+       "uram": 64
+      }
+     },
+     "total_s": 421.1,
+     "rel_util": {
+      "lut": 0.6416483238913145,
+      "ff": 0.6589230140517431,
+      "bram": 0.7297297297297297,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.8844743276283619,
+      "place": 0.8777544596012593,
+      "route": 0.6864077669902913,
+      "bitstream": 0.8687782805429863,
+      "total": 0.8398484244116474
+     },
+     "norm_time": {
+      "synth": 1.3784409538614775,
+      "place": 1.3679681328832358,
+      "route": 1.0697569703409033,
+      "bitstream": 1.3539788825040928,
+      "total": 1.3088921035721508
+     }
+    },
+    "seg04_07": {
+     "label": "5--8",
+     "n_nodes": 4,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.765
+      }
+     },
+     "mhz": 100,
+     "wns": 2.765,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 112.5,
+      "place": 149.1,
+      "route": 45.1,
+      "bitstream": 28.4
+     },
+     "other_s": 41.6,
+     "util": {
+      "lut": 9836.0,
+      "ff": 13279.0,
+      "bram": 16.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/kws_maximize_seg04_07",
+     "route_s": {
+      "init": 9.0,
+      "core": 34.1,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10580.0,
+       "lutram": 1297.0,
+       "ff": 13292.0,
+       "carry": 363.0,
+       "bram": 16.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1230.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "total_s": 335.1,
+     "rel_util": {
+      "lut": 0.3549236820264858,
+      "ff": 0.4174342208669957,
+      "bram": 0.43243243243243246,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.6876528117359414,
+      "place": 0.7822665267576075,
+      "route": 0.43786407766990293,
+      "bitstream": 0.6425339366515836,
+      "total": 0.668328679696849
+     },
+     "norm_time": {
+      "synth": 1.9374666908944838,
+      "place": 2.204041506306789,
+      "route": 1.2336851549884118,
+      "bitstream": 1.8103439392461709,
+      "total": 1.8830208113500178
      }
     }
-   }
+   },
+   "split": {
+    "weights": [
+     2558.0,
+     1819.0,
+     10693.0,
+     7503.0,
+     4793.0,
+     114.0,
+     594.0,
+     0.0
+    ],
+    "splits": {
+     "1": [
+      "pre03",
+      "seg03_07"
+     ],
+     "2": [
+      "pre02",
+      "node02",
+      "seg03_07"
+     ],
+     "3": [
+      "pre02",
+      "node02",
+      "node03",
+      "seg04_07"
+     ]
+    },
+    "segments": {
+     "1": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "2": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "3": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       7
+      ]
+     ]
+    }
+   },
+   "connected": {}
   }
- }
+ },
+ "rp_fit": 0.5
 }

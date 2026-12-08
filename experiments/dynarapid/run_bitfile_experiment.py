@@ -128,6 +128,9 @@ def main():
     dr = None
     # dominant MVAUs split into parallel parts: FINN_RWI_SPLIT=<n_parts> or a *_split mode (16)
     split = os.environ.get("FINN_RWI_SPLIT") or None
+    no_split = split == "none"  # (overlay: no layer is split to the tiles)
+    if no_split:
+        split = None
     if split and split != "tiles":
         split = int(split)
     if args.mode.endswith("_split"):
@@ -140,7 +143,7 @@ def main():
         args.mode = args.mode[: -len("_fast")]
     if args.mode == "overlay":
         # tile overlay (rwislands.overlay): split layers to the tiles unless FINN_RWI_SPLIT says otherwise
-        split = split or "tiles"
+        split = None if no_split else split or "tiles"
     if args.mode in ("islands", "global", "overlay", "dfx"):
         # global: the island flow's synthesis and cached shell, one global place and route
         dr = {

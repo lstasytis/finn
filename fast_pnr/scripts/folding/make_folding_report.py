@@ -53,6 +53,8 @@ def total(r):
 def piece_label(meta, ns, piece, idx):
     if piece == "full":
         return "whole model"
+    if piece.startswith("seg"):
+        return "%d--%d" % (idx[0] + 1, idx[-1] + 1)
     if piece.startswith("node"):
         return "%d: %s" % (idx[0] + 1, short(ns[idx[0]][0]))
     return "1--%d (.. %s)" % (len(idx), short(ns[idx[-1]][0]))
@@ -62,7 +64,8 @@ def collect(model, board):
     """Everything the report of a model shows: per method the frontend's facts and, per piece, the
     row that counts (valid at the highest clock) or why there is none."""
     res = fb.load_results()
-    out = {"model": model, "board": board, "device": fb.DEVICE[board], "methods": {}}
+    old = fb.load_results(fb.results_file(fit=0)) if fb.RP_FIT else {}
+    out = {"model": model, "board": board, "device": fb.DEVICE[board], "methods": {}, "rp_fit": fb.RP_FIT}
     for method in fb.METHODS:
         info = fb.frontend_info(model, board, method)
         if not info or not os.path.isfile(fb.frontend_model(model, board, method)):
@@ -76,7 +79,9 @@ def collect(model, board):
             fold = ", ".join("%s %s" % (k, c[k]) for k in ("PE", "SIMD") if k in c)
             m["nodes"].append({"name": name, "op": op, "fifos": len(group) - 1, "folding": fold,
                                "mem": " / ".join(str(c[k]) for k in ("mem_mode", "ram_style", "resType") if k in c)})
-        for piece in fb.pieces(model, board, method):
+        m["split"] = fb.split_plan(model, board, method) if "full" in [p for p in fb.pieces(model, board, method) if fb.best(
+            res.get((model, board, method, p), {}))] else None
+        for piece in fb.pieces(model, board, method) + (fb.split_pieces(model, board, method) if m["split"] else []):
             rows = res.get((model, board, method, piece), {})
             idx = fb.piece_nodes(model, board, method, piece)
             p = {"label": piece_label(None, ns, piece, idx), "n_nodes": len(idx),
@@ -85,11 +90,30 @@ def collect(model, board):
             if b is not None:
                 p.update(mhz=b["mhz"], wns=b["wns"], whs=b.get("whs"), steps_s=b["steps_s"], other_s=b.get("other_s"),
                          util={k: (b.get("util") or {}).get(k) or 0.0 for k in fb.RES}, dir=b.get("dir"),
-                         route_s=b.get("route_s"))
+                         route_s=b.get("route_s"), rp=b.get("rp"))
+                o = fb.best(old.get((model, board, method, piece), {}))
+                if o is not None:
+                    p["whole_region"] = {"steps_s": o["steps_s"], "total_s": round(total(o), 1)}
             elif rows:
                 last = rows[min(rows)]
                 p["problem"] = "no clock met" if last.get("status") in ("ok", "timing_failed") else str(last.get("status"))
             m["pieces"][piece] = p
+        m["connected"] = {}
+        import run_split_connected as rc
+
+        for (mo, bo, me, cuts), rows in rc.load_results().items():
+            if (mo, bo, me) != (model, board, method):
+                continue
+            ok = [k for k, r in rows.items() if rc.valid(r)]
+            if ok:
+                r = rows[max(ok)]
+                m["connected"][str(cuts)] = {"mhz": r["mhz"], "wns": r["wns"], "tiles": r["tiles"], "segments": r["segments"],
+                                             "synth_wall_s": r.get("synth_wall_s"), "tiles_rect": r.get("tiles_rect"),
+                                             "cut_widths": r.get("cut_widths")}
+            else:
+                last = rows[min(rows)]
+                m["connected"][str(cuts)] = {"problem": "%s%s" % (last.get("status"), (" (%s)" % str(last.get("reason"))[:60])
+                                                                  if last.get("reason") else "")}
         out["methods"][method] = m
     return out
 
@@ -223,17 +247,46 @@ def fig_incremental(data, method):
     L = ["\\begin{figure}[H]\\centering", "\\begin{tikzpicture}",
          "\\begin{axis}[ybar stacked, bar width=9pt, width=0.62\\textwidth, height=6.2cm, xlabel={first $k$ nodes}, "
          "ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, "
-         "legend columns=4, draw=none, font=\\small}, enlarge x limits=0.08]"]
+         "legend columns=4, draw=none, font=\\small}, xmin=%.1f, xmax=%.1f]" % (pts[0][0] - 0.6, pts[-1][0] + 0.6)]
     for s in STEPS:
         L.append("\\addplot[fill=c%s, draw=none] coordinates {%s};" % (s, " ".join("(%d,%.1f)" % (k, p["steps_s"][s]) for k, p in pts)))
     L.append("\\legend{%s}" % ", ".join(STEP_NAMES[s] for s in STEPS))
     L += ["\\end{axis}",
           "\\begin{axis}[width=0.62\\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, "
-          "ylabel={LUTs}, enlarge x limits=0.08, xmin=%d, xmax=%d]" % (pts[0][0], pts[-1][0]),
+          "ylabel={LUTs}, xmin=%.1f, xmax=%.1f]" % (pts[0][0] - 0.6, pts[-1][0] + 0.6),
           "\\addplot[black, mark=*, mark size=1.5pt] coordinates {%s};" % " ".join("(%d,%.0f)" % (k, p["util"]["lut"]) for k, p in pts),
           "\\end{axis}", "\\end{tikzpicture}",
           "\\caption{%s, %s: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = %d: the whole "
           "model); line: its LUTs (right axis).}" % (esc(data["model"]), esc(fb.METHOD_NAMES[method]), len(m["nodes"])),
+          "\\end{figure}"]
+    return L
+
+
+def fig_nodes(data, method):
+    """The single-node builds as stacked bars, in the order of the nodes in the ONNX graph."""
+    m = data["methods"][method]
+    pts = [(m["pieces"][n_]["n_nodes"] and int(n_[4:]) + 1, m["pieces"][n_]) for n_ in m["pieces"]
+           if n_.startswith("node") and "steps_s" in m["pieces"][n_]]
+    if not pts:
+        return []
+    ticks = ", ".join("%d" % k for k, _ in pts)
+    labels = ", ".join("{%s}" % esc(short(m["nodes"][k - 1]["name"])) for k, _ in pts)
+    n = len(m["nodes"])
+    L = ["\\begin{figure}[H]\\centering", "\\begin{tikzpicture}",
+         "\\begin{axis}[ybar stacked, bar width=9pt, width=0.62\\textwidth, height=6.2cm, xlabel={node (alone)}, "
+         "ylabel={Vivado time (s)}, xtick={%s}, xticklabels={%s}, x tick label style={rotate=60, anchor=east, font=\\scriptsize}, "
+         "ymin=0, xmin=0.4, xmax=%.1f, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, "
+         "legend columns=4, draw=none, font=\\small}]" % (ticks, labels, n + 0.6)]
+    for s in STEPS:
+        L.append("\\addplot[fill=c%s, draw=none] coordinates {%s};" % (s, " ".join("(%d,%.1f)" % (k, p["steps_s"][s]) for k, p in pts)))
+    L.append("\\legend{%s}" % ", ".join(STEP_NAMES[s] for s in STEPS))
+    L += ["\\end{axis}",
+          "\\begin{axis}[width=0.62\\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, "
+          "ylabel={LUTs}, xmin=0.4, xmax=%.1f]" % (n + 0.6),
+          "\\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {%s};" % " ".join("(%d,%.0f)" % (k, p["util"]["lut"]) for k, p in pts),
+          "\\end{axis}", "\\end{tikzpicture}",
+          "\\caption{%s, %s: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of "
+          "the build (right axis).}" % (esc(data["model"]), esc(fb.METHOD_NAMES[method])),
           "\\end{figure}"]
     return L
 
@@ -258,6 +311,151 @@ def fig_time_vs_lut(data):
     return L if any_ else []
 
 
+def table_fit(data):
+    """Partition sized to the piece against the partition over the whole island region."""
+    rows = []
+    for method, m in data["methods"].items():
+        singles = [(p["util"]["lut"], n_) for n_, p in m["pieces"].items() if n_.startswith("node") and "util" in p]
+        for n_ in ["full"] + ([min(singles)[1]] if singles else []):
+            p = m["pieces"].get(n_, {})
+            if "util" not in p or "whole_region" not in p:
+                continue
+            w = p["whole_region"]
+            cap = ((p.get("rp") or {}).get("capacity") or {}).get("slice")
+            rows.append("%s & %s & %.0f & %s & %s & %.0f & %s & %.0f & %.1f \\\\" % (
+                esc(method), esc(p["label"]), p["util"]["lut"], num(cap * 8 if cap else None),
+                " / ".join("%.0f" % w["steps_s"][s] for s in STEPS), w["total_s"],
+                " / ".join("%.0f" % p["steps_s"][s] for s in STEPS), total(p), w["total_s"] / total(p)))
+    if not rows:
+        return []
+    return ["\\begin{table}[H]\\centering\\small", "\\begin{tabular}{llrrlrlrr}", "\\toprule",
+            " & & & partition & \\multicolumn{2}{c}{partition = whole region} & \\multicolumn{2}{c}{partition sized to the piece} & \\\\",
+            "method & piece & LUTs & (LUTs) & synth./place/route/bitstr. & sum & synth./place/route/bitstr. & sum & gain \\\\", "\\midrule"
+            ] + rows + ["\\bottomrule", "\\end{tabular}",
+            "\\caption{Effect of the partition size on the time (s) of the same piece: the first runs used one partition over "
+            "nearly the whole device for every piece; now the partition is the smallest rectangle of a ladder that holds the "
+            "piece at %.0f\\,\\%% LUT / FF utilization. Whole model and the smallest single node of each folding.}" % (100 * data["rp_fit"]),
+            "\\end{table}"]
+
+
+def split_stats(m):
+    """Per number of cuts: the segments' builds and the parallel time against the whole model."""
+    plan, full = m.get("split"), m["pieces"].get("full", {})
+    out = {}
+    if not plan or "util" not in full:
+        return out
+    pnr = lambda p: p["steps_s"]["place"] + p["steps_s"]["route"]  # noqa: E731
+    for c, names in sorted(plan["splits"].items()):
+        segs = [m["pieces"].get(n_, {}) for n_ in names]
+        if any("util" not in p for p in segs):
+            out[c] = {"names": names, "missing": [n_ for n_, p in zip(names, segs) if "util" not in p]}
+            continue
+        out[c] = {"names": names, "labels": [p["label"] for p in segs], "luts": [p["util"]["lut"] for p in segs],
+                  "pnr": [pnr(p) for p in segs], "total": [total(p) for p in segs],
+                  "pnr_speedup": pnr(full) / max(pnr(p) for p in segs),
+                  "total_speedup": total(full) / max(total(p) for p in segs),
+                  "pnr_cpu": sum(pnr(p) for p in segs) / pnr(full),
+                  "balance": max(p["util"]["lut"] for p in segs) / full["util"]["lut"]}
+    return out
+
+
+def section_split(data):
+    st = {method: split_stats(m) for method, m in data["methods"].items()}
+    if not any(st.values()):
+        return []
+    L = ["\\clearpage", "\\subsection*{Split into independently placed and routed partitions}",
+         "\\noindent Each folding is cut at 1, 2 and 3 layer boundaries into 2, 3 and 4 partitions; the cuts minimize the "
+         "largest partition's LUTs (LUTs per node from the incremental builds). Every partition is built on its own (own "
+         "fitted reconfigurable partition, own synthesis, place, route, partial bitstream), so the partitions of a split can "
+         "run in parallel: the parallel time is that of the slowest partition. The whole-model row of the same folding is "
+         "the reference. In this version every partition is built with a DMA at each of its stream ends (as the single-node "
+         "and incremental builds); the partitions are not yet joined through static pipeline registers into one "
+         "configuration.", "",
+         "\\begin{table}[H]\\centering\\small", "\\begin{tabular}{lrlllrrrr}", "\\toprule",
+         " & & partitions & LUTs per & place + route (s) & largest & \\multicolumn{2}{c}{speedup, parallel} & P\\&R CPU \\\\",
+         "method & cuts & (nodes) & partition & per partition & (\\% LUT) & P\\&R & all steps & vs.\\ whole \\\\", "\\midrule"]
+    for method, d in st.items():
+        full = data["methods"][method]["pieces"].get("full", {})
+        if "util" in full:
+            L.append("%s & 0 & 1--%d & %.0f & %.0f & 100 & 1.00 & 1.00 & 1.00 \\\\" % (
+                esc(method), len(data["methods"][method]["nodes"]), full["util"]["lut"], full["steps_s"]["place"] + full["steps_s"]["route"]))
+        for c, x in d.items():
+            if "missing" in x:
+                L.append("%s & %s & \\multicolumn{7}{l}{not built yet: %s} \\\\" % (esc(method), c, esc(", ".join(x["missing"]))))
+                continue
+            L.append("%s & %s & %s & %s & %s & %.0f & %.2f & %.2f & %.2f \\\\" % (
+                esc(method), c, " $|$ ".join(lab.replace("whole model", "all").split(" (")[0].split(":")[0] for lab in x["labels"]),
+                " $|$ ".join("%.0f" % v for v in x["luts"]), " $|$ ".join("%.0f" % v for v in x["pnr"]),
+                100 * x["balance"], x["pnr_speedup"], x["total_speedup"], x["pnr_cpu"]))
+    L += ["\\bottomrule", "\\end{tabular}",
+          "\\caption{%s: splits. Speedup = whole model's time / slowest partition's time, for place + route and for all four "
+          "steps (synthesis, place, route, bitstream). P\\&R CPU: sum of the partitions' place + route time relative to the "
+          "whole model's (1 = splitting costs no extra work). A perfect split into $n$ partitions would give a speedup of "
+          "$n$ if the time were proportional to the size.}" % esc(data["model"]), "\\end{table}",
+          "\\begin{figure}[H]\\centering", "\\begin{tikzpicture}",
+          "\\begin{axis}[width=0.6\\textwidth, height=6.5cm, xlabel={partitions}, ylabel={speedup of place + route (parallel)}, "
+          "xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, legend pos=north west, legend style={font=\\small}, grid=major, grid style={gray!20}]",
+          "\\addplot[gray, dashed, domain=1:4] {x};", "\\addlegendentry{ideal}"]
+    marks = {"manual": ("cplace", "*"), "target": ("csynth", "square*"), "maximize": ("croute", "triangle*")}
+    for method, d in st.items():
+        pts = [(1, 1.0)] + [(int(c) + 1, x["pnr_speedup"]) for c, x in d.items() if "pnr_speedup" in x]
+        if len(pts) > 1:
+            L += ["\\addplot[color=%s, mark=%s, mark size=1.8pt] coordinates {%s};" % (
+                marks[method][0], marks[method][1], " ".join("(%d,%.2f)" % q for q in pts)), "\\addlegendentry{%s}" % esc(method)]
+    L += ["\\end{axis}", "\\end{tikzpicture}",
+          "\\caption{%s: speedup of place + route when the model is split into partitions built in parallel "
+          "(independent builds).}" % esc(data["model"]),
+          "\\end{figure}"]
+    return L + section_connected(data)
+
+
+def section_connected(data):
+    """The splits as one design: a tile per partition in a static overlay, streams through static registers."""
+    if not any(m.get("connected") for m in data["methods"].values()):
+        return []
+    L = ["\\paragraph{Connected partitions.} The same cuts as one design: a static overlay (not timed, cached) holds one "
+         "reconfigurable partition per model partition, sized to it, side by side next to the shell, and the AXI stream of "
+         "every cut runs through pipeline registers of the static design between neighbouring partitions (the output stream "
+         "returns the same way to the first partition, which holds both DMAs). The node synthesis is shared; then every "
+         "partition is linked, placed, routed and written as a partial bitstream on its own, all at once (two CPU lanes "
+         "per build, up to 8 threads per partition).", "",
+         "\\begin{table}[H]\\centering\\small", "\\begin{tabular}{lrrrllrrr}", "\\toprule",
+         " & & clock & WNS & partitions & place + route (s) & slowest & whole & speedup \\\\",
+         "method & cuts & (MHz) & (ns) & (nodes) & per partition & (s) & model (s) & P\\&R \\\\", "\\midrule"]
+    pts = {}
+    for method, m in data["methods"].items():
+        full = m["pieces"].get("full", {})
+        for c, x in sorted((m.get("connected") or {}).items()):
+            if "problem" in x:
+                L.append("%s & %s & \\multicolumn{7}{l}{%s} \\\\" % (esc(method), c, esc(x["problem"])))
+                continue
+            pnr = [t["steps_s"]["place"] + t["steps_s"]["route"] for t in x["tiles"] if t]
+            whole = full["steps_s"]["place"] + full["steps_s"]["route"] if "steps_s" in full else None
+            sp = whole / max(pnr) if whole else None
+            if sp:
+                pts.setdefault(method, []).append((int(c) + 1, sp))
+            L.append("%s & %s & %d & %.3f & %s & %s & %.0f & %s & %s \\\\" % (
+                esc(method), c, x["mhz"], x["wns"], " $|$ ".join("%d--%d" % (a + 1, b + 1) for a, b in x["segments"]),
+                " $|$ ".join("%.0f" % v for v in pnr), max(pnr), num(whole), num(sp, "%.2f")))
+    L += ["\\bottomrule", "\\end{tabular}",
+          "\\caption{%s: connected partitions. Place + route per partition (opt, place, phys-opt, route in the partition's "
+          "abstract shell); speedup = whole model's place + route (single fitted partition) / slowest partition.}" % esc(data["model"]),
+          "\\end{table}"]
+    if pts:
+        marks = {"manual": ("cplace", "*"), "target": ("csynth", "square*"), "maximize": ("croute", "triangle*")}
+        L += ["\\begin{figure}[H]\\centering", "\\begin{tikzpicture}",
+              "\\begin{axis}[width=0.6\\textwidth, height=6.5cm, xlabel={partitions}, ylabel={speedup of place + route (parallel)}, "
+              "xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, legend pos=north west, legend style={font=\\small}, grid=major, grid style={gray!20}]",
+              "\\addplot[gray, dashed, domain=1:4] {x};", "\\addlegendentry{ideal}"]
+        for method, p in pts.items():
+            L += ["\\addplot[color=%s, mark=%s, mark size=1.8pt] coordinates {%s};" % (
+                marks[method][0], marks[method][1], " ".join("(%d,%.2f)" % q for q in [(1, 1.0)] + sorted(p))),
+                "\\addlegendentry{%s}" % esc(method)]
+        L += ["\\end{axis}", "\\end{tikzpicture}",
+              "\\caption{%s: speedup of place + route with connected partitions.}" % esc(data["model"]), "\\end{figure}"]
+    return L
+
+
 def overhead(m):
     """The part of every build that is not the piece: with N single-node builds and the whole
     model, (sum of the nodes - whole model) / (N - 1) per resource and step. None if incomplete."""
@@ -279,7 +477,9 @@ def make(model, board, out_dir):
     n_all = sum(len(m["pieces"]) for m in data["methods"].values())
     L = ["% generated by fast_pnr/scripts/folding/make_folding_report.py, do not edit",
          "\\documentclass[a4paper,10pt]{article}", "\\usepackage[margin=16mm]{geometry}", "\\usepackage{booktabs}",
-         "\\usepackage{float}", "\\usepackage{xcolor}", "\\usepackage{pgfplots}", "\\pgfplotsset{compat=1.16}"]
+         "\\usepackage{float}", "\\usepackage{xcolor}", "\\usepackage{pgfplots}", "\\pgfplotsset{compat=1.16}",
+         # plain numbers on every axis (10000, not 1 x 10^4)
+         "\\pgfplotsset{scaled ticks=false, tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={}}}"]
     L += ["\\definecolor{c%s}{HTML}{%s}" % (s, COLORS[s]) for s in STEPS]
     info = next(iter(data["methods"].values()))["info"] if data["methods"] else {}
     L += ["\\begin{document}", "\\section*{Folding benchmark: %s on the %s}" % (esc(model), esc(board)),
@@ -297,7 +497,12 @@ def make(model, board, out_dir):
           "(sized for the whole model) stay with the node they feed." % (esc(os.path.basename(info.get("folding_config") or "")), esc(board)),
           "",
           "\\paragraph{How it is built and timed.} Every build is one reconfigurable module in a pre-built, locked static "
-          "design (shell with XDMA and the DMA interface; built once per clock and interface width, not timed). Timed "
+          "design (shell with XDMA and the DMA interface; built once per clock, interface width and partition size, not timed). "
+          + ("The reconfigurable partition is sized to the piece: the smallest rectangle of a fixed ladder next to the shell "
+             "that holds the piece's synthesized resources at %.0f\\,\\%% LUT / FF utilization, and the piece is implemented in "
+             "the partition's abstract shell, so place, route and partial bitstream cost what the piece's region costs. "
+             % (100 * fb.RP_FIT) if fb.RP_FIT else "") +
+          "Timed "
           "are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), "
           "opt/place/phys-opt (place), route, partial bitstream. One build per 8-core CPU lane, 8 place-and-route "
           "threads, Vivado default directives. Every build contains, besides its nodes, the input and output DMA and "
@@ -309,7 +514,7 @@ def make(model, board, out_dir):
     if not data["methods"]:
         L.append("No frontend finished yet.")
     else:
-        L += table_folding(data) + table_full(data) + fig_time_vs_lut(data)
+        L += table_folding(data) + table_full(data) + table_fit(data) + fig_time_vs_lut(data)
         notes = []
         for method, m in data["methods"].items():
             o = overhead(m)
@@ -323,7 +528,9 @@ def make(model, board, out_dir):
         L += table_nodes(data)
         for method in data["methods"]:
             L += ["\\clearpage", "\\subsection*{%s}" % esc(fb.METHOD_NAMES[method])]
-            L += table_pieces(data, method, "node") + table_pieces(data, method, "pre") + fig_incremental(data, method)
+            L += (table_pieces(data, method, "node") + table_pieces(data, method, "pre") + fig_incremental(data, method)
+                  + fig_nodes(data, method))
+        L += section_split(data)
     L += ["\\end{document}", ""]
     os.makedirs(out_dir, exist_ok=True)
     stem = os.path.join(out_dir, "folding_%s_%s" % (model, board))
