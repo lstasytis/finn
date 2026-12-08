@@ -2415,6 +2415,158 @@
       96,
       96
      ]
+    },
+    "3": {
+     "mhz": 100,
+     "wns": 4.103,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 17.4,
+        "open_abstract": 9.4,
+        "read_rm": 11.4,
+        "opt": 6.1,
+        "place": 119.5,
+        "phys_opt": 0.7,
+        "route": 26.0,
+        "reports": 3.1,
+        "bitstream": 24.7,
+        "write": 1.2
+       },
+       "wns": 5.816,
+       "whs": 0.012,
+       "ok": true,
+       "vivado_s": 224.9829363822937,
+       "steps_s": {
+        "link": 17.4,
+        "place": 126.3,
+        "route": 26.0,
+        "bitstream": 24.7
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 18.9,
+        "open_abstract": 9.1,
+        "read_rm": 11.9,
+        "opt": 6.7,
+        "place": 130.5,
+        "phys_opt": 1.2,
+        "route": 34.9,
+        "reports": 3.5,
+        "bitstream": 26.6,
+        "write": 1.8
+       },
+       "wns": 5.3,
+       "whs": 0.005,
+       "ok": true,
+       "vivado_s": 250.4387183189392,
+       "steps_s": {
+        "link": 18.9,
+        "place": 138.4,
+        "route": 34.9,
+        "bitstream": 26.6
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 18.7,
+        "open_abstract": 9.1,
+        "read_rm": 12.0,
+        "opt": 6.5,
+        "place": 130.2,
+        "phys_opt": 1.3,
+        "route": 35.4,
+        "reports": 3.6,
+        "bitstream": 28.2,
+        "write": 1.9
+       },
+       "wns": 4.103,
+       "whs": 0.011,
+       "ok": true,
+       "vivado_s": 252.3736126422882,
+       "steps_s": {
+        "link": 18.7,
+        "place": 138.0,
+        "route": 35.4,
+        "bitstream": 28.2
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 19.3,
+        "open_abstract": 9.0,
+        "read_rm": 12.2,
+        "opt": 6.5,
+        "place": 130.8,
+        "phys_opt": 1.5,
+        "route": 38.1,
+        "reports": 3.7,
+        "bitstream": 27.4,
+        "write": 2.1
+       },
+       "wns": 5.277,
+       "whs": 0.011,
+       "ok": true,
+       "vivado_s": 255.73029351234436,
+       "steps_s": {
+        "link": 19.3,
+        "place": 138.8,
+        "route": 38.1,
+        "bitstream": 27.4
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "synth_wall_s": 109.37545228004456,
+     "tiles_rect": [
+      [
+       94,
+       107,
+       61,
+       178
+      ],
+      [
+       78,
+       91,
+       61,
+       178
+      ],
+      [
+       58,
+       75,
+       61,
+       178
+      ],
+      [
+       38,
+       55,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      8,
+      96,
+      96
+     ]
     }
    }
   },
@@ -4724,6 +4876,158 @@
       ]
      ],
      "cut_widths": [
+      16,
+      48
+     ]
+    },
+    "3": {
+     "mhz": 100,
+     "wns": 4.333,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 17.4,
+        "open_abstract": 9.5,
+        "read_rm": 11.4,
+        "opt": 6.3,
+        "place": 129.2,
+        "phys_opt": 0.8,
+        "route": 24.3,
+        "reports": 2.8,
+        "bitstream": 24.4,
+        "write": 1.2
+       },
+       "wns": 5.366,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 232.52226161956787,
+       "steps_s": {
+        "link": 17.4,
+        "place": 136.3,
+        "route": 24.3,
+        "bitstream": 24.4
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 16.5,
+        "open_abstract": 8.9,
+        "read_rm": 9.9,
+        "opt": 4.7,
+        "place": 100.2,
+        "phys_opt": 0.2,
+        "route": 17.0,
+        "reports": 2.2,
+        "bitstream": 21.3,
+        "write": 0.6
+       },
+       "wns": 8.506,
+       "whs": 0.005,
+       "ok": true,
+       "vivado_s": 186.6161801815033,
+       "steps_s": {
+        "link": 16.5,
+        "place": 105.1,
+        "route": 17.0,
+        "bitstream": 21.3
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 17.9,
+        "open_abstract": 9.1,
+        "read_rm": 11.3,
+        "opt": 5.9,
+        "place": 125.8,
+        "phys_opt": 1.1,
+        "route": 29.9,
+        "reports": 3.1,
+        "bitstream": 25.1,
+        "write": 1.5
+       },
+       "wns": 5.391,
+       "whs": 0.004,
+       "ok": true,
+       "vivado_s": 236.15772533416748,
+       "steps_s": {
+        "link": 17.9,
+        "place": 132.8,
+        "route": 29.9,
+        "bitstream": 25.1
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 17.8,
+        "open_abstract": 9.1,
+        "read_rm": 10.9,
+        "opt": 5.3,
+        "place": 120.8,
+        "phys_opt": 0.9,
+        "route": 25.4,
+        "reports": 3.1,
+        "bitstream": 24.8,
+        "write": 1.2
+       },
+       "wns": 4.333,
+       "whs": 0.011,
+       "ok": true,
+       "vivado_s": 224.6532428264618,
+       "steps_s": {
+        "link": 17.8,
+        "place": 127.0,
+        "route": 25.4,
+        "bitstream": 24.8
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "synth_wall_s": 94.63135623931885,
+     "tiles_rect": [
+      [
+       94,
+       107,
+       61,
+       178
+      ],
+      [
+       88,
+       91,
+       61,
+       178
+      ],
+      [
+       75,
+       85,
+       61,
+       178
+      ],
+      [
+       58,
+       72,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      8,
       16,
       48
      ]

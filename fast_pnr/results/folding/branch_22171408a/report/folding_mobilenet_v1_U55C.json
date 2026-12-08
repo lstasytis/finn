@@ -2416,6 +2416,2124 @@
    },
    "split": null,
    "connected": {}
+  },
+  "target": {
+   "info": {
+    "bench": "mobilenet_v1",
+    "board": "U55C",
+    "config_board": "U55C",
+    "method": "target",
+    "folding_config": null,
+    "target_fps": 126,
+    "clk_ns": 10.0,
+    "seed": 1,
+    "fifo": "largefifo_rtlsim",
+    "last_model": "phase_optimize_hardware.onnx",
+    "finn_commit": "22171408a3ce26aaeee2f6e3042a08a641647d50",
+    "finn_branch": "feature/dev/set-folding-optimizer",
+    "total_s": 2759.5,
+    "est_fps": 126.81600519438358,
+    "est_cycles": 788544,
+    "est_bottleneck": "MVAU_hls_1",
+    "est_res": {
+     "BRAM_18K": 983.0,
+     "LUT": 148452.0,
+     "URAM": 47.0,
+     "DSP": 10.0
+    }
+   },
+   "nodes": [
+    {
+     "name": "ConvolutionInputGenerator_rtl_0",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_0",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_0",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 9",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_1",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_0",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_2",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_0",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_1",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_0",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 8, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_3",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_1",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_4",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_1",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 32",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_2",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_5",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_1",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_6",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_2",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 4",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_1",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 4, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_7",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_3",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_8",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_2",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_4",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_2",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_9",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_3",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 8",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_2",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 8, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_10",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_5",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_11",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_3",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_6",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_3",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_12",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_4",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_3",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "Thresholding_rtl_7",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 2",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_13",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_4",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 4, SIMD 16",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_14",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_8",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_4",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_15",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_5",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 4",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_4",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 4, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "Thresholding_rtl_9",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 4",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_16",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_5",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 8, SIMD 16",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_17",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_10",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_5",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_6",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_5",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "Thresholding_rtl_11",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_18",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_6",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_12",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_6",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_19",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_7",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_6",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_20",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_13",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_21",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_7",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_14",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_7",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_22",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_8",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_7",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_23",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_15",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_24",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_8",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_16",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_8",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_25",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_9",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_8",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_26",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_17",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_27",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_9",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_18",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_9",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_28",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_10",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_9",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_29",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_19",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_30",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_10",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_20",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_10",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_31",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_11",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 2",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_10",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 2, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_32",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_21",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_33",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_11",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 128",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_22",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_11",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_12",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_11",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "Thresholding_rtl_23",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_34",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_12",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 64",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "Thresholding_rtl_24",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "FMPadding_rtl_12",
+     "op": "FMPadding_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_13",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "VVAU_hls_12",
+     "op": "VVAU_hls",
+     "fifos": 1,
+     "folding": "PE 1, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "Thresholding_rtl_25",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_35",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_hls_13",
+     "op": "MVAU_hls",
+     "fifos": 1,
+     "folding": "PE 8, SIMD 16",
+     "mem": "internal_decoupled / auto / lut"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_36",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "Thresholding_rtl_26",
+     "op": "Thresholding_rtl",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "ConvolutionInputGenerator_rtl_14",
+     "op": "ConvolutionInputGenerator_rtl",
+     "fifos": 1,
+     "folding": "SIMD 1",
+     "mem": "distributed"
+    },
+    {
+     "name": "Pool_hls_0",
+     "op": "Pool_hls",
+     "fifos": 1,
+     "folding": "PE 1",
+     "mem": ""
+    },
+    {
+     "name": "MVAU_rtl_0",
+     "op": "MVAU_rtl",
+     "fifos": 1,
+     "folding": "PE 40, SIMD 1",
+     "mem": "internal_decoupled / auto / auto"
+    },
+    {
+     "name": "StreamingDataWidthConverter_rtl_37",
+     "op": "StreamingDataWidthConverter_rtl",
+     "fifos": 1,
+     "folding": "",
+     "mem": ""
+    },
+    {
+     "name": "ElementwiseAdd_hls_0",
+     "op": "ElementwiseAdd_hls",
+     "fifos": 2,
+     "folding": "PE 1",
+     "mem": "internal_embedded / auto"
+    }
+   ],
+   "pieces": {
+    "full": {
+     "label": "whole model",
+     "n_nodes": 123,
+     "tried": {}
+    },
+    "node00": {
+     "label": "1: SWG 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node01": {
+     "label": "2: DWC 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node02": {
+     "label": "3: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node03": {
+     "label": "4: DWC 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node04": {
+     "label": "5: Thr 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node05": {
+     "label": "6: DWC 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node06": {
+     "label": "7: Pad 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node07": {
+     "label": "8: SWG 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node08": {
+     "label": "9: VVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node09": {
+     "label": "10: DWC 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node10": {
+     "label": "11: Thr 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node11": {
+     "label": "12: DWC 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node12": {
+     "label": "13: MVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node13": {
+     "label": "14: Thr 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node14": {
+     "label": "15: DWC 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node15": {
+     "label": "16: Pad 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node16": {
+     "label": "17: DWC 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node17": {
+     "label": "18: SWG 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node18": {
+     "label": "19: VVAU 1",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node19": {
+     "label": "20: DWC 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node20": {
+     "label": "21: Thr 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node21": {
+     "label": "22: DWC 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node22": {
+     "label": "23: MVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node23": {
+     "label": "24: Thr 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node24": {
+     "label": "25: Pad 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node25": {
+     "label": "26: DWC 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node26": {
+     "label": "27: SWG 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node27": {
+     "label": "28: VVAU 2",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node28": {
+     "label": "29: DWC 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node29": {
+     "label": "30: Thr 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node30": {
+     "label": "31: DWC 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node31": {
+     "label": "32: MVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node32": {
+     "label": "33: Thr 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node33": {
+     "label": "34: Pad 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node34": {
+     "label": "35: DWC 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node35": {
+     "label": "36: SWG 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node36": {
+     "label": "37: VVAU 3",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node37": {
+     "label": "38: Thr 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node38": {
+     "label": "39: DWC 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node39": {
+     "label": "40: MVAU 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node40": {
+     "label": "41: DWC 14",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node41": {
+     "label": "42: Thr 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node42": {
+     "label": "43: Pad 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node43": {
+     "label": "44: DWC 15",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node44": {
+     "label": "45: SWG 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node45": {
+     "label": "46: VVAU 4",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node46": {
+     "label": "47: Thr 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node47": {
+     "label": "48: DWC 16",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node48": {
+     "label": "49: MVAU 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node49": {
+     "label": "50: DWC 17",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node50": {
+     "label": "51: Thr 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node51": {
+     "label": "52: Pad 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node52": {
+     "label": "53: SWG 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node53": {
+     "label": "54: VVAU 5",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node54": {
+     "label": "55: Thr 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node55": {
+     "label": "56: DWC 18",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node56": {
+     "label": "57: MVAU 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node57": {
+     "label": "58: Thr 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node58": {
+     "label": "59: Pad 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node59": {
+     "label": "60: DWC 19",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node60": {
+     "label": "61: SWG 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node61": {
+     "label": "62: VVAU 6",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node62": {
+     "label": "63: DWC 20",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node63": {
+     "label": "64: Thr 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node64": {
+     "label": "65: DWC 21",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node65": {
+     "label": "66: MVAU 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node66": {
+     "label": "67: Thr 14",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node67": {
+     "label": "68: Pad 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node68": {
+     "label": "69: DWC 22",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node69": {
+     "label": "70: SWG 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node70": {
+     "label": "71: VVAU 7",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node71": {
+     "label": "72: DWC 23",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node72": {
+     "label": "73: Thr 15",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node73": {
+     "label": "74: DWC 24",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node74": {
+     "label": "75: MVAU 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node75": {
+     "label": "76: Thr 16",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node76": {
+     "label": "77: Pad 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node77": {
+     "label": "78: DWC 25",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node78": {
+     "label": "79: SWG 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node79": {
+     "label": "80: VVAU 8",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node80": {
+     "label": "81: DWC 26",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node81": {
+     "label": "82: Thr 17",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node82": {
+     "label": "83: DWC 27",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node83": {
+     "label": "84: MVAU 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node84": {
+     "label": "85: Thr 18",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node85": {
+     "label": "86: Pad 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node86": {
+     "label": "87: DWC 28",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node87": {
+     "label": "88: SWG 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node88": {
+     "label": "89: VVAU 9",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node89": {
+     "label": "90: DWC 29",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node90": {
+     "label": "91: Thr 19",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node91": {
+     "label": "92: DWC 30",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node92": {
+     "label": "93: MVAU 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node93": {
+     "label": "94: Thr 20",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node94": {
+     "label": "95: Pad 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node95": {
+     "label": "96: DWC 31",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node96": {
+     "label": "97: SWG 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node97": {
+     "label": "98: VVAU 10",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node98": {
+     "label": "99: DWC 32",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node99": {
+     "label": "100: Thr 21",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node100": {
+     "label": "101: DWC 33",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node101": {
+     "label": "102: MVAU 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node102": {
+     "label": "103: Thr 22",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node103": {
+     "label": "104: Pad 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node104": {
+     "label": "105: SWG 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node105": {
+     "label": "106: VVAU 11",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node106": {
+     "label": "107: Thr 23",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node107": {
+     "label": "108: DWC 34",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node108": {
+     "label": "109: MVAU 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node109": {
+     "label": "110: Thr 24",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node110": {
+     "label": "111: Pad 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node111": {
+     "label": "112: SWG 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node112": {
+     "label": "113: VVAU 12",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node113": {
+     "label": "114: Thr 25",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node114": {
+     "label": "115: DWC 35",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node115": {
+     "label": "116: MVAU 13",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node116": {
+     "label": "117: DWC 36",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node117": {
+     "label": "118: Thr 26",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node118": {
+     "label": "119: SWG 14",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node119": {
+     "label": "120: Pool 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node120": {
+     "label": "121: MVAU 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node121": {
+     "label": "122: DWC 37",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "node122": {
+     "label": "123: ElementwiseAdd 0",
+     "n_nodes": 1,
+     "tried": {}
+    },
+    "pre02": {
+     "label": "1--2 (.. DWC 0)",
+     "n_nodes": 2,
+     "tried": {}
+    },
+    "pre03": {
+     "label": "1--3 (.. MVAU 0)",
+     "n_nodes": 3,
+     "tried": {}
+    },
+    "pre04": {
+     "label": "1--4 (.. DWC 1)",
+     "n_nodes": 4,
+     "tried": {}
+    },
+    "pre05": {
+     "label": "1--5 (.. Thr 0)",
+     "n_nodes": 5,
+     "tried": {}
+    },
+    "pre06": {
+     "label": "1--6 (.. DWC 2)",
+     "n_nodes": 6,
+     "tried": {}
+    },
+    "pre07": {
+     "label": "1--7 (.. Pad 0)",
+     "n_nodes": 7,
+     "tried": {}
+    },
+    "pre08": {
+     "label": "1--8 (.. SWG 1)",
+     "n_nodes": 8,
+     "tried": {}
+    },
+    "pre09": {
+     "label": "1--9 (.. VVAU 0)",
+     "n_nodes": 9,
+     "tried": {}
+    },
+    "pre10": {
+     "label": "1--10 (.. DWC 3)",
+     "n_nodes": 10,
+     "tried": {}
+    },
+    "pre11": {
+     "label": "1--11 (.. Thr 1)",
+     "n_nodes": 11,
+     "tried": {}
+    },
+    "pre12": {
+     "label": "1--12 (.. DWC 4)",
+     "n_nodes": 12,
+     "tried": {}
+    },
+    "pre13": {
+     "label": "1--13 (.. MVAU 1)",
+     "n_nodes": 13,
+     "tried": {}
+    },
+    "pre14": {
+     "label": "1--14 (.. Thr 2)",
+     "n_nodes": 14,
+     "tried": {}
+    },
+    "pre15": {
+     "label": "1--15 (.. DWC 5)",
+     "n_nodes": 15,
+     "tried": {}
+    },
+    "pre16": {
+     "label": "1--16 (.. Pad 1)",
+     "n_nodes": 16,
+     "tried": {}
+    },
+    "pre17": {
+     "label": "1--17 (.. DWC 6)",
+     "n_nodes": 17,
+     "tried": {}
+    },
+    "pre18": {
+     "label": "1--18 (.. SWG 2)",
+     "n_nodes": 18,
+     "tried": {}
+    },
+    "pre19": {
+     "label": "1--19 (.. VVAU 1)",
+     "n_nodes": 19,
+     "tried": {}
+    },
+    "pre20": {
+     "label": "1--20 (.. DWC 7)",
+     "n_nodes": 20,
+     "tried": {}
+    },
+    "pre21": {
+     "label": "1--21 (.. Thr 3)",
+     "n_nodes": 21,
+     "tried": {}
+    },
+    "pre22": {
+     "label": "1--22 (.. DWC 8)",
+     "n_nodes": 22,
+     "tried": {}
+    },
+    "pre23": {
+     "label": "1--23 (.. MVAU 2)",
+     "n_nodes": 23,
+     "tried": {}
+    },
+    "pre24": {
+     "label": "1--24 (.. Thr 4)",
+     "n_nodes": 24,
+     "tried": {}
+    },
+    "pre25": {
+     "label": "1--25 (.. Pad 2)",
+     "n_nodes": 25,
+     "tried": {}
+    },
+    "pre26": {
+     "label": "1--26 (.. DWC 9)",
+     "n_nodes": 26,
+     "tried": {}
+    },
+    "pre27": {
+     "label": "1--27 (.. SWG 3)",
+     "n_nodes": 27,
+     "tried": {}
+    },
+    "pre28": {
+     "label": "1--28 (.. VVAU 2)",
+     "n_nodes": 28,
+     "tried": {}
+    },
+    "pre29": {
+     "label": "1--29 (.. DWC 10)",
+     "n_nodes": 29,
+     "tried": {}
+    },
+    "pre30": {
+     "label": "1--30 (.. Thr 5)",
+     "n_nodes": 30,
+     "tried": {}
+    },
+    "pre31": {
+     "label": "1--31 (.. DWC 11)",
+     "n_nodes": 31,
+     "tried": {}
+    },
+    "pre32": {
+     "label": "1--32 (.. MVAU 3)",
+     "n_nodes": 32,
+     "tried": {}
+    },
+    "pre33": {
+     "label": "1--33 (.. Thr 6)",
+     "n_nodes": 33,
+     "tried": {}
+    },
+    "pre34": {
+     "label": "1--34 (.. Pad 3)",
+     "n_nodes": 34,
+     "tried": {}
+    },
+    "pre35": {
+     "label": "1--35 (.. DWC 12)",
+     "n_nodes": 35,
+     "tried": {}
+    },
+    "pre36": {
+     "label": "1--36 (.. SWG 4)",
+     "n_nodes": 36,
+     "tried": {}
+    },
+    "pre37": {
+     "label": "1--37 (.. VVAU 3)",
+     "n_nodes": 37,
+     "tried": {}
+    },
+    "pre38": {
+     "label": "1--38 (.. Thr 7)",
+     "n_nodes": 38,
+     "tried": {}
+    },
+    "pre39": {
+     "label": "1--39 (.. DWC 13)",
+     "n_nodes": 39,
+     "tried": {}
+    },
+    "pre40": {
+     "label": "1--40 (.. MVAU 4)",
+     "n_nodes": 40,
+     "tried": {}
+    },
+    "pre41": {
+     "label": "1--41 (.. DWC 14)",
+     "n_nodes": 41,
+     "tried": {}
+    },
+    "pre42": {
+     "label": "1--42 (.. Thr 8)",
+     "n_nodes": 42,
+     "tried": {}
+    },
+    "pre43": {
+     "label": "1--43 (.. Pad 4)",
+     "n_nodes": 43,
+     "tried": {}
+    },
+    "pre44": {
+     "label": "1--44 (.. DWC 15)",
+     "n_nodes": 44,
+     "tried": {}
+    },
+    "pre45": {
+     "label": "1--45 (.. SWG 5)",
+     "n_nodes": 45,
+     "tried": {}
+    },
+    "pre46": {
+     "label": "1--46 (.. VVAU 4)",
+     "n_nodes": 46,
+     "tried": {}
+    },
+    "pre47": {
+     "label": "1--47 (.. Thr 9)",
+     "n_nodes": 47,
+     "tried": {}
+    },
+    "pre48": {
+     "label": "1--48 (.. DWC 16)",
+     "n_nodes": 48,
+     "tried": {}
+    },
+    "pre49": {
+     "label": "1--49 (.. MVAU 5)",
+     "n_nodes": 49,
+     "tried": {}
+    },
+    "pre50": {
+     "label": "1--50 (.. DWC 17)",
+     "n_nodes": 50,
+     "tried": {}
+    },
+    "pre51": {
+     "label": "1--51 (.. Thr 10)",
+     "n_nodes": 51,
+     "tried": {}
+    },
+    "pre52": {
+     "label": "1--52 (.. Pad 5)",
+     "n_nodes": 52,
+     "tried": {}
+    },
+    "pre53": {
+     "label": "1--53 (.. SWG 6)",
+     "n_nodes": 53,
+     "tried": {}
+    },
+    "pre54": {
+     "label": "1--54 (.. VVAU 5)",
+     "n_nodes": 54,
+     "tried": {}
+    },
+    "pre55": {
+     "label": "1--55 (.. Thr 11)",
+     "n_nodes": 55,
+     "tried": {}
+    },
+    "pre56": {
+     "label": "1--56 (.. DWC 18)",
+     "n_nodes": 56,
+     "tried": {}
+    },
+    "pre57": {
+     "label": "1--57 (.. MVAU 6)",
+     "n_nodes": 57,
+     "tried": {}
+    },
+    "pre58": {
+     "label": "1--58 (.. Thr 12)",
+     "n_nodes": 58,
+     "tried": {}
+    },
+    "pre59": {
+     "label": "1--59 (.. Pad 6)",
+     "n_nodes": 59,
+     "tried": {}
+    },
+    "pre60": {
+     "label": "1--60 (.. DWC 19)",
+     "n_nodes": 60,
+     "tried": {}
+    },
+    "pre61": {
+     "label": "1--61 (.. SWG 7)",
+     "n_nodes": 61,
+     "tried": {}
+    },
+    "pre62": {
+     "label": "1--62 (.. VVAU 6)",
+     "n_nodes": 62,
+     "tried": {}
+    },
+    "pre63": {
+     "label": "1--63 (.. DWC 20)",
+     "n_nodes": 63,
+     "tried": {}
+    },
+    "pre64": {
+     "label": "1--64 (.. Thr 13)",
+     "n_nodes": 64,
+     "tried": {}
+    },
+    "pre65": {
+     "label": "1--65 (.. DWC 21)",
+     "n_nodes": 65,
+     "tried": {}
+    },
+    "pre66": {
+     "label": "1--66 (.. MVAU 7)",
+     "n_nodes": 66,
+     "tried": {}
+    },
+    "pre67": {
+     "label": "1--67 (.. Thr 14)",
+     "n_nodes": 67,
+     "tried": {}
+    },
+    "pre68": {
+     "label": "1--68 (.. Pad 7)",
+     "n_nodes": 68,
+     "tried": {}
+    },
+    "pre69": {
+     "label": "1--69 (.. DWC 22)",
+     "n_nodes": 69,
+     "tried": {}
+    },
+    "pre70": {
+     "label": "1--70 (.. SWG 8)",
+     "n_nodes": 70,
+     "tried": {}
+    },
+    "pre71": {
+     "label": "1--71 (.. VVAU 7)",
+     "n_nodes": 71,
+     "tried": {}
+    },
+    "pre72": {
+     "label": "1--72 (.. DWC 23)",
+     "n_nodes": 72,
+     "tried": {}
+    },
+    "pre73": {
+     "label": "1--73 (.. Thr 15)",
+     "n_nodes": 73,
+     "tried": {}
+    },
+    "pre74": {
+     "label": "1--74 (.. DWC 24)",
+     "n_nodes": 74,
+     "tried": {}
+    },
+    "pre75": {
+     "label": "1--75 (.. MVAU 8)",
+     "n_nodes": 75,
+     "tried": {}
+    },
+    "pre76": {
+     "label": "1--76 (.. Thr 16)",
+     "n_nodes": 76,
+     "tried": {}
+    },
+    "pre77": {
+     "label": "1--77 (.. Pad 8)",
+     "n_nodes": 77,
+     "tried": {}
+    },
+    "pre78": {
+     "label": "1--78 (.. DWC 25)",
+     "n_nodes": 78,
+     "tried": {}
+    },
+    "pre79": {
+     "label": "1--79 (.. SWG 9)",
+     "n_nodes": 79,
+     "tried": {}
+    },
+    "pre80": {
+     "label": "1--80 (.. VVAU 8)",
+     "n_nodes": 80,
+     "tried": {}
+    },
+    "pre81": {
+     "label": "1--81 (.. DWC 26)",
+     "n_nodes": 81,
+     "tried": {}
+    },
+    "pre82": {
+     "label": "1--82 (.. Thr 17)",
+     "n_nodes": 82,
+     "tried": {}
+    },
+    "pre83": {
+     "label": "1--83 (.. DWC 27)",
+     "n_nodes": 83,
+     "tried": {}
+    },
+    "pre84": {
+     "label": "1--84 (.. MVAU 9)",
+     "n_nodes": 84,
+     "tried": {}
+    },
+    "pre85": {
+     "label": "1--85 (.. Thr 18)",
+     "n_nodes": 85,
+     "tried": {}
+    },
+    "pre86": {
+     "label": "1--86 (.. Pad 9)",
+     "n_nodes": 86,
+     "tried": {}
+    },
+    "pre87": {
+     "label": "1--87 (.. DWC 28)",
+     "n_nodes": 87,
+     "tried": {}
+    },
+    "pre88": {
+     "label": "1--88 (.. SWG 10)",
+     "n_nodes": 88,
+     "tried": {}
+    },
+    "pre89": {
+     "label": "1--89 (.. VVAU 9)",
+     "n_nodes": 89,
+     "tried": {}
+    },
+    "pre90": {
+     "label": "1--90 (.. DWC 29)",
+     "n_nodes": 90,
+     "tried": {}
+    },
+    "pre91": {
+     "label": "1--91 (.. Thr 19)",
+     "n_nodes": 91,
+     "tried": {}
+    },
+    "pre92": {
+     "label": "1--92 (.. DWC 30)",
+     "n_nodes": 92,
+     "tried": {}
+    },
+    "pre93": {
+     "label": "1--93 (.. MVAU 10)",
+     "n_nodes": 93,
+     "tried": {}
+    },
+    "pre94": {
+     "label": "1--94 (.. Thr 20)",
+     "n_nodes": 94,
+     "tried": {}
+    },
+    "pre95": {
+     "label": "1--95 (.. Pad 10)",
+     "n_nodes": 95,
+     "tried": {}
+    },
+    "pre96": {
+     "label": "1--96 (.. DWC 31)",
+     "n_nodes": 96,
+     "tried": {}
+    },
+    "pre97": {
+     "label": "1--97 (.. SWG 11)",
+     "n_nodes": 97,
+     "tried": {}
+    },
+    "pre98": {
+     "label": "1--98 (.. VVAU 10)",
+     "n_nodes": 98,
+     "tried": {}
+    },
+    "pre99": {
+     "label": "1--99 (.. DWC 32)",
+     "n_nodes": 99,
+     "tried": {}
+    },
+    "pre100": {
+     "label": "1--100 (.. Thr 21)",
+     "n_nodes": 100,
+     "tried": {}
+    },
+    "pre101": {
+     "label": "1--101 (.. DWC 33)",
+     "n_nodes": 101,
+     "tried": {}
+    },
+    "pre102": {
+     "label": "1--102 (.. MVAU 11)",
+     "n_nodes": 102,
+     "tried": {}
+    },
+    "pre103": {
+     "label": "1--103 (.. Thr 22)",
+     "n_nodes": 103,
+     "tried": {}
+    },
+    "pre104": {
+     "label": "1--104 (.. Pad 11)",
+     "n_nodes": 104,
+     "tried": {}
+    },
+    "pre105": {
+     "label": "1--105 (.. SWG 12)",
+     "n_nodes": 105,
+     "tried": {}
+    },
+    "pre106": {
+     "label": "1--106 (.. VVAU 11)",
+     "n_nodes": 106,
+     "tried": {}
+    },
+    "pre107": {
+     "label": "1--107 (.. Thr 23)",
+     "n_nodes": 107,
+     "tried": {}
+    },
+    "pre108": {
+     "label": "1--108 (.. DWC 34)",
+     "n_nodes": 108,
+     "tried": {}
+    },
+    "pre109": {
+     "label": "1--109 (.. MVAU 12)",
+     "n_nodes": 109,
+     "tried": {}
+    },
+    "pre110": {
+     "label": "1--110 (.. Thr 24)",
+     "n_nodes": 110,
+     "tried": {}
+    },
+    "pre111": {
+     "label": "1--111 (.. Pad 12)",
+     "n_nodes": 111,
+     "tried": {}
+    },
+    "pre112": {
+     "label": "1--112 (.. SWG 13)",
+     "n_nodes": 112,
+     "tried": {}
+    },
+    "pre113": {
+     "label": "1--113 (.. VVAU 12)",
+     "n_nodes": 113,
+     "tried": {}
+    },
+    "pre114": {
+     "label": "1--114 (.. Thr 25)",
+     "n_nodes": 114,
+     "tried": {}
+    },
+    "pre115": {
+     "label": "1--115 (.. DWC 35)",
+     "n_nodes": 115,
+     "tried": {}
+    },
+    "pre116": {
+     "label": "1--116 (.. MVAU 13)",
+     "n_nodes": 116,
+     "tried": {}
+    },
+    "pre117": {
+     "label": "1--117 (.. DWC 36)",
+     "n_nodes": 117,
+     "tried": {}
+    },
+    "pre118": {
+     "label": "1--118 (.. Thr 26)",
+     "n_nodes": 118,
+     "tried": {}
+    },
+    "pre119": {
+     "label": "1--119 (.. SWG 14)",
+     "n_nodes": 119,
+     "tried": {}
+    },
+    "pre120": {
+     "label": "1--120 (.. Pool 0)",
+     "n_nodes": 120,
+     "tried": {}
+    },
+    "pre121": {
+     "label": "1--121 (.. MVAU 0)",
+     "n_nodes": 121,
+     "tried": {}
+    },
+    "pre122": {
+     "label": "1--122 (.. DWC 37)",
+     "n_nodes": 122,
+     "tried": {}
+    }
+   },
+   "split": null,
+   "connected": {}
   }
  },
  "rp_fit": 0.5

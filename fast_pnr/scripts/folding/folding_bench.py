@@ -28,11 +28,13 @@ sys.path.insert(0, os.path.dirname(HERE))
 import pnr_scaling as ps  # noqa: E402
 
 # checkout of the folding optimizer branch (feature/dev/set-folding-optimizer); only read
-FOLDING_ROOT = os.environ.get("FOLDING_ROOT", "/home/lstasytis/finn/build/wt/pr-folding")
+# the folding branch merged with the dev commit the build flow is on (2026-12-08; before: build/wt/pr-folding,
+# 463 commits behind, whose Pool layer the build flow could not build; results in results/folding/branch_22171408a)
+FOLDING_ROOT = os.environ.get("FOLDING_ROOT", "/home/lstasytis/finn/build/wt/pr-folding-dev")
 METHODS = ("manual", "target", "maximize")
 METHOD_NAMES = {"manual": "manual folding", "target": "optimizer, target = manual throughput",
                 "maximize": "optimizer, maximize throughput"}
-FIFO_STRATEGIES = ("characterize", "largefifo_rtlsim")
+FIFO_STRATEGIES = ("heuristic_rtlsim", "largefifo_rtlsim")
 # a point that misses its clock is repeated at the next one
 CLOCKS_MHZ = (100, 80, 66, 50, 40)
 # the reconfigurable partition: sized to the piece (dfx1.rp_fit: the smallest rectangle of a ladder
