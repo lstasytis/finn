@@ -2298,6 +2298,123 @@
      "cut_widths": [
       24
      ]
+    },
+    "2": {
+     "mhz": 100,
+     "wns": 4.044,
+     "tiles": [
+      {
+       "stamps_s": {
+        "link": 21.2,
+        "open_abstract": 9.5,
+        "read_rm": 13.4,
+        "opt": 8.2,
+        "place": 152.3,
+        "phys_opt": 1.8,
+        "route": 39.0,
+        "reports": 4.0,
+        "bitstream": 28.2,
+        "write": 2.6
+       },
+       "wns": 5.185,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 287.1369848251343,
+       "steps_s": {
+        "link": 21.2,
+        "place": 162.3,
+        "route": 39.0,
+        "bitstream": 28.2
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 18.7,
+        "open_abstract": 9.1,
+        "read_rm": 12.0,
+        "opt": 6.4,
+        "place": 134.6,
+        "phys_opt": 1.4,
+        "route": 35.6,
+        "reports": 3.5,
+        "bitstream": 28.2,
+        "write": 1.9
+       },
+       "wns": 4.044,
+       "whs": 0.011,
+       "ok": true,
+       "vivado_s": 258.370685338974,
+       "steps_s": {
+        "link": 18.7,
+        "place": 142.4,
+        "route": 35.6,
+        "bitstream": 28.2
+       }
+      },
+      {
+       "stamps_s": {
+        "link": 19.2,
+        "open_abstract": 9.1,
+        "read_rm": 12.2,
+        "opt": 6.4,
+        "place": 134.0,
+        "phys_opt": 1.6,
+        "route": 36.8,
+        "reports": 3.8,
+        "bitstream": 28.6,
+        "write": 2.0
+       },
+       "wns": 4.548,
+       "whs": 0.01,
+       "ok": true,
+       "vivado_s": 260.4757807254791,
+       "steps_s": {
+        "link": 19.2,
+        "place": 142.0,
+        "route": 36.8,
+        "bitstream": 28.6
+       }
+      }
+     ],
+     "segments": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "synth_wall_s": 109.36016535758972,
+     "tiles_rect": [
+      [
+       93,
+       107,
+       61,
+       178
+      ],
+      [
+       71,
+       90,
+       61,
+       178
+      ],
+      [
+       51,
+       68,
+       61,
+       178
+      ]
+     ],
+     "cut_widths": [
+      96,
+      96
+     ]
     }
    }
   },

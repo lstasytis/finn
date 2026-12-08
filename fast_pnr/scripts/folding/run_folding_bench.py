@@ -54,7 +54,9 @@ def next_clock(rows, clocks, redo_failed):
                 return mhz  # only the shell build disqualifies it: again at this clock
             continue  # timing missed: the next lower clock
         # a failed static design or module build: again (other partition / Vivado crash), 3 times
-        return mhz if redo_failed or (r.get("status") in RETRY and r.get("attempt", 0) < 3) else None
+        if r.get("status") in RETRY:
+            return mhz if r.get("attempt", 0) < 3 else None
+        return mhz if redo_failed else None
     return None
 
 

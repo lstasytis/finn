@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: kws on the U55C}
-\noindent Generated 2026-12-08 10:26; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{5029dd0c0}, Vivado 2024.2.
+\noindent Generated 2026-12-08 10:32; 56 of 56 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{d25595b9e}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{kws\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
@@ -511,6 +511,7 @@ maximize & 3 & 1--2 $|$ 3 $|$ 4 $|$ 5--8 & 4377 $|$ 14979 $|$ 12444 $|$ 9836 & 1
 method & cuts & (MHz) & (ns) & (nodes) & per partition & (s) & model (s) & P\&R \\
 \midrule
 manual & 1 & 100 & 3.909 & 1--3 $|$ 4--9 & 200 $|$ 217 & 217 & 265 & 1.22 \\
+manual & 2 & 100 & 4.044 & 1--2 $|$ 3--4 $|$ 5--9 & 201 $|$ 178 $|$ 179 & 201 & 265 & 1.32 \\
 target & 1 & 100 & 4.337 & 1--2 $|$ 3--9 & 154 $|$ 180 & 180 & 190 & 1.05 \\
 target & 2 & 100 & 4.030 & 1--2 $|$ 3--3 $|$ 4--9 & 152 $|$ 160 $|$ 150 & 160 & 190 & 1.19 \\
 maximize & 1 & 100 & 2.065 & 1--3 $|$ 4--8 & 247 $|$ 226 & 247 & 294 & 1.19 \\
@@ -525,7 +526,7 @@ maximize & 3 & \multicolumn{7}{l}{tile\_failed} \\
 \begin{axis}[width=0.6\textwidth, height=6.5cm, xlabel={partitions}, ylabel={speedup of place + route (parallel)}, xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, legend pos=north west, legend style={font=\small}, grid=major, grid style={gray!20}]
 \addplot[gray, dashed, domain=1:4] {x};
 \addlegendentry{ideal}
-\addplot[color=cplace, mark=*, mark size=1.8pt] coordinates {(1,1.00) (2,1.22)};
+\addplot[color=cplace, mark=*, mark size=1.8pt] coordinates {(1,1.00) (2,1.22) (3,1.32)};
 \addlegendentry{manual}
 \addplot[color=csynth, mark=square*, mark size=1.8pt] coordinates {(1,1.00) (2,1.05) (3,1.19)};
 \addlegendentry{target}

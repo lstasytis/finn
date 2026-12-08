@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: gtsrb on the U55C}
-\noindent Generated 2026-12-08 10:26; 37 of 207 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{5029dd0c0}, Vivado 2024.2.
+\noindent Generated 2026-12-08 10:32; 41 of 207 builds finished with a met clock. FINN for the folding: \texttt{feature/dev/set-folding-optimizer} at \texttt{22171408a}; build flow: \texttt{feature/rapidwright-islands} at \texttt{d25595b9e}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{gtsrb\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
@@ -57,11 +57,11 @@ method & synthesis & place & route & bitstream & sum & (other) \\
 \begin{figure}[H]\centering
 \begin{tikzpicture}
 \begin{axis}[width=0.8\textwidth, height=7cm, xlabel={LUTs of the build}, ylabel={Vivado time (s), sum of the four steps}, xmin=0, ymin=0, legend pos=south east, legend style={font=\small}, grid=major, grid style={gray!20}]
-\addplot[only marks, mark=*, color=cplace, mark size=1.8pt] coordinates {(2099,228.2) (3256,263.2) (3317,274.6) (4552,280.5) (5847,299.2) (6365,300.8) (10037,407.6) (10216,386.1) (11178,411.0) (15189,436.8) (30342,643.5) (30680,633.7)};
+\addplot[only marks, mark=*, color=cplace, mark size=1.8pt] coordinates {(2099,228.2) (3256,263.2) (3317,274.6) (3837,273.3) (4552,280.5) (5226,291.7) (5847,299.2) (6365,300.8) (10037,407.6) (10216,386.1) (11178,411.0) (15189,436.8) (30342,643.5) (30680,633.7)};
 \addlegendentry{manual}
-\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(2099,228.7) (3256,262.9) (3317,275.6) (4552,283.6) (4856,308.3) (5847,296.8) (8396,363.2) (8504,374.5) (9553,387.5) (10072,398.4) (20896,527.5) (20921,518.8) (21228,522.8)};
+\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(2099,228.7) (3256,262.9) (3317,275.6) (4552,283.6) (4856,308.3) (5226,293.3) (5847,296.8) (8396,363.2) (8504,374.5) (9553,387.5) (10072,398.4) (20896,527.5) (20921,518.8) (21228,522.8)};
 \addlegendentry{target}
-\addplot[only marks, mark=triangle*, color=croute, mark size=1.8pt] coordinates {(2099,229.0) (3812,290.1) (4579,282.6) (5634,290.9) (5780,288.6) (13109,426.2) (13284,432.7) (15110,466.2) (16396,467.0) (37427,715.9) (37546,684.1) (37946,696.4)};
+\addplot[only marks, mark=triangle*, color=croute, mark size=1.8pt] coordinates {(2099,229.0) (3812,290.1) (4579,282.6) (5438,288.9) (5634,290.9) (5780,288.6) (13109,426.2) (13284,432.7) (15110,466.2) (16396,467.0) (37427,715.9) (37546,684.1) (37946,696.4)};
 \addlegendentry{maximize}
 \end{axis}
 \end{tikzpicture}
@@ -237,8 +237,8 @@ nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
 28: MVAU 5 & \multicolumn{7}{l}{not built yet} \\
 29: DWC 11 & \multicolumn{7}{l}{not built yet} \\
 30: MVAU 6 & \multicolumn{7}{l}{not built yet} \\
-31: DWC 12 & \multicolumn{7}{l}{not built yet} \\
-32: MVAU 7 & \multicolumn{7}{l}{not built yet} \\
+31: DWC 12 & \multicolumn{7}{l}{whole model missing} \\
+32: MVAU 7 & \multicolumn{7}{l}{whole model missing} \\
 33: DWC 13 & \multicolumn{7}{l}{whole model missing} \\
 34: MVAU 8 & \multicolumn{7}{l}{whole model missing} \\
 35: LabelSel 0 & \multicolumn{7}{l}{whole model missing} \\
@@ -282,8 +282,8 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 28: MVAU 5 & \multicolumn{11}{l}{not built yet} \\
 29: DWC 11 & \multicolumn{11}{l}{not built yet} \\
 30: MVAU 6 & \multicolumn{11}{l}{not built yet} \\
-31: DWC 12 & \multicolumn{11}{l}{not built yet} \\
-32: MVAU 7 & \multicolumn{11}{l}{not built yet} \\
+31: DWC 12 & \multicolumn{11}{l}{whole model missing} \\
+32: MVAU 7 & \multicolumn{11}{l}{whole model missing} \\
 33: DWC 13 & \multicolumn{11}{l}{whole model missing} \\
 34: MVAU 8 & \multicolumn{11}{l}{whole model missing} \\
 35: LabelSel 0 & \multicolumn{11}{l}{whole model missing} \\
@@ -398,15 +398,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={33, 34, 35}, xticklabels={{DWC 13}, {MVAU 8}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=35.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
-\addplot[fill=csynth, draw=none] coordinates {(33,78.0) (34,87.5) (35,71.9)};
-\addplot[fill=cplace, draw=none] coordinates {(33,132.0) (34,136.9) (35,111.9)};
-\addplot[fill=croute, draw=none] coordinates {(33,27.9) (34,26.0) (35,21.9)};
-\addplot[fill=cbitstream, draw=none] coordinates {(33,25.3) (34,24.2) (35,22.5)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={31, 32, 33, 34, 35}, xticklabels={{DWC 12}, {MVAU 7}, {DWC 13}, {MVAU 8}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=35.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(31,77.6) (32,86.6) (33,78.0) (34,87.5) (35,71.9)};
+\addplot[fill=cplace, draw=none] coordinates {(31,138.1) (32,144.0) (33,132.0) (34,136.9) (35,111.9)};
+\addplot[fill=croute, draw=none] coordinates {(31,31.4) (32,33.0) (33,27.9) (34,26.0) (35,21.9)};
+\addplot[fill=cbitstream, draw=none] coordinates {(31,26.2) (32,28.1) (33,25.3) (34,24.2) (35,22.5)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
 \begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=35.6]
-\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(33,0.250) (34,0.254) (35,0.161)};
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(31,0.294) (32,0.401) (33,0.250) (34,0.254) (35,0.161)};
 \end{axis}
 \end{tikzpicture}
 \caption{gtsrb, manual folding: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}
@@ -450,7 +450,7 @@ nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
 29: DWC 11 & \multicolumn{7}{l}{not built yet} \\
 30: MVAU 6 & \multicolumn{7}{l}{not built yet} \\
 31: DWC 12 & \multicolumn{7}{l}{not built yet} \\
-32: MVAU 7 & \multicolumn{7}{l}{not built yet} \\
+32: MVAU 7 & \multicolumn{7}{l}{whole model missing} \\
 33: DWC 13 & \multicolumn{7}{l}{whole model missing} \\
 34: MVAU 8 & \multicolumn{7}{l}{whole model missing} \\
 35: LabelSel 0 & \multicolumn{7}{l}{whole model missing} \\
@@ -495,7 +495,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 29: DWC 11 & \multicolumn{11}{l}{not built yet} \\
 30: MVAU 6 & \multicolumn{11}{l}{not built yet} \\
 31: DWC 12 & \multicolumn{11}{l}{not built yet} \\
-32: MVAU 7 & \multicolumn{11}{l}{not built yet} \\
+32: MVAU 7 & \multicolumn{11}{l}{whole model missing} \\
 33: DWC 13 & \multicolumn{11}{l}{whole model missing} \\
 34: MVAU 8 & \multicolumn{11}{l}{whole model missing} \\
 35: LabelSel 0 & \multicolumn{11}{l}{whole model missing} \\
@@ -610,15 +610,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={33, 34, 35}, xticklabels={{DWC 13}, {MVAU 8}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=35.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
-\addplot[fill=csynth, draw=none] coordinates {(33,77.9) (34,87.9) (35,72.3)};
-\addplot[fill=cplace, draw=none] coordinates {(33,132.0) (34,137.5) (35,111.9)};
-\addplot[fill=croute, draw=none] coordinates {(33,27.1) (34,26.0) (35,22.1)};
-\addplot[fill=cbitstream, draw=none] coordinates {(33,25.9) (34,24.2) (35,22.4)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={32, 33, 34, 35}, xticklabels={{MVAU 7}, {DWC 13}, {MVAU 8}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=35.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(32,87.7) (33,77.9) (34,87.9) (35,72.3)};
+\addplot[fill=cplace, draw=none] coordinates {(32,144.6) (33,132.0) (34,137.5) (35,111.9)};
+\addplot[fill=croute, draw=none] coordinates {(32,32.9) (33,27.1) (34,26.0) (35,22.1)};
+\addplot[fill=cbitstream, draw=none] coordinates {(32,28.1) (33,25.9) (34,24.2) (35,22.4)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
 \begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=35.6]
-\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(33,0.250) (34,0.254) (35,0.161)};
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(32,0.401) (33,0.250) (34,0.254) (35,0.161)};
 \end{axis}
 \end{tikzpicture}
 \caption{gtsrb, optimizer, target = manual throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}
@@ -662,7 +662,7 @@ nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
 29: DWC 11 & \multicolumn{7}{l}{not built yet} \\
 30: MVAU 6 & \multicolumn{7}{l}{not built yet} \\
 31: DWC 12 & \multicolumn{7}{l}{not built yet} \\
-32: MVAU 7 & \multicolumn{7}{l}{not built yet} \\
+32: MVAU 7 & \multicolumn{7}{l}{whole model missing} \\
 33: DWC 13 & \multicolumn{7}{l}{whole model missing} \\
 34: MVAU 8 & \multicolumn{7}{l}{whole model missing} \\
 35: LabelSel 0 & \multicolumn{7}{l}{whole model missing} \\
@@ -707,7 +707,7 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 29: DWC 11 & \multicolumn{11}{l}{not built yet} \\
 30: MVAU 6 & \multicolumn{11}{l}{not built yet} \\
 31: DWC 12 & \multicolumn{11}{l}{not built yet} \\
-32: MVAU 7 & \multicolumn{11}{l}{not built yet} \\
+32: MVAU 7 & \multicolumn{11}{l}{whole model missing} \\
 33: DWC 13 & \multicolumn{11}{l}{whole model missing} \\
 34: MVAU 8 & \multicolumn{11}{l}{whole model missing} \\
 35: LabelSel 0 & \multicolumn{11}{l}{whole model missing} \\
@@ -822,15 +822,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={33, 34, 35}, xticklabels={{DWC 13}, {MVAU 8}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=35.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
-\addplot[fill=csynth, draw=none] coordinates {(33,77.8) (34,85.5) (35,72.3)};
-\addplot[fill=cplace, draw=none] coordinates {(33,142.8) (34,142.3) (35,112.1)};
-\addplot[fill=croute, draw=none] coordinates {(33,43.5) (34,29.4) (35,22.1)};
-\addplot[fill=cbitstream, draw=none] coordinates {(33,26.0) (34,25.4) (35,22.5)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={32, 33, 34, 35}, xticklabels={{MVAU 7}, {DWC 13}, {MVAU 8}, {LabelSel 0}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=35.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(32,89.1) (33,77.8) (34,85.5) (35,72.3)};
+\addplot[fill=cplace, draw=none] coordinates {(32,136.6) (33,142.8) (34,142.3) (35,112.1)};
+\addplot[fill=croute, draw=none] coordinates {(32,34.9) (33,43.5) (34,29.4) (35,22.1)};
+\addplot[fill=cbitstream, draw=none] coordinates {(32,28.3) (33,26.0) (34,25.4) (35,22.5)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
 \begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=35.6]
-\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(33,0.292) (34,0.351) (35,0.161)};
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(32,0.417) (33,0.292) (34,0.351) (35,0.161)};
 \end{axis}
 \end{tikzpicture}
 \caption{gtsrb, optimizer, maximize throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}

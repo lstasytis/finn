@@ -77,15 +77,13 @@ def grouped_axis(data, kind, legend, xlabels, height="3.7cm"):
     if not bars:
         return []
     xr = "xmin=0.5, xmax=%.1f" % (len(lay) + 0.5)
-    ticks = ", ".join("%.2f" % x for x, _, _ in bars)
-    letters = ", ".join(LETTER[me] for _, me, _ in bars)
-    extra = ("extra x ticks={%s}, extra x tick labels={%s}, extra x tick style={major tick length=0pt, tick label style={"
-             "font=\\scriptsize, rotate=30, anchor=north east, yshift=-1.6ex}}, " % (
-                 ", ".join(str(g + 1) for g in range(len(lay))), ", ".join("{%s}" % esc(R.short(n)) for n in lay))) if xlabels else ""
+    ticks = ", ".join(str(g + 1) for g in range(len(lay)))
+    letters = ", ".join("{%s}" % esc(R.short(n)) for n in lay)
+    extra = ""
     L = ["\\begin{tikzpicture}",
          "\\begin{axis}[ybar stacked, bar width=0.22, width=0.87\\columnwidth, height=%s, scale only axis=false, "
          "ylabel={time (s)}, ylabel style={font=\\footnotesize}, tick label style={font=\\scriptsize}, "
-         "xtick={%s}, xticklabels={%s}, x tick label style={font=\\tiny}, xtick style={draw=none}, %s"
+         "xtick={%s}, xticklabels={%s}, x tick label style={font=\\scriptsize, rotate=30, anchor=north east}, xtick style={draw=none}, %s"
          "ymin=0, %s, axis y line*=left, axis x line*=bottom, %s]" % (
              height, ticks, letters, extra, xr,
              "legend style={at={(0.5,1.04)}, anchor=south, legend columns=4, draw=none, font=\\scriptsize, /tikz/every even column/.append style={column sep=4pt}}, "
@@ -109,15 +107,10 @@ def fig_layers(data, kind, place="t"):
     if not a:
         return []
     model = esc(data["model"])
-    what = ("every layer built alone" if kind == "node" else
-            "incremental builds, each bar the model up to and including the layer")
-    extra = (" Width converters between layers are folding-specific and not shown." if kind == "node" else
-             " Width converters between layers are folding-specific and built with the layer they feed.")
+    what = "each layer built alone" if kind == "node" else "incremental builds (model up to and including the layer)"
     return (["\\begin{figure}[%s]\\centering" % place] + a +
-            ["\\caption{%s, %s, for the three foldings (H = hand-tuned, T = optimizer matching the hand-tuned "
-             "throughput, M = optimizer maximizing throughput). Stacked: synthesis, place, route, partial bitstream. "
-             "Dots: LUTs of the layers in the build in percent of the device (right axis); every build additionally "
-             "contains an input and an output DMA.%s}" % (model, what, extra),
+            ["\\caption{%s, %s. Bars per layer, left to right: hand-tuned, matching throughput, maximize. "
+             "Dots: layer LUTs in \\%% of the device.}" % (model, what),
              "\\label{fig:%s-%s}" % ("alone" if kind == "node" else "incr", data["model"]), "\\end{figure}"])
 
 
@@ -141,8 +134,8 @@ def fig_util(datas):
                 MARK[method][1], MARK[method][0], " ".join("(%.3f,%.1f)" % q for q in sorted(pts))),
                 "\\addlegendentry{%s}" % NAME[method]]
     L += ["\\end{axis}", "\\end{tikzpicture}",
-          "\\caption{Build time (synthesis, place, route and partial bitstream) of every build over the share of the "
-          "device's LUTs it uses: whole models, single layers and incremental builds of %s.}" % ", ".join(esc(d["model"]) for d in datas),
+          "\\caption{Build time of every build (whole models, single layers, incremental) over its share of the device's "
+          "LUTs; %s.}" % ", ".join(esc(d["model"]) for d in datas),
           "\\label{fig:util}", "\\end{figure}"]
     return L if n else []
 
@@ -177,9 +170,8 @@ def fig_split(datas):
                     MARK[method][0], MARK[method][1], " ".join("(%d,%.2f)" % q for q in [(1, 1.0)] + con)),
                     "\\addlegendentry{%s, connected}" % lab]
     L += ["\\end{axis}", "\\end{tikzpicture}",
-          "\\caption{Speedup of place and route when a model is cut at layer boundaries into LUT-balanced partitions that "
-          "are placed and routed in parallel (whole model's time / slowest partition's time). Solid: partitions built "
-          "independently; dotted: partitions of one design, connected through pipeline registers of the static design.}",
+          "\\caption{Place-and-route speedup of a model cut into LUT-balanced partitions built in parallel. Solid: "
+          "independent partitions; dotted: connected in one design.}",
           "\\label{fig:split}", "\\end{figure}"]
     return L if n else []
 

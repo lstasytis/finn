@@ -156,6 +156,7 @@ def build(model, board, method, cuts, mhz, cpus, workers, timeout):
     json.dump(prep["where"], open(os.path.join(d, "plan.json"), "w"), indent=0)
     json.dump(prep, open(os.path.join(d, "split.json"), "w"), indent=1)
     fm, _ = ps.hls_buildable(fb.piece_model(model, board, method, "full"))
+    fm = fb.compat(fm)
     env = dict(os.environ, FINN_BUILD_DIR=fbd, DYNARAPID_VIVADO_SLOTS=str(workers),
                DYNARAPID_VIVADO_SLOTS_DIR=os.path.join(ps.base_dir(), "slots_cpus_" + cpus.replace(",", "_")),
                FINN_RWI_SYNTH_BATCH="0", FINN_RWI_ALLOW_VENDOR_IP="1", FINN_RWI_SPLIT="none",

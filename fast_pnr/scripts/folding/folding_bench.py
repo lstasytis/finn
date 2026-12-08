@@ -327,9 +327,29 @@ def piece_meta(model, board, method, piece):
             "graph_nodes": sum(len(ns[i][2]) for i in idx)}
 
 
+def compat(fm):
+    """The folding branch's FINN and the build flow's differ in one layer: Pool. The branch's Pool
+    (fed by a sliding window generator, no IFMDim attribute) is built with a copy of the branch's
+    implementation (PoolLegacy_hls in the build flow's FINN). Returns the model file to build."""
+    from qonnx.core.modelwrapper import ModelWrapper
+
+    model = ModelWrapper(fm)
+    old = [n for n in model.graph.node if n.op_type == "Pool_hls" and not any(a.name == "IFMDim" for a in n.attribute)]
+    if not old:
+        return fm
+    out = fm[:-5] + "_compat.onnx"
+    if not os.path.isfile(out):
+        for n in old:
+            n.op_type = "PoolLegacy_hls"
+        model.save(out + ".%d.tmp" % os.getpid())
+        os.replace(out + ".%d.tmp" % os.getpid(), out)
+    return out
+
+
 def build_piece(model, board, method, piece, mhz, workers=16, timeout=None):
     """The timed build of a piece at a clock: one row (pnr_scaling.record_dir + what the piece is)."""
     fm, embedded = ps.hls_buildable(piece_model(model, board, method, piece))
+    fm = compat(fm)
     d = piece_dir(model, board, method, piece, mhz)
     # earlier rows of this piece at this clock: every module build that failed (routing in a
     # partition filled to RP_FIT) lowers the fill by 0.7
