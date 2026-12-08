@@ -214,7 +214,7 @@ def next_clock(rows, clocks):
 def worker(cpus, queue, args):
     while True:
         with lock:
-            if not queue or os.path.exists(os.path.join(ps.base_dir(), "folding.stop")):
+            if not queue or any(os.path.exists(os.path.join(ps.base_dir(), f)) for f in ("folding.stop", "folding.stop.conn", "STOP_ALL")):
                 return
             job = queue.pop(0)
         while True:

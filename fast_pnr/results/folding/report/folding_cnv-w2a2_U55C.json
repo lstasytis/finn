@@ -1,0 +1,14 @@
+{
+ "model": "cnv-w2a2",
+ "board": "U55C",
+ "device": {
+  "part": "xcu55c-fsvh2892-2L-e",
+  "lut": 1303680,
+  "ff": 2607360,
+  "bram": 2016,
+  "dsp": 9024,
+  "uram": 960
+ },
+ "methods": {},
+ "rp_fit": 0.5
+}

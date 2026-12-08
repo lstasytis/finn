@@ -65,7 +65,7 @@ def layer_pieces(m, kind):
     return out
 
 
-def grouped_axis(data, kind, legend, xlabels, height="3.7cm"):
+def grouped_axis(data, kind, legend, xlabels, height="3.7cm", title=None):
     """One row of figure 1: per layer three stacked bars (H, T, M) and the builds' LUTs."""
     lay = layers(data)
     bars = []  # (x, method, piece)
@@ -79,13 +79,14 @@ def grouped_axis(data, kind, legend, xlabels, height="3.7cm"):
     xr = "xmin=0.5, xmax=%.1f" % (len(lay) + 0.5)
     ticks = ", ".join(str(g + 1) for g in range(len(lay)))
     letters = ", ".join("{%s}" % esc(R.short(n)) for n in lay)
-    extra = ""
+    extra = ("title={%s}, title style={font=\\scriptsize, at={(0.02,0.97)}, anchor=north west, inner sep=1pt}, " % esc(title)) if title else ""
     L = ["\\begin{tikzpicture}",
          "\\begin{axis}[ybar stacked, bar width=0.22, width=0.87\\columnwidth, height=%s, scale only axis=false, "
          "ylabel={time (s)}, ylabel style={font=\\footnotesize}, tick label style={font=\\scriptsize}, "
-         "xtick={%s}, xticklabels={%s}, x tick label style={font=\\scriptsize, rotate=30, anchor=north east}, xtick style={draw=none}, %s"
+         "xtick={%s}, xticklabels={%s}, x tick label style={%s}, xtick style={draw=none}, %s"
          "ymin=0, %s, axis y line*=left, axis x line*=bottom, %s]" % (
-             height, ticks, letters, extra, xr,
+             height, ticks, letters,
+             "font=\\scriptsize, rotate=30, anchor=north east" if len(lay) <= 12 else "font=\\tiny, rotate=90, anchor=east", extra, xr,
              "legend style={at={(0.5,1.04)}, anchor=south, legend columns=4, draw=none, font=\\scriptsize, /tikz/every even column/.append style={column sep=4pt}}, "
              "legend image code/.code={\\draw[#1, draw=none] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);}" if legend else "legend style={draw=none}")]
     for s in STEPS:
@@ -101,17 +102,26 @@ def grouped_axis(data, kind, legend, xlabels, height="3.7cm"):
     return L
 
 
-def fig_layers(data, kind, place="t"):
-    """One figure per experiment: kind node = every layer built alone, kind pre = incremental."""
-    a = grouped_axis(data, kind, True, True, height="4.6cm")
-    if not a:
+def fig_layers(datas, kind, place="t", rows=4):
+    """One figure per experiment, one row per model: kind node = every layer built alone, kind pre = incremental."""
+    single = isinstance(datas, dict)
+    if single:
+        datas = [datas]
+    body, names = [], []
+    for d in datas:
+        if len(names) == rows:
+            break
+        a = grouped_axis(d, kind, not names, True, height="3.4cm", title=d["model"] if len(datas) > 1 else None)
+        if a:
+            body += ([] if not names else ["\\\\[-2pt]"]) + a
+            names.append(d["model"])
+    if not names:
         return []
-    model = esc(data["model"])
     what = "each layer built alone" if kind == "node" else "incremental builds (model up to and including the layer)"
-    return (["\\begin{figure}[%s]\\centering" % place] + a +
-            ["\\caption{%s, %s. Bars per layer, left to right: hand-tuned, matching throughput, maximize. "
-             "Dots: layer LUTs in \\%% of the device.}" % (model, what),
-             "\\label{fig:%s-%s}" % ("alone" if kind == "node" else "incr", data["model"]), "\\end{figure}"])
+    return (["\\begin{figure}[%s]\\centering" % place] + body +
+            ["\\caption{%s: %s. Bars per layer, left to right: hand-tuned, matching throughput, maximize. "
+             "Dots: layer LUTs in \\%% of the device.}" % (", ".join(esc(n) for n in names), what),
+             "\\label{fig:%s%s}" % ("alone" if kind == "node" else "incr", "-" + names[0] if single else ""), "\\end{figure}"])
 
 
 def fig_util(datas):
@@ -212,8 +222,8 @@ def text(datas):
         fulls = {me: m["pieces"]["full"] for me, m in data["methods"].items() if "steps_s" in m["pieces"].get("full", {})}
         singles = [(R.total(p), p) for m in data["methods"].values() for n_, p in m["pieces"].items()
                    if n_.startswith("node") and "steps_s" in p]
-        s = ("Fig.~\\ref{fig:alone-%s} shows the build time of every layer of %s built alone, Fig.~\\ref{fig:incr-%s} "
-             "that of the model as it grows layer by layer. " % (data["model"], esc(data["model"]), data["model"]))
+        s = ("Fig.~\\ref{fig:alone} shows the build time of every layer built alone, Fig.~\\ref{fig:incr} "
+             "that of the model as it grows layer by layer. For %s: " % esc(data["model"]))
         if fulls:
             s += "The whole model takes %s for the %s foldings (%s LUTs). " % (
                 ", ".join("%.0f\\,s" % R.total(p) for p in fulls.values()), ", ".join(NAME[me] for me in fulls),
@@ -228,9 +238,9 @@ def text(datas):
           "Fig.~\\ref{fig:util} relates the build time of every build to the share of the device it occupies.", "",
           "\\subsection{Splitting a model into partitions}",
           "We cut each folding at one, two and three layer boundaries so that the largest partition has as few LUTs as "
-          "possible, and place and route the partitions in parallel. Fig.~\\ref{fig:split} gives the speedup of place and "
-          "route over the unsplit model. Independent partitions each carry their own DMAs; connected partitions share one "
-          "static design in which the streams between partitions cross through pipeline registers.", ""]
+          "possible, and place and route the partitions in parallel. %sIndependent partitions each carry their own DMAs; connected partitions share one "
+          "static design in which the streams between partitions cross through pipeline registers." % (
+              "Fig.~\\ref{fig:split} gives the speedup of place and route over the unsplit model. " if fig_split(datas) else ""), ""]
     for data in datas[:1]:
         sp = [(x["pnr_speedup"], int(c) + 1, me) for me, m in data["methods"].items() for c, x in R.split_stats(m).items()
               if "pnr_speedup" in x]
@@ -264,9 +274,9 @@ def make(models, board, out_dir):
           "\\section{Introduction}", "% TODO: introduction", ""]
     body = text(datas)
     # figures in the order 1 (layers), 2 (time over utilization), 3 (split), placed at the start of the section
-    L += body[:2] + fig_layers(datas[0], "node") + fig_layers(datas[0], "pre") + fig_util(datas) + fig_split(datas) + body[2:]
+    L += body[:2] + fig_layers(datas, "node") + fig_layers(datas, "pre") + fig_util(datas) + fig_split(datas) + body[2:]
     L += ["\\clearpage", "\\onecolumn", "\\appendix", "\\noindent All tables of the evaluation. Times in seconds.", ""]
-    for d in datas[1:]:
+    for d in datas[4:]:
         for kind in ("node", "pre"):
             L += fig_layers(d, kind, "H")
     for d in datas:
