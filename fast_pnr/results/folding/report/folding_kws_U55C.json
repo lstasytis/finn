@@ -2298,12 +2298,6 @@
      "cut_widths": [
       24
      ]
-    },
-    "2": {
-     "problem": "overlay_plan_failed (link edge 0 (b) overflows: stream StreamingDataflowPartition)"
-    },
-    "3": {
-     "problem": "overlay_plan_failed (link edge 1 (b) overflows: stream StreamingDataflowPartition)"
     }
    }
   },
@@ -4616,9 +4610,6 @@
       16,
       48
      ]
-    },
-    "3": {
-     "problem": "overlay_plan_failed (link edge 0 (f) overflows: stream StreamingDataflowPartition)"
     }
    }
   },
@@ -6716,6 +6707,9 @@
       280,
       24
      ]
+    },
+    "3": {
+     "problem": "tile_failed"
     }
    }
   }

@@ -457,12 +457,148 @@
     "node32": {
      "label": "33: DWC 13",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.277
+      }
+     },
+     "mhz": 100,
+     "wns": 4.277,
+     "whs": 0.003,
+     "steps_s": {
+      "synth": 78.0,
+      "place": 132.0,
+      "route": 27.9,
+      "bitstream": 25.3
+     },
+     "other_s": 40.0,
+     "util": {
+      "lut": 3256.0,
+      "ff": 4997.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_node32",
+     "route_s": {
+      "init": 9.0,
+      "core": 16.9,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 5070.0,
+       "lutram": 792.0,
+       "ff": 9616.0,
+       "carry": 81.0,
+       "bram": 15.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 107.0,
+      "ff": 79.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4963.0,
+      "ff": 9537.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "node33": {
      "label": "34: MVAU 8",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.197
+      }
+     },
+     "mhz": 100,
+     "wns": 5.197,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 87.5,
+      "place": 136.9,
+      "route": 26.0,
+      "bitstream": 24.2
+     },
+     "other_s": 38.4,
+     "util": {
+      "lut": 3317.0,
+      "ff": 5169.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_manual_node33",
+     "route_s": {
+      "init": 9.0,
+      "core": 15.0,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4470.0,
+       "lutram": 304.0,
+       "ff": 7603.0,
+       "carry": 103.0,
+       "bram": 11.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1842.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 546.0,
+      "ff": 737.0,
+      "bram": 3.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 3924.0,
+      "ff": 6866.0,
+      "bram": 8.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "node34": {
      "label": "35: LabelSel 0",
@@ -521,6 +657,20 @@
        "dsp": 96,
        "uram": 16
       }
+     },
+     "own": {
+      "lut": 101.0,
+      "ff": 110.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2138.0,
+      "ff": 3178.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre02": {
@@ -580,6 +730,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 241.0,
+      "ff": 375.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5507.0,
+      "ff": 9689.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre03": {
@@ -639,6 +803,20 @@
        "dsp": 144,
        "uram": 16
       }
+     },
+     "own": {
+      "lut": 501.0,
+      "ff": 507.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4084.0,
+      "ff": 6797.0,
+      "bram": 8.0,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre04": {
@@ -698,6 +876,20 @@
        "dsp": 144,
        "uram": 16
       }
+     },
+     "own": {
+      "lut": 1196.0,
+      "ff": 1018.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5239.0,
+      "ff": 7033.0,
+      "bram": 8.0,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre05": {
@@ -757,6 +949,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 5919.0,
+      "ff": 4357.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4312.0,
+      "ff": 8040.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre06": {
@@ -816,6 +1022,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 6055.0,
+      "ff": 4538.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4367.0,
+      "ff": 8093.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre07": {
@@ -875,6 +1095,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 6336.0,
+      "ff": 4747.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5188.0,
+      "ff": 9654.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre08": {
@@ -934,6 +1168,20 @@
        "dsp": 264,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 8108.0,
+      "ff": 6051.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 7384.0,
+      "ff": 10662.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre09": {
@@ -993,6 +1241,20 @@
        "dsp": 528,
        "uram": 96
       }
+     },
+     "own": {
+      "lut": 30507.0,
+      "ff": 36199.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4832.0,
+      "ff": 9575.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre10": {
@@ -1052,6 +1314,20 @@
        "dsp": 540,
        "uram": 64
       }
+     },
+     "own": {
+      "lut": 30799.0,
+      "ff": 36335.0,
+      "bram": 2.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4832.0,
+      "ff": 9575.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre11": {
@@ -1769,17 +2045,221 @@
     "node32": {
      "label": "33: DWC 13",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.277
+      }
+     },
+     "mhz": 100,
+     "wns": 4.277,
+     "whs": 0.003,
+     "steps_s": {
+      "synth": 77.9,
+      "place": 132.0,
+      "route": 27.1,
+      "bitstream": 25.9
+     },
+     "other_s": 40.1,
+     "util": {
+      "lut": 3256.0,
+      "ff": 4997.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_node32",
+     "route_s": {
+      "init": 9.0,
+      "core": 16.1,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 5070.0,
+       "lutram": 792.0,
+       "ff": 9616.0,
+       "carry": 81.0,
+       "bram": 15.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 107.0,
+      "ff": 79.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4963.0,
+      "ff": 9537.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "node33": {
      "label": "34: MVAU 8",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.197
+      }
+     },
+     "mhz": 100,
+     "wns": 5.197,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 87.9,
+      "place": 137.5,
+      "route": 26.0,
+      "bitstream": 24.2
+     },
+     "other_s": 38.6,
+     "util": {
+      "lut": 3317.0,
+      "ff": 5169.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_node33",
+     "route_s": {
+      "init": 9.0,
+      "core": 15.0,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4470.0,
+       "lutram": 304.0,
+       "ff": 7603.0,
+       "carry": 103.0,
+       "bram": 11.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1842.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 546.0,
+      "ff": 737.0,
+      "bram": 3.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 3924.0,
+      "ff": 6866.0,
+      "bram": 8.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "node34": {
      "label": "35: LabelSel 0",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.939
+      }
+     },
+     "mhz": 100,
+     "wns": 4.939,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 72.3,
+      "place": 111.9,
+      "route": 22.1,
+      "bitstream": 22.4
+     },
+     "other_s": 35.0,
+     "util": {
+      "lut": 2099.0,
+      "ff": 3130.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_target_node34",
+     "route_s": {
+      "init": 8.0,
+      "core": 13.1,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2239.0,
+       "lutram": 307.0,
+       "ff": 3288.0,
+       "carry": 94.0,
+       "bram": 1.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 822.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 101.0,
+      "ff": 110.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2138.0,
+      "ff": 3178.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "pre02": {
      "label": "1--2 (.. DWC 0)",
@@ -1838,6 +2318,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 241.0,
+      "ff": 375.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5507.0,
+      "ff": 9689.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre03": {
@@ -1897,6 +2391,20 @@
        "dsp": 144,
        "uram": 16
       }
+     },
+     "own": {
+      "lut": 501.0,
+      "ff": 507.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4084.0,
+      "ff": 6797.0,
+      "bram": 8.0,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre04": {
@@ -1956,6 +2464,20 @@
        "dsp": 144,
        "uram": 16
       }
+     },
+     "own": {
+      "lut": 612.0,
+      "ff": 653.0,
+      "bram": 3.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4294.0,
+      "ff": 6864.0,
+      "bram": 8.0,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre05": {
@@ -2015,6 +2537,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 4239.0,
+      "ff": 3294.0,
+      "bram": 3.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 4319.0,
+      "ff": 8047.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre06": {
@@ -2074,6 +2610,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 4302.0,
+      "ff": 3418.0,
+      "bram": 4.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 4367.0,
+      "ff": 8093.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre07": {
@@ -2133,6 +2683,20 @@
        "dsp": 264,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 4583.0,
+      "ff": 3627.0,
+      "bram": 4.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 5188.0,
+      "ff": 9654.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre08": {
@@ -2192,6 +2756,20 @@
        "dsp": 264,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 4791.0,
+      "ff": 3933.0,
+      "bram": 10.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 5513.0,
+      "ff": 9931.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre09": {
@@ -2251,6 +2829,20 @@
        "dsp": 432,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 19558.0,
+      "ff": 23936.0,
+      "bram": 10.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 4837.0,
+      "ff": 9582.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre10": {
@@ -2310,6 +2902,20 @@
        "dsp": 432,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 19620.0,
+      "ff": 24003.0,
+      "bram": 11.0,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 4832.0,
+      "ff": 9575.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre11": {
@@ -2369,6 +2975,20 @@
        "dsp": 432,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 19912.0,
+      "ff": 24139.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "dma": {
+      "lut": 4832.0,
+      "ff": 9575.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre12": {
@@ -3075,17 +3695,221 @@
     "node32": {
      "label": "33: DWC 13",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.277
+      }
+     },
+     "mhz": 100,
+     "wns": 4.277,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 77.8,
+      "place": 142.8,
+      "route": 43.5,
+      "bitstream": 26.0
+     },
+     "other_s": 40.6,
+     "util": {
+      "lut": 3812.0,
+      "ff": 6917.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_node32",
+     "route_s": {
+      "init": 9.0,
+      "core": 32.5,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 5050.0,
+       "lutram": 800.0,
+       "ff": 9610.0,
+       "carry": 80.0,
+       "bram": 15.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 99.0,
+      "ff": 71.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4951.0,
+      "ff": 9539.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "node33": {
      "label": "34: MVAU 8",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.407
+      }
+     },
+     "mhz": 100,
+     "wns": 5.407,
+     "whs": 0.005,
+     "steps_s": {
+      "synth": 85.5,
+      "place": 142.3,
+      "route": 29.4,
+      "bitstream": 25.4
+     },
+     "other_s": 39.0,
+     "util": {
+      "lut": 4579.0,
+      "ff": 7503.0,
+      "bram": 9.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_node33",
+     "route_s": {
+      "init": 9.0,
+      "core": 19.4,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 4598.0,
+       "lutram": 318.0,
+       "ff": 7627.0,
+       "carry": 104.0,
+       "bram": 9.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1842.0
+      },
+      "rect": [
+       85,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 2280,
+       "slicem": 1080,
+       "bram": 24,
+       "dsp": 144,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 418.0,
+      "ff": 763.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4180.0,
+      "ff": 6864.0,
+      "bram": 8.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "node34": {
      "label": "35: LabelSel 0",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.939
+      }
+     },
+     "mhz": 100,
+     "wns": 4.939,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 72.3,
+      "place": 112.1,
+      "route": 22.1,
+      "bitstream": 22.5
+     },
+     "other_s": 35.0,
+     "util": {
+      "lut": 2099.0,
+      "ff": 3130.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_node34",
+     "route_s": {
+      "init": 9.0,
+      "core": 12.1,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2239.0,
+       "lutram": 307.0,
+       "ff": 3288.0,
+       "carry": 94.0,
+       "bram": 1.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 822.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 101.0,
+      "ff": 110.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2138.0,
+      "ff": 3178.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "pre02": {
      "label": "1--2 (.. DWC 0)",
@@ -3144,6 +3968,20 @@
        "dsp": 192,
        "uram": 32
       }
+     },
+     "own": {
+      "lut": 175.0,
+      "ff": 327.0,
+      "bram": 1.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5507.0,
+      "ff": 9689.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre03": {
@@ -3203,6 +4041,20 @@
        "dsp": 144,
        "uram": 16
       }
+     },
+     "own": {
+      "lut": 448.0,
+      "ff": 699.0,
+      "bram": 7.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5239.0,
+      "ff": 7033.0,
+      "bram": 8.0,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre04": {
@@ -3262,6 +4114,20 @@
        "dsp": 264,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 9233.0,
+      "ff": 6178.0,
+      "bram": 7.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4319.0,
+      "ff": 8047.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre05": {
@@ -3273,7 +4139,69 @@
        "wns": 3.157
       }
      },
-     "problem": "no clock met"
+     "mhz": 100,
+     "wns": 3.157,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 189.6,
+      "place": 159.5,
+      "route": 50.9,
+      "bitstream": 32.7
+     },
+     "other_s": 46.3,
+     "util": {
+      "lut": 13284.0,
+      "ff": 14424.0,
+      "bram": 21.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/gtsrb_maximize_pre05",
+     "route_s": {
+      "init": 10.0,
+      "core": 37.9,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 13723.0,
+       "lutram": 1822.0,
+       "ff": 14422.0,
+       "carry": 584.0,
+       "bram": 21.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 2250.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 9356.0,
+      "ff": 6329.0,
+      "bram": 9.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4367.0,
+      "ff": 8093.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     }
     },
     "pre06": {
      "label": "1--6 (.. SWG 1)",
@@ -3332,6 +4260,20 @@
        "dsp": 264,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 9561.0,
+      "ff": 7135.0,
+      "bram": 17.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 7384.0,
+      "ff": 10662.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre07": {
@@ -3391,6 +4333,20 @@
        "dsp": 360,
        "uram": 48
       }
+     },
+     "own": {
+      "lut": 10198.0,
+      "ff": 7961.0,
+      "bram": 26.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 5513.0,
+      "ff": 9931.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre08": {
@@ -3450,6 +4406,20 @@
        "dsp": 720,
        "uram": 128
       }
+     },
+     "own": {
+      "lut": 39290.0,
+      "ff": 46618.0,
+      "bram": 26.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4852.0,
+      "ff": 9597.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre09": {
@@ -3509,6 +4479,20 @@
        "dsp": 720,
        "uram": 128
       }
+     },
+     "own": {
+      "lut": 39466.0,
+      "ff": 46720.0,
+      "bram": 26.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4837.0,
+      "ff": 9582.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre10": {
@@ -3568,6 +4552,20 @@
        "dsp": 720,
        "uram": 128
       }
+     },
+     "own": {
+      "lut": 39854.0,
+      "ff": 46869.0,
+      "bram": 26.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 4837.0,
+      "ff": 9582.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
      }
     },
     "pre11": {
