@@ -145,6 +145,14 @@ def save_ip_attrs(node, dcp, library_dir):
                 dst = os.path.join(os.path.abspath(cache), ckey)
                 tmp = "%s.%d.tmp" % (dst, os.getpid())
                 shutil.copytree(src, tmp, symlinks=True)
+                # generated wrappers name files of their own directory by absolute path
+                # (memstream INIT_FILE): point them to the copy
+                for fn in os.listdir(tmp):
+                    if fn.endswith((".v", ".sv", ".vh", ".svh")):
+                        text = open(os.path.join(tmp, fn)).read()
+                        if src in text:
+                            with open(os.path.join(tmp, fn), "w") as fh:
+                                fh.write(text.replace(src, dst))
                 if os.path.isdir(dst):
                     shutil.rmtree(tmp)
                 else:
