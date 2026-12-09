@@ -65,20 +65,59 @@ def layer_pieces(m, kind):
     return out
 
 
-def grouped_axis(data, kind, legend, xlabels, height="3.7cm", title=None):
-    """One row of figure 1: per layer three stacked bars (H, T, M) and the builds' LUTs."""
-    lay = layers(data)
+def sample_counts(n, parts=20, level=1):
+    """Evenly spaced prefix lengths (by layer count) of an n-node chain: level 1 = parts points
+    ending at n, every further level adds the points halfway between those of the level before."""
+    out = set()
+    for lv in range(level):
+        step = parts * 2 ** lv
+        out |= {max(1, int(i * n / step + 0.5)) for i in range(1, step + 1)}
+    return sorted(out)
+
+
+def sampled_groups(data, parts=20):
+    """[(label "a-b", {method: piece})]: the incremental builds at the sampled prefix lengths that
+    exist (all levels that have data); the label is the range of nodes the build adds."""
+    n = max(len(m["nodes"]) for m in data["methods"].values())
+    def piece(m, k):
+        nn = len(m["nodes"])
+        p = m["pieces"].get("node00" if k == 1 else "full" if k == nn else "pre%02d" % k, {})
+        return p if "steps_s" in p else None
+    have = lambda k: any(piece(m, k) for m in data["methods"].values())  # noqa: E731
+    ks = [k for k in sample_counts(n, parts, 1) if have(k)]
+    for level in (2, 3):  # a further level only once it is complete
+        c = sample_counts(n, parts, level)
+        if all(have(k) for k in c):
+            ks = c
+    out, prev = [], 0
+    for k in ks:
+        out.append(("%d-%d" % (prev + 1, k), {me: piece(m, k) for me, m in data["methods"].items() if piece(m, k)}))
+        prev = k
+    return out
+
+
+def layer_groups(data, kind):
+    """[(layer label, {method: piece})] for kind node / pre."""
+    out = []
+    for name in layers(data):
+        out.append((R.short(name), {me: layer_pieces(m, kind)[name] for me, m in data["methods"].items()
+                                    if name in layer_pieces(m, kind)}))
+    return out
+
+
+def grouped_axis(data, kind, legend, xlabels, height="3.7cm", title=None, groups=None):
+    """One row of a bar figure: per group three stacked bars (H, T, M) and the builds' LUTs."""
+    groups = layer_groups(data, kind) if groups is None else groups
+    lay = [g[0] for g in groups]
     bars = []  # (x, method, piece)
-    for g, name in enumerate(lay):
-        for method, m in data["methods"].items():
-            p = layer_pieces(m, kind).get(name)
-            if p is not None:
-                bars.append((g + 1 + OFFSET[method], method, p))
+    for g, (_, per) in enumerate(groups):
+        for method, p in per.items():
+            bars.append((g + 1 + OFFSET[method], method, p))
     if not bars:
         return []
     xr = "xmin=0.5, xmax=%.1f" % (len(lay) + 0.5)
     ticks = ", ".join(str(g + 1) for g in range(len(lay)))
-    letters = ", ".join("{%s}" % esc(R.short(n)) for n in lay)
+    letters = ", ".join("{%s}" % esc(n) for n in lay)
     extra = ("title={%s}, title style={font=\\scriptsize, at={(0.02,0.97)}, anchor=north west, inner sep=1pt}, " % esc(title)) if title else ""
     L = ["\\begin{tikzpicture}",
          "\\begin{axis}[ybar stacked, bar width=0.22, width=0.87\\columnwidth, height=%s, scale only axis=false, "
@@ -122,6 +161,28 @@ def fig_layers(datas, kind, place="t", rows=4):
             ["\\caption{%s: %s. Bars per layer, left to right: hand-tuned, matching throughput, maximize. "
              "Dots: layer LUTs in \\%% of the device.}" % (", ".join(esc(n) for n in names), what),
              "\\label{fig:%s%s}" % ("alone" if kind == "node" else "incr", "-" + names[0] if single else ""), "\\end{figure}"])
+
+
+def fig_sampled(datas, models=("cnv-w1a1", "vgg10-radioml", "mobilenet_v1"), place="t"):
+    """Incremental builds of the larger models, one row per model: a model of more than 32 nodes
+    is sampled at evenly spaced prefix lengths (20 points, then the points between them)."""
+    body, names = [], []
+    for name in models:
+        d = next((x for x in datas if x["model"] == name), None)
+        if d is None:
+            continue
+        n = max(len(m["nodes"]) for m in d["methods"].values())
+        a = grouped_axis(d, "pre", not names, True, height="3.4cm", title=name,
+                         groups=sampled_groups(d) if n > 40 else None)
+        if a:
+            body += ([] if not names else ["\\\\[-2pt]"]) + a
+            names.append(name)
+    if not names:
+        return []
+    return (["\\begin{figure}[%s]\\centering" % place] + body +
+            ["\\caption{Incremental builds (model up to and including the nodes on the axis); models of more than 40 "
+             "nodes at evenly spaced node counts. Bars: hand-tuned, matching throughput, maximize. Dots: LUTs of the "
+             "build in \\% of the device.}", "\\label{fig:sampled}", "\\end{figure}"])
 
 
 def fig_util(datas):
@@ -274,7 +335,7 @@ def make(models, board, out_dir):
           "\\section{Introduction}", "% TODO: introduction", ""]
     body = text(datas)
     # figures in the order 1 (layers), 2 (time over utilization), 3 (split), placed at the start of the section
-    L += body[:2] + fig_layers(datas, "node") + fig_layers(datas, "pre") + fig_util(datas) + fig_split(datas) + body[2:]
+    L += body[:2] + fig_sampled(datas) + fig_layers(datas, "node") + fig_layers(datas, "pre") + fig_util(datas) + fig_split(datas) + body[2:]
     L += ["\\clearpage", "\\onecolumn", "\\appendix", "\\noindent All tables of the evaluation. Times in seconds.", ""]
     for d in datas[4:]:
         for kind in ("node", "pre"):
