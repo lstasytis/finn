@@ -121,6 +121,11 @@ def main():
     args = ap.parse_args()
 
     os.environ["NUM_DEFAULT_WORKERS"] = str(args.workers)
+    if args.shell_lib and "FINN_RWI_HLS_CACHE" not in os.environ:
+        # generated HLS IP is kept across builds next to the shell libraries (HLS is not a timed step)
+        os.environ["FINN_RWI_HLS_CACHE"] = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(args.shell_lib))), "hls_cache"
+        )
     instrument()
     os.makedirs(args.out, exist_ok=True)
     model = ModelWrapper(args.model)

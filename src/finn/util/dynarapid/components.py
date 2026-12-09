@@ -23,6 +23,7 @@ so identical nodes (within a model or across builds) share one library entry.
 import hashlib
 import json
 import os
+import shutil
 import re
 import uuid
 from qonnx.custom_op.registry import getCustomOp
@@ -116,29 +117,64 @@ def has_axi(node):
 _IP_ATTRS = ("code_gen_dir_ipgen", "ipgen_path", "ip_path", "ip_vlnv")
 
 
+def hls_cache_dir():
+    """FINN_RWI_HLS_CACHE=<dir>: generated HLS IP kept across builds, keyed by the component name
+    (node content, part and clock) and the node name. Only HLS synthesis is skipped by it; the component's
+    out-of-context synthesis and everything after it still run in every build."""
+    d = os.environ.get("FINN_RWI_HLS_CACHE")
+    return d if d and d != "0" else None
+
+
 def save_ip_attrs(node, dcp, library_dir):
-    """Record where the generated IP of an HLS node is, next to its library entry."""
+    """Record where the generated IP of an HLS node is, next to its library entry (and a copy of
+    the IP in the HLS cache, if there is one)."""
     inst = getCustomOp(node)
     attrs = {a: inst.get_nodeattr(a) for a in _IP_ATTRS}
     if attrs["ip_path"] and os.path.isdir(attrs["ip_path"]):
         os.makedirs(library_dir, exist_ok=True)
         with open(os.path.join(library_dir, dcp + ".ip.json"), "w") as f:
             json.dump(attrs, f)
+        cache = hls_cache_dir()
+        ckey = "%s.%s" % (dcp, node.name)
+        src = os.path.abspath(attrs["code_gen_dir_ipgen"])
+        if cache and not os.path.isfile(os.path.join(cache, ckey + ".ip.json")) and not src.startswith(
+            os.path.abspath(cache) + os.sep
+        ):
+            try:
+                os.makedirs(cache, exist_ok=True)
+                dst = os.path.join(os.path.abspath(cache), ckey)
+                tmp = "%s.%d.tmp" % (dst, os.getpid())
+                shutil.copytree(src, tmp, symlinks=True)
+                if os.path.isdir(dst):
+                    shutil.rmtree(tmp)
+                else:
+                    os.rename(tmp, dst)
+                moved = {
+                    a: (dst + os.path.abspath(v)[len(src):] if os.path.abspath(v).startswith(src) else v)
+                    for a, v in attrs.items()
+                }
+                with open(os.path.join(cache, "%s.ip.json.%d.tmp" % (ckey, os.getpid())), "w") as f:
+                    json.dump(moved, f)
+                os.replace(f.name, os.path.join(cache, ckey + ".ip.json"))
+            except OSError:
+                pass  # (the cache is an optimization only)
 
 
 def reuse_ip_attrs(node, dcp, library_dir):
     """Point an HLS node to the generated IP of an identical node (same component) from an
     earlier build, so that HLS synthesis is skipped. Returns True if reused."""
-    f = os.path.join(library_dir, dcp + ".ip.json")
-    if not os.path.isfile(f):
-        return False
-    attrs = json.load(open(f))
-    if not all(os.path.isdir(attrs[a]) for a in ("code_gen_dir_ipgen", "ip_path")):
-        return False
-    inst = getCustomOp(node)
-    for a, v in attrs.items():
-        inst.set_nodeattr(a, v)
-    return True
+    for d, key in ((library_dir, dcp), (hls_cache_dir(), "%s.%s" % (dcp, node.name))):
+        f = os.path.join(d, key + ".ip.json") if d else ""
+        if not os.path.isfile(f):
+            continue
+        attrs = json.load(open(f))
+        if not all(os.path.isdir(attrs[a]) for a in ("code_gen_dir_ipgen", "ip_path")):
+            continue
+        inst = getCustomOp(node)
+        for a, v in attrs.items():
+            inst.set_nodeattr(a, v)
+        return True
+    return False
 
 
 def stream_interfaces(node):

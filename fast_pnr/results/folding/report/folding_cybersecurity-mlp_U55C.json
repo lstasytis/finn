@@ -164,40 +164,748 @@
     "full": {
      "label": "whole model",
      "n_nodes": 4,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.176
+      }
+     },
+     "mhz": 100,
+     "wns": 5.176,
+     "whs": 0.011,
+     "steps_s": {
+      "synth": 122.7,
+      "place": 149.6,
+      "route": 39.0,
+      "bitstream": 29.6
+     },
+     "other_s": 40.3,
+     "util": {
+      "lut": 12200.0,
+      "ff": 8380.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_full",
+     "route_s": {
+      "init": 9.0,
+      "core": 28.0,
+      "check": 2.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 13535.0,
+       "lutram": 1273.0,
+       "ff": 9072.0,
+       "carry": 248.0,
+       "bram": 1.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 754.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 11399.0,
+      "ff": 5544.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2136.0,
+      "ff": 3528.0,
+      "bram": 1.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 340.9,
+     "rel_util": {
+      "lut": 1.0,
+      "ff": 1.0,
+      "bram": 1.0,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 1.0,
+      "place": 1.0,
+      "route": 1.0,
+      "bitstream": 1.0,
+      "total": 0.9999999999999998
+     },
+     "norm_time": {
+      "synth": 1.0,
+      "place": 1.0,
+      "route": 1.0,
+      "bitstream": 1.0,
+      "total": 0.9999999999999998
+     }
     },
     "node00": {
      "label": "1: MVAU 0",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.241
+      }
+     },
+     "mhz": 100,
+     "wns": 5.241,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 108.4,
+      "place": 140.1,
+      "route": 34.9,
+      "bitstream": 27.1
+     },
+     "other_s": 38.7,
+     "util": {
+      "lut": 8916.0,
+      "ff": 7143.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_node00",
+     "route_s": {
+      "init": 9.0,
+      "core": 24.9,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 9384.0,
+       "lutram": 956.0,
+       "ff": 7472.0,
+       "carry": 135.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 958.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 7175.0,
+      "ff": 3595.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2209.0,
+      "ff": 3877.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 310.5,
+     "rel_util": {
+      "lut": 0.7308196721311475,
+      "ff": 0.8523866348448688,
+      "bram": 2.5,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.8834555827220865,
+      "place": 0.9364973262032086,
+      "route": 0.8948717948717948,
+      "bitstream": 0.9155405405405406,
+      "total": 0.9108242886476972
+     },
+     "norm_time": {
+      "synth": 1.2088557771657082,
+      "place": 1.2814342058859516,
+      "route": 1.2244768839654439,
+      "bitstream": 1.2527584785323682,
+      "total": 1.246305105596894
+     }
     },
     "node01": {
      "label": "2: MVAU 1",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.491
+      }
+     },
+     "mhz": 100,
+     "wns": 4.491,
+     "whs": 0.012,
+     "steps_s": {
+      "synth": 75.8,
+      "place": 128.0,
+      "route": 28.4,
+      "bitstream": 24.3
+     },
+     "other_s": 36.8,
+     "util": {
+      "lut": 5071.0,
+      "ff": 4358.0,
+      "bram": 4.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_node01",
+     "route_s": {
+      "init": 9.0,
+      "core": 18.4,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 5366.0,
+       "lutram": 470.0,
+       "ff": 4868.0,
+       "carry": 158.0,
+       "bram": 4.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1162.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 3054.0,
+      "ff": 1026.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2312.0,
+      "ff": 3842.0,
+      "bram": 4.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 256.5,
+     "rel_util": {
+      "lut": 0.41565573770491804,
+      "ff": 0.5200477326968974,
+      "bram": 4.0,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.6177669111654441,
+      "place": 0.8556149732620321,
+      "route": 0.7282051282051282,
+      "bitstream": 0.8209459459459459,
+      "total": 0.7524200645350542
+     },
+     "norm_time": {
+      "synth": 1.4862465620623977,
+      "place": 2.058470257108419,
+      "route": 1.7519429233095176,
+      "bitstream": 1.9750622245199252,
+      "total": 1.8102001158208758
+     }
     },
     "node02": {
      "label": "3: MVAU 2",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.427
+      }
+     },
+     "mhz": 100,
+     "wns": 5.427,
+     "whs": 0.003,
+     "steps_s": {
+      "synth": 78.8,
+      "place": 126.3,
+      "route": 23.1,
+      "bitstream": 23.1
+     },
+     "other_s": 35.9,
+     "util": {
+      "lut": 2725.0,
+      "ff": 3521.0,
+      "bram": 4.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_node02",
+     "route_s": {
+      "init": 9.0,
+      "core": 13.1,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 3099.0,
+       "lutram": 470.0,
+       "ff": 4387.0,
+       "carry": 88.0,
+       "bram": 4.0,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 1162.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 787.0,
+      "ff": 545.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2312.0,
+      "ff": 3842.0,
+      "bram": 4.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 251.3,
+     "rel_util": {
+      "lut": 0.22336065573770492,
+      "ff": 0.4201670644391408,
+      "bram": 4.0,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.6422167889160554,
+      "place": 0.8442513368983957,
+      "route": 0.5923076923076923,
+      "bitstream": 0.7804054054054054,
+      "total": 0.7371663244353183
+     },
+     "norm_time": {
+      "synth": 2.875245807257202,
+      "place": 3.7797674532698817,
+      "route": 2.6517995765702187,
+      "bitstream": 3.493925117778329,
+      "total": 3.300340975453535
+     }
     },
     "node03": {
      "label": "4: MVAU 3",
      "n_nodes": 1,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.008
+      }
+     },
+     "mhz": 100,
+     "wns": 5.008,
+     "whs": 0.011,
+     "steps_s": {
+      "synth": 71.7,
+      "place": 120.8,
+      "route": 22.6,
+      "bitstream": 22.9
+     },
+     "other_s": 35.6,
+     "util": {
+      "lut": 2265.0,
+      "ff": 3377.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_node03",
+     "route_s": {
+      "init": 8.0,
+      "core": 13.6,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 2622.0,
+       "lutram": 403.0,
+       "ff": 3871.0,
+       "carry": 95.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 958.0
+      },
+      "rect": [
+       93,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 1500,
+       "slicem": 720,
+       "bram": 12,
+       "dsp": 96,
+       "uram": 16
+      }
+     },
+     "own": {
+      "lut": 383.0,
+      "ff": 378.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2239.0,
+      "ff": 3493.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 238.0,
+     "rel_util": {
+      "lut": 0.18565573770491803,
+      "ff": 0.4029832935560859,
+      "bram": 2.5,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.5843520782396088,
+      "place": 0.8074866310160428,
+      "route": 0.5794871794871795,
+      "bitstream": 0.7736486486486486,
+      "total": 0.6981519507186857
+     },
+     "norm_time": {
+      "synth": 3.147503467780674,
+      "place": 4.349376114081997,
+      "route": 3.1212995981207907,
+      "bitstream": 4.167114134001551,
+      "total": 3.7604652533191905
+     }
     },
     "pre02": {
      "label": "1--2 (.. MVAU 1)",
      "n_nodes": 2,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 5.13
+      }
+     },
+     "mhz": 100,
+     "wns": 5.13,
+     "whs": 0.011,
+     "steps_s": {
+      "synth": 112.5,
+      "place": 146.0,
+      "route": 41.2,
+      "bitstream": 29.5
+     },
+     "other_s": 40.1,
+     "util": {
+      "lut": 11746.0,
+      "ff": 8064.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_pre02",
+     "route_s": {
+      "init": 9.0,
+      "core": 31.2,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 12438.0,
+       "lutram": 1084.0,
+       "ff": 8498.0,
+       "carry": 217.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 958.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 10229.0,
+      "ff": 4621.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2209.0,
+      "ff": 3877.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 329.2,
+     "rel_util": {
+      "lut": 0.9627868852459016,
+      "ff": 0.962291169451074,
+      "bram": 2.5,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.9168704156479217,
+      "place": 0.9759358288770054,
+      "route": 1.0564102564102564,
+      "bitstream": 0.9966216216216216,
+      "total": 0.9656790847755938
+     },
+     "norm_time": {
+      "synth": 0.9523087920061847,
+      "place": 1.013657169444872,
+      "route": 1.0972420507581413,
+      "bitstream": 1.0351424981937496,
+      "total": 1.0030039872520216
+     }
     },
     "pre03": {
      "label": "1--3 (.. MVAU 2)",
      "n_nodes": 3,
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.944
+      }
+     },
+     "mhz": 100,
+     "wns": 4.944,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 122.1,
+      "place": 144.7,
+      "route": 39.5,
+      "bitstream": 29.4
+     },
+     "other_s": 40.3,
+     "util": {
+      "lut": 11965.0,
+      "ff": 8195.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/cybersecurity-mlp_target_pre03",
+     "route_s": {
+      "init": 9.0,
+      "core": 29.5,
+      "check": 1.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 13225.0,
+       "lutram": 1212.0,
+       "ff": 9043.0,
+       "carry": 229.0,
+       "bram": 2.5,
+       "dsp": 0.0,
+       "uram": 0.0,
+       "pins": 958.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 11016.0,
+      "ff": 5166.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "dma": {
+      "lut": 2209.0,
+      "ff": 3877.0,
+      "bram": 2.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 335.7,
+     "rel_util": {
+      "lut": 0.9807377049180328,
+      "ff": 0.9779236276849642,
+      "bram": 2.5,
+      "dsp": null,
+      "uram": null
+     },
+     "rel_time": {
+      "synth": 0.9951100244498777,
+      "place": 0.9672459893048128,
+      "route": 1.0128205128205128,
+      "bitstream": 0.9932432432432432,
+      "total": 0.9847462599002639
+     },
+     "norm_time": {
+      "synth": 1.0146546007763066,
+      "place": 0.9862432987479077,
+      "route": 1.032712934091956,
+      "bitstream": 1.0127511548322246,
+      "total": 1.0040872854812553
+     }
+    },
+    "seg01_03": {
+     "label": "2--4",
+     "n_nodes": 3,
+     "tried": {}
+    },
+    "seg02_03": {
+     "label": "3--4",
+     "n_nodes": 2,
      "tried": {}
     }
    },
-   "split": null,
+   "split": {
+    "weights": [
+     8916.0,
+     2830.0,
+     219.0,
+     235.0
+    ],
+    "splits": {
+     "1": [
+      "node00",
+      "seg01_03"
+     ],
+     "2": [
+      "node00",
+      "node01",
+      "seg02_03"
+     ],
+     "3": [
+      "node00",
+      "node01",
+      "node02",
+      "node03"
+     ]
+    },
+    "segments": {
+     "1": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "2": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "3": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ]
+    }
+   },
    "connected": {}
   },
   "maximize": {

@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: cybersecurity-mlp on the U55C}
-\noindent Generated 2026-12-08 17:57; 0 of 21 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{4b1865747}, Vivado 2024.2.
+\noindent Generated 2026-12-09 07:27; 7 of 23 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{eda148759}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{cybersecurity\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
@@ -39,7 +39,7 @@ maximize & largefifo\_rtlsim & 1 & 100000000 & MVAU 0 & 4 & 5 & 4371 \\
 method & clock (MHz) & WNS (ns) & LUT & FF & BRAM36 & DSP & URAM \\
 \midrule
 manual & \multicolumn{7}{l}{not built yet} \\
-target & \multicolumn{7}{l}{not built yet} \\
+target & 100 & 5.176 & 12200 (0.94\,\%) & 8380 (0.32\,\%) & 1.0 (0.05\,\%) & 0 (0.00\,\%) & 0 (0.00\,\%) \\
 maximize & \multicolumn{7}{l}{not built yet} \\
 \bottomrule
 \end{tabular}
@@ -50,10 +50,22 @@ maximize & \multicolumn{7}{l}{not built yet} \\
 \toprule
 method & synthesis & place & route & bitstream & sum & (other) \\
 \midrule
+target & 123 & 150 & 39 & 30 & 341 & 40 \\
 \bottomrule
 \end{tabular}
 \caption{Whole model: Vivado time per step in seconds. Other: the rest of the module's Vivado session (opening the static design, reading the netlist, reports), not in the sum.}
 \end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth, height=7cm, xlabel={LUTs of the build}, ylabel={Vivado time (s), sum of the four steps}, xmin=0, ymin=0, legend pos=south east, legend style={font=\small}, grid=major, grid style={gray!20}]
+\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(2265,238.0) (2725,251.3) (5071,256.5) (8916,310.5) (11746,329.2) (11965,335.7) (12200,340.9)};
+\addlegendentry{target}
+\end{axis}
+\end{tikzpicture}
+\caption{cybersecurity-mlp: every build (whole models, single nodes, prefixes) of the three foldings, time over size.}
+\end{figure}
+\paragraph{Fixed part of a build.} target: about 2259 LUTs and 3340 FFs per build are not the piece itself (sum of the single-node builds minus the whole model, per extra build); the smallest single-node build has 2265 LUTs and takes 238\,s. Relative resources of small pieces therefore add up to more than 100\,\%, and their time per LUT is dominated by the fixed cost of a build.
+
 \begin{table}[H]\centering\small
 \begin{tabular}{rlllr}
 \toprule
@@ -154,18 +166,18 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \clearpage
 \subsection*{optimizer, target = manual throughput}
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
- & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
-nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+ & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
-2: MVAU 1 & \multicolumn{7}{l}{not built yet} \\
-3: MVAU 2 & \multicolumn{7}{l}{not built yet} \\
-4: MVAU 3 & \multicolumn{7}{l}{not built yet} \\
+1: MVAU 0 & 100 & 62.9 & 64.8 & -- & 108 & 140 & 35 & 27 & 310 \\
+2: MVAU 1 & 100 & 26.8 & 18.5 & -- & 76 & 128 & 28 & 24 & 256 \\
+3: MVAU 2 & 100 & 6.9 & 9.8 & -- & 79 & 126 & 23 & 23 & 251 \\
+4: MVAU 3 & 100 & 3.4 & 6.8 & -- & 72 & 121 & 23 & 23 & 238 \\
 \bottomrule
 \end{tabular}
-\caption{cybersecurity-mlp, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\caption{cybersecurity-mlp, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step. Resources are the node's own after synthesis (with its FIFOs), relative to the whole model's nodes, so the rows add up to about 100\,\%. Every build also contains the input and output DMA and their width converters, 2209 to 2312 LUTs depending on the stream widths at the node's ends; the times are those of the build, DMAs included.}
 \end{table}
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrrrrrrr}
@@ -173,24 +185,24 @@ nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
  & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1: MVAU 0 & \multicolumn{11}{l}{not built yet} \\
-2: MVAU 1 & \multicolumn{11}{l}{not built yet} \\
-3: MVAU 2 & \multicolumn{11}{l}{not built yet} \\
-4: MVAU 3 & \multicolumn{11}{l}{not built yet} \\
+1: MVAU 0 & 73.1 & 88 & 94 & 89 & 92 & 91 & 1.2 & 1.3 & 1.2 & 1.3 & 1.2 \\
+2: MVAU 1 & 41.6 & 62 & 86 & 73 & 82 & 75 & 1.5 & 2.1 & 1.8 & 2.0 & 1.8 \\
+3: MVAU 2 & 22.3 & 64 & 84 & 59 & 78 & 74 & 2.9 & 3.8 & 2.7 & 3.5 & 3.3 \\
+4: MVAU 3 & 18.6 & 58 & 81 & 58 & 77 & 70 & 3.1 & 4.3 & 3.1 & 4.2 & 3.8 \\
 \bottomrule
 \end{tabular}
 \caption{cybersecurity-mlp, optimizer, target = manual throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
 \end{table}
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
- & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
-nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+ & & \multicolumn{3}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & FF & BRAM36 & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (MVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--2 (.. MVAU 1) & \multicolumn{7}{l}{not built yet} \\
-1--3 (.. MVAU 2) & \multicolumn{7}{l}{not built yet} \\
-1--4 (whole model) & \multicolumn{7}{l}{not built yet} \\
+1 (MVAU 0) & 100 & 73.1 & 85.2 & 250.0 & 108 & 140 & 35 & 27 & 310 \\
+1--2 (.. MVAU 1) & 100 & 96.3 & 96.2 & 250.0 & 112 & 146 & 41 & 30 & 329 \\
+1--3 (.. MVAU 2) & 100 & 98.1 & 97.8 & 250.0 & 122 & 145 & 40 & 29 & 336 \\
+1--4 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 123 & 150 & 39 & 30 & 341 \\
 \bottomrule
 \end{tabular}
 \caption{cybersecurity-mlp, optimizer, target = manual throughput, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -201,14 +213,44 @@ nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
  & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
 nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (MVAU 0) & \multicolumn{11}{l}{not built yet} \\
-1--2 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
-1--3 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
-1--4 (whole model) & \multicolumn{11}{l}{not built yet} \\
+1 (MVAU 0) & 73.1 & 88 & 94 & 89 & 92 & 91 & 1.2 & 1.3 & 1.2 & 1.3 & 1.2 \\
+1--2 (.. MVAU 1) & 96.3 & 92 & 98 & 106 & 100 & 97 & 1.0 & 1.0 & 1.1 & 1.0 & 1.0 \\
+1--3 (.. MVAU 2) & 98.1 & 100 & 97 & 101 & 99 & 98 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
+1--4 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
 \caption{cybersecurity-mlp, optimizer, target = manual throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=0.4, xmax=4.6]
+\addplot[fill=csynth, draw=none] coordinates {(1,108.4) (2,112.5) (3,122.1) (4,122.7)};
+\addplot[fill=cplace, draw=none] coordinates {(1,140.1) (2,146.0) (3,144.7) (4,149.6)};
+\addplot[fill=croute, draw=none] coordinates {(1,34.9) (2,41.2) (3,39.5) (4,39.0)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,27.1) (2,29.5) (3,29.4) (4,29.6)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=4.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(1,0.684) (2,0.901) (3,0.918) (4,0.936)};
+\end{axis}
+\end{tikzpicture}
+\caption{cybersecurity-mlp, optimizer, target = manual throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 4: the whole model); line: its LUTs in percent of the device (right axis).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={node (alone)}, ylabel={Vivado time (s)}, xtick={1, 2, 3, 4}, xticklabels={{MVAU 0}, {MVAU 1}, {MVAU 2}, {MVAU 3}}, x tick label style={rotate=60, anchor=east, font=\scriptsize}, ymin=0, xmin=0.4, xmax=4.6, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}]
+\addplot[fill=csynth, draw=none] coordinates {(1,108.4) (2,75.8) (3,78.8) (4,71.7)};
+\addplot[fill=cplace, draw=none] coordinates {(1,140.1) (2,128.0) (3,126.3) (4,120.8)};
+\addplot[fill=croute, draw=none] coordinates {(1,34.9) (2,28.4) (3,23.1) (4,22.6)};
+\addplot[fill=cbitstream, draw=none] coordinates {(1,27.1) (2,24.3) (3,23.1) (4,22.9)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=0.4, xmax=4.6]
+\addplot[black, only marks, mark=*, mark size=1.5pt] coordinates {(1,0.684) (2,0.389) (3,0.209) (4,0.174)};
+\end{axis}
+\end{tikzpicture}
+\caption{cybersecurity-mlp, optimizer, target = manual throughput: every node built alone, in the order of the ONNX graph. Bars: time per step; dots: LUTs of the build in percent of the device (right axis).}
+\end{figure}
 \clearpage
 \subsection*{optimizer, maximize throughput}
 \begin{table}[H]\centering\small
@@ -267,4 +309,33 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{tabular}
 \caption{cybersecurity-mlp, optimizer, maximize throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
+\clearpage
+\subsection*{Split into independently placed and routed partitions}
+\noindent Each folding is cut at 1, 2 and 3 layer boundaries into 2, 3 and 4 partitions; the cuts minimize the largest partition's LUTs (LUTs per node from the incremental builds). Every partition is built on its own (own fitted reconfigurable partition, own synthesis, place, route, partial bitstream), so the partitions of a split can run in parallel: the parallel time is that of the slowest partition. The whole-model row of the same folding is the reference. In this version every partition is built with a DMA at each of its stream ends (as the single-node and incremental builds); the partitions are not yet joined through static pipeline registers into one configuration.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrlllrrrr}
+\toprule
+ & & partitions & LUTs per & place + route (s) & largest & \multicolumn{2}{c}{speedup, parallel} & P\&R CPU \\
+method & cuts & (nodes) & partition & per partition & (\% LUT) & P\&R & all steps & vs.\ whole \\
+\midrule
+target & 0 & 1--4 & 12200 & 189 & 100 & 1.00 & 1.00 & 1.00 \\
+target & 1 & \multicolumn{7}{l}{not built yet: seg01\_03} \\
+target & 2 & \multicolumn{7}{l}{not built yet: seg02\_03} \\
+target & 3 & 1 $|$ 2 $|$ 3 $|$ 4 & 8916 $|$ 5071 $|$ 2725 $|$ 2265 & 175 $|$ 156 $|$ 149 $|$ 143 & 73 & 1.08 & 1.10 & 3.31 \\
+\bottomrule
+\end{tabular}
+\caption{cybersecurity-mlp: splits. Speedup = whole model's time / slowest partition's time, for place + route and for all four steps (synthesis, place, route, bitstream). P\&R CPU: sum of the partitions' place + route time relative to the whole model's (1 = splitting costs no extra work). A perfect split into $n$ partitions would give a speedup of $n$ if the time were proportional to the size.}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\textwidth, height=6.5cm, xlabel={partitions}, ylabel={speedup of place + route (parallel)}, xtick={1,2,3,4}, xmin=0.8, xmax=4.2, ymin=0, legend pos=north west, legend style={font=\small}, grid=major, grid style={gray!20}]
+\addplot[gray, dashed, domain=1:4] {x};
+\addlegendentry{ideal}
+\addplot[color=csynth, mark=square*, mark size=1.8pt] coordinates {(1,1.00) (4,1.08)};
+\addlegendentry{target}
+\end{axis}
+\end{tikzpicture}
+\caption{cybersecurity-mlp: speedup of place + route when the model is split into partitions built in parallel (independent builds).}
+\end{figure}
 \end{document}

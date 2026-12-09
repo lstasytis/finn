@@ -13,13 +13,318 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: tfc-w1a1 on the U55C}
-\noindent Generated 2026-12-08 17:58; 0 of 0 builds finished with a met clock. FINN for the folding: \texttt{None} at \texttt{}; build flow: \texttt{feature/rapidwright-islands} at \texttt{4b1865747}, Vivado 2024.2.
+\noindent Generated 2026-12-09 07:28; 0 of 45 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{eda148759}, Vivado 2024.2.
 
-\paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
+\paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{tfc-w1a1\_folding\_config.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
 \paragraph{How it is built and timed.} Every build is one reconfigurable module in a pre-built, locked static design (shell with XDMA and the DMA interface; built once per clock, interface width and partition size, not timed). The reconfigurable partition is sized to the piece: the smallest rectangle of a fixed ladder next to the shell that holds the piece's synthesized resources at 50\,\% LUT / FF utilization, and the piece is implemented in the partition's abstract shell, so place, route and partial bitstream cost what the piece's region costs. The builds with fitted partitions have not been checked in simulation yet (the flow with the whole-region partition was, on other models). Timed are the module's own steps: out-of-context synthesis of its nodes and the netlist link (synthesis), opt/place/phys-opt (place), route, partial bitstream. One build per 8-core CPU lane, 8 place-and-route threads, Vivado default directives. Every build contains, besides its nodes, the input and output DMA and their width converters; this fixed part is in every row.
 
 \paragraph{Clock.} A time only counts if the build meets its clock (setup and hold). Builds start at 100\,MHz; one that misses is repeated at 80, 66, 50, 40\,MHz until it meets. The MHz column says which clock a row is from.
 
-No frontend finished yet.
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrlrrl}
+\toprule
+method & FIFO sizing & cycles/frame & est.\ fps (100 MHz) & bottleneck & nodes & FIFOs & folding time (s) \\
+\midrule
+manual & heuristic\_rtlsim & 3 & 33333333 & LabelSel 0 & 10 & 11 & 3673 \\
+target & heuristic\_rtlsim & 2 & 50000000 & Thr 0 & 7 & 8 & 3744 \\
+maximize & heuristic\_rtlsim & 2 & 50000000 & Thr 0 & 7 & 8 & 3370 \\
+\bottomrule
+\end{tabular}
+\caption{The three foldings of tfc-w1a1. Throughput and bottleneck: FINN's estimate at 100\,MHz. Folding time: the whole frontend (model import to sized FIFOs), not part of any build time below.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+method & clock (MHz) & WNS (ns) & LUT & FF & BRAM36 & DSP & URAM \\
+\midrule
+manual & \multicolumn{7}{l}{not built yet} \\
+target & \multicolumn{7}{l}{not built yet} \\
+maximize & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{Whole model: resources of the placed and routed module, absolute and in percent of the device (U55C: 1303680 LUT, 2607360 FF, 2016 BRAM36, 9024 DSP, 960 URAM). Clock: the highest of the ladder that the build meets.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+method & synthesis & place & route & bitstream & sum & (other) \\
+\midrule
+\bottomrule
+\end{tabular}
+\caption{Whole model: Vivado time per step in seconds. Other: the rest of the module's Vivado session (opening the static design, reading the netlist, reports), not in the sum.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{rlllr}
+\toprule
+\# & node & folding & memory / resource style & FIFOs \\
+\midrule
+1 & Thresholding\_rtl\_0 & PE 392 & -- & 1 \\
+2 & StreamingDataWidthConverter\_rtl\_0 & -- & -- & 1 \\
+3 & MVAU\_hls\_0 & PE 32, SIMD 784 & internal\_embedded / auto / lut & 1 \\
+4 & StreamingDataWidthConverter\_rtl\_1 & -- & -- & 1 \\
+5 & MVAU\_hls\_1 & PE 32, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+6 & StreamingDataWidthConverter\_rtl\_2 & -- & -- & 1 \\
+7 & MVAU\_hls\_2 & PE 32, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+8 & StreamingDataWidthConverter\_rtl\_3 & -- & -- & 1 \\
+9 & MVAU\_hls\_3 & PE 5, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+10 & LabelSelect\_hls\_0 & PE 5 & -- & 2 \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, manual folding: the nodes in dataflow order. FIFOs: the stream FIFOs counted to the node (those at its input; for the last node also the one at its output).}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{rlllr}
+\toprule
+\# & node & folding & memory / resource style & FIFOs \\
+\midrule
+1 & Thresholding\_rtl\_0 & PE 392 & -- & 1 \\
+2 & MVAU\_hls\_0 & PE 64, SIMD 392 & internal\_embedded / auto / lut & 1 \\
+3 & MVAU\_hls\_1 & PE 32, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+4 & StreamingDataWidthConverter\_rtl\_0 & -- & -- & 1 \\
+5 & MVAU\_hls\_2 & PE 32, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+6 & MVAU\_hls\_3 & PE 10, SIMD 32 & internal\_embedded / auto / lut & 1 \\
+7 & LabelSelect\_hls\_0 & PE 10 & -- & 2 \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, target = manual throughput: the nodes in dataflow order. FIFOs: the stream FIFOs counted to the node (those at its input; for the last node also the one at its output).}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{rlllr}
+\toprule
+\# & node & folding & memory / resource style & FIFOs \\
+\midrule
+1 & Thresholding\_rtl\_0 & PE 392 & -- & 1 \\
+2 & MVAU\_hls\_0 & PE 64, SIMD 392 & internal\_embedded / auto / lut & 1 \\
+3 & MVAU\_hls\_1 & PE 32, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+4 & StreamingDataWidthConverter\_rtl\_0 & -- & -- & 1 \\
+5 & MVAU\_hls\_2 & PE 32, SIMD 64 & internal\_embedded / auto / lut & 1 \\
+6 & MVAU\_hls\_3 & PE 10, SIMD 32 & internal\_embedded / auto / lut & 1 \\
+7 & LabelSelect\_hls\_0 & PE 10 & -- & 2 \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, maximize throughput: the nodes in dataflow order. FIFOs: the stream FIFOs counted to the node (those at its input; for the last node also the one at its output).}
+\end{table}
+\clearpage
+\subsection*{manual folding}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+\midrule
+1: Thr 0 & \multicolumn{7}{l}{not built yet} \\
+2: DWC 0 & \multicolumn{7}{l}{not built yet} \\
+3: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
+4: DWC 1 & \multicolumn{7}{l}{not built yet} \\
+5: MVAU 1 & \multicolumn{7}{l}{not built yet} \\
+6: DWC 2 & \multicolumn{7}{l}{not built yet} \\
+7: MVAU 2 & \multicolumn{7}{l}{not built yet} \\
+8: DWC 3 & \multicolumn{7}{l}{not built yet} \\
+9: MVAU 3 & \multicolumn{7}{l}{not built yet} \\
+10: LabelSel 0 & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, manual folding, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
+\midrule
+1: Thr 0 & \multicolumn{11}{l}{not built yet} \\
+2: DWC 0 & \multicolumn{11}{l}{not built yet} \\
+3: MVAU 0 & \multicolumn{11}{l}{not built yet} \\
+4: DWC 1 & \multicolumn{11}{l}{not built yet} \\
+5: MVAU 1 & \multicolumn{11}{l}{not built yet} \\
+6: DWC 2 & \multicolumn{11}{l}{not built yet} \\
+7: MVAU 2 & \multicolumn{11}{l}{not built yet} \\
+8: DWC 3 & \multicolumn{11}{l}{not built yet} \\
+9: MVAU 3 & \multicolumn{11}{l}{not built yet} \\
+10: LabelSel 0 & \multicolumn{11}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, manual folding, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+\midrule
+1 (Thr 0) & \multicolumn{7}{l}{not built yet} \\
+1--2 (.. DWC 0) & \multicolumn{7}{l}{not built yet} \\
+1--3 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
+1--4 (.. DWC 1) & \multicolumn{7}{l}{not built yet} \\
+1--5 (.. MVAU 1) & \multicolumn{7}{l}{not built yet} \\
+1--6 (.. DWC 2) & \multicolumn{7}{l}{not built yet} \\
+1--7 (.. MVAU 2) & \multicolumn{7}{l}{not built yet} \\
+1--8 (.. DWC 3) & \multicolumn{7}{l}{not built yet} \\
+1--9 (.. MVAU 3) & \multicolumn{7}{l}{not built yet} \\
+1--10 (whole model) & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, manual folding, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
+\midrule
+1 (Thr 0) & \multicolumn{11}{l}{not built yet} \\
+1--2 (.. DWC 0) & \multicolumn{11}{l}{not built yet} \\
+1--3 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
+1--4 (.. DWC 1) & \multicolumn{11}{l}{not built yet} \\
+1--5 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--6 (.. DWC 2) & \multicolumn{11}{l}{not built yet} \\
+1--7 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
+1--8 (.. DWC 3) & \multicolumn{11}{l}{not built yet} \\
+1--9 (.. MVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--10 (whole model) & \multicolumn{11}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, manual folding, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
+\end{table}
+\clearpage
+\subsection*{optimizer, target = manual throughput}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+\midrule
+1: Thr 0 & \multicolumn{7}{l}{not built yet} \\
+2: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
+3: MVAU 1 & \multicolumn{7}{l}{not built yet} \\
+4: DWC 0 & \multicolumn{7}{l}{not built yet} \\
+5: MVAU 2 & \multicolumn{7}{l}{not built yet} \\
+6: MVAU 3 & \multicolumn{7}{l}{not built yet} \\
+7: LabelSel 0 & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
+\midrule
+1: Thr 0 & \multicolumn{11}{l}{not built yet} \\
+2: MVAU 0 & \multicolumn{11}{l}{not built yet} \\
+3: MVAU 1 & \multicolumn{11}{l}{not built yet} \\
+4: DWC 0 & \multicolumn{11}{l}{not built yet} \\
+5: MVAU 2 & \multicolumn{11}{l}{not built yet} \\
+6: MVAU 3 & \multicolumn{11}{l}{not built yet} \\
+7: LabelSel 0 & \multicolumn{11}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, target = manual throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+\midrule
+1 (Thr 0) & \multicolumn{7}{l}{not built yet} \\
+1--2 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
+1--3 (.. MVAU 1) & \multicolumn{7}{l}{not built yet} \\
+1--4 (.. DWC 0) & \multicolumn{7}{l}{not built yet} \\
+1--5 (.. MVAU 2) & \multicolumn{7}{l}{not built yet} \\
+1--6 (.. MVAU 3) & \multicolumn{7}{l}{not built yet} \\
+1--7 (whole model) & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, target = manual throughput, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
+\midrule
+1 (Thr 0) & \multicolumn{11}{l}{not built yet} \\
+1--2 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
+1--3 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--4 (.. DWC 0) & \multicolumn{11}{l}{not built yet} \\
+1--5 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
+1--6 (.. MVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--7 (whole model) & \multicolumn{11}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, target = manual throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
+\end{table}
+\clearpage
+\subsection*{optimizer, maximize throughput}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+\midrule
+1: Thr 0 & \multicolumn{7}{l}{not built yet} \\
+2: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
+3: MVAU 1 & \multicolumn{7}{l}{not built yet} \\
+4: DWC 0 & \multicolumn{7}{l}{not built yet} \\
+5: MVAU 2 & \multicolumn{7}{l}{not built yet} \\
+6: MVAU 3 & \multicolumn{7}{l}{not built yet} \\
+7: LabelSel 0 & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, maximize throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
+\midrule
+1: Thr 0 & \multicolumn{11}{l}{not built yet} \\
+2: MVAU 0 & \multicolumn{11}{l}{not built yet} \\
+3: MVAU 1 & \multicolumn{11}{l}{not built yet} \\
+4: DWC 0 & \multicolumn{11}{l}{not built yet} \\
+5: MVAU 2 & \multicolumn{11}{l}{not built yet} \\
+6: MVAU 3 & \multicolumn{11}{l}{not built yet} \\
+7: LabelSel 0 & \multicolumn{11}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, maximize throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+\midrule
+1 (Thr 0) & \multicolumn{7}{l}{not built yet} \\
+1--2 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
+1--3 (.. MVAU 1) & \multicolumn{7}{l}{not built yet} \\
+1--4 (.. DWC 0) & \multicolumn{7}{l}{not built yet} \\
+1--5 (.. MVAU 2) & \multicolumn{7}{l}{not built yet} \\
+1--6 (.. MVAU 3) & \multicolumn{7}{l}{not built yet} \\
+1--7 (whole model) & \multicolumn{7}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, maximize throughput, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & build LUT & \multicolumn{5}{c}{time (\% of whole model)} & \multicolumn{5}{c}{time / LUT (relative time : relative LUTs)} \\
+nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route & bitstr. & sum \\
+\midrule
+1 (Thr 0) & \multicolumn{11}{l}{not built yet} \\
+1--2 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
+1--3 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--4 (.. DWC 0) & \multicolumn{11}{l}{not built yet} \\
+1--5 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
+1--6 (.. MVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--7 (whole model) & \multicolumn{11}{l}{not built yet} \\
+\bottomrule
+\end{tabular}
+\caption{tfc-w1a1, optimizer, maximize throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
+\end{table}
 \end{document}
