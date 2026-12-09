@@ -262,8 +262,8 @@ def table_pieces(data, method, kind):
                                            " & ".join(num(p["norm_time"][k], "%.1f") for k in keys)))
     cap = "%s, %s, %s" % (esc(data["model"]), esc(fb.METHOD_NAMES[method]), what)
     note = ""
-    if own:
-        dl = [p["dma"]["lut"] for p in singles if "dma" in p]
+    dl = [p["dma"]["lut"] for p in singles if "dma" in p]
+    if own and dl:
         note = (" Resources are the node's own after synthesis (with its FIFOs), relative to the whole model's nodes, so "
                 "the rows add up to about 100\\,\\%%. Every build also contains the input and output DMA and their width "
                 "converters, %.0f to %.0f LUTs depending on the stream widths at the node's ends; the times are those of "
