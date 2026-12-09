@@ -4080,7 +4080,97 @@
     "pre03": {
      "label": "1--3 (.. MVAU 0)",
      "n_nodes": 3,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.58
+      }
+     },
+     "mhz": 100,
+     "wns": 4.58,
+     "whs": 0.004,
+     "steps_s": {
+      "synth": 101.0,
+      "place": 149.1,
+      "route": 40.7,
+      "bitstream": 27.7
+     },
+     "other_s": 41.6,
+     "util": {
+      "lut": 7512.0,
+      "ff": 9485.0,
+      "bram": 9.5,
+      "dsp": 0.0,
+      "uram": 28.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre03",
+     "route_s": {
+      "init": 9.0,
+      "core": 28.7,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 7846.0,
+       "lutram": 1200.0,
+       "ff": 9483.0,
+       "carry": 326.0,
+       "bram": 9.5,
+       "dsp": 0.0,
+       "uram": 28.0,
+       "pins": 1978.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 3345.0,
+      "ff": 2030.0,
+      "bram": 0.0,
+      "dsp": 0.0,
+      "uram": 28.0
+     },
+     "dma": {
+      "lut": 4501.0,
+      "ff": 7453.0,
+      "bram": 9.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 318.5,
+     "rel_util": {
+      "lut": 0.06227771283607332,
+      "ff": 0.09175598808187904,
+      "bram": 0.016047297297297296,
+      "dsp": 0.0,
+      "uram": 0.7368421052631579
+     },
+     "rel_time": {
+      "synth": 0.1014871382636656,
+      "place": 0.17707838479809976,
+      "route": 0.07878435927216415,
+      "bitstream": 0.10355140186915887,
+      "total": 0.12150459695570899
+     },
+     "norm_time": {
+      "synth": 1.6295900032616624,
+      "place": 2.843366860054791,
+      "route": 1.2650490148785558,
+      "bitstream": 1.6627361082081753,
+      "total": 1.9510125119002362
+     }
     },
     "pre04": {
      "label": "1--4 (.. Thr 0)",
@@ -4200,7 +4290,97 @@
     "pre09": {
      "label": "1--9 (.. DWC 2)",
      "n_nodes": 9,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 4.034
+      }
+     },
+     "mhz": 100,
+     "wns": 4.034,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 153.4,
+      "place": 170.0,
+      "route": 50.9,
+      "bitstream": 29.8
+     },
+     "other_s": 45.4,
+     "util": {
+      "lut": 10022.0,
+      "ff": 12683.0,
+      "bram": 18.5,
+      "dsp": 0.0,
+      "uram": 28.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre09",
+     "route_s": {
+      "init": 10.0,
+      "core": 37.9,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 10698.0,
+       "lutram": 2504.0,
+       "ff": 13647.0,
+       "carry": 393.0,
+       "bram": 18.5,
+       "dsp": 0.0,
+       "uram": 28.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 5490.0,
+      "ff": 3994.0,
+      "bram": 3.0,
+      "dsp": 0.0,
+      "uram": 28.0
+     },
+     "dma": {
+      "lut": 5208.0,
+      "ff": 9653.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 404.1,
+     "rel_util": {
+      "lut": 0.0830866930302352,
+      "ff": 0.12269279882366599,
+      "bram": 0.03125,
+      "dsp": 0.0,
+      "uram": 0.7368421052631579
+     },
+     "rel_time": {
+      "synth": 0.15413987138263666,
+      "place": 0.20190023752969122,
+      "route": 0.09852884243128145,
+      "bitstream": 0.11140186915887851,
+      "total": 0.15416014954411933
+     },
+     "norm_time": {
+      "synth": 1.8551691704295565,
+      "place": 2.4299948664008064,
+      "route": 1.1858558673821191,
+      "bitstream": 1.3407907463393618,
+      "total": 1.8554132307085627
+     }
     },
     "pre10": {
      "label": "1--10 (.. Thr 1)",
@@ -4320,7 +4500,97 @@
     "pre15": {
      "label": "1--15 (.. Pad 1)",
      "n_nodes": 15,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.493
+      }
+     },
+     "mhz": 100,
+     "wns": 3.493,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 188.6,
+      "place": 175.8,
+      "route": 47.5,
+      "bitstream": 30.1
+     },
+     "other_s": 45.6,
+     "util": {
+      "lut": 11418.0,
+      "ff": 13741.0,
+      "bram": 17.0,
+      "dsp": 0.0,
+      "uram": 31.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre15",
+     "route_s": {
+      "init": 10.0,
+      "core": 34.5,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 11806.0,
+       "lutram": 2576.0,
+       "ff": 13779.0,
+       "carry": 464.0,
+       "bram": 17.0,
+       "dsp": 0.0,
+       "uram": 31.0,
+       "pins": 2250.0
+      },
+      "rect": [
+       77,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 3000,
+       "slicem": 1440,
+       "bram": 24,
+       "dsp": 192,
+       "uram": 32
+      }
+     },
+     "own": {
+      "lut": 7247.0,
+      "ff": 5674.0,
+      "bram": 5.5,
+      "dsp": 0.0,
+      "uram": 31.0
+     },
+     "dma": {
+      "lut": 4559.0,
+      "ff": 8105.0,
+      "bram": 11.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 442.0,
+     "rel_util": {
+      "lut": 0.09466013380754595,
+      "ff": 0.13292767867507643,
+      "bram": 0.028716216216216218,
+      "dsp": 0.0,
+      "uram": 0.8157894736842105
+     },
+     "rel_time": {
+      "synth": 0.18950964630225078,
+      "place": 0.20878859857482188,
+      "route": 0.09194734804490902,
+      "bitstream": 0.11252336448598131,
+      "total": 0.1686186243466982
+     },
+     "norm_time": {
+      "synth": 2.0020006171504456,
+      "place": 2.205665576168645,
+      "route": 0.9713418346930259,
+      "bitstream": 1.1887091213578167,
+      "total": 1.781305577800235
+     }
     },
     "pre16": {
      "label": "1--16 (.. DWC 5)",
@@ -4440,7 +4710,97 @@
     "pre21": {
      "label": "1--21 (.. DWC 7)",
      "n_nodes": 21,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 3.355
+      }
+     },
+     "mhz": 100,
+     "wns": 3.355,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 230.9,
+      "place": 190.2,
+      "route": 68.4,
+      "bitstream": 34.8
+     },
+     "other_s": 49.5,
+     "util": {
+      "lut": 14999.0,
+      "ff": 16937.0,
+      "bram": 22.5,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre21",
+     "route_s": {
+      "init": 10.0,
+      "core": 55.4,
+      "check": 3.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 15521.0,
+       "lutram": 4703.0,
+       "ff": 16975.0,
+       "carry": 507.0,
+       "bram": 22.5,
+       "dsp": 0.0,
+       "uram": 32.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 4440,
+       "slicem": 2160,
+       "bram": 48,
+       "dsp": 264,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 10373.0,
+      "ff": 7115.0,
+      "bram": 7.0,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dma": {
+      "lut": 5148.0,
+      "ff": 9860.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 524.3,
+     "rel_util": {
+      "lut": 0.12434816491324065,
+      "ff": 0.16384514181790039,
+      "bram": 0.03800675675675676,
+      "dsp": 0.0,
+      "uram": 0.8421052631578947
+     },
+     "rel_time": {
+      "synth": 0.2320136655948553,
+      "place": 0.22589073634204274,
+      "route": 0.13240418118466898,
+      "bitstream": 0.1300934579439252,
+      "total": 0.20001525960401326
+     },
+     "norm_time": {
+      "synth": 1.8658390797864552,
+      "place": 1.8165988738124899,
+      "route": 1.064785968309618,
+      "bitstream": 1.0462032795955865,
+      "total": 1.608509942575884
+     }
     },
     "pre22": {
      "label": "1--22 (.. MVAU 2)",
@@ -4560,7 +4920,97 @@
     "pre27": {
      "label": "1--27 (.. VVAU 2)",
      "n_nodes": 27,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.516
+      }
+     },
+     "mhz": 100,
+     "wns": 1.516,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 292.8,
+      "place": 207.0,
+      "route": 100.2,
+      "bitstream": 42.9
+     },
+     "other_s": 55.3,
+     "util": {
+      "lut": 23517.0,
+      "ff": 20631.0,
+      "bram": 28.5,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre27",
+     "route_s": {
+      "init": 11.0,
+      "core": 84.2,
+      "check": 5.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 24671.0,
+       "lutram": 8811.0,
+       "ff": 20669.0,
+       "carry": 648.0,
+       "bram": 28.5,
+       "dsp": 0.0,
+       "uram": 32.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 18862.0,
+      "ff": 10840.0,
+      "bram": 13.0,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dma": {
+      "lut": 5809.0,
+      "ff": 9829.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 642.9,
+     "rel_util": {
+      "lut": 0.1949660506876912,
+      "ff": 0.19958015710250357,
+      "bram": 0.04814189189189189,
+      "dsp": 0.0,
+      "uram": 0.8421052631578947
+     },
+     "rel_time": {
+      "synth": 0.2942122186495177,
+      "place": 0.24584323040380046,
+      "route": 0.19396051103368175,
+      "bitstream": 0.16037383177570094,
+      "total": 0.24525998550337616
+     },
+     "norm_time": {
+      "synth": 1.5090433314505878,
+      "place": 1.260954045776962,
+      "route": 0.9948424884719023,
+      "bitstream": 0.8225731157297624,
+      "total": 1.2579625254667999
+     }
     },
     "pre28": {
      "label": "1--28 (.. DWC 9)",
@@ -4685,7 +5135,97 @@
     "pre34": {
      "label": "1--34 (.. DWC 11)",
      "n_nodes": 34,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.019
+      }
+     },
+     "mhz": 100,
+     "wns": 2.019,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 366.9,
+      "place": 214.0,
+      "route": 111.4,
+      "bitstream": 46.3
+     },
+     "other_s": 60.0,
+     "util": {
+      "lut": 28706.0,
+      "ff": 26935.0,
+      "bram": 40.5,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre34",
+     "route_s": {
+      "init": 12.0,
+      "core": 94.4,
+      "check": 5.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 30447.0,
+       "lutram": 10086.0,
+       "ff": 26973.0,
+       "carry": 801.0,
+       "bram": 40.5,
+       "dsp": 0.0,
+       "uram": 32.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 7620,
+       "slicem": 3600,
+       "bram": 96,
+       "dsp": 432,
+       "uram": 48
+      }
+     },
+     "own": {
+      "lut": 25235.0,
+      "ff": 17330.0,
+      "bram": 25.0,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dma": {
+      "lut": 5212.0,
+      "ff": 9643.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 738.6,
+     "rel_util": {
+      "lut": 0.2379850938062195,
+      "ff": 0.2605637890337809,
+      "bram": 0.06841216216216216,
+      "dsp": 0.0,
+      "uram": 0.8421052631578947
+     },
+     "rel_time": {
+      "synth": 0.36866961414790994,
+      "place": 0.25415676959619954,
+      "route": 0.21564072783584978,
+      "bitstream": 0.1730841121495327,
+      "total": 0.28176858810513866
+     },
+     "norm_time": {
+      "synth": 1.5491290158202133,
+      "place": 1.0679524735408341,
+      "route": 0.9061102289517187,
+      "bitstream": 0.7272897196261682,
+      "total": 1.1839757843597132
+     }
     },
     "pre35": {
      "label": "1--35 (.. SWG 4)",
@@ -4805,7 +5345,97 @@
     "pre40": {
      "label": "1--40 (.. DWC 13)",
      "n_nodes": 40,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.072
+      }
+     },
+     "mhz": 100,
+     "wns": 2.072,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 386.6,
+      "place": 234.5,
+      "route": 143.2,
+      "bitstream": 52.5
+     },
+     "other_s": 64.1,
+     "util": {
+      "lut": 33851.0,
+      "ff": 29850.0,
+      "bram": 48.0,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre40",
+     "route_s": {
+      "init": 13.0,
+      "core": 125.2,
+      "check": 5.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 35829.0,
+       "lutram": 12191.0,
+       "ff": 30371.0,
+       "carry": 929.0,
+       "bram": 48.0,
+       "dsp": 0.0,
+       "uram": 32.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       6,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 9660,
+       "slicem": 4560,
+       "bram": 132,
+       "dsp": 552,
+       "uram": 64
+      }
+     },
+     "own": {
+      "lut": 30909.0,
+      "ff": 20747.0,
+      "bram": 32.5,
+      "dsp": 0.0,
+      "uram": 32.0
+     },
+     "dma": {
+      "lut": 4920.0,
+      "ff": 9624.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 816.8,
+     "rel_util": {
+      "lut": 0.2806393579890732,
+      "ff": 0.2887629145223078,
+      "bram": 0.08108108108108109,
+      "dsp": 0.0,
+      "uram": 0.8421052631578947
+     },
+     "rel_time": {
+      "synth": 0.3884646302250804,
+      "place": 0.27850356294536815,
+      "route": 0.2771970576848625,
+      "bitstream": 0.19626168224299065,
+      "total": 0.3116011139510929
+     },
+     "norm_time": {
+      "synth": 1.3842129379450954,
+      "place": 0.9923895384488864,
+      "route": 0.9877340786093707,
+      "bitstream": 0.6993376967838993,
+      "total": 1.1103257796193549
+     }
     },
     "pre41": {
      "label": "1--41 (.. Thr 8)",
@@ -4925,7 +5555,97 @@
     "pre46": {
      "label": "1--46 (.. Thr 9)",
      "n_nodes": 46,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.552
+      }
+     },
+     "mhz": 100,
+     "wns": 1.552,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 430.9,
+      "place": 244.5,
+      "route": 169.0,
+      "bitstream": 54.6
+     },
+     "other_s": 66.1,
+     "util": {
+      "lut": 36616.0,
+      "ff": 31848.0,
+      "bram": 57.0,
+      "dsp": 0.0,
+      "uram": 33.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre46",
+     "route_s": {
+      "init": 13.0,
+      "core": 150.0,
+      "check": 6.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 38616.0,
+       "lutram": 13718.0,
+       "ff": 31886.0,
+       "carry": 1001.0,
+       "bram": 57.0,
+       "dsp": 0.0,
+       "uram": 33.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       6,
+       108,
+       120,
+       179
+      ],
+      "capacity": {
+       "slice": 9660,
+       "slicem": 4560,
+       "bram": 132,
+       "dsp": 552,
+       "uram": 64
+      }
+     },
+     "own": {
+      "lut": 33706.0,
+      "ff": 22265.0,
+      "bram": 41.5,
+      "dsp": 0.0,
+      "uram": 33.0
+     },
+     "dma": {
+      "lut": 4910.0,
+      "ff": 9621.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 899.0,
+     "rel_util": {
+      "lut": 0.30356239792407624,
+      "ff": 0.3080911658863135,
+      "bram": 0.09628378378378379,
+      "dsp": 0.0,
+      "uram": 0.868421052631579
+     },
+     "rel_time": {
+      "synth": 0.43297829581993563,
+      "place": 0.29038004750593827,
+      "route": 0.32713898567557104,
+      "bitstream": 0.20411214953271029,
+      "total": 0.34295960019837485
+     },
+     "norm_time": {
+      "synth": 1.4263238753576704,
+      "place": 0.9565744950353338,
+      "route": 1.077666364189782,
+      "bitstream": 0.6723894360057092,
+      "total": 1.1297828800395502
+     }
     },
     "pre47": {
      "label": "1--47 (.. DWC 15)",
@@ -5045,7 +5765,97 @@
     "pre52": {
      "label": "1--52 (.. SWG 6)",
      "n_nodes": 52,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.944
+      }
+     },
+     "mhz": 100,
+     "wns": 1.944,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 461.9,
+      "place": 272.5,
+      "route": 158.5,
+      "bitstream": 68.9
+     },
+     "other_s": 74.6,
+     "util": {
+      "lut": 48095.0,
+      "ff": 35798.0,
+      "bram": 67.0,
+      "dsp": 0.0,
+      "uram": 33.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre52",
+     "route_s": {
+      "init": 14.0,
+      "core": 137.5,
+      "check": 7.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 50863.0,
+       "lutram": 19214.0,
+       "ff": 37120.0,
+       "carry": 1189.0,
+       "bram": 67.0,
+       "dsp": 0.0,
+       "uram": 33.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       60,
+       179
+      ],
+      "capacity": {
+       "slice": 15240,
+       "slicem": 7200,
+       "bram": 192,
+       "dsp": 864,
+       "uram": 96
+      }
+     },
+     "own": {
+      "lut": 45664.0,
+      "ff": 27479.0,
+      "bram": 51.5,
+      "dsp": 0.0,
+      "uram": 33.0
+     },
+     "dma": {
+      "lut": 5199.0,
+      "ff": 9641.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 961.8,
+     "rel_util": {
+      "lut": 0.3987282479833528,
+      "ff": 0.3463026738381767,
+      "bram": 0.11317567567567567,
+      "dsp": 0.0,
+      "uram": 0.868421052631579
+     },
+     "rel_time": {
+      "synth": 0.46412781350482313,
+      "place": 0.32363420427553447,
+      "route": 0.3068137824235385,
+      "bitstream": 0.25757009345794396,
+      "total": 0.3669171784992179
+     },
+     "norm_time": {
+      "synth": 1.164020396980253,
+      "place": 0.8116661057057749,
+      "route": 0.7694809283648952,
+      "bitstream": 0.6459790465327094,
+      "total": 0.9202186711249436
+     }
     },
     "pre53": {
      "label": "1--53 (.. VVAU 5)",
@@ -5165,7 +5975,97 @@
     "pre58": {
      "label": "1--58 (.. Pad 6)",
      "n_nodes": 58,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.617
+      }
+     },
+     "mhz": 100,
+     "wns": 1.617,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 534.7,
+      "place": 281.5,
+      "route": 174.3,
+      "bitstream": 71.8
+     },
+     "other_s": 77.4,
+     "util": {
+      "lut": 51416.0,
+      "ff": 40385.0,
+      "bram": 88.5,
+      "dsp": 0.0,
+      "uram": 33.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre58",
+     "route_s": {
+      "init": 15.0,
+      "core": 152.3,
+      "check": 7.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 54383.0,
+       "lutram": 19772.0,
+       "ff": 41707.0,
+       "carry": 1267.0,
+       "bram": 88.5,
+       "dsp": 0.0,
+       "uram": 33.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       60,
+       179
+      ],
+      "capacity": {
+       "slice": 15240,
+       "slicem": 7200,
+       "bram": 192,
+       "dsp": 864,
+       "uram": 96
+      }
+     },
+     "own": {
+      "lut": 49531.0,
+      "ff": 32107.0,
+      "bram": 73.0,
+      "dsp": 0.0,
+      "uram": 33.0
+     },
+     "dma": {
+      "lut": 4852.0,
+      "ff": 9600.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1062.3,
+     "rel_util": {
+      "lut": 0.42626076719642514,
+      "ff": 0.39067639205974536,
+      "bram": 0.14949324324324326,
+      "dsp": 0.0,
+      "uram": 0.868421052631579
+     },
+     "rel_time": {
+      "synth": 0.5372789389067524,
+      "place": 0.3343230403800475,
+      "route": 0.33739837398373984,
+      "bitstream": 0.268411214953271,
+      "total": 0.4052569335825735
+     },
+     "norm_time": {
+      "synth": 1.2604466098076743,
+      "place": 0.7843157665645268,
+      "route": 0.7915304432140323,
+      "bitstream": 0.6296878240018381,
+      "total": 0.9507253887051423
+     }
     },
     "pre59": {
      "label": "1--59 (.. DWC 18)",
@@ -5285,7 +6185,97 @@
     "pre64": {
      "label": "1--64 (.. DWC 20)",
      "n_nodes": 64,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.295
+      }
+     },
+     "mhz": 100,
+     "wns": 1.295,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 543.7,
+      "place": 289.3,
+      "route": 173.7,
+      "bitstream": 73.8
+     },
+     "other_s": 79.7,
+     "util": {
+      "lut": 54226.0,
+      "ff": 42503.0,
+      "bram": 93.5,
+      "dsp": 0.0,
+      "uram": 34.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre64",
+     "route_s": {
+      "init": 15.0,
+      "core": 151.7,
+      "check": 7.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 56982.0,
+       "lutram": 21247.0,
+       "ff": 42541.0,
+       "carry": 1321.0,
+       "bram": 93.5,
+       "dsp": 0.0,
+       "uram": 34.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       60,
+       179
+      ],
+      "capacity": {
+       "slice": 15240,
+       "slicem": 7200,
+       "bram": 192,
+       "dsp": 864,
+       "uram": 96
+      }
+     },
+     "own": {
+      "lut": 52077.0,
+      "ff": 32932.0,
+      "bram": 78.0,
+      "dsp": 0.0,
+      "uram": 34.0
+     },
+     "dma": {
+      "lut": 4905.0,
+      "ff": 9609.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1080.5,
+     "rel_util": {
+      "lut": 0.44955687649745896,
+      "ff": 0.41116549936152924,
+      "bram": 0.1579391891891892,
+      "dsp": 0.0,
+      "uram": 0.8947368421052632
+     },
+     "rel_time": {
+      "synth": 0.546322347266881,
+      "place": 0.34358669833729216,
+      "route": 0.33623693379790937,
+      "bitstream": 0.2758878504672897,
+      "total": 0.41220005340861404
+     },
+     "norm_time": {
+      "synth": 1.2152463366222561,
+      "place": 0.764278595879145,
+      "route": 0.7479296867118657,
+      "bitstream": 0.6136884227347573,
+      "total": 0.916903010404611
+     }
     },
     "pre65": {
      "label": "1--65 (.. MVAU 7)",
@@ -5405,7 +6395,97 @@
     "pre70": {
      "label": "1--70 (.. VVAU 7)",
      "n_nodes": 70,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.005
+      }
+     },
+     "mhz": 100,
+     "wns": 2.005,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 614.1,
+      "place": 324.7,
+      "route": 230.0,
+      "bitstream": 87.3
+     },
+     "other_s": 88.3,
+     "util": {
+      "lut": 63982.0,
+      "ff": 51345.0,
+      "bram": 127.0,
+      "dsp": 0.0,
+      "uram": 35.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre70",
+     "route_s": {
+      "init": 16.0,
+      "core": 205.0,
+      "check": 9.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 67425.0,
+       "lutram": 23755.0,
+       "ff": 51383.0,
+       "carry": 1477.0,
+       "bram": 127.0,
+       "dsp": 0.0,
+       "uram": 35.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 17400,
+       "slicem": 8280,
+       "bram": 192,
+       "dsp": 990,
+       "uram": 192
+      }
+     },
+     "own": {
+      "lut": 61517.0,
+      "ff": 41629.0,
+      "bram": 111.5,
+      "dsp": 0.0,
+      "uram": 35.0
+     },
+     "dma": {
+      "lut": 5908.0,
+      "ff": 9754.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1256.1,
+     "rel_util": {
+      "lut": 0.5304383150529344,
+      "ff": 0.49670123437681385,
+      "bram": 0.21452702702702703,
+      "dsp": 0.0,
+      "uram": 0.9210526315789473
+     },
+     "rel_time": {
+      "synth": 0.6170618971061094,
+      "place": 0.3856294536817102,
+      "route": 0.4452187379016647,
+      "bitstream": 0.32635514018691586,
+      "total": 0.479189715026895
+     },
+     "norm_time": {
+      "synth": 1.1633056655127383,
+      "place": 0.7270015056194175,
+      "route": 0.8393412113475149,
+      "bitstream": 0.6152555932056826,
+      "total": 0.9033844302500563
+     }
     },
     "pre71": {
      "label": "1--71 (.. DWC 22)",
@@ -5422,11 +6502,95 @@
      "n_nodes": 73,
      "tried": {
       "100": {
-       "status": "failed_before_flow",
-       "wns": null
+       "status": "ok",
+       "wns": 1.724
       }
      },
-     "problem": "failed_before_flow"
+     "mhz": 100,
+     "wns": 1.724,
+     "whs": 0.009,
+     "steps_s": {
+      "synth": 625.6,
+      "place": 323.5,
+      "route": 268.1,
+      "bitstream": 85.7
+     },
+     "other_s": 88.2,
+     "util": {
+      "lut": 63099.0,
+      "ff": 51448.0,
+      "bram": 130.5,
+      "dsp": 0.0,
+      "uram": 35.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre73",
+     "route_s": {
+      "init": 16.0,
+      "core": 244.1,
+      "check": 8.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 66576.0,
+       "lutram": 23796.0,
+       "ff": 51486.0,
+       "carry": 1477.0,
+       "bram": 130.5,
+       "dsp": 0.0,
+       "uram": 35.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       61,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 17400,
+       "slicem": 8280,
+       "bram": 192,
+       "dsp": 990,
+       "uram": 192
+      }
+     },
+     "own": {
+      "lut": 61671.0,
+      "ff": 41877.0,
+      "bram": 115.0,
+      "dsp": 0.0,
+      "uram": 35.0
+     },
+     "dma": {
+      "lut": 4905.0,
+      "ff": 9609.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1302.9,
+     "rel_util": {
+      "lut": 0.5231178650483747,
+      "ff": 0.49769763572340675,
+      "bram": 0.2204391891891892,
+      "dsp": 0.0,
+      "uram": 0.9210526315789473
+     },
+     "rel_time": {
+      "synth": 0.6286173633440515,
+      "place": 0.3842042755344418,
+      "route": 0.518970189701897,
+      "bitstream": 0.32037383177570095,
+      "total": 0.4970434517224278
+     },
+     "norm_time": {
+      "synth": 1.2016744319866057,
+      "place": 0.7344506873205583,
+      "route": 0.9920712412563197,
+      "bitstream": 0.6124314484003998,
+      "total": 0.9501557582562475
+     }
     },
     "pre74": {
      "label": "1--74 (.. MVAU 8)",
@@ -5441,7 +6605,97 @@
     "pre76": {
      "label": "1--76 (.. Pad 8)",
      "n_nodes": 76,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.567
+      }
+     },
+     "mhz": 100,
+     "wns": 1.567,
+     "whs": 0.009,
+     "steps_s": {
+      "synth": 651.0,
+      "place": 330.5,
+      "route": 221.0,
+      "bitstream": 90.4
+     },
+     "other_s": 93.2,
+     "util": {
+      "lut": 69204.0,
+      "ff": 58275.0,
+      "bram": 162.5,
+      "dsp": 0.0,
+      "uram": 35.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre76",
+     "route_s": {
+      "init": 17.0,
+      "core": 195.0,
+      "check": 9.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 73571.0,
+       "lutram": 24870.0,
+       "ff": 59597.0,
+       "carry": 1579.0,
+       "bram": 162.5,
+       "dsp": 0.0,
+       "uram": 35.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       6,
+       108,
+       60,
+       179
+      ],
+      "capacity": {
+       "slice": 19320,
+       "slicem": 9120,
+       "bram": 264,
+       "dsp": 1104,
+       "uram": 128
+      }
+     },
+     "own": {
+      "lut": 68719.0,
+      "ff": 49997.0,
+      "bram": 147.0,
+      "dsp": 0.0,
+      "uram": 35.0
+     },
+     "dma": {
+      "lut": 4852.0,
+      "ff": 9600.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1292.9,
+     "rel_util": {
+      "lut": 0.5737309423732186,
+      "ff": 0.5637406647835004,
+      "bram": 0.27449324324324326,
+      "dsp": 0.0,
+      "uram": 0.9210526315789473
+     },
+     "rel_time": {
+      "synth": 0.6541398713826366,
+      "place": 0.39251781472684083,
+      "route": 0.42779713511420825,
+      "bitstream": 0.33794392523364486,
+      "total": 0.4932285507191088
+     },
+     "norm_time": {
+      "synth": 1.140150936738411,
+      "place": 0.6841496348500992,
+      "route": 0.7456406888996432,
+      "bitstream": 0.5890285851339153,
+      "total": 0.859686159994937
+     }
     },
     "pre77": {
      "label": "1--77 (.. DWC 24)",
@@ -5561,7 +6815,97 @@
     "pre82": {
      "label": "1--82 (.. DWC 26)",
      "n_nodes": 82,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.119
+      }
+     },
+     "mhz": 100,
+     "wns": 2.119,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 681.7,
+      "place": 336.6,
+      "route": 253.8,
+      "bitstream": 92.8
+     },
+     "other_s": 95.3,
+     "util": {
+      "lut": 71989.0,
+      "ff": 60393.0,
+      "bram": 167.5,
+      "dsp": 0.0,
+      "uram": 36.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre82",
+     "route_s": {
+      "init": 18.0,
+      "core": 225.8,
+      "check": 10.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 76170.0,
+       "lutram": 26345.0,
+       "ff": 60431.0,
+       "carry": 1633.0,
+       "bram": 167.5,
+       "dsp": 0.0,
+       "uram": 36.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       6,
+       108,
+       60,
+       179
+      ],
+      "capacity": {
+       "slice": 19320,
+       "slicem": 9120,
+       "bram": 264,
+       "dsp": 1104,
+       "uram": 128
+      }
+     },
+     "own": {
+      "lut": 71265.0,
+      "ff": 50822.0,
+      "bram": 152.0,
+      "dsp": 0.0,
+      "uram": 36.0
+     },
+     "dma": {
+      "lut": 4905.0,
+      "ff": 9609.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1364.9,
+     "rel_util": {
+      "lut": 0.5968197909153464,
+      "ff": 0.5842297720852843,
+      "bram": 0.2829391891891892,
+      "dsp": 0.0,
+      "uram": 0.9473684210526315
+     },
+     "rel_time": {
+      "synth": 0.6849879421221865,
+      "place": 0.39976247030878864,
+      "route": 0.4912891986062718,
+      "bitstream": 0.3469158878504673,
+      "total": 0.5206958379430053
+     },
+     "norm_time": {
+      "synth": 1.147729938833992,
+      "place": 0.669821068928814,
+      "route": 0.8231784637248345,
+      "bitstream": 0.5812741017156956,
+      "total": 0.8724506892514585
+     }
     },
     "pre83": {
      "label": "1--83 (.. MVAU 9)",
@@ -5681,7 +7025,97 @@
     "pre88": {
      "label": "1--88 (.. VVAU 9)",
      "n_nodes": 88,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 2.465
+      }
+     },
+     "mhz": 100,
+     "wns": 2.465,
+     "whs": 0.008,
+     "steps_s": {
+      "synth": 769.5,
+      "place": 404.9,
+      "route": 310.6,
+      "bitstream": 107.6
+     },
+     "other_s": 104.5,
+     "util": {
+      "lut": 81834.0,
+      "ff": 69235.0,
+      "bram": 201.0,
+      "dsp": 0.0,
+      "uram": 37.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre88",
+     "route_s": {
+      "init": 19.0,
+      "core": 280.6,
+      "check": 11.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 86613.0,
+       "lutram": 28853.0,
+       "ff": 69273.0,
+       "carry": 1789.0,
+       "bram": 201.0,
+       "dsp": 0.0,
+       "uram": 37.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       45,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 23580,
+       "slicem": 11100,
+       "bram": 288,
+       "dsp": 1350,
+       "uram": 192
+      }
+     },
+     "own": {
+      "lut": 80705.0,
+      "ff": 59519.0,
+      "bram": 185.5,
+      "dsp": 0.0,
+      "uram": 37.0
+     },
+     "dma": {
+      "lut": 5908.0,
+      "ff": 9754.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1592.6,
+     "rel_util": {
+      "lut": 0.6784390777725272,
+      "ff": 0.6697655071005688,
+      "bram": 0.33952702702702703,
+      "dsp": 0.0,
+      "uram": 0.9736842105263158
+     },
+     "rel_time": {
+      "synth": 0.7732114147909968,
+      "place": 0.48087885985748213,
+      "route": 0.6012388695315525,
+      "bitstream": 0.4022429906542056,
+      "total": 0.6075611337885781
+     },
+     "norm_time": {
+      "synth": 1.1396917425948239,
+      "place": 0.7088018299834953,
+      "route": 0.8862090779109586,
+      "bitstream": 0.592894784266942,
+      "total": 0.8955279164981802
+     }
     },
     "pre89": {
      "label": "1--89 (.. DWC 28)",
@@ -6016,7 +7450,97 @@
     "pre101": {
      "label": "1--101 (.. MVAU 11)",
      "n_nodes": 101,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.59
+      }
+     },
+     "mhz": 100,
+     "wns": 1.59,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 870.2,
+      "place": 440.4,
+      "route": 348.4,
+      "bitstream": 126.2
+     },
+     "other_s": 118.8,
+     "util": {
+      "lut": 96347.0,
+      "ff": 85995.0,
+      "bram": 270.0,
+      "dsp": 0.0,
+      "uram": 38.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre101",
+     "route_s": {
+      "init": 22.0,
+      "core": 313.4,
+      "check": 13.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 102466.0,
+       "lutram": 32467.0,
+       "ff": 86194.0,
+       "carry": 2045.0,
+       "bram": 270.0,
+       "dsp": 0.0,
+       "uram": 38.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 29940,
+       "slicem": 13860,
+       "bram": 384,
+       "dsp": 1620,
+       "uram": 192
+      }
+     },
+     "own": {
+      "lut": 97297.0,
+      "ff": 76569.0,
+      "bram": 254.5,
+      "dsp": 0.0,
+      "uram": 38.0
+     },
+     "dma": {
+      "lut": 5169.0,
+      "ff": 9625.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1785.2,
+     "rel_util": {
+      "lut": 0.7987580935326353,
+      "ff": 0.8318983864102465,
+      "bram": 0.4560810810810811,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "rel_time": {
+      "synth": 0.8743971061093248,
+      "place": 0.5230403800475059,
+      "route": 0.6744096012388695,
+      "bitstream": 0.47177570093457943,
+      "total": 0.6810361271125014
+     },
+     "norm_time": {
+      "synth": 1.0946957698320952,
+      "place": 0.6548170018963767,
+      "route": 0.8443227138471741,
+      "bitstream": 0.5906365203112698,
+      "total": 0.8526187498151165
+     }
     },
     "pre102": {
      "label": "1--102 (.. Thr 22)",
@@ -6136,7 +7660,97 @@
     "pre107": {
      "label": "1--107 (.. DWC 33)",
      "n_nodes": 107,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.595
+      }
+     },
+     "mhz": 100,
+     "wns": 1.595,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 875.6,
+      "place": 454.8,
+      "route": 358.4,
+      "bitstream": 131.1
+     },
+     "other_s": 121.9,
+     "util": {
+      "lut": 100725.0,
+      "ff": 87739.0,
+      "bram": 278.5,
+      "dsp": 0.0,
+      "uram": 38.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre107",
+     "route_s": {
+      "init": 23.0,
+      "core": 322.4,
+      "check": 13.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 106848.0,
+       "lutram": 35497.0,
+       "ff": 87777.0,
+       "carry": 2095.0,
+       "bram": 278.5,
+       "dsp": 0.0,
+       "uram": 38.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       29,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 29940,
+       "slicem": 13860,
+       "bram": 384,
+       "dsp": 1620,
+       "uram": 192
+      }
+     },
+     "own": {
+      "lut": 101696.0,
+      "ff": 77923.0,
+      "bram": 263.0,
+      "dsp": 0.0,
+      "uram": 38.0
+     },
+     "dma": {
+      "lut": 5152.0,
+      "ff": 9854.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1819.9,
+     "rel_util": {
+      "lut": 0.8350535976322531,
+      "ff": 0.8487694927059551,
+      "bram": 0.4704391891891892,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "rel_time": {
+      "synth": 0.8798231511254019,
+      "place": 0.5401425178147269,
+      "route": 0.6937669376693766,
+      "bitstream": 0.4900934579439252,
+      "total": 0.6942738335940182
+     },
+     "norm_time": {
+      "synth": 1.0536127903886534,
+      "place": 0.6468357472457699,
+      "route": 0.8308052796090134,
+      "bitstream": 0.5869006005525362,
+      "total": 0.8314123016326043
+     }
     },
     "pre108": {
      "label": "1--108 (.. MVAU 12)",
@@ -6256,7 +7870,97 @@
     "pre113": {
      "label": "1--113 (.. Thr 25)",
      "n_nodes": 113,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 1.584
+      }
+     },
+     "mhz": 100,
+     "wns": 1.584,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 926.5,
+      "place": 493.7,
+      "route": 360.0,
+      "bitstream": 150.0
+     },
+     "other_s": 132.1,
+     "util": {
+      "lut": 110515.0,
+      "ff": 91884.0,
+      "bram": 349.5,
+      "dsp": 0.0,
+      "uram": 38.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre113",
+     "route_s": {
+      "init": 25.0,
+      "core": 321.0,
+      "check": 14.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 117133.0,
+       "lutram": 40539.0,
+       "ff": 93206.0,
+       "carry": 2216.0,
+       "bram": 349.5,
+       "dsp": 0.0,
+       "uram": 38.0,
+       "pins": 2794.0
+      },
+      "rect": [
+       6,
+       108,
+       0,
+       239
+      ],
+      "capacity": {
+       "slice": 37980,
+       "slicem": 17580,
+       "bram": 528,
+       "dsp": 2070,
+       "uram": 256
+      }
+     },
+     "own": {
+      "lut": 112224.0,
+      "ff": 83594.0,
+      "bram": 334.0,
+      "dsp": 0.0,
+      "uram": 38.0
+     },
+     "dma": {
+      "lut": 4909.0,
+      "ff": 9612.0,
+      "bram": 15.5,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 1930.2,
+     "rel_util": {
+      "lut": 0.9162169108198407,
+      "ff": 0.8888673915567078,
+      "bram": 0.5903716216216216,
+      "dsp": 0.0,
+      "uram": 1.0
+     },
+     "rel_time": {
+      "synth": 0.9309686495176849,
+      "place": 0.5863420427553444,
+      "route": 0.6968641114982578,
+      "bitstream": 0.5607476635514018,
+      "total": 0.7363521916606264
+     },
+     "norm_time": {
+      "synth": 1.016100705546511,
+      "place": 0.6399598564827615,
+      "route": 0.7605885716240451,
+      "bitstream": 0.6120250095030868,
+      "total": 0.8036876234927061
+     }
     },
     "pre114": {
      "label": "1--114 (.. DWC 34)",
@@ -6365,7 +8069,86 @@
     "pre119": {
      "label": "1--119 (.. MVAU 0)",
      "n_nodes": 119,
-     "tried": {}
+     "tried": {
+      "100": {
+       "status": "ok",
+       "wns": 0.354
+      }
+     },
+     "mhz": 100,
+     "wns": 0.354,
+     "whs": 0.01,
+     "steps_s": {
+      "synth": 991.3,
+      "place": 793.8,
+      "route": 505.6,
+      "bitstream": 269.5
+     },
+     "other_s": 310.3,
+     "util": {
+      "lut": 120140.0,
+      "ff": 102454.0,
+      "bram": 591.5,
+      "dsp": 10.0,
+      "uram": 38.0
+     },
+     "dir": "/home/lstasytis/finn/build/finn_build/pnrscale/pnr_scaling/folding/runs_fit/U55C/clk100/mobilenet_v1_target_pre119",
+     "route_s": {
+      "init": 52.0,
+      "core": 427.6,
+      "check": 26.0
+     },
+     "rp": {
+      "fit": 0.5,
+      "need": {
+       "lut": 127329.0,
+       "lutram": 41515.0,
+       "ff": 102492.0,
+       "carry": 2494.0,
+       "bram": 591.5,
+       "dsp": 10.0,
+       "uram": 38.0,
+       "pins": 1774.0
+      },
+      "rect": null,
+      "capacity": null
+     },
+     "own": {
+      "lut": 122601.0,
+      "ff": 95056.0,
+      "bram": 583.5,
+      "dsp": 10.0,
+      "uram": 38.0
+     },
+     "dma": {
+      "lut": 4728.0,
+      "ff": 7436.0,
+      "bram": 8.0,
+      "dsp": 0.0,
+      "uram": 0.0
+     },
+     "total_s": 2560.2,
+     "rel_util": {
+      "lut": 0.9960123029986486,
+      "ff": 0.9911194520759974,
+      "bram": 0.9991554054054054,
+      "dsp": 1.0,
+      "uram": 1.0
+     },
+     "rel_time": {
+      "synth": 0.9960811897106109,
+      "place": 0.9427553444180522,
+      "route": 0.9787069299264421,
+      "bitstream": 1.0074766355140188,
+      "total": 0.976690954869721
+     },
+     "norm_time": {
+      "synth": 1.0000691625111005,
+      "place": 0.9465298185371224,
+      "route": 0.9826253420564124,
+      "bitstream": 1.0115102318323328,
+      "total": 0.9806012957161696
+     }
     },
     "pre120": {
      "label": "1--120 (.. DWC 36)",

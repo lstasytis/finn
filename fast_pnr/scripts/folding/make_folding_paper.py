@@ -92,7 +92,7 @@ def sampled_groups(data, parts=20, method="target"):
             ks = c
     out, prev = [], 0
     for k in ks:
-        out.append(("%d-%d" % (prev + 1, k), {me: piece(m, k) for me, m in ms.items() if piece(m, k)}))
+        out.append((("%d-%d" % (prev + 1, k)) if k > prev + 1 else str(k), {me: piece(m, k) for me, m in ms.items() if piece(m, k)}))
         prev = k
     return out
 
