@@ -122,12 +122,11 @@ class InsertFIFO(Transformation):
                             if inp == output_name:
                                 fld_shape_2 = n1.get_folded_input_shape(ind=idx)
                                 idx_inp = idx
-                        assert _suitable_folded_shapes(
-                            fld_shape, fld_shape_2
-                        ), """The
-                        folded output shape of the first node is not the same as the
-                        folded output shape of the second node. A streaming fifo can't
-                        be implemented in between these nodes."""
+                        assert _suitable_folded_shapes(fld_shape, fld_shape_2), (
+                            "The folded output shape of %s %s is not the folded input shape of "
+                            "%s %s. A streaming fifo can't be implemented in between these nodes."
+                            % (first_node.name, str(fld_shape), consumer.name, str(fld_shape_2))
+                        )
                         n_shape = n0.get_normal_output_shape(idx_out)
 
                         # check if outFIFOdepths attribute of first node

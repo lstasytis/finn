@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: mobilenet\_v1 on the U55C}
-\noindent Generated 2026-12-09 09:33; 0 of 799 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{5e0c39fe0}, Vivado 2024.2.
+\noindent Generated 2026-12-09 16:33; 4 of 799 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{00134fdff}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{mobilenet\_folding\_config\_U55C.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
@@ -38,8 +38,8 @@ maximize & largefifo\_rtlsim & 50178 & 1993 & SWG 0 & 139 & 140 & 5695 \\
 \toprule
 method & clock (MHz) & WNS (ns) & LUT & FF & BRAM36 & DSP & URAM \\
 \midrule
-manual & \multicolumn{7}{l}{not built yet} \\
-target & \multicolumn{7}{l}{not built yet} \\
+manual & 100 & 1.109 & 263774 (20.23\,\%) & 220654 (8.46\,\%) & 667.0 (33.09\,\%) & 68 (0.75\,\%) & 0 (0.00\,\%) \\
+target & 100 & 0.529 & 120621 (9.25\,\%) & 103372 (3.96\,\%) & 592.0 (29.37\,\%) & 10 (0.11\,\%) & 38 (3.96\,\%) \\
 maximize & \multicolumn{7}{l}{not built yet} \\
 \bottomrule
 \end{tabular}
@@ -50,10 +50,23 @@ maximize & \multicolumn{7}{l}{not built yet} \\
 \toprule
 method & synthesis & place & route & bitstream & sum & (other) \\
 \midrule
+manual & 1381 & 1113 & 938 & 330 & 3762 & 438 \\
+target & 995 & 842 & 517 & 268 & 2621 & 314 \\
 \bottomrule
 \end{tabular}
 \caption{Whole model: Vivado time per step in seconds. Other: the rest of the module's Vivado session (opening the static design, reading the netlist, reports), not in the sum.}
 \end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth, height=7cm, xlabel={LUTs of the build}, ylabel={Vivado time (s), sum of the four steps}, xmin=0, ymin=0, legend pos=south east, legend style={font=\small}, grid=major, grid style={gray!20}]
+\addplot[only marks, mark=*, color=cplace, mark size=1.8pt] coordinates {(263774,3761.5)};
+\addlegendentry{manual}
+\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(60321,1188.7) (72876,1397.3) (120621,2621.3)};
+\addlegendentry{target}
+\end{axis}
+\end{tikzpicture}
+\caption{mobilenet\_v1: every build (whole models, single nodes, prefixes) of the three foldings, time over size.}
+\end{figure}
 \begin{table}[H]\centering\small
 \begin{tabular}{rlllr}
 \toprule
@@ -485,151 +498,151 @@ method & synthesis & place & route & bitstream & sum & (other) \\
 \clearpage
 \subsection*{manual folding}
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
- & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
-nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+ & & \multicolumn{4}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & FF & BRAM36 & DSP & synth. & place & route & bitstr. & sum \\
 \midrule
-1: SWG 0 & \multicolumn{7}{l}{not built yet} \\
-2: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
-3: DWC 0 & \multicolumn{7}{l}{not built yet} \\
-4: Thr 0 & \multicolumn{7}{l}{not built yet} \\
-5: DWC 1 & \multicolumn{7}{l}{not built yet} \\
-6: Pad 0 & \multicolumn{7}{l}{not built yet} \\
-7: SWG 1 & \multicolumn{7}{l}{not built yet} \\
-8: VVAU 0 & \multicolumn{7}{l}{not built yet} \\
-9: DWC 2 & \multicolumn{7}{l}{not built yet} \\
-10: Thr 1 & \multicolumn{7}{l}{not built yet} \\
-11: DWC 3 & \multicolumn{7}{l}{not built yet} \\
-12: MVAU 1 & \multicolumn{7}{l}{not built yet} \\
-13: DWC 4 & \multicolumn{7}{l}{not built yet} \\
-14: Thr 2 & \multicolumn{7}{l}{not built yet} \\
-15: DWC 5 & \multicolumn{7}{l}{not built yet} \\
-16: Pad 1 & \multicolumn{7}{l}{not built yet} \\
-17: SWG 2 & \multicolumn{7}{l}{not built yet} \\
-18: VVAU 1 & \multicolumn{7}{l}{not built yet} \\
-19: DWC 6 & \multicolumn{7}{l}{not built yet} \\
-20: Thr 3 & \multicolumn{7}{l}{not built yet} \\
-21: DWC 7 & \multicolumn{7}{l}{not built yet} \\
-22: MVAU 2 & \multicolumn{7}{l}{not built yet} \\
-23: DWC 8 & \multicolumn{7}{l}{not built yet} \\
-24: Thr 4 & \multicolumn{7}{l}{not built yet} \\
-25: DWC 9 & \multicolumn{7}{l}{not built yet} \\
-26: Pad 2 & \multicolumn{7}{l}{not built yet} \\
-27: SWG 3 & \multicolumn{7}{l}{not built yet} \\
-28: VVAU 2 & \multicolumn{7}{l}{not built yet} \\
-29: DWC 10 & \multicolumn{7}{l}{not built yet} \\
-30: Thr 5 & \multicolumn{7}{l}{not built yet} \\
-31: DWC 11 & \multicolumn{7}{l}{not built yet} \\
-32: MVAU 3 & \multicolumn{7}{l}{not built yet} \\
-33: DWC 12 & \multicolumn{7}{l}{not built yet} \\
-34: Thr 6 & \multicolumn{7}{l}{not built yet} \\
-35: DWC 13 & \multicolumn{7}{l}{not built yet} \\
-36: Pad 3 & \multicolumn{7}{l}{not built yet} \\
-37: SWG 4 & \multicolumn{7}{l}{not built yet} \\
-38: VVAU 3 & \multicolumn{7}{l}{not built yet} \\
-39: DWC 14 & \multicolumn{7}{l}{not built yet} \\
-40: Thr 7 & \multicolumn{7}{l}{not built yet} \\
-41: DWC 15 & \multicolumn{7}{l}{not built yet} \\
-42: MVAU 4 & \multicolumn{7}{l}{not built yet} \\
-43: DWC 16 & \multicolumn{7}{l}{not built yet} \\
-44: Thr 8 & \multicolumn{7}{l}{not built yet} \\
-45: DWC 17 & \multicolumn{7}{l}{not built yet} \\
-46: Pad 4 & \multicolumn{7}{l}{not built yet} \\
-47: SWG 5 & \multicolumn{7}{l}{not built yet} \\
-48: VVAU 4 & \multicolumn{7}{l}{not built yet} \\
-49: DWC 18 & \multicolumn{7}{l}{not built yet} \\
-50: Thr 9 & \multicolumn{7}{l}{not built yet} \\
-51: DWC 19 & \multicolumn{7}{l}{not built yet} \\
-52: MVAU 5 & \multicolumn{7}{l}{not built yet} \\
-53: DWC 20 & \multicolumn{7}{l}{not built yet} \\
-54: Thr 10 & \multicolumn{7}{l}{not built yet} \\
-55: DWC 21 & \multicolumn{7}{l}{not built yet} \\
-56: Pad 5 & \multicolumn{7}{l}{not built yet} \\
-57: SWG 6 & \multicolumn{7}{l}{not built yet} \\
-58: VVAU 5 & \multicolumn{7}{l}{not built yet} \\
-59: DWC 22 & \multicolumn{7}{l}{not built yet} \\
-60: Thr 11 & \multicolumn{7}{l}{not built yet} \\
-61: DWC 23 & \multicolumn{7}{l}{not built yet} \\
-62: MVAU 6 & \multicolumn{7}{l}{not built yet} \\
-63: DWC 24 & \multicolumn{7}{l}{not built yet} \\
-64: Thr 12 & \multicolumn{7}{l}{not built yet} \\
-65: DWC 25 & \multicolumn{7}{l}{not built yet} \\
-66: Pad 6 & \multicolumn{7}{l}{not built yet} \\
-67: SWG 7 & \multicolumn{7}{l}{not built yet} \\
-68: VVAU 6 & \multicolumn{7}{l}{not built yet} \\
-69: DWC 26 & \multicolumn{7}{l}{not built yet} \\
-70: Thr 13 & \multicolumn{7}{l}{not built yet} \\
-71: DWC 27 & \multicolumn{7}{l}{not built yet} \\
-72: MVAU 7 & \multicolumn{7}{l}{not built yet} \\
-73: DWC 28 & \multicolumn{7}{l}{not built yet} \\
-74: Thr 14 & \multicolumn{7}{l}{not built yet} \\
-75: DWC 29 & \multicolumn{7}{l}{not built yet} \\
-76: Pad 7 & \multicolumn{7}{l}{not built yet} \\
-77: SWG 8 & \multicolumn{7}{l}{not built yet} \\
-78: VVAU 7 & \multicolumn{7}{l}{not built yet} \\
-79: DWC 30 & \multicolumn{7}{l}{not built yet} \\
-80: Thr 15 & \multicolumn{7}{l}{not built yet} \\
-81: DWC 31 & \multicolumn{7}{l}{not built yet} \\
-82: MVAU 8 & \multicolumn{7}{l}{not built yet} \\
-83: DWC 32 & \multicolumn{7}{l}{not built yet} \\
-84: Thr 16 & \multicolumn{7}{l}{not built yet} \\
-85: DWC 33 & \multicolumn{7}{l}{not built yet} \\
-86: Pad 8 & \multicolumn{7}{l}{not built yet} \\
-87: SWG 9 & \multicolumn{7}{l}{not built yet} \\
-88: VVAU 8 & \multicolumn{7}{l}{not built yet} \\
-89: DWC 34 & \multicolumn{7}{l}{not built yet} \\
-90: Thr 17 & \multicolumn{7}{l}{not built yet} \\
-91: DWC 35 & \multicolumn{7}{l}{not built yet} \\
-92: MVAU 9 & \multicolumn{7}{l}{not built yet} \\
-93: DWC 36 & \multicolumn{7}{l}{not built yet} \\
-94: Thr 18 & \multicolumn{7}{l}{not built yet} \\
-95: DWC 37 & \multicolumn{7}{l}{not built yet} \\
-96: Pad 9 & \multicolumn{7}{l}{not built yet} \\
-97: SWG 10 & \multicolumn{7}{l}{not built yet} \\
-98: VVAU 9 & \multicolumn{7}{l}{not built yet} \\
-99: DWC 38 & \multicolumn{7}{l}{not built yet} \\
-100: Thr 19 & \multicolumn{7}{l}{not built yet} \\
-101: DWC 39 & \multicolumn{7}{l}{not built yet} \\
-102: MVAU 10 & \multicolumn{7}{l}{not built yet} \\
-103: DWC 40 & \multicolumn{7}{l}{not built yet} \\
-104: Thr 20 & \multicolumn{7}{l}{not built yet} \\
-105: DWC 41 & \multicolumn{7}{l}{not built yet} \\
-106: Pad 10 & \multicolumn{7}{l}{not built yet} \\
-107: SWG 11 & \multicolumn{7}{l}{not built yet} \\
-108: VVAU 10 & \multicolumn{7}{l}{not built yet} \\
-109: DWC 42 & \multicolumn{7}{l}{not built yet} \\
-110: Thr 21 & \multicolumn{7}{l}{not built yet} \\
-111: DWC 43 & \multicolumn{7}{l}{not built yet} \\
-112: MVAU 11 & \multicolumn{7}{l}{not built yet} \\
-113: DWC 44 & \multicolumn{7}{l}{not built yet} \\
-114: Thr 22 & \multicolumn{7}{l}{not built yet} \\
-115: DWC 45 & \multicolumn{7}{l}{not built yet} \\
-116: Pad 11 & \multicolumn{7}{l}{not built yet} \\
-117: SWG 12 & \multicolumn{7}{l}{not built yet} \\
-118: VVAU 11 & \multicolumn{7}{l}{not built yet} \\
-119: DWC 46 & \multicolumn{7}{l}{not built yet} \\
-120: Thr 23 & \multicolumn{7}{l}{not built yet} \\
-121: DWC 47 & \multicolumn{7}{l}{not built yet} \\
-122: MVAU 12 & \multicolumn{7}{l}{not built yet} \\
-123: DWC 48 & \multicolumn{7}{l}{not built yet} \\
-124: Thr 24 & \multicolumn{7}{l}{not built yet} \\
-125: DWC 49 & \multicolumn{7}{l}{not built yet} \\
-126: Pad 12 & \multicolumn{7}{l}{not built yet} \\
-127: SWG 13 & \multicolumn{7}{l}{not built yet} \\
-128: VVAU 12 & \multicolumn{7}{l}{not built yet} \\
-129: DWC 50 & \multicolumn{7}{l}{not built yet} \\
-130: Thr 25 & \multicolumn{7}{l}{not built yet} \\
-131: DWC 51 & \multicolumn{7}{l}{not built yet} \\
-132: MVAU 13 & \multicolumn{7}{l}{not built yet} \\
-133: DWC 52 & \multicolumn{7}{l}{not built yet} \\
-134: Thr 26 & \multicolumn{7}{l}{not built yet} \\
-135: DWC 53 & \multicolumn{7}{l}{not built yet} \\
-136: Pool 0 & \multicolumn{7}{l}{not built yet} \\
-137: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
-138: DWC 54 & \multicolumn{7}{l}{not built yet} \\
-139: ElementwiseAdd 0 & \multicolumn{7}{l}{not built yet} \\
-140: LabelSel 0 & \multicolumn{7}{l}{not built yet} \\
+1: SWG 0 & \multicolumn{10}{l}{not built yet} \\
+2: MVAU 0 & \multicolumn{10}{l}{not built yet} \\
+3: DWC 0 & \multicolumn{10}{l}{not built yet} \\
+4: Thr 0 & \multicolumn{10}{l}{not built yet} \\
+5: DWC 1 & \multicolumn{10}{l}{not built yet} \\
+6: Pad 0 & \multicolumn{10}{l}{not built yet} \\
+7: SWG 1 & \multicolumn{10}{l}{not built yet} \\
+8: VVAU 0 & \multicolumn{10}{l}{not built yet} \\
+9: DWC 2 & \multicolumn{10}{l}{not built yet} \\
+10: Thr 1 & \multicolumn{10}{l}{not built yet} \\
+11: DWC 3 & \multicolumn{10}{l}{not built yet} \\
+12: MVAU 1 & \multicolumn{10}{l}{not built yet} \\
+13: DWC 4 & \multicolumn{10}{l}{not built yet} \\
+14: Thr 2 & \multicolumn{10}{l}{not built yet} \\
+15: DWC 5 & \multicolumn{10}{l}{not built yet} \\
+16: Pad 1 & \multicolumn{10}{l}{not built yet} \\
+17: SWG 2 & \multicolumn{10}{l}{not built yet} \\
+18: VVAU 1 & \multicolumn{10}{l}{not built yet} \\
+19: DWC 6 & \multicolumn{10}{l}{not built yet} \\
+20: Thr 3 & \multicolumn{10}{l}{not built yet} \\
+21: DWC 7 & \multicolumn{10}{l}{not built yet} \\
+22: MVAU 2 & \multicolumn{10}{l}{not built yet} \\
+23: DWC 8 & \multicolumn{10}{l}{not built yet} \\
+24: Thr 4 & \multicolumn{10}{l}{not built yet} \\
+25: DWC 9 & \multicolumn{10}{l}{not built yet} \\
+26: Pad 2 & \multicolumn{10}{l}{not built yet} \\
+27: SWG 3 & \multicolumn{10}{l}{not built yet} \\
+28: VVAU 2 & \multicolumn{10}{l}{not built yet} \\
+29: DWC 10 & \multicolumn{10}{l}{not built yet} \\
+30: Thr 5 & \multicolumn{10}{l}{not built yet} \\
+31: DWC 11 & \multicolumn{10}{l}{not built yet} \\
+32: MVAU 3 & \multicolumn{10}{l}{not built yet} \\
+33: DWC 12 & \multicolumn{10}{l}{not built yet} \\
+34: Thr 6 & \multicolumn{10}{l}{not built yet} \\
+35: DWC 13 & \multicolumn{10}{l}{not built yet} \\
+36: Pad 3 & \multicolumn{10}{l}{not built yet} \\
+37: SWG 4 & \multicolumn{10}{l}{not built yet} \\
+38: VVAU 3 & \multicolumn{10}{l}{not built yet} \\
+39: DWC 14 & \multicolumn{10}{l}{not built yet} \\
+40: Thr 7 & \multicolumn{10}{l}{not built yet} \\
+41: DWC 15 & \multicolumn{10}{l}{not built yet} \\
+42: MVAU 4 & \multicolumn{10}{l}{not built yet} \\
+43: DWC 16 & \multicolumn{10}{l}{not built yet} \\
+44: Thr 8 & \multicolumn{10}{l}{not built yet} \\
+45: DWC 17 & \multicolumn{10}{l}{not built yet} \\
+46: Pad 4 & \multicolumn{10}{l}{not built yet} \\
+47: SWG 5 & \multicolumn{10}{l}{not built yet} \\
+48: VVAU 4 & \multicolumn{10}{l}{not built yet} \\
+49: DWC 18 & \multicolumn{10}{l}{not built yet} \\
+50: Thr 9 & \multicolumn{10}{l}{not built yet} \\
+51: DWC 19 & \multicolumn{10}{l}{not built yet} \\
+52: MVAU 5 & \multicolumn{10}{l}{not built yet} \\
+53: DWC 20 & \multicolumn{10}{l}{not built yet} \\
+54: Thr 10 & \multicolumn{10}{l}{not built yet} \\
+55: DWC 21 & \multicolumn{10}{l}{not built yet} \\
+56: Pad 5 & \multicolumn{10}{l}{not built yet} \\
+57: SWG 6 & \multicolumn{10}{l}{not built yet} \\
+58: VVAU 5 & \multicolumn{10}{l}{not built yet} \\
+59: DWC 22 & \multicolumn{10}{l}{not built yet} \\
+60: Thr 11 & \multicolumn{10}{l}{not built yet} \\
+61: DWC 23 & \multicolumn{10}{l}{not built yet} \\
+62: MVAU 6 & \multicolumn{10}{l}{not built yet} \\
+63: DWC 24 & \multicolumn{10}{l}{not built yet} \\
+64: Thr 12 & \multicolumn{10}{l}{not built yet} \\
+65: DWC 25 & \multicolumn{10}{l}{not built yet} \\
+66: Pad 6 & \multicolumn{10}{l}{not built yet} \\
+67: SWG 7 & \multicolumn{10}{l}{not built yet} \\
+68: VVAU 6 & \multicolumn{10}{l}{not built yet} \\
+69: DWC 26 & \multicolumn{10}{l}{not built yet} \\
+70: Thr 13 & \multicolumn{10}{l}{not built yet} \\
+71: DWC 27 & \multicolumn{10}{l}{not built yet} \\
+72: MVAU 7 & \multicolumn{10}{l}{not built yet} \\
+73: DWC 28 & \multicolumn{10}{l}{not built yet} \\
+74: Thr 14 & \multicolumn{10}{l}{not built yet} \\
+75: DWC 29 & \multicolumn{10}{l}{not built yet} \\
+76: Pad 7 & \multicolumn{10}{l}{not built yet} \\
+77: SWG 8 & \multicolumn{10}{l}{not built yet} \\
+78: VVAU 7 & \multicolumn{10}{l}{not built yet} \\
+79: DWC 30 & \multicolumn{10}{l}{not built yet} \\
+80: Thr 15 & \multicolumn{10}{l}{not built yet} \\
+81: DWC 31 & \multicolumn{10}{l}{not built yet} \\
+82: MVAU 8 & \multicolumn{10}{l}{not built yet} \\
+83: DWC 32 & \multicolumn{10}{l}{not built yet} \\
+84: Thr 16 & \multicolumn{10}{l}{not built yet} \\
+85: DWC 33 & \multicolumn{10}{l}{not built yet} \\
+86: Pad 8 & \multicolumn{10}{l}{not built yet} \\
+87: SWG 9 & \multicolumn{10}{l}{not built yet} \\
+88: VVAU 8 & \multicolumn{10}{l}{not built yet} \\
+89: DWC 34 & \multicolumn{10}{l}{not built yet} \\
+90: Thr 17 & \multicolumn{10}{l}{not built yet} \\
+91: DWC 35 & \multicolumn{10}{l}{not built yet} \\
+92: MVAU 9 & \multicolumn{10}{l}{not built yet} \\
+93: DWC 36 & \multicolumn{10}{l}{not built yet} \\
+94: Thr 18 & \multicolumn{10}{l}{not built yet} \\
+95: DWC 37 & \multicolumn{10}{l}{not built yet} \\
+96: Pad 9 & \multicolumn{10}{l}{not built yet} \\
+97: SWG 10 & \multicolumn{10}{l}{not built yet} \\
+98: VVAU 9 & \multicolumn{10}{l}{not built yet} \\
+99: DWC 38 & \multicolumn{10}{l}{not built yet} \\
+100: Thr 19 & \multicolumn{10}{l}{not built yet} \\
+101: DWC 39 & \multicolumn{10}{l}{not built yet} \\
+102: MVAU 10 & \multicolumn{10}{l}{not built yet} \\
+103: DWC 40 & \multicolumn{10}{l}{not built yet} \\
+104: Thr 20 & \multicolumn{10}{l}{not built yet} \\
+105: DWC 41 & \multicolumn{10}{l}{not built yet} \\
+106: Pad 10 & \multicolumn{10}{l}{not built yet} \\
+107: SWG 11 & \multicolumn{10}{l}{not built yet} \\
+108: VVAU 10 & \multicolumn{10}{l}{not built yet} \\
+109: DWC 42 & \multicolumn{10}{l}{not built yet} \\
+110: Thr 21 & \multicolumn{10}{l}{not built yet} \\
+111: DWC 43 & \multicolumn{10}{l}{not built yet} \\
+112: MVAU 11 & \multicolumn{10}{l}{not built yet} \\
+113: DWC 44 & \multicolumn{10}{l}{not built yet} \\
+114: Thr 22 & \multicolumn{10}{l}{not built yet} \\
+115: DWC 45 & \multicolumn{10}{l}{not built yet} \\
+116: Pad 11 & \multicolumn{10}{l}{not built yet} \\
+117: SWG 12 & \multicolumn{10}{l}{not built yet} \\
+118: VVAU 11 & \multicolumn{10}{l}{not built yet} \\
+119: DWC 46 & \multicolumn{10}{l}{not built yet} \\
+120: Thr 23 & \multicolumn{10}{l}{not built yet} \\
+121: DWC 47 & \multicolumn{10}{l}{not built yet} \\
+122: MVAU 12 & \multicolumn{10}{l}{not built yet} \\
+123: DWC 48 & \multicolumn{10}{l}{not built yet} \\
+124: Thr 24 & \multicolumn{10}{l}{not built yet} \\
+125: DWC 49 & \multicolumn{10}{l}{not built yet} \\
+126: Pad 12 & \multicolumn{10}{l}{not built yet} \\
+127: SWG 13 & \multicolumn{10}{l}{not built yet} \\
+128: VVAU 12 & \multicolumn{10}{l}{not built yet} \\
+129: DWC 50 & \multicolumn{10}{l}{not built yet} \\
+130: Thr 25 & \multicolumn{10}{l}{not built yet} \\
+131: DWC 51 & \multicolumn{10}{l}{not built yet} \\
+132: MVAU 13 & \multicolumn{10}{l}{not built yet} \\
+133: DWC 52 & \multicolumn{10}{l}{not built yet} \\
+134: Thr 26 & \multicolumn{10}{l}{not built yet} \\
+135: DWC 53 & \multicolumn{10}{l}{not built yet} \\
+136: Pool 0 & \multicolumn{10}{l}{not built yet} \\
+137: MVAU 0 & \multicolumn{10}{l}{not built yet} \\
+138: DWC 54 & \multicolumn{10}{l}{not built yet} \\
+139: ElementwiseAdd 0 & \multicolumn{10}{l}{not built yet} \\
+140: LabelSel 0 & \multicolumn{10}{l}{not built yet} \\
 \bottomrule
 \end{tabular}
 \caption{mobilenet\_v1, manual folding, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -785,151 +798,151 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \caption{mobilenet\_v1, manual folding, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
 \end{table}
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
- & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
-nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+ & & \multicolumn{4}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & FF & BRAM36 & DSP & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (SWG 0) & \multicolumn{7}{l}{not built yet} \\
-1--2 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--3 (.. DWC 0) & \multicolumn{7}{l}{not built yet} \\
-1--4 (.. Thr 0) & \multicolumn{7}{l}{not built yet} \\
-1--5 (.. DWC 1) & \multicolumn{7}{l}{not built yet} \\
-1--6 (.. Pad 0) & \multicolumn{7}{l}{not built yet} \\
-1--7 (.. SWG 1) & \multicolumn{7}{l}{not built yet} \\
-1--8 (.. VVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--9 (.. DWC 2) & \multicolumn{7}{l}{not built yet} \\
-1--10 (.. Thr 1) & \multicolumn{7}{l}{not built yet} \\
-1--11 (.. DWC 3) & \multicolumn{7}{l}{not built yet} \\
-1--12 (.. MVAU 1) & \multicolumn{7}{l}{not built yet} \\
-1--13 (.. DWC 4) & \multicolumn{7}{l}{not built yet} \\
-1--14 (.. Thr 2) & \multicolumn{7}{l}{not built yet} \\
-1--15 (.. DWC 5) & \multicolumn{7}{l}{not built yet} \\
-1--16 (.. Pad 1) & \multicolumn{7}{l}{not built yet} \\
-1--17 (.. SWG 2) & \multicolumn{7}{l}{not built yet} \\
-1--18 (.. VVAU 1) & \multicolumn{7}{l}{not built yet} \\
-1--19 (.. DWC 6) & \multicolumn{7}{l}{not built yet} \\
-1--20 (.. Thr 3) & \multicolumn{7}{l}{not built yet} \\
-1--21 (.. DWC 7) & \multicolumn{7}{l}{not built yet} \\
-1--22 (.. MVAU 2) & \multicolumn{7}{l}{not built yet} \\
-1--23 (.. DWC 8) & \multicolumn{7}{l}{not built yet} \\
-1--24 (.. Thr 4) & \multicolumn{7}{l}{not built yet} \\
-1--25 (.. DWC 9) & \multicolumn{7}{l}{not built yet} \\
-1--26 (.. Pad 2) & \multicolumn{7}{l}{not built yet} \\
-1--27 (.. SWG 3) & \multicolumn{7}{l}{not built yet} \\
-1--28 (.. VVAU 2) & \multicolumn{7}{l}{not built yet} \\
-1--29 (.. DWC 10) & \multicolumn{7}{l}{not built yet} \\
-1--30 (.. Thr 5) & \multicolumn{7}{l}{not built yet} \\
-1--31 (.. DWC 11) & \multicolumn{7}{l}{not built yet} \\
-1--32 (.. MVAU 3) & \multicolumn{7}{l}{not built yet} \\
-1--33 (.. DWC 12) & \multicolumn{7}{l}{not built yet} \\
-1--34 (.. Thr 6) & \multicolumn{7}{l}{not built yet} \\
-1--35 (.. DWC 13) & \multicolumn{7}{l}{not built yet} \\
-1--36 (.. Pad 3) & \multicolumn{7}{l}{not built yet} \\
-1--37 (.. SWG 4) & \multicolumn{7}{l}{not built yet} \\
-1--38 (.. VVAU 3) & \multicolumn{7}{l}{not built yet} \\
-1--39 (.. DWC 14) & \multicolumn{7}{l}{not built yet} \\
-1--40 (.. Thr 7) & \multicolumn{7}{l}{not built yet} \\
-1--41 (.. DWC 15) & \multicolumn{7}{l}{not built yet} \\
-1--42 (.. MVAU 4) & \multicolumn{7}{l}{not built yet} \\
-1--43 (.. DWC 16) & \multicolumn{7}{l}{not built yet} \\
-1--44 (.. Thr 8) & \multicolumn{7}{l}{not built yet} \\
-1--45 (.. DWC 17) & \multicolumn{7}{l}{not built yet} \\
-1--46 (.. Pad 4) & \multicolumn{7}{l}{not built yet} \\
-1--47 (.. SWG 5) & \multicolumn{7}{l}{not built yet} \\
-1--48 (.. VVAU 4) & \multicolumn{7}{l}{not built yet} \\
-1--49 (.. DWC 18) & \multicolumn{7}{l}{not built yet} \\
-1--50 (.. Thr 9) & \multicolumn{7}{l}{not built yet} \\
-1--51 (.. DWC 19) & \multicolumn{7}{l}{not built yet} \\
-1--52 (.. MVAU 5) & \multicolumn{7}{l}{not built yet} \\
-1--53 (.. DWC 20) & \multicolumn{7}{l}{not built yet} \\
-1--54 (.. Thr 10) & \multicolumn{7}{l}{not built yet} \\
-1--55 (.. DWC 21) & \multicolumn{7}{l}{not built yet} \\
-1--56 (.. Pad 5) & \multicolumn{7}{l}{not built yet} \\
-1--57 (.. SWG 6) & \multicolumn{7}{l}{not built yet} \\
-1--58 (.. VVAU 5) & \multicolumn{7}{l}{not built yet} \\
-1--59 (.. DWC 22) & \multicolumn{7}{l}{not built yet} \\
-1--60 (.. Thr 11) & \multicolumn{7}{l}{not built yet} \\
-1--61 (.. DWC 23) & \multicolumn{7}{l}{not built yet} \\
-1--62 (.. MVAU 6) & \multicolumn{7}{l}{not built yet} \\
-1--63 (.. DWC 24) & \multicolumn{7}{l}{not built yet} \\
-1--64 (.. Thr 12) & \multicolumn{7}{l}{not built yet} \\
-1--65 (.. DWC 25) & \multicolumn{7}{l}{not built yet} \\
-1--66 (.. Pad 6) & \multicolumn{7}{l}{not built yet} \\
-1--67 (.. SWG 7) & \multicolumn{7}{l}{not built yet} \\
-1--68 (.. VVAU 6) & \multicolumn{7}{l}{not built yet} \\
-1--69 (.. DWC 26) & \multicolumn{7}{l}{not built yet} \\
-1--70 (.. Thr 13) & \multicolumn{7}{l}{not built yet} \\
-1--71 (.. DWC 27) & \multicolumn{7}{l}{not built yet} \\
-1--72 (.. MVAU 7) & \multicolumn{7}{l}{not built yet} \\
-1--73 (.. DWC 28) & \multicolumn{7}{l}{not built yet} \\
-1--74 (.. Thr 14) & \multicolumn{7}{l}{not built yet} \\
-1--75 (.. DWC 29) & \multicolumn{7}{l}{not built yet} \\
-1--76 (.. Pad 7) & \multicolumn{7}{l}{not built yet} \\
-1--77 (.. SWG 8) & \multicolumn{7}{l}{not built yet} \\
-1--78 (.. VVAU 7) & \multicolumn{7}{l}{not built yet} \\
-1--79 (.. DWC 30) & \multicolumn{7}{l}{not built yet} \\
-1--80 (.. Thr 15) & \multicolumn{7}{l}{not built yet} \\
-1--81 (.. DWC 31) & \multicolumn{7}{l}{not built yet} \\
-1--82 (.. MVAU 8) & \multicolumn{7}{l}{not built yet} \\
-1--83 (.. DWC 32) & \multicolumn{7}{l}{not built yet} \\
-1--84 (.. Thr 16) & \multicolumn{7}{l}{not built yet} \\
-1--85 (.. DWC 33) & \multicolumn{7}{l}{not built yet} \\
-1--86 (.. Pad 8) & \multicolumn{7}{l}{not built yet} \\
-1--87 (.. SWG 9) & \multicolumn{7}{l}{not built yet} \\
-1--88 (.. VVAU 8) & \multicolumn{7}{l}{not built yet} \\
-1--89 (.. DWC 34) & \multicolumn{7}{l}{not built yet} \\
-1--90 (.. Thr 17) & \multicolumn{7}{l}{not built yet} \\
-1--91 (.. DWC 35) & \multicolumn{7}{l}{not built yet} \\
-1--92 (.. MVAU 9) & \multicolumn{7}{l}{not built yet} \\
-1--93 (.. DWC 36) & \multicolumn{7}{l}{not built yet} \\
-1--94 (.. Thr 18) & \multicolumn{7}{l}{not built yet} \\
-1--95 (.. DWC 37) & \multicolumn{7}{l}{not built yet} \\
-1--96 (.. Pad 9) & \multicolumn{7}{l}{not built yet} \\
-1--97 (.. SWG 10) & \multicolumn{7}{l}{not built yet} \\
-1--98 (.. VVAU 9) & \multicolumn{7}{l}{not built yet} \\
-1--99 (.. DWC 38) & \multicolumn{7}{l}{not built yet} \\
-1--100 (.. Thr 19) & \multicolumn{7}{l}{not built yet} \\
-1--101 (.. DWC 39) & \multicolumn{7}{l}{not built yet} \\
-1--102 (.. MVAU 10) & \multicolumn{7}{l}{not built yet} \\
-1--103 (.. DWC 40) & \multicolumn{7}{l}{not built yet} \\
-1--104 (.. Thr 20) & \multicolumn{7}{l}{not built yet} \\
-1--105 (.. DWC 41) & \multicolumn{7}{l}{not built yet} \\
-1--106 (.. Pad 10) & \multicolumn{7}{l}{not built yet} \\
-1--107 (.. SWG 11) & \multicolumn{7}{l}{not built yet} \\
-1--108 (.. VVAU 10) & \multicolumn{7}{l}{not built yet} \\
-1--109 (.. DWC 42) & \multicolumn{7}{l}{not built yet} \\
-1--110 (.. Thr 21) & \multicolumn{7}{l}{not built yet} \\
-1--111 (.. DWC 43) & \multicolumn{7}{l}{not built yet} \\
-1--112 (.. MVAU 11) & \multicolumn{7}{l}{not built yet} \\
-1--113 (.. DWC 44) & \multicolumn{7}{l}{not built yet} \\
-1--114 (.. Thr 22) & \multicolumn{7}{l}{not built yet} \\
-1--115 (.. DWC 45) & \multicolumn{7}{l}{not built yet} \\
-1--116 (.. Pad 11) & \multicolumn{7}{l}{not built yet} \\
-1--117 (.. SWG 12) & \multicolumn{7}{l}{not built yet} \\
-1--118 (.. VVAU 11) & \multicolumn{7}{l}{not built yet} \\
-1--119 (.. DWC 46) & \multicolumn{7}{l}{not built yet} \\
-1--120 (.. Thr 23) & \multicolumn{7}{l}{not built yet} \\
-1--121 (.. DWC 47) & \multicolumn{7}{l}{not built yet} \\
-1--122 (.. MVAU 12) & \multicolumn{7}{l}{not built yet} \\
-1--123 (.. DWC 48) & \multicolumn{7}{l}{not built yet} \\
-1--124 (.. Thr 24) & \multicolumn{7}{l}{not built yet} \\
-1--125 (.. DWC 49) & \multicolumn{7}{l}{not built yet} \\
-1--126 (.. Pad 12) & \multicolumn{7}{l}{not built yet} \\
-1--127 (.. SWG 13) & \multicolumn{7}{l}{not built yet} \\
-1--128 (.. VVAU 12) & \multicolumn{7}{l}{not built yet} \\
-1--129 (.. DWC 50) & \multicolumn{7}{l}{not built yet} \\
-1--130 (.. Thr 25) & \multicolumn{7}{l}{not built yet} \\
-1--131 (.. DWC 51) & \multicolumn{7}{l}{not built yet} \\
-1--132 (.. MVAU 13) & \multicolumn{7}{l}{not built yet} \\
-1--133 (.. DWC 52) & \multicolumn{7}{l}{not built yet} \\
-1--134 (.. Thr 26) & \multicolumn{7}{l}{not built yet} \\
-1--135 (.. DWC 53) & \multicolumn{7}{l}{not built yet} \\
-1--136 (.. Pool 0) & \multicolumn{7}{l}{not built yet} \\
-1--137 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--138 (.. DWC 54) & \multicolumn{7}{l}{not built yet} \\
-1--139 (.. ElementwiseAdd 0) & \multicolumn{7}{l}{not built yet} \\
-1--140 (whole model) & \multicolumn{7}{l}{not built yet} \\
+1 (SWG 0) & \multicolumn{10}{l}{not built yet} \\
+1--2 (.. MVAU 0) & \multicolumn{10}{l}{not built yet} \\
+1--3 (.. DWC 0) & \multicolumn{10}{l}{not built yet} \\
+1--4 (.. Thr 0) & \multicolumn{10}{l}{not built yet} \\
+1--5 (.. DWC 1) & \multicolumn{10}{l}{not built yet} \\
+1--6 (.. Pad 0) & \multicolumn{10}{l}{not built yet} \\
+1--7 (.. SWG 1) & \multicolumn{10}{l}{not built yet} \\
+1--8 (.. VVAU 0) & \multicolumn{10}{l}{not built yet} \\
+1--9 (.. DWC 2) & \multicolumn{10}{l}{not built yet} \\
+1--10 (.. Thr 1) & \multicolumn{10}{l}{not built yet} \\
+1--11 (.. DWC 3) & \multicolumn{10}{l}{not built yet} \\
+1--12 (.. MVAU 1) & \multicolumn{10}{l}{not built yet} \\
+1--13 (.. DWC 4) & \multicolumn{10}{l}{not built yet} \\
+1--14 (.. Thr 2) & \multicolumn{10}{l}{not built yet} \\
+1--15 (.. DWC 5) & \multicolumn{10}{l}{not built yet} \\
+1--16 (.. Pad 1) & \multicolumn{10}{l}{not built yet} \\
+1--17 (.. SWG 2) & \multicolumn{10}{l}{not built yet} \\
+1--18 (.. VVAU 1) & \multicolumn{10}{l}{not built yet} \\
+1--19 (.. DWC 6) & \multicolumn{10}{l}{not built yet} \\
+1--20 (.. Thr 3) & \multicolumn{10}{l}{not built yet} \\
+1--21 (.. DWC 7) & \multicolumn{10}{l}{not built yet} \\
+1--22 (.. MVAU 2) & \multicolumn{10}{l}{not built yet} \\
+1--23 (.. DWC 8) & \multicolumn{10}{l}{not built yet} \\
+1--24 (.. Thr 4) & \multicolumn{10}{l}{not built yet} \\
+1--25 (.. DWC 9) & \multicolumn{10}{l}{not built yet} \\
+1--26 (.. Pad 2) & \multicolumn{10}{l}{not built yet} \\
+1--27 (.. SWG 3) & \multicolumn{10}{l}{not built yet} \\
+1--28 (.. VVAU 2) & \multicolumn{10}{l}{not built yet} \\
+1--29 (.. DWC 10) & \multicolumn{10}{l}{not built yet} \\
+1--30 (.. Thr 5) & \multicolumn{10}{l}{not built yet} \\
+1--31 (.. DWC 11) & \multicolumn{10}{l}{not built yet} \\
+1--32 (.. MVAU 3) & \multicolumn{10}{l}{not built yet} \\
+1--33 (.. DWC 12) & \multicolumn{10}{l}{not built yet} \\
+1--34 (.. Thr 6) & \multicolumn{10}{l}{not built yet} \\
+1--35 (.. DWC 13) & \multicolumn{10}{l}{not built yet} \\
+1--36 (.. Pad 3) & \multicolumn{10}{l}{not built yet} \\
+1--37 (.. SWG 4) & \multicolumn{10}{l}{not built yet} \\
+1--38 (.. VVAU 3) & \multicolumn{10}{l}{not built yet} \\
+1--39 (.. DWC 14) & \multicolumn{10}{l}{not built yet} \\
+1--40 (.. Thr 7) & \multicolumn{10}{l}{not built yet} \\
+1--41 (.. DWC 15) & \multicolumn{10}{l}{not built yet} \\
+1--42 (.. MVAU 4) & \multicolumn{10}{l}{not built yet} \\
+1--43 (.. DWC 16) & \multicolumn{10}{l}{not built yet} \\
+1--44 (.. Thr 8) & \multicolumn{10}{l}{not built yet} \\
+1--45 (.. DWC 17) & \multicolumn{10}{l}{not built yet} \\
+1--46 (.. Pad 4) & \multicolumn{10}{l}{not built yet} \\
+1--47 (.. SWG 5) & \multicolumn{10}{l}{not built yet} \\
+1--48 (.. VVAU 4) & \multicolumn{10}{l}{not built yet} \\
+1--49 (.. DWC 18) & \multicolumn{10}{l}{not built yet} \\
+1--50 (.. Thr 9) & \multicolumn{10}{l}{not built yet} \\
+1--51 (.. DWC 19) & \multicolumn{10}{l}{not built yet} \\
+1--52 (.. MVAU 5) & \multicolumn{10}{l}{not built yet} \\
+1--53 (.. DWC 20) & \multicolumn{10}{l}{not built yet} \\
+1--54 (.. Thr 10) & \multicolumn{10}{l}{not built yet} \\
+1--55 (.. DWC 21) & \multicolumn{10}{l}{not built yet} \\
+1--56 (.. Pad 5) & \multicolumn{10}{l}{not built yet} \\
+1--57 (.. SWG 6) & \multicolumn{10}{l}{not built yet} \\
+1--58 (.. VVAU 5) & \multicolumn{10}{l}{not built yet} \\
+1--59 (.. DWC 22) & \multicolumn{10}{l}{not built yet} \\
+1--60 (.. Thr 11) & \multicolumn{10}{l}{not built yet} \\
+1--61 (.. DWC 23) & \multicolumn{10}{l}{not built yet} \\
+1--62 (.. MVAU 6) & \multicolumn{10}{l}{not built yet} \\
+1--63 (.. DWC 24) & \multicolumn{10}{l}{not built yet} \\
+1--64 (.. Thr 12) & \multicolumn{10}{l}{not built yet} \\
+1--65 (.. DWC 25) & \multicolumn{10}{l}{not built yet} \\
+1--66 (.. Pad 6) & \multicolumn{10}{l}{not built yet} \\
+1--67 (.. SWG 7) & \multicolumn{10}{l}{not built yet} \\
+1--68 (.. VVAU 6) & \multicolumn{10}{l}{not built yet} \\
+1--69 (.. DWC 26) & \multicolumn{10}{l}{not built yet} \\
+1--70 (.. Thr 13) & \multicolumn{10}{l}{not built yet} \\
+1--71 (.. DWC 27) & \multicolumn{10}{l}{not built yet} \\
+1--72 (.. MVAU 7) & \multicolumn{10}{l}{not built yet} \\
+1--73 (.. DWC 28) & \multicolumn{10}{l}{not built yet} \\
+1--74 (.. Thr 14) & \multicolumn{10}{l}{not built yet} \\
+1--75 (.. DWC 29) & \multicolumn{10}{l}{not built yet} \\
+1--76 (.. Pad 7) & \multicolumn{10}{l}{not built yet} \\
+1--77 (.. SWG 8) & \multicolumn{10}{l}{not built yet} \\
+1--78 (.. VVAU 7) & \multicolumn{10}{l}{not built yet} \\
+1--79 (.. DWC 30) & \multicolumn{10}{l}{not built yet} \\
+1--80 (.. Thr 15) & \multicolumn{10}{l}{not built yet} \\
+1--81 (.. DWC 31) & \multicolumn{10}{l}{not built yet} \\
+1--82 (.. MVAU 8) & \multicolumn{10}{l}{not built yet} \\
+1--83 (.. DWC 32) & \multicolumn{10}{l}{not built yet} \\
+1--84 (.. Thr 16) & \multicolumn{10}{l}{not built yet} \\
+1--85 (.. DWC 33) & \multicolumn{10}{l}{not built yet} \\
+1--86 (.. Pad 8) & \multicolumn{10}{l}{not built yet} \\
+1--87 (.. SWG 9) & \multicolumn{10}{l}{not built yet} \\
+1--88 (.. VVAU 8) & \multicolumn{10}{l}{not built yet} \\
+1--89 (.. DWC 34) & \multicolumn{10}{l}{not built yet} \\
+1--90 (.. Thr 17) & \multicolumn{10}{l}{not built yet} \\
+1--91 (.. DWC 35) & \multicolumn{10}{l}{not built yet} \\
+1--92 (.. MVAU 9) & \multicolumn{10}{l}{not built yet} \\
+1--93 (.. DWC 36) & \multicolumn{10}{l}{not built yet} \\
+1--94 (.. Thr 18) & \multicolumn{10}{l}{not built yet} \\
+1--95 (.. DWC 37) & \multicolumn{10}{l}{not built yet} \\
+1--96 (.. Pad 9) & \multicolumn{10}{l}{not built yet} \\
+1--97 (.. SWG 10) & \multicolumn{10}{l}{not built yet} \\
+1--98 (.. VVAU 9) & \multicolumn{10}{l}{not built yet} \\
+1--99 (.. DWC 38) & \multicolumn{10}{l}{not built yet} \\
+1--100 (.. Thr 19) & \multicolumn{10}{l}{not built yet} \\
+1--101 (.. DWC 39) & \multicolumn{10}{l}{not built yet} \\
+1--102 (.. MVAU 10) & \multicolumn{10}{l}{not built yet} \\
+1--103 (.. DWC 40) & \multicolumn{10}{l}{not built yet} \\
+1--104 (.. Thr 20) & \multicolumn{10}{l}{not built yet} \\
+1--105 (.. DWC 41) & \multicolumn{10}{l}{not built yet} \\
+1--106 (.. Pad 10) & \multicolumn{10}{l}{not built yet} \\
+1--107 (.. SWG 11) & \multicolumn{10}{l}{not built yet} \\
+1--108 (.. VVAU 10) & \multicolumn{10}{l}{not built yet} \\
+1--109 (.. DWC 42) & \multicolumn{10}{l}{not built yet} \\
+1--110 (.. Thr 21) & \multicolumn{10}{l}{not built yet} \\
+1--111 (.. DWC 43) & \multicolumn{10}{l}{not built yet} \\
+1--112 (.. MVAU 11) & \multicolumn{10}{l}{not built yet} \\
+1--113 (.. DWC 44) & \multicolumn{10}{l}{not built yet} \\
+1--114 (.. Thr 22) & \multicolumn{10}{l}{not built yet} \\
+1--115 (.. DWC 45) & \multicolumn{10}{l}{not built yet} \\
+1--116 (.. Pad 11) & \multicolumn{10}{l}{not built yet} \\
+1--117 (.. SWG 12) & \multicolumn{10}{l}{not built yet} \\
+1--118 (.. VVAU 11) & \multicolumn{10}{l}{not built yet} \\
+1--119 (.. DWC 46) & \multicolumn{10}{l}{not built yet} \\
+1--120 (.. Thr 23) & \multicolumn{10}{l}{not built yet} \\
+1--121 (.. DWC 47) & \multicolumn{10}{l}{not built yet} \\
+1--122 (.. MVAU 12) & \multicolumn{10}{l}{not built yet} \\
+1--123 (.. DWC 48) & \multicolumn{10}{l}{not built yet} \\
+1--124 (.. Thr 24) & \multicolumn{10}{l}{not built yet} \\
+1--125 (.. DWC 49) & \multicolumn{10}{l}{not built yet} \\
+1--126 (.. Pad 12) & \multicolumn{10}{l}{not built yet} \\
+1--127 (.. SWG 13) & \multicolumn{10}{l}{not built yet} \\
+1--128 (.. VVAU 12) & \multicolumn{10}{l}{not built yet} \\
+1--129 (.. DWC 50) & \multicolumn{10}{l}{not built yet} \\
+1--130 (.. Thr 25) & \multicolumn{10}{l}{not built yet} \\
+1--131 (.. DWC 51) & \multicolumn{10}{l}{not built yet} \\
+1--132 (.. MVAU 13) & \multicolumn{10}{l}{not built yet} \\
+1--133 (.. DWC 52) & \multicolumn{10}{l}{not built yet} \\
+1--134 (.. Thr 26) & \multicolumn{10}{l}{not built yet} \\
+1--135 (.. DWC 53) & \multicolumn{10}{l}{not built yet} \\
+1--136 (.. Pool 0) & \multicolumn{10}{l}{not built yet} \\
+1--137 (.. MVAU 0) & \multicolumn{10}{l}{not built yet} \\
+1--138 (.. DWC 54) & \multicolumn{10}{l}{not built yet} \\
+1--139 (.. ElementwiseAdd 0) & \multicolumn{10}{l}{not built yet} \\
+1--140 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 100.0 & 1381 & 1113 & 938 & 330 & 3762 \\
 \bottomrule
 \end{tabular}
 \caption{mobilenet\_v1, manual folding, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -1079,141 +1092,156 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--137 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
 1--138 (.. DWC 54) & \multicolumn{11}{l}{not built yet} \\
 1--139 (.. ElementwiseAdd 0) & \multicolumn{11}{l}{not built yet} \\
-1--140 (whole model) & \multicolumn{11}{l}{not built yet} \\
+1--140 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
 \caption{mobilenet\_v1, manual folding, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=139.4, xmax=140.6]
+\addplot[fill=csynth, draw=none] coordinates {(140,1380.6)};
+\addplot[fill=cplace, draw=none] coordinates {(140,1112.6)};
+\addplot[fill=croute, draw=none] coordinates {(140,938.0)};
+\addplot[fill=cbitstream, draw=none] coordinates {(140,330.3)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=139.4, xmax=140.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(140,20.233)};
+\end{axis}
+\end{tikzpicture}
+\caption{mobilenet\_v1, manual folding: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 140: the whole model); line: its LUTs in percent of the device (right axis).}
+\end{figure}
 \clearpage
 \subsection*{optimizer, target = manual throughput}
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
-nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+ & & \multicolumn{5}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & FF & BRAM36 & DSP & URAM & synth. & place & route & bitstr. & sum \\
 \midrule
-1: SWG 0 & \multicolumn{7}{l}{not built yet} \\
-2: DWC 0 & \multicolumn{7}{l}{not built yet} \\
-3: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
-4: Thr 0 & \multicolumn{7}{l}{not built yet} \\
-5: DWC 1 & \multicolumn{7}{l}{not built yet} \\
-6: Pad 0 & \multicolumn{7}{l}{not built yet} \\
-7: SWG 1 & \multicolumn{7}{l}{not built yet} \\
-8: VVAU 0 & \multicolumn{7}{l}{not built yet} \\
-9: DWC 2 & \multicolumn{7}{l}{not built yet} \\
-10: Thr 1 & \multicolumn{7}{l}{not built yet} \\
-11: DWC 3 & \multicolumn{7}{l}{not built yet} \\
-12: MVAU 1 & \multicolumn{7}{l}{not built yet} \\
-13: Thr 2 & \multicolumn{7}{l}{not built yet} \\
-14: DWC 4 & \multicolumn{7}{l}{not built yet} \\
-15: Pad 1 & \multicolumn{7}{l}{not built yet} \\
-16: DWC 5 & \multicolumn{7}{l}{not built yet} \\
-17: SWG 2 & \multicolumn{7}{l}{not built yet} \\
-18: VVAU 1 & \multicolumn{7}{l}{not built yet} \\
-19: DWC 6 & \multicolumn{7}{l}{not built yet} \\
-20: Thr 3 & \multicolumn{7}{l}{not built yet} \\
-21: DWC 7 & \multicolumn{7}{l}{not built yet} \\
-22: MVAU 2 & \multicolumn{7}{l}{not built yet} \\
-23: Thr 4 & \multicolumn{7}{l}{not built yet} \\
-24: Pad 2 & \multicolumn{7}{l}{not built yet} \\
-25: DWC 8 & \multicolumn{7}{l}{not built yet} \\
-26: SWG 3 & \multicolumn{7}{l}{not built yet} \\
-27: VVAU 2 & \multicolumn{7}{l}{not built yet} \\
-28: DWC 9 & \multicolumn{7}{l}{not built yet} \\
-29: Thr 5 & \multicolumn{7}{l}{not built yet} \\
-30: DWC 10 & \multicolumn{7}{l}{not built yet} \\
-31: MVAU 3 & \multicolumn{7}{l}{not built yet} \\
-32: Thr 6 & \multicolumn{7}{l}{not built yet} \\
-33: Pad 3 & \multicolumn{7}{l}{not built yet} \\
-34: DWC 11 & \multicolumn{7}{l}{not built yet} \\
-35: SWG 4 & \multicolumn{7}{l}{not built yet} \\
-36: VVAU 3 & \multicolumn{7}{l}{not built yet} \\
-37: Thr 7 & \multicolumn{7}{l}{not built yet} \\
-38: DWC 12 & \multicolumn{7}{l}{not built yet} \\
-39: MVAU 4 & \multicolumn{7}{l}{not built yet} \\
-40: DWC 13 & \multicolumn{7}{l}{not built yet} \\
-41: Thr 8 & \multicolumn{7}{l}{not built yet} \\
-42: Pad 4 & \multicolumn{7}{l}{not built yet} \\
-43: DWC 14 & \multicolumn{7}{l}{not built yet} \\
-44: SWG 5 & \multicolumn{7}{l}{not built yet} \\
-45: VVAU 4 & \multicolumn{7}{l}{not built yet} \\
-46: Thr 9 & \multicolumn{7}{l}{not built yet} \\
-47: DWC 15 & \multicolumn{7}{l}{not built yet} \\
-48: MVAU 5 & \multicolumn{7}{l}{not built yet} \\
-49: DWC 16 & \multicolumn{7}{l}{not built yet} \\
-50: Thr 10 & \multicolumn{7}{l}{not built yet} \\
-51: Pad 5 & \multicolumn{7}{l}{not built yet} \\
-52: SWG 6 & \multicolumn{7}{l}{not built yet} \\
-53: VVAU 5 & \multicolumn{7}{l}{not built yet} \\
-54: Thr 11 & \multicolumn{7}{l}{not built yet} \\
-55: DWC 17 & \multicolumn{7}{l}{not built yet} \\
-56: MVAU 6 & \multicolumn{7}{l}{not built yet} \\
-57: Thr 12 & \multicolumn{7}{l}{not built yet} \\
-58: Pad 6 & \multicolumn{7}{l}{not built yet} \\
-59: DWC 18 & \multicolumn{7}{l}{not built yet} \\
-60: SWG 7 & \multicolumn{7}{l}{not built yet} \\
-61: VVAU 6 & \multicolumn{7}{l}{not built yet} \\
-62: DWC 19 & \multicolumn{7}{l}{not built yet} \\
-63: Thr 13 & \multicolumn{7}{l}{not built yet} \\
-64: DWC 20 & \multicolumn{7}{l}{not built yet} \\
-65: MVAU 7 & \multicolumn{7}{l}{not built yet} \\
-66: Thr 14 & \multicolumn{7}{l}{not built yet} \\
-67: Pad 7 & \multicolumn{7}{l}{not built yet} \\
-68: DWC 21 & \multicolumn{7}{l}{not built yet} \\
-69: SWG 8 & \multicolumn{7}{l}{not built yet} \\
-70: VVAU 7 & \multicolumn{7}{l}{not built yet} \\
-71: DWC 22 & \multicolumn{7}{l}{not built yet} \\
-72: Thr 15 & \multicolumn{7}{l}{not built yet} \\
-73: DWC 23 & \multicolumn{7}{l}{not built yet} \\
-74: MVAU 8 & \multicolumn{7}{l}{not built yet} \\
-75: Thr 16 & \multicolumn{7}{l}{not built yet} \\
-76: Pad 8 & \multicolumn{7}{l}{not built yet} \\
-77: DWC 24 & \multicolumn{7}{l}{not built yet} \\
-78: SWG 9 & \multicolumn{7}{l}{not built yet} \\
-79: VVAU 8 & \multicolumn{7}{l}{not built yet} \\
-80: DWC 25 & \multicolumn{7}{l}{not built yet} \\
-81: Thr 17 & \multicolumn{7}{l}{not built yet} \\
-82: DWC 26 & \multicolumn{7}{l}{not built yet} \\
-83: MVAU 9 & \multicolumn{7}{l}{not built yet} \\
-84: Thr 18 & \multicolumn{7}{l}{not built yet} \\
-85: Pad 9 & \multicolumn{7}{l}{not built yet} \\
-86: DWC 27 & \multicolumn{7}{l}{not built yet} \\
-87: SWG 10 & \multicolumn{7}{l}{not built yet} \\
-88: VVAU 9 & \multicolumn{7}{l}{not built yet} \\
-89: DWC 28 & \multicolumn{7}{l}{not built yet} \\
-90: Thr 19 & \multicolumn{7}{l}{not built yet} \\
-91: DWC 29 & \multicolumn{7}{l}{not built yet} \\
-92: MVAU 10 & \multicolumn{7}{l}{not built yet} \\
-93: Thr 20 & \multicolumn{7}{l}{not built yet} \\
-94: Pad 10 & \multicolumn{7}{l}{not built yet} \\
-95: DWC 30 & \multicolumn{7}{l}{not built yet} \\
-96: SWG 11 & \multicolumn{7}{l}{not built yet} \\
-97: VVAU 10 & \multicolumn{7}{l}{not built yet} \\
-98: DWC 31 & \multicolumn{7}{l}{not built yet} \\
-99: Thr 21 & \multicolumn{7}{l}{not built yet} \\
-100: DWC 32 & \multicolumn{7}{l}{not built yet} \\
-101: MVAU 11 & \multicolumn{7}{l}{not built yet} \\
-102: Thr 22 & \multicolumn{7}{l}{not built yet} \\
-103: Pad 11 & \multicolumn{7}{l}{not built yet} \\
-104: SWG 12 & \multicolumn{7}{l}{not built yet} \\
-105: VVAU 11 & \multicolumn{7}{l}{not built yet} \\
-106: Thr 23 & \multicolumn{7}{l}{not built yet} \\
-107: DWC 33 & \multicolumn{7}{l}{not built yet} \\
-108: MVAU 12 & \multicolumn{7}{l}{not built yet} \\
-109: Thr 24 & \multicolumn{7}{l}{not built yet} \\
-110: Pad 12 & \multicolumn{7}{l}{not built yet} \\
-111: SWG 13 & \multicolumn{7}{l}{not built yet} \\
-112: VVAU 12 & \multicolumn{7}{l}{not built yet} \\
-113: Thr 25 & \multicolumn{7}{l}{not built yet} \\
-114: DWC 34 & \multicolumn{7}{l}{not built yet} \\
-115: MVAU 13 & \multicolumn{7}{l}{not built yet} \\
-116: DWC 35 & \multicolumn{7}{l}{not built yet} \\
-117: Thr 26 & \multicolumn{7}{l}{not built yet} \\
-118: Pool 0 & \multicolumn{7}{l}{not built yet} \\
-119: MVAU 0 & \multicolumn{7}{l}{not built yet} \\
-120: DWC 36 & \multicolumn{7}{l}{not built yet} \\
-121: ElementwiseAdd 0 & \multicolumn{7}{l}{not built yet} \\
-122: LabelSel 0 & \multicolumn{7}{l}{not built yet} \\
+1: SWG 0 & \multicolumn{11}{l}{not built yet} \\
+2: DWC 0 & \multicolumn{11}{l}{not built yet} \\
+3: MVAU 0 & \multicolumn{11}{l}{not built yet} \\
+4: Thr 0 & \multicolumn{11}{l}{not built yet} \\
+5: DWC 1 & \multicolumn{11}{l}{not built yet} \\
+6: Pad 0 & \multicolumn{11}{l}{not built yet} \\
+7: SWG 1 & \multicolumn{11}{l}{not built yet} \\
+8: VVAU 0 & \multicolumn{11}{l}{not built yet} \\
+9: DWC 2 & \multicolumn{11}{l}{not built yet} \\
+10: Thr 1 & \multicolumn{11}{l}{not built yet} \\
+11: DWC 3 & \multicolumn{11}{l}{not built yet} \\
+12: MVAU 1 & \multicolumn{11}{l}{not built yet} \\
+13: Thr 2 & \multicolumn{11}{l}{not built yet} \\
+14: DWC 4 & \multicolumn{11}{l}{not built yet} \\
+15: Pad 1 & \multicolumn{11}{l}{not built yet} \\
+16: DWC 5 & \multicolumn{11}{l}{not built yet} \\
+17: SWG 2 & \multicolumn{11}{l}{not built yet} \\
+18: VVAU 1 & \multicolumn{11}{l}{not built yet} \\
+19: DWC 6 & \multicolumn{11}{l}{not built yet} \\
+20: Thr 3 & \multicolumn{11}{l}{not built yet} \\
+21: DWC 7 & \multicolumn{11}{l}{not built yet} \\
+22: MVAU 2 & \multicolumn{11}{l}{not built yet} \\
+23: Thr 4 & \multicolumn{11}{l}{not built yet} \\
+24: Pad 2 & \multicolumn{11}{l}{not built yet} \\
+25: DWC 8 & \multicolumn{11}{l}{not built yet} \\
+26: SWG 3 & \multicolumn{11}{l}{not built yet} \\
+27: VVAU 2 & \multicolumn{11}{l}{not built yet} \\
+28: DWC 9 & \multicolumn{11}{l}{not built yet} \\
+29: Thr 5 & \multicolumn{11}{l}{not built yet} \\
+30: DWC 10 & \multicolumn{11}{l}{not built yet} \\
+31: MVAU 3 & \multicolumn{11}{l}{not built yet} \\
+32: Thr 6 & \multicolumn{11}{l}{not built yet} \\
+33: Pad 3 & \multicolumn{11}{l}{not built yet} \\
+34: DWC 11 & \multicolumn{11}{l}{not built yet} \\
+35: SWG 4 & \multicolumn{11}{l}{not built yet} \\
+36: VVAU 3 & \multicolumn{11}{l}{not built yet} \\
+37: Thr 7 & \multicolumn{11}{l}{not built yet} \\
+38: DWC 12 & \multicolumn{11}{l}{not built yet} \\
+39: MVAU 4 & \multicolumn{11}{l}{not built yet} \\
+40: DWC 13 & \multicolumn{11}{l}{not built yet} \\
+41: Thr 8 & \multicolumn{11}{l}{not built yet} \\
+42: Pad 4 & \multicolumn{11}{l}{not built yet} \\
+43: DWC 14 & \multicolumn{11}{l}{not built yet} \\
+44: SWG 5 & \multicolumn{11}{l}{not built yet} \\
+45: VVAU 4 & \multicolumn{11}{l}{not built yet} \\
+46: Thr 9 & \multicolumn{11}{l}{not built yet} \\
+47: DWC 15 & \multicolumn{11}{l}{not built yet} \\
+48: MVAU 5 & \multicolumn{11}{l}{not built yet} \\
+49: DWC 16 & \multicolumn{11}{l}{not built yet} \\
+50: Thr 10 & \multicolumn{11}{l}{not built yet} \\
+51: Pad 5 & \multicolumn{11}{l}{not built yet} \\
+52: SWG 6 & \multicolumn{11}{l}{not built yet} \\
+53: VVAU 5 & \multicolumn{11}{l}{not built yet} \\
+54: Thr 11 & \multicolumn{11}{l}{not built yet} \\
+55: DWC 17 & \multicolumn{11}{l}{not built yet} \\
+56: MVAU 6 & \multicolumn{11}{l}{not built yet} \\
+57: Thr 12 & \multicolumn{11}{l}{not built yet} \\
+58: Pad 6 & \multicolumn{11}{l}{not built yet} \\
+59: DWC 18 & \multicolumn{11}{l}{not built yet} \\
+60: SWG 7 & \multicolumn{11}{l}{not built yet} \\
+61: VVAU 6 & \multicolumn{11}{l}{not built yet} \\
+62: DWC 19 & \multicolumn{11}{l}{not built yet} \\
+63: Thr 13 & \multicolumn{11}{l}{not built yet} \\
+64: DWC 20 & \multicolumn{11}{l}{not built yet} \\
+65: MVAU 7 & \multicolumn{11}{l}{not built yet} \\
+66: Thr 14 & \multicolumn{11}{l}{not built yet} \\
+67: Pad 7 & \multicolumn{11}{l}{not built yet} \\
+68: DWC 21 & \multicolumn{11}{l}{not built yet} \\
+69: SWG 8 & \multicolumn{11}{l}{not built yet} \\
+70: VVAU 7 & \multicolumn{11}{l}{not built yet} \\
+71: DWC 22 & \multicolumn{11}{l}{not built yet} \\
+72: Thr 15 & \multicolumn{11}{l}{not built yet} \\
+73: DWC 23 & \multicolumn{11}{l}{not built yet} \\
+74: MVAU 8 & \multicolumn{11}{l}{not built yet} \\
+75: Thr 16 & \multicolumn{11}{l}{not built yet} \\
+76: Pad 8 & \multicolumn{11}{l}{not built yet} \\
+77: DWC 24 & \multicolumn{11}{l}{not built yet} \\
+78: SWG 9 & \multicolumn{11}{l}{not built yet} \\
+79: VVAU 8 & \multicolumn{11}{l}{not built yet} \\
+80: DWC 25 & \multicolumn{11}{l}{not built yet} \\
+81: Thr 17 & \multicolumn{11}{l}{not built yet} \\
+82: DWC 26 & \multicolumn{11}{l}{not built yet} \\
+83: MVAU 9 & \multicolumn{11}{l}{not built yet} \\
+84: Thr 18 & \multicolumn{11}{l}{not built yet} \\
+85: Pad 9 & \multicolumn{11}{l}{not built yet} \\
+86: DWC 27 & \multicolumn{11}{l}{not built yet} \\
+87: SWG 10 & \multicolumn{11}{l}{not built yet} \\
+88: VVAU 9 & \multicolumn{11}{l}{not built yet} \\
+89: DWC 28 & \multicolumn{11}{l}{not built yet} \\
+90: Thr 19 & \multicolumn{11}{l}{not built yet} \\
+91: DWC 29 & \multicolumn{11}{l}{not built yet} \\
+92: MVAU 10 & \multicolumn{11}{l}{not built yet} \\
+93: Thr 20 & \multicolumn{11}{l}{not built yet} \\
+94: Pad 10 & \multicolumn{11}{l}{not built yet} \\
+95: DWC 30 & \multicolumn{11}{l}{not built yet} \\
+96: SWG 11 & \multicolumn{11}{l}{not built yet} \\
+97: VVAU 10 & \multicolumn{11}{l}{not built yet} \\
+98: DWC 31 & \multicolumn{11}{l}{not built yet} \\
+99: Thr 21 & \multicolumn{11}{l}{not built yet} \\
+100: DWC 32 & \multicolumn{11}{l}{not built yet} \\
+101: MVAU 11 & \multicolumn{11}{l}{not built yet} \\
+102: Thr 22 & \multicolumn{11}{l}{not built yet} \\
+103: Pad 11 & \multicolumn{11}{l}{not built yet} \\
+104: SWG 12 & \multicolumn{11}{l}{not built yet} \\
+105: VVAU 11 & \multicolumn{11}{l}{not built yet} \\
+106: Thr 23 & \multicolumn{11}{l}{not built yet} \\
+107: DWC 33 & \multicolumn{11}{l}{not built yet} \\
+108: MVAU 12 & \multicolumn{11}{l}{not built yet} \\
+109: Thr 24 & \multicolumn{11}{l}{not built yet} \\
+110: Pad 12 & \multicolumn{11}{l}{not built yet} \\
+111: SWG 13 & \multicolumn{11}{l}{not built yet} \\
+112: VVAU 12 & \multicolumn{11}{l}{not built yet} \\
+113: Thr 25 & \multicolumn{11}{l}{not built yet} \\
+114: DWC 34 & \multicolumn{11}{l}{not built yet} \\
+115: MVAU 13 & \multicolumn{11}{l}{not built yet} \\
+116: DWC 35 & \multicolumn{11}{l}{not built yet} \\
+117: Thr 26 & \multicolumn{11}{l}{not built yet} \\
+118: Pool 0 & \multicolumn{11}{l}{not built yet} \\
+119: MVAU 0 & \multicolumn{11}{l}{not built yet} \\
+120: DWC 36 & \multicolumn{11}{l}{not built yet} \\
+121: ElementwiseAdd 0 & \multicolumn{11}{l}{not built yet} \\
+122: LabelSel 0 & \multicolumn{11}{l}{not built yet} \\
 \bottomrule
 \end{tabular}
 \caption{mobilenet\_v1, optimizer, target = manual throughput, single nodes: resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -1351,133 +1379,133 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \caption{mobilenet\_v1, optimizer, target = manual throughput, single nodes: time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included (so the single-node rows add up to more than 100\,\%).}
 \end{table}
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrr}
 \toprule
- & & \multicolumn{1}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
-nodes & MHz & LUT & synth. & place & route & bitstr. & sum \\
+ & & \multicolumn{5}{c}{resources (\% of whole model)} & \multicolumn{5}{c}{Vivado time (s)} \\
+nodes & MHz & LUT & FF & BRAM36 & DSP & URAM & synth. & place & route & bitstr. & sum \\
 \midrule
-1 (SWG 0) & \multicolumn{7}{l}{not built yet} \\
-1--2 (.. DWC 0) & \multicolumn{7}{l}{not built yet} \\
-1--3 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--4 (.. Thr 0) & \multicolumn{7}{l}{not built yet} \\
-1--5 (.. DWC 1) & \multicolumn{7}{l}{not built yet} \\
-1--6 (.. Pad 0) & \multicolumn{7}{l}{not built yet} \\
-1--7 (.. SWG 1) & \multicolumn{7}{l}{not built yet} \\
-1--8 (.. VVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--9 (.. DWC 2) & \multicolumn{7}{l}{not built yet} \\
-1--10 (.. Thr 1) & \multicolumn{7}{l}{not built yet} \\
-1--11 (.. DWC 3) & \multicolumn{7}{l}{not built yet} \\
-1--12 (.. MVAU 1) & \multicolumn{7}{l}{not built yet} \\
-1--13 (.. Thr 2) & \multicolumn{7}{l}{not built yet} \\
-1--14 (.. DWC 4) & \multicolumn{7}{l}{not built yet} \\
-1--15 (.. Pad 1) & \multicolumn{7}{l}{not built yet} \\
-1--16 (.. DWC 5) & \multicolumn{7}{l}{not built yet} \\
-1--17 (.. SWG 2) & \multicolumn{7}{l}{not built yet} \\
-1--18 (.. VVAU 1) & \multicolumn{7}{l}{not built yet} \\
-1--19 (.. DWC 6) & \multicolumn{7}{l}{not built yet} \\
-1--20 (.. Thr 3) & \multicolumn{7}{l}{not built yet} \\
-1--21 (.. DWC 7) & \multicolumn{7}{l}{not built yet} \\
-1--22 (.. MVAU 2) & \multicolumn{7}{l}{not built yet} \\
-1--23 (.. Thr 4) & \multicolumn{7}{l}{not built yet} \\
-1--24 (.. Pad 2) & \multicolumn{7}{l}{not built yet} \\
-1--25 (.. DWC 8) & \multicolumn{7}{l}{not built yet} \\
-1--26 (.. SWG 3) & \multicolumn{7}{l}{not built yet} \\
-1--27 (.. VVAU 2) & \multicolumn{7}{l}{not built yet} \\
-1--28 (.. DWC 9) & \multicolumn{7}{l}{not built yet} \\
-1--29 (.. Thr 5) & \multicolumn{7}{l}{not built yet} \\
-1--30 (.. DWC 10) & \multicolumn{7}{l}{not built yet} \\
-1--31 (.. MVAU 3) & \multicolumn{7}{l}{not built yet} \\
-1--32 (.. Thr 6) & \multicolumn{7}{l}{not built yet} \\
-1--33 (.. Pad 3) & \multicolumn{7}{l}{not built yet} \\
-1--34 (.. DWC 11) & \multicolumn{7}{l}{not built yet} \\
-1--35 (.. SWG 4) & \multicolumn{7}{l}{not built yet} \\
-1--36 (.. VVAU 3) & \multicolumn{7}{l}{not built yet} \\
-1--37 (.. Thr 7) & \multicolumn{7}{l}{not built yet} \\
-1--38 (.. DWC 12) & \multicolumn{7}{l}{not built yet} \\
-1--39 (.. MVAU 4) & \multicolumn{7}{l}{not built yet} \\
-1--40 (.. DWC 13) & \multicolumn{7}{l}{not built yet} \\
-1--41 (.. Thr 8) & \multicolumn{7}{l}{not built yet} \\
-1--42 (.. Pad 4) & \multicolumn{7}{l}{not built yet} \\
-1--43 (.. DWC 14) & \multicolumn{7}{l}{not built yet} \\
-1--44 (.. SWG 5) & \multicolumn{7}{l}{not built yet} \\
-1--45 (.. VVAU 4) & \multicolumn{7}{l}{not built yet} \\
-1--46 (.. Thr 9) & \multicolumn{7}{l}{not built yet} \\
-1--47 (.. DWC 15) & \multicolumn{7}{l}{not built yet} \\
-1--48 (.. MVAU 5) & \multicolumn{7}{l}{not built yet} \\
-1--49 (.. DWC 16) & \multicolumn{7}{l}{not built yet} \\
-1--50 (.. Thr 10) & \multicolumn{7}{l}{not built yet} \\
-1--51 (.. Pad 5) & \multicolumn{7}{l}{not built yet} \\
-1--52 (.. SWG 6) & \multicolumn{7}{l}{not built yet} \\
-1--53 (.. VVAU 5) & \multicolumn{7}{l}{not built yet} \\
-1--54 (.. Thr 11) & \multicolumn{7}{l}{not built yet} \\
-1--55 (.. DWC 17) & \multicolumn{7}{l}{not built yet} \\
-1--56 (.. MVAU 6) & \multicolumn{7}{l}{not built yet} \\
-1--57 (.. Thr 12) & \multicolumn{7}{l}{not built yet} \\
-1--58 (.. Pad 6) & \multicolumn{7}{l}{not built yet} \\
-1--59 (.. DWC 18) & \multicolumn{7}{l}{not built yet} \\
-1--60 (.. SWG 7) & \multicolumn{7}{l}{not built yet} \\
-1--61 (.. VVAU 6) & \multicolumn{7}{l}{not built yet} \\
-1--62 (.. DWC 19) & \multicolumn{7}{l}{not built yet} \\
-1--63 (.. Thr 13) & \multicolumn{7}{l}{not built yet} \\
-1--64 (.. DWC 20) & \multicolumn{7}{l}{not built yet} \\
-1--65 (.. MVAU 7) & \multicolumn{7}{l}{not built yet} \\
-1--66 (.. Thr 14) & \multicolumn{7}{l}{not built yet} \\
-1--67 (.. Pad 7) & \multicolumn{7}{l}{not built yet} \\
-1--68 (.. DWC 21) & \multicolumn{7}{l}{not built yet} \\
-1--69 (.. SWG 8) & \multicolumn{7}{l}{not built yet} \\
-1--70 (.. VVAU 7) & \multicolumn{7}{l}{not built yet} \\
-1--71 (.. DWC 22) & \multicolumn{7}{l}{not built yet} \\
-1--72 (.. Thr 15) & \multicolumn{7}{l}{not built yet} \\
-1--73 (.. DWC 23) & \multicolumn{7}{l}{not built yet} \\
-1--74 (.. MVAU 8) & \multicolumn{7}{l}{not built yet} \\
-1--75 (.. Thr 16) & \multicolumn{7}{l}{not built yet} \\
-1--76 (.. Pad 8) & \multicolumn{7}{l}{not built yet} \\
-1--77 (.. DWC 24) & \multicolumn{7}{l}{not built yet} \\
-1--78 (.. SWG 9) & \multicolumn{7}{l}{not built yet} \\
-1--79 (.. VVAU 8) & \multicolumn{7}{l}{not built yet} \\
-1--80 (.. DWC 25) & \multicolumn{7}{l}{not built yet} \\
-1--81 (.. Thr 17) & \multicolumn{7}{l}{not built yet} \\
-1--82 (.. DWC 26) & \multicolumn{7}{l}{not built yet} \\
-1--83 (.. MVAU 9) & \multicolumn{7}{l}{not built yet} \\
-1--84 (.. Thr 18) & \multicolumn{7}{l}{not built yet} \\
-1--85 (.. Pad 9) & \multicolumn{7}{l}{not built yet} \\
-1--86 (.. DWC 27) & \multicolumn{7}{l}{not built yet} \\
-1--87 (.. SWG 10) & \multicolumn{7}{l}{not built yet} \\
-1--88 (.. VVAU 9) & \multicolumn{7}{l}{not built yet} \\
-1--89 (.. DWC 28) & \multicolumn{7}{l}{not built yet} \\
-1--90 (.. Thr 19) & \multicolumn{7}{l}{not built yet} \\
-1--91 (.. DWC 29) & \multicolumn{7}{l}{not built yet} \\
-1--92 (.. MVAU 10) & \multicolumn{7}{l}{not built yet} \\
-1--93 (.. Thr 20) & \multicolumn{7}{l}{not built yet} \\
-1--94 (.. Pad 10) & \multicolumn{7}{l}{not built yet} \\
-1--95 (.. DWC 30) & \multicolumn{7}{l}{not built yet} \\
-1--96 (.. SWG 11) & \multicolumn{7}{l}{not built yet} \\
-1--97 (.. VVAU 10) & \multicolumn{7}{l}{not built yet} \\
-1--98 (.. DWC 31) & \multicolumn{7}{l}{not built yet} \\
-1--99 (.. Thr 21) & \multicolumn{7}{l}{not built yet} \\
-1--100 (.. DWC 32) & \multicolumn{7}{l}{not built yet} \\
-1--101 (.. MVAU 11) & \multicolumn{7}{l}{not built yet} \\
-1--102 (.. Thr 22) & \multicolumn{7}{l}{not built yet} \\
-1--103 (.. Pad 11) & \multicolumn{7}{l}{not built yet} \\
-1--104 (.. SWG 12) & \multicolumn{7}{l}{not built yet} \\
-1--105 (.. VVAU 11) & \multicolumn{7}{l}{not built yet} \\
-1--106 (.. Thr 23) & \multicolumn{7}{l}{not built yet} \\
-1--107 (.. DWC 33) & \multicolumn{7}{l}{not built yet} \\
-1--108 (.. MVAU 12) & \multicolumn{7}{l}{not built yet} \\
-1--109 (.. Thr 24) & \multicolumn{7}{l}{not built yet} \\
-1--110 (.. Pad 12) & \multicolumn{7}{l}{not built yet} \\
-1--111 (.. SWG 13) & \multicolumn{7}{l}{not built yet} \\
-1--112 (.. VVAU 12) & \multicolumn{7}{l}{not built yet} \\
-1--113 (.. Thr 25) & \multicolumn{7}{l}{not built yet} \\
-1--114 (.. DWC 34) & \multicolumn{7}{l}{not built yet} \\
-1--115 (.. MVAU 13) & \multicolumn{7}{l}{not built yet} \\
-1--116 (.. DWC 35) & \multicolumn{7}{l}{not built yet} \\
-1--117 (.. Thr 26) & \multicolumn{7}{l}{not built yet} \\
-1--118 (.. Pool 0) & \multicolumn{7}{l}{not built yet} \\
-1--119 (.. MVAU 0) & \multicolumn{7}{l}{not built yet} \\
-1--120 (.. DWC 36) & \multicolumn{7}{l}{not built yet} \\
-1--121 (.. ElementwiseAdd 0) & \multicolumn{7}{l}{not built yet} \\
-1--122 (whole model) & \multicolumn{7}{l}{not built yet} \\
+1 (SWG 0) & \multicolumn{11}{l}{not built yet} \\
+1--2 (.. DWC 0) & \multicolumn{11}{l}{not built yet} \\
+1--3 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
+1--4 (.. Thr 0) & \multicolumn{11}{l}{not built yet} \\
+1--5 (.. DWC 1) & \multicolumn{11}{l}{not built yet} \\
+1--6 (.. Pad 0) & \multicolumn{11}{l}{not built yet} \\
+1--7 (.. SWG 1) & \multicolumn{11}{l}{not built yet} \\
+1--8 (.. VVAU 0) & \multicolumn{11}{l}{not built yet} \\
+1--9 (.. DWC 2) & \multicolumn{11}{l}{not built yet} \\
+1--10 (.. Thr 1) & \multicolumn{11}{l}{not built yet} \\
+1--11 (.. DWC 3) & \multicolumn{11}{l}{not built yet} \\
+1--12 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--13 (.. Thr 2) & \multicolumn{11}{l}{not built yet} \\
+1--14 (.. DWC 4) & \multicolumn{11}{l}{not built yet} \\
+1--15 (.. Pad 1) & \multicolumn{11}{l}{not built yet} \\
+1--16 (.. DWC 5) & \multicolumn{11}{l}{not built yet} \\
+1--17 (.. SWG 2) & \multicolumn{11}{l}{not built yet} \\
+1--18 (.. VVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--19 (.. DWC 6) & \multicolumn{11}{l}{not built yet} \\
+1--20 (.. Thr 3) & \multicolumn{11}{l}{not built yet} \\
+1--21 (.. DWC 7) & \multicolumn{11}{l}{not built yet} \\
+1--22 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
+1--23 (.. Thr 4) & \multicolumn{11}{l}{not built yet} \\
+1--24 (.. Pad 2) & \multicolumn{11}{l}{not built yet} \\
+1--25 (.. DWC 8) & \multicolumn{11}{l}{not built yet} \\
+1--26 (.. SWG 3) & \multicolumn{11}{l}{not built yet} \\
+1--27 (.. VVAU 2) & \multicolumn{11}{l}{not built yet} \\
+1--28 (.. DWC 9) & \multicolumn{11}{l}{not built yet} \\
+1--29 (.. Thr 5) & \multicolumn{11}{l}{not built yet} \\
+1--30 (.. DWC 10) & \multicolumn{11}{l}{not built yet} \\
+1--31 (.. MVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--32 (.. Thr 6) & \multicolumn{11}{l}{not built yet} \\
+1--33 (.. Pad 3) & \multicolumn{11}{l}{not built yet} \\
+1--34 (.. DWC 11) & \multicolumn{11}{l}{not built yet} \\
+1--35 (.. SWG 4) & \multicolumn{11}{l}{not built yet} \\
+1--36 (.. VVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--37 (.. Thr 7) & \multicolumn{11}{l}{not built yet} \\
+1--38 (.. DWC 12) & \multicolumn{11}{l}{not built yet} \\
+1--39 (.. MVAU 4) & \multicolumn{11}{l}{not built yet} \\
+1--40 (.. DWC 13) & \multicolumn{11}{l}{not built yet} \\
+1--41 (.. Thr 8) & \multicolumn{11}{l}{not built yet} \\
+1--42 (.. Pad 4) & \multicolumn{11}{l}{not built yet} \\
+1--43 (.. DWC 14) & \multicolumn{11}{l}{not built yet} \\
+1--44 (.. SWG 5) & \multicolumn{11}{l}{not built yet} \\
+1--45 (.. VVAU 4) & \multicolumn{11}{l}{not built yet} \\
+1--46 (.. Thr 9) & \multicolumn{11}{l}{not built yet} \\
+1--47 (.. DWC 15) & \multicolumn{11}{l}{not built yet} \\
+1--48 (.. MVAU 5) & \multicolumn{11}{l}{not built yet} \\
+1--49 (.. DWC 16) & \multicolumn{11}{l}{not built yet} \\
+1--50 (.. Thr 10) & \multicolumn{11}{l}{not built yet} \\
+1--51 (.. Pad 5) & \multicolumn{11}{l}{not built yet} \\
+1--52 (.. SWG 6) & \multicolumn{11}{l}{not built yet} \\
+1--53 (.. VVAU 5) & \multicolumn{11}{l}{not built yet} \\
+1--54 (.. Thr 11) & \multicolumn{11}{l}{not built yet} \\
+1--55 (.. DWC 17) & \multicolumn{11}{l}{not built yet} \\
+1--56 (.. MVAU 6) & \multicolumn{11}{l}{not built yet} \\
+1--57 (.. Thr 12) & \multicolumn{11}{l}{not built yet} \\
+1--58 (.. Pad 6) & \multicolumn{11}{l}{not built yet} \\
+1--59 (.. DWC 18) & \multicolumn{11}{l}{not built yet} \\
+1--60 (.. SWG 7) & \multicolumn{11}{l}{not built yet} \\
+1--61 (.. VVAU 6) & \multicolumn{11}{l}{not built yet} \\
+1--62 (.. DWC 19) & \multicolumn{11}{l}{not built yet} \\
+1--63 (.. Thr 13) & \multicolumn{11}{l}{not built yet} \\
+1--64 (.. DWC 20) & \multicolumn{11}{l}{not built yet} \\
+1--65 (.. MVAU 7) & \multicolumn{11}{l}{not built yet} \\
+1--66 (.. Thr 14) & \multicolumn{11}{l}{not built yet} \\
+1--67 (.. Pad 7) & 100 & 50.0 & 47.7 & 21.2 & 0.0 & 89.5 & 595 & 306 & 203 & 85 & 1189 \\
+1--68 (.. DWC 21) & \multicolumn{11}{l}{not built yet} \\
+1--69 (.. SWG 8) & \multicolumn{11}{l}{not built yet} \\
+1--70 (.. VVAU 7) & \multicolumn{11}{l}{not built yet} \\
+1--71 (.. DWC 22) & \multicolumn{11}{l}{not built yet} \\
+1--72 (.. Thr 15) & \multicolumn{11}{l}{not built yet} \\
+1--73 (.. DWC 23) & \multicolumn{11}{l}{failed\_before\_flow} \\
+1--74 (.. MVAU 8) & \multicolumn{11}{l}{not built yet} \\
+1--75 (.. Thr 16) & \multicolumn{11}{l}{not built yet} \\
+1--76 (.. Pad 8) & \multicolumn{11}{l}{not built yet} \\
+1--77 (.. DWC 24) & \multicolumn{11}{l}{not built yet} \\
+1--78 (.. SWG 9) & \multicolumn{11}{l}{not built yet} \\
+1--79 (.. VVAU 8) & 100 & 60.4 & 58.3 & 27.7 & 0.0 & 94.7 & 680 & 355 & 269 & 93 & 1397 \\
+1--80 (.. DWC 25) & \multicolumn{11}{l}{not built yet} \\
+1--81 (.. Thr 17) & \multicolumn{11}{l}{not built yet} \\
+1--82 (.. DWC 26) & \multicolumn{11}{l}{not built yet} \\
+1--83 (.. MVAU 9) & \multicolumn{11}{l}{not built yet} \\
+1--84 (.. Thr 18) & \multicolumn{11}{l}{not built yet} \\
+1--85 (.. Pad 9) & \multicolumn{11}{l}{failed\_before\_flow} \\
+1--86 (.. DWC 27) & \multicolumn{11}{l}{not built yet} \\
+1--87 (.. SWG 10) & \multicolumn{11}{l}{not built yet} \\
+1--88 (.. VVAU 9) & \multicolumn{11}{l}{not built yet} \\
+1--89 (.. DWC 28) & \multicolumn{11}{l}{not built yet} \\
+1--90 (.. Thr 19) & \multicolumn{11}{l}{not built yet} \\
+1--91 (.. DWC 29) & \multicolumn{11}{l}{not built yet} \\
+1--92 (.. MVAU 10) & \multicolumn{11}{l}{synth\_failed} \\
+1--93 (.. Thr 20) & \multicolumn{11}{l}{not built yet} \\
+1--94 (.. Pad 10) & \multicolumn{11}{l}{not built yet} \\
+1--95 (.. DWC 30) & \multicolumn{11}{l}{not built yet} \\
+1--96 (.. SWG 11) & \multicolumn{11}{l}{not built yet} \\
+1--97 (.. VVAU 10) & \multicolumn{11}{l}{not built yet} \\
+1--98 (.. DWC 31) & \multicolumn{11}{l}{synth\_failed} \\
+1--99 (.. Thr 21) & \multicolumn{11}{l}{not built yet} \\
+1--100 (.. DWC 32) & \multicolumn{11}{l}{not built yet} \\
+1--101 (.. MVAU 11) & \multicolumn{11}{l}{not built yet} \\
+1--102 (.. Thr 22) & \multicolumn{11}{l}{not built yet} \\
+1--103 (.. Pad 11) & \multicolumn{11}{l}{not built yet} \\
+1--104 (.. SWG 12) & \multicolumn{11}{l}{not built yet} \\
+1--105 (.. VVAU 11) & \multicolumn{11}{l}{not built yet} \\
+1--106 (.. Thr 23) & \multicolumn{11}{l}{not built yet} \\
+1--107 (.. DWC 33) & \multicolumn{11}{l}{not built yet} \\
+1--108 (.. MVAU 12) & \multicolumn{11}{l}{not built yet} \\
+1--109 (.. Thr 24) & \multicolumn{11}{l}{not built yet} \\
+1--110 (.. Pad 12) & \multicolumn{11}{l}{not built yet} \\
+1--111 (.. SWG 13) & \multicolumn{11}{l}{not built yet} \\
+1--112 (.. VVAU 12) & \multicolumn{11}{l}{not built yet} \\
+1--113 (.. Thr 25) & \multicolumn{11}{l}{not built yet} \\
+1--114 (.. DWC 34) & \multicolumn{11}{l}{not built yet} \\
+1--115 (.. MVAU 13) & \multicolumn{11}{l}{not built yet} \\
+1--116 (.. DWC 35) & \multicolumn{11}{l}{not built yet} \\
+1--117 (.. Thr 26) & \multicolumn{11}{l}{not built yet} \\
+1--118 (.. Pool 0) & \multicolumn{11}{l}{not built yet} \\
+1--119 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
+1--120 (.. DWC 36) & \multicolumn{11}{l}{not built yet} \\
+1--121 (.. ElementwiseAdd 0) & \multicolumn{11}{l}{not built yet} \\
+1--122 (whole model) & 100 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 995 & 842 & 517 & 268 & 2621 \\
 \bottomrule
 \end{tabular}
 \caption{mobilenet\_v1, optimizer, target = manual throughput, incremental build (first k nodes): resources relative to the whole model's (100\,\% = the whole model of this folding) and time per step.}
@@ -1554,38 +1582,38 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--64 (.. DWC 20) & \multicolumn{11}{l}{not built yet} \\
 1--65 (.. MVAU 7) & \multicolumn{11}{l}{not built yet} \\
 1--66 (.. Thr 14) & \multicolumn{11}{l}{not built yet} \\
-1--67 (.. Pad 7) & \multicolumn{11}{l}{not built yet} \\
+1--67 (.. Pad 7) & 50.0 & 60 & 36 & 39 & 32 & 45 & 1.2 & 0.7 & 0.8 & 0.6 & 0.9 \\
 1--68 (.. DWC 21) & \multicolumn{11}{l}{not built yet} \\
 1--69 (.. SWG 8) & \multicolumn{11}{l}{not built yet} \\
 1--70 (.. VVAU 7) & \multicolumn{11}{l}{not built yet} \\
 1--71 (.. DWC 22) & \multicolumn{11}{l}{not built yet} \\
 1--72 (.. Thr 15) & \multicolumn{11}{l}{not built yet} \\
-1--73 (.. DWC 23) & \multicolumn{11}{l}{not built yet} \\
+1--73 (.. DWC 23) & \multicolumn{11}{l}{failed\_before\_flow} \\
 1--74 (.. MVAU 8) & \multicolumn{11}{l}{not built yet} \\
 1--75 (.. Thr 16) & \multicolumn{11}{l}{not built yet} \\
 1--76 (.. Pad 8) & \multicolumn{11}{l}{not built yet} \\
 1--77 (.. DWC 24) & \multicolumn{11}{l}{not built yet} \\
 1--78 (.. SWG 9) & \multicolumn{11}{l}{not built yet} \\
-1--79 (.. VVAU 8) & \multicolumn{11}{l}{not built yet} \\
+1--79 (.. VVAU 8) & 60.4 & 68 & 42 & 52 & 35 & 53 & 1.1 & 0.7 & 0.9 & 0.6 & 0.9 \\
 1--80 (.. DWC 25) & \multicolumn{11}{l}{not built yet} \\
 1--81 (.. Thr 17) & \multicolumn{11}{l}{not built yet} \\
 1--82 (.. DWC 26) & \multicolumn{11}{l}{not built yet} \\
 1--83 (.. MVAU 9) & \multicolumn{11}{l}{not built yet} \\
 1--84 (.. Thr 18) & \multicolumn{11}{l}{not built yet} \\
-1--85 (.. Pad 9) & \multicolumn{11}{l}{not built yet} \\
+1--85 (.. Pad 9) & \multicolumn{11}{l}{failed\_before\_flow} \\
 1--86 (.. DWC 27) & \multicolumn{11}{l}{not built yet} \\
 1--87 (.. SWG 10) & \multicolumn{11}{l}{not built yet} \\
 1--88 (.. VVAU 9) & \multicolumn{11}{l}{not built yet} \\
 1--89 (.. DWC 28) & \multicolumn{11}{l}{not built yet} \\
 1--90 (.. Thr 19) & \multicolumn{11}{l}{not built yet} \\
 1--91 (.. DWC 29) & \multicolumn{11}{l}{not built yet} \\
-1--92 (.. MVAU 10) & \multicolumn{11}{l}{not built yet} \\
+1--92 (.. MVAU 10) & \multicolumn{11}{l}{synth\_failed} \\
 1--93 (.. Thr 20) & \multicolumn{11}{l}{not built yet} \\
 1--94 (.. Pad 10) & \multicolumn{11}{l}{not built yet} \\
 1--95 (.. DWC 30) & \multicolumn{11}{l}{not built yet} \\
 1--96 (.. SWG 11) & \multicolumn{11}{l}{not built yet} \\
 1--97 (.. VVAU 10) & \multicolumn{11}{l}{not built yet} \\
-1--98 (.. DWC 31) & \multicolumn{11}{l}{not built yet} \\
+1--98 (.. DWC 31) & \multicolumn{11}{l}{synth\_failed} \\
 1--99 (.. Thr 21) & \multicolumn{11}{l}{not built yet} \\
 1--100 (.. DWC 32) & \multicolumn{11}{l}{not built yet} \\
 1--101 (.. MVAU 11) & \multicolumn{11}{l}{not built yet} \\
@@ -1609,11 +1637,26 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--119 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
 1--120 (.. DWC 36) & \multicolumn{11}{l}{not built yet} \\
 1--121 (.. ElementwiseAdd 0) & \multicolumn{11}{l}{not built yet} \\
-1--122 (whole model) & \multicolumn{11}{l}{not built yet} \\
+1--122 (whole model) & 100.0 & 100 & 100 & 100 & 100 & 100 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 \bottomrule
 \end{tabular}
 \caption{mobilenet\_v1, optimizer, target = manual throughput, incremental build (first k nodes): time relative to the whole model's, and that relative time divided by the relative LUT count (1 = the time is proportional to the LUTs; $>$1 = slower than its share of the LUTs). Build LUT: all LUTs of the build, DMAs included.}
 \end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=66.4, xmax=122.6]
+\addplot[fill=csynth, draw=none] coordinates {(67,595.2) (79,679.8) (122,995.2)};
+\addplot[fill=cplace, draw=none] coordinates {(67,305.7) (79,355.4) (122,842.0)};
+\addplot[fill=croute, draw=none] coordinates {(67,202.6) (79,269.2) (122,516.6)};
+\addplot[fill=cbitstream, draw=none] coordinates {(67,85.2) (79,92.9) (122,267.5)};
+\legend{synthesis, place, route, bitstream}
+\end{axis}
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=66.4, xmax=122.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(67,4.627) (79,5.590) (122,9.252)};
+\end{axis}
+\end{tikzpicture}
+\caption{mobilenet\_v1, optimizer, target = manual throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 122: the whole model); line: its LUTs in percent of the device (right axis).}
+\end{figure}
 \clearpage
 \subsection*{optimizer, maximize throughput}
 \begin{table}[H]\centering\small

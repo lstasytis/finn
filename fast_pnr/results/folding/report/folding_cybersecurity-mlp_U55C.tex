@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: cybersecurity-mlp on the U55C}
-\noindent Generated 2026-12-09 09:44; 7 of 23 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{5e0c39fe0}, Vivado 2024.2.
+\noindent Generated 2026-12-09 16:32; 7 of 23 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{00134fdff}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{cybersecurity\_folding\_config\_AUP-ZU3\_8GB.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
