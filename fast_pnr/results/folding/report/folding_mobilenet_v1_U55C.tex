@@ -13,7 +13,7 @@
 \definecolor{cbitstream}{HTML}{EDA100}
 \begin{document}
 \section*{Folding benchmark: mobilenet\_v1 on the U55C}
-\noindent Generated 2026-12-09 17:04; 7 of 799 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{a6c9d609f}, Vivado 2024.2.
+\noindent Generated 2026-12-09 19:05; 21 of 799 builds finished with a met clock. FINN for the folding: \texttt{sync/set-folding-optimizer-dev-a79fa908} at \texttt{005af93c1}; build flow: \texttt{feature/rapidwright-islands} at \texttt{d3620f61c}, Vivado 2024.2.
 
 \paragraph{What is built.} The model is folded three ways: \emph{manual} = the committed folding of \texttt{tests/benchmark} (\texttt{mobilenet\_folding\_config\_U55C.json}); \emph{target} = the folding optimizer (\texttt{folding\_style="optimizer"}, default flags, seed 1) with the manual folding's estimated throughput as \texttt{target\_fps}; \emph{maximize} = the optimizer without a target (maximum throughput within the U55C's resource budget). Of every folding, the whole model, every node alone and every prefix of the first $k$ nodes is built to a bitstream. A node is a node of the folded dataflow graph other than a stream FIFO; the FIFOs (sized for the whole model) stay with the node they feed.
 
@@ -61,7 +61,7 @@ target & 995 & 842 & 517 & 268 & 2621 & 314 \\
 \begin{axis}[width=0.8\textwidth, height=7cm, xlabel={LUTs of the build}, ylabel={Vivado time (s), sum of the four steps}, xmin=0, ymin=0, legend pos=south east, legend style={font=\small}, grid=major, grid style={gray!20}]
 \addplot[only marks, mark=*, color=cplace, mark size=1.8pt] coordinates {(263774,3761.5)};
 \addlegendentry{manual}
-\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(55101,1072.5) (60321,1188.7) (72876,1397.3) (78173,1481.9) (87399,1627.7) (120621,2621.3)};
+\addplot[only marks, mark=square*, color=csynth, mark size=1.8pt] coordinates {(7558,371.0) (11610,446.1) (15093,507.2) (19959,562.7) (28149,718.6) (31297,777.9) (34567,842.3) (41671,912.6) (48672,1025.2) (55101,1072.5) (60321,1188.7) (72876,1397.3) (78173,1481.9) (87399,1627.7) (87659,1611.7) (89794,1649.0) (99941,1906.2) (106659,1911.7) (118206,2559.4) (120621,2621.3)};
 \addlegendentry{target}
 \end{axis}
 \end{tikzpicture}
@@ -1389,56 +1389,56 @@ nodes & MHz & LUT & FF & BRAM36 & DSP & URAM & synth. & place & route & bitstr. 
 1--3 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
 1--4 (.. Thr 0) & \multicolumn{11}{l}{not built yet} \\
 1--5 (.. DWC 1) & \multicolumn{11}{l}{not built yet} \\
-1--6 (.. Pad 0) & \multicolumn{11}{l}{not built yet} \\
+1--6 (.. Pad 0) & 100 & 6.3 & 9.8 & 2.1 & 0.0 & 73.7 & 152 & 151 & 40 & 28 & 371 \\
 1--7 (.. SWG 1) & \multicolumn{11}{l}{not built yet} \\
 1--8 (.. VVAU 0) & \multicolumn{11}{l}{not built yet} \\
 1--9 (.. DWC 2) & \multicolumn{11}{l}{not built yet} \\
 1--10 (.. Thr 1) & \multicolumn{11}{l}{not built yet} \\
 1--11 (.. DWC 3) & \multicolumn{11}{l}{not built yet} \\
-1--12 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--12 (.. MVAU 1) & 100 & 9.6 & 13.7 & 3.3 & 0.0 & 78.9 & 171 & 174 & 69 & 32 & 446 \\
 1--13 (.. Thr 2) & \multicolumn{11}{l}{not built yet} \\
 1--14 (.. DWC 4) & \multicolumn{11}{l}{not built yet} \\
 1--15 (.. Pad 1) & \multicolumn{11}{l}{not built yet} \\
 1--16 (.. DWC 5) & \multicolumn{11}{l}{not built yet} \\
 1--17 (.. SWG 2) & \multicolumn{11}{l}{not built yet} \\
-1--18 (.. VVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--18 (.. VVAU 1) & 100 & 12.5 & 15.7 & 3.5 & 0.0 & 84.2 & 215 & 188 & 70 & 35 & 507 \\
 1--19 (.. DWC 6) & \multicolumn{11}{l}{not built yet} \\
 1--20 (.. Thr 3) & \multicolumn{11}{l}{not built yet} \\
 1--21 (.. DWC 7) & \multicolumn{11}{l}{not built yet} \\
 1--22 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
 1--23 (.. Thr 4) & \multicolumn{11}{l}{not built yet} \\
-1--24 (.. Pad 2) & \multicolumn{11}{l}{not built yet} \\
+1--24 (.. Pad 2) & 100 & 16.5 & 17.3 & 4.8 & 0.0 & 84.2 & 250 & 193 & 79 & 41 & 563 \\
 1--25 (.. DWC 8) & \multicolumn{11}{l}{not built yet} \\
 1--26 (.. SWG 3) & \multicolumn{11}{l}{not built yet} \\
 1--27 (.. VVAU 2) & \multicolumn{11}{l}{not built yet} \\
 1--28 (.. DWC 9) & \multicolumn{11}{l}{not built yet} \\
 1--29 (.. Thr 5) & \multicolumn{11}{l}{not built yet} \\
 1--30 (.. DWC 10) & \multicolumn{11}{l}{not built yet} \\
-1--31 (.. MVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--31 (.. MVAU 3) & 100 & 23.3 & 25.3 & 6.4 & 0.0 & 84.2 & 342 & 211 & 119 & 46 & 719 \\
 1--32 (.. Thr 6) & \multicolumn{11}{l}{not built yet} \\
 1--33 (.. Pad 3) & \multicolumn{11}{l}{not built yet} \\
 1--34 (.. DWC 11) & \multicolumn{11}{l}{not built yet} \\
 1--35 (.. SWG 4) & \multicolumn{11}{l}{not built yet} \\
 1--36 (.. VVAU 3) & \multicolumn{11}{l}{not built yet} \\
-1--37 (.. Thr 7) & \multicolumn{11}{l}{not built yet} \\
+1--37 (.. Thr 7) & 100 & 25.9 & 26.8 & 7.4 & 0.0 & 84.2 & 379 & 224 & 123 & 51 & 778 \\
 1--38 (.. DWC 12) & \multicolumn{11}{l}{not built yet} \\
 1--39 (.. MVAU 4) & \multicolumn{11}{l}{not built yet} \\
 1--40 (.. DWC 13) & \multicolumn{11}{l}{not built yet} \\
 1--41 (.. Thr 8) & \multicolumn{11}{l}{not built yet} \\
 1--42 (.. Pad 4) & \multicolumn{11}{l}{not built yet} \\
-1--43 (.. DWC 14) & \multicolumn{11}{l}{not built yet} \\
+1--43 (.. DWC 14) & 100 & 28.7 & 29.7 & 8.5 & 0.0 & 86.8 & 419 & 233 & 136 & 53 & 842 \\
 1--44 (.. SWG 5) & \multicolumn{11}{l}{not built yet} \\
 1--45 (.. VVAU 4) & \multicolumn{11}{l}{not built yet} \\
 1--46 (.. Thr 9) & \multicolumn{11}{l}{not built yet} \\
 1--47 (.. DWC 15) & \multicolumn{11}{l}{not built yet} \\
 1--48 (.. MVAU 5) & \multicolumn{11}{l}{not built yet} \\
-1--49 (.. DWC 16) & \multicolumn{11}{l}{not built yet} \\
+1--49 (.. DWC 16) & 100 & 34.5 & 35.1 & 10.9 & 0.0 & 86.8 & 454 & 248 & 150 & 61 & 913 \\
 1--50 (.. Thr 10) & \multicolumn{11}{l}{not built yet} \\
 1--51 (.. Pad 5) & \multicolumn{11}{l}{not built yet} \\
 1--52 (.. SWG 6) & \multicolumn{11}{l}{not built yet} \\
 1--53 (.. VVAU 5) & \multicolumn{11}{l}{not built yet} \\
 1--54 (.. Thr 11) & \multicolumn{11}{l}{not built yet} \\
-1--55 (.. DWC 17) & \multicolumn{11}{l}{not built yet} \\
+1--55 (.. DWC 17) & 100 & 40.4 & 36.7 & 11.9 & 0.0 & 86.8 & 494 & 277 & 185 & 69 & 1025 \\
 1--56 (.. MVAU 6) & \multicolumn{11}{l}{not built yet} \\
 1--57 (.. Thr 12) & \multicolumn{11}{l}{not built yet} \\
 1--58 (.. Pad 6) & \multicolumn{11}{l}{not built yet} \\
@@ -1478,28 +1478,28 @@ nodes & MHz & LUT & FF & BRAM36 & DSP & URAM & synth. & place & route & bitstr. 
 1--92 (.. MVAU 10) & 100 & 72.5 & 74.5 & 39.4 & 0.0 & 97.4 & 793 & 408 & 308 & 118 & 1628 \\
 1--93 (.. Thr 20) & \multicolumn{11}{l}{not built yet} \\
 1--94 (.. Pad 10) & \multicolumn{11}{l}{not built yet} \\
-1--95 (.. DWC 30) & \multicolumn{11}{l}{not built yet} \\
+1--95 (.. DWC 30) & 100 & 72.7 & 75.0 & 40.0 & 0.0 & 100.0 & 796 & 400 & 298 & 118 & 1612 \\
 1--96 (.. SWG 11) & \multicolumn{11}{l}{not built yet} \\
 1--97 (.. VVAU 10) & \multicolumn{11}{l}{not built yet} \\
-1--98 (.. DWC 31) & \multicolumn{11}{l}{synth\_failed} \\
+1--98 (.. DWC 31) & 100 & 74.4 & 74.8 & 40.2 & 0.0 & 100.0 & 819 & 412 & 298 & 119 & 1649 \\
 1--99 (.. Thr 21) & \multicolumn{11}{l}{not built yet} \\
 1--100 (.. DWC 32) & \multicolumn{11}{l}{not built yet} \\
 1--101 (.. MVAU 11) & \multicolumn{11}{l}{not built yet} \\
 1--102 (.. Thr 22) & \multicolumn{11}{l}{not built yet} \\
 1--103 (.. Pad 11) & \multicolumn{11}{l}{not built yet} \\
-1--104 (.. SWG 12) & \multicolumn{11}{l}{not built yet} \\
+1--104 (.. SWG 12) & 100 & 82.9 & 82.5 & 46.2 & 0.0 & 100.0 & 869 & 471 & 436 & 130 & 1906 \\
 1--105 (.. VVAU 11) & \multicolumn{11}{l}{not built yet} \\
 1--106 (.. Thr 23) & \multicolumn{11}{l}{not built yet} \\
 1--107 (.. DWC 33) & \multicolumn{11}{l}{not built yet} \\
 1--108 (.. MVAU 12) & \multicolumn{11}{l}{not built yet} \\
 1--109 (.. Thr 24) & \multicolumn{11}{l}{not built yet} \\
-1--110 (.. Pad 12) & \multicolumn{11}{l}{not built yet} \\
+1--110 (.. Pad 12) & 100 & 88.4 & 88.4 & 57.7 & 0.0 & 100.0 & 912 & 482 & 372 & 146 & 1912 \\
 1--111 (.. SWG 13) & \multicolumn{11}{l}{not built yet} \\
 1--112 (.. VVAU 12) & \multicolumn{11}{l}{not built yet} \\
 1--113 (.. Thr 25) & \multicolumn{11}{l}{not built yet} \\
 1--114 (.. DWC 34) & \multicolumn{11}{l}{not built yet} \\
 1--115 (.. MVAU 13) & \multicolumn{11}{l}{not built yet} \\
-1--116 (.. DWC 35) & \multicolumn{11}{l}{not built yet} \\
+1--116 (.. DWC 35) & 100 & 98.0 & 98.3 & 78.3 & 0.0 & 100.0 & 971 & 826 & 489 & 273 & 2559 \\
 1--117 (.. Thr 26) & \multicolumn{11}{l}{not built yet} \\
 1--118 (.. Pool 0) & \multicolumn{11}{l}{not built yet} \\
 1--119 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
@@ -1521,56 +1521,56 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--3 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
 1--4 (.. Thr 0) & \multicolumn{11}{l}{not built yet} \\
 1--5 (.. DWC 1) & \multicolumn{11}{l}{not built yet} \\
-1--6 (.. Pad 0) & \multicolumn{11}{l}{not built yet} \\
+1--6 (.. Pad 0) & 6.3 & 15 & 18 & 8 & 10 & 14 & 2.4 & 2.9 & 1.2 & 1.6 & 2.3 \\
 1--7 (.. SWG 1) & \multicolumn{11}{l}{not built yet} \\
 1--8 (.. VVAU 0) & \multicolumn{11}{l}{not built yet} \\
 1--9 (.. DWC 2) & \multicolumn{11}{l}{not built yet} \\
 1--10 (.. Thr 1) & \multicolumn{11}{l}{not built yet} \\
 1--11 (.. DWC 3) & \multicolumn{11}{l}{not built yet} \\
-1--12 (.. MVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--12 (.. MVAU 1) & 9.6 & 17 & 21 & 13 & 12 & 17 & 1.8 & 2.2 & 1.4 & 1.2 & 1.8 \\
 1--13 (.. Thr 2) & \multicolumn{11}{l}{not built yet} \\
 1--14 (.. DWC 4) & \multicolumn{11}{l}{not built yet} \\
 1--15 (.. Pad 1) & \multicolumn{11}{l}{not built yet} \\
 1--16 (.. DWC 5) & \multicolumn{11}{l}{not built yet} \\
 1--17 (.. SWG 2) & \multicolumn{11}{l}{not built yet} \\
-1--18 (.. VVAU 1) & \multicolumn{11}{l}{not built yet} \\
+1--18 (.. VVAU 1) & 12.5 & 22 & 22 & 14 & 13 & 19 & 1.7 & 1.8 & 1.1 & 1.0 & 1.5 \\
 1--19 (.. DWC 6) & \multicolumn{11}{l}{not built yet} \\
 1--20 (.. Thr 3) & \multicolumn{11}{l}{not built yet} \\
 1--21 (.. DWC 7) & \multicolumn{11}{l}{not built yet} \\
 1--22 (.. MVAU 2) & \multicolumn{11}{l}{not built yet} \\
 1--23 (.. Thr 4) & \multicolumn{11}{l}{not built yet} \\
-1--24 (.. Pad 2) & \multicolumn{11}{l}{not built yet} \\
+1--24 (.. Pad 2) & 16.5 & 25 & 23 & 15 & 15 & 21 & 1.5 & 1.4 & 0.9 & 0.9 & 1.3 \\
 1--25 (.. DWC 8) & \multicolumn{11}{l}{not built yet} \\
 1--26 (.. SWG 3) & \multicolumn{11}{l}{not built yet} \\
 1--27 (.. VVAU 2) & \multicolumn{11}{l}{not built yet} \\
 1--28 (.. DWC 9) & \multicolumn{11}{l}{not built yet} \\
 1--29 (.. Thr 5) & \multicolumn{11}{l}{not built yet} \\
 1--30 (.. DWC 10) & \multicolumn{11}{l}{not built yet} \\
-1--31 (.. MVAU 3) & \multicolumn{11}{l}{not built yet} \\
+1--31 (.. MVAU 3) & 23.3 & 34 & 25 & 23 & 17 & 27 & 1.5 & 1.1 & 1.0 & 0.7 & 1.2 \\
 1--32 (.. Thr 6) & \multicolumn{11}{l}{not built yet} \\
 1--33 (.. Pad 3) & \multicolumn{11}{l}{not built yet} \\
 1--34 (.. DWC 11) & \multicolumn{11}{l}{not built yet} \\
 1--35 (.. SWG 4) & \multicolumn{11}{l}{not built yet} \\
 1--36 (.. VVAU 3) & \multicolumn{11}{l}{not built yet} \\
-1--37 (.. Thr 7) & \multicolumn{11}{l}{not built yet} \\
+1--37 (.. Thr 7) & 25.9 & 38 & 27 & 24 & 19 & 30 & 1.5 & 1.0 & 0.9 & 0.7 & 1.1 \\
 1--38 (.. DWC 12) & \multicolumn{11}{l}{not built yet} \\
 1--39 (.. MVAU 4) & \multicolumn{11}{l}{not built yet} \\
 1--40 (.. DWC 13) & \multicolumn{11}{l}{not built yet} \\
 1--41 (.. Thr 8) & \multicolumn{11}{l}{not built yet} \\
 1--42 (.. Pad 4) & \multicolumn{11}{l}{not built yet} \\
-1--43 (.. DWC 14) & \multicolumn{11}{l}{not built yet} \\
+1--43 (.. DWC 14) & 28.7 & 42 & 28 & 26 & 20 & 32 & 1.5 & 1.0 & 0.9 & 0.7 & 1.1 \\
 1--44 (.. SWG 5) & \multicolumn{11}{l}{not built yet} \\
 1--45 (.. VVAU 4) & \multicolumn{11}{l}{not built yet} \\
 1--46 (.. Thr 9) & \multicolumn{11}{l}{not built yet} \\
 1--47 (.. DWC 15) & \multicolumn{11}{l}{not built yet} \\
 1--48 (.. MVAU 5) & \multicolumn{11}{l}{not built yet} \\
-1--49 (.. DWC 16) & \multicolumn{11}{l}{not built yet} \\
+1--49 (.. DWC 16) & 34.5 & 46 & 29 & 29 & 23 & 35 & 1.3 & 0.9 & 0.8 & 0.7 & 1.0 \\
 1--50 (.. Thr 10) & \multicolumn{11}{l}{not built yet} \\
 1--51 (.. Pad 5) & \multicolumn{11}{l}{not built yet} \\
 1--52 (.. SWG 6) & \multicolumn{11}{l}{not built yet} \\
 1--53 (.. VVAU 5) & \multicolumn{11}{l}{not built yet} \\
 1--54 (.. Thr 11) & \multicolumn{11}{l}{not built yet} \\
-1--55 (.. DWC 17) & \multicolumn{11}{l}{not built yet} \\
+1--55 (.. DWC 17) & 40.4 & 50 & 33 & 36 & 26 & 39 & 1.2 & 0.8 & 0.9 & 0.6 & 1.0 \\
 1--56 (.. MVAU 6) & \multicolumn{11}{l}{not built yet} \\
 1--57 (.. Thr 12) & \multicolumn{11}{l}{not built yet} \\
 1--58 (.. Pad 6) & \multicolumn{11}{l}{not built yet} \\
@@ -1610,28 +1610,28 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 1--92 (.. MVAU 10) & 72.5 & 80 & 48 & 60 & 44 & 62 & 1.1 & 0.7 & 0.8 & 0.6 & 0.9 \\
 1--93 (.. Thr 20) & \multicolumn{11}{l}{not built yet} \\
 1--94 (.. Pad 10) & \multicolumn{11}{l}{not built yet} \\
-1--95 (.. DWC 30) & \multicolumn{11}{l}{not built yet} \\
+1--95 (.. DWC 30) & 72.7 & 80 & 47 & 58 & 44 & 61 & 1.1 & 0.7 & 0.8 & 0.6 & 0.8 \\
 1--96 (.. SWG 11) & \multicolumn{11}{l}{not built yet} \\
 1--97 (.. VVAU 10) & \multicolumn{11}{l}{not built yet} \\
-1--98 (.. DWC 31) & \multicolumn{11}{l}{synth\_failed} \\
+1--98 (.. DWC 31) & 74.4 & 82 & 49 & 58 & 45 & 63 & 1.1 & 0.7 & 0.8 & 0.6 & 0.8 \\
 1--99 (.. Thr 21) & \multicolumn{11}{l}{not built yet} \\
 1--100 (.. DWC 32) & \multicolumn{11}{l}{not built yet} \\
 1--101 (.. MVAU 11) & \multicolumn{11}{l}{not built yet} \\
 1--102 (.. Thr 22) & \multicolumn{11}{l}{not built yet} \\
 1--103 (.. Pad 11) & \multicolumn{11}{l}{not built yet} \\
-1--104 (.. SWG 12) & \multicolumn{11}{l}{not built yet} \\
+1--104 (.. SWG 12) & 82.9 & 87 & 56 & 84 & 49 & 73 & 1.1 & 0.7 & 1.0 & 0.6 & 0.9 \\
 1--105 (.. VVAU 11) & \multicolumn{11}{l}{not built yet} \\
 1--106 (.. Thr 23) & \multicolumn{11}{l}{not built yet} \\
 1--107 (.. DWC 33) & \multicolumn{11}{l}{not built yet} \\
 1--108 (.. MVAU 12) & \multicolumn{11}{l}{not built yet} \\
 1--109 (.. Thr 24) & \multicolumn{11}{l}{not built yet} \\
-1--110 (.. Pad 12) & \multicolumn{11}{l}{not built yet} \\
+1--110 (.. Pad 12) & 88.4 & 92 & 57 & 72 & 54 & 73 & 1.0 & 0.6 & 0.8 & 0.6 & 0.8 \\
 1--111 (.. SWG 13) & \multicolumn{11}{l}{not built yet} \\
 1--112 (.. VVAU 12) & \multicolumn{11}{l}{not built yet} \\
 1--113 (.. Thr 25) & \multicolumn{11}{l}{not built yet} \\
 1--114 (.. DWC 34) & \multicolumn{11}{l}{not built yet} \\
 1--115 (.. MVAU 13) & \multicolumn{11}{l}{not built yet} \\
-1--116 (.. DWC 35) & \multicolumn{11}{l}{not built yet} \\
+1--116 (.. DWC 35) & 98.0 & 98 & 98 & 95 & 102 & 98 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 \\
 1--117 (.. Thr 26) & \multicolumn{11}{l}{not built yet} \\
 1--118 (.. Pool 0) & \multicolumn{11}{l}{not built yet} \\
 1--119 (.. MVAU 0) & \multicolumn{11}{l}{not built yet} \\
@@ -1644,15 +1644,15 @@ nodes & (\%) & synth. & place & route & bitstr. & sum & synth. & place & route &
 \end{table}
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=60.4, xmax=122.6]
-\addplot[fill=csynth, draw=none] coordinates {(61,538.2) (67,595.2) (79,679.8) (85,729.3) (92,793.0) (122,995.2)};
-\addplot[fill=cplace, draw=none] coordinates {(61,289.2) (67,305.7) (79,355.4) (85,383.3) (92,408.3) (122,842.0)};
-\addplot[fill=croute, draw=none] coordinates {(61,170.4) (67,202.6) (79,269.2) (85,263.7) (92,308.1) (122,516.6)};
-\addplot[fill=cbitstream, draw=none] coordinates {(61,74.7) (67,85.2) (79,92.9) (85,105.6) (92,118.3) (122,267.5)};
+\begin{axis}[ybar stacked, bar width=9pt, width=0.62\textwidth, height=6.2cm, xlabel={first $k$ nodes}, ylabel={Vivado time (s)}, xtick=data, ymin=0, axis y line*=left, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\small}, xmin=5.4, xmax=122.6]
+\addplot[fill=csynth, draw=none] coordinates {(6,152.1) (12,170.9) (18,215.1) (24,250.0) (31,342.1) (37,379.4) (43,419.1) (49,454.0) (55,494.0) (61,538.2) (67,595.2) (79,679.8) (85,729.3) (92,793.0) (95,795.9) (98,819.1) (104,868.7) (110,912.4) (116,971.1) (122,995.2)};
+\addplot[fill=cplace, draw=none] coordinates {(6,151.4) (12,174.5) (18,187.6) (24,192.6) (31,211.1) (37,224.3) (43,233.4) (49,247.7) (55,276.6) (61,289.2) (67,305.7) (79,355.4) (85,383.3) (92,408.3) (95,399.8) (98,412.4) (104,471.0) (110,481.8) (116,826.2) (122,842.0)};
+\addplot[fill=croute, draw=none] coordinates {(6,40.0) (12,69.0) (18,69.9) (24,78.7) (31,119.4) (37,123.1) (43,136.4) (49,149.5) (55,185.4) (61,170.4) (67,202.6) (79,269.2) (85,263.7) (92,308.1) (95,298.2) (98,298.2) (104,436.5) (110,371.9) (116,488.9) (122,516.6)};
+\addplot[fill=cbitstream, draw=none] coordinates {(6,27.5) (12,31.7) (18,34.6) (24,41.4) (31,46.0) (37,51.1) (43,53.4) (49,61.4) (55,69.2) (61,74.7) (67,85.2) (79,92.9) (85,105.6) (92,118.3) (95,117.8) (98,119.3) (104,130.0) (110,145.6) (116,273.2) (122,267.5)};
 \legend{synthesis, place, route, bitstream}
 \end{axis}
-\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=60.4, xmax=122.6]
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(61,4.227) (67,4.627) (79,5.590) (85,5.996) (92,6.704) (122,9.252)};
+\begin{axis}[width=0.62\textwidth, height=6.2cm, axis y line*=right, axis x line=none, ymin=0, ylabel={device LUTs (\%)}, xmin=5.4, xmax=122.6]
+\addplot[black, mark=*, mark size=1.5pt] coordinates {(6,0.580) (12,0.891) (18,1.158) (24,1.531) (31,2.159) (37,2.401) (43,2.651) (49,3.196) (55,3.733) (61,4.227) (67,4.627) (79,5.590) (85,5.996) (92,6.704) (95,6.724) (98,6.888) (104,7.666) (110,8.181) (116,9.067) (122,9.252)};
 \end{axis}
 \end{tikzpicture}
 \caption{mobilenet\_v1, optimizer, target = manual throughput: incremental build. Bars: time per step of the build of the first $k$ nodes ($k$ = 122: the whole model); line: its LUTs in percent of the device (right axis).}
