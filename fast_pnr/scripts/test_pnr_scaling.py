@@ -6,8 +6,8 @@
   test_shell_time_excluded[<board>]   the measurement contains no shell work (run this first)
   test_pnr_scaling_point[...]         one point of the sweep (run_sweep.py runs them on CPU lanes)
 
-    pytest tests/benchmark/pnr_scaling -m pnr_scaling -k "shell_time_excluded and U55C" -s
-    pytest tests/benchmark/pnr_scaling -m pnr_scaling -k "point and kws and U55C and x0p25 and 100MHz"
+    pytest fast_pnr/scripts -m pnr_scaling -k "shell_time_excluded and U55C" -s
+    pytest fast_pnr/scripts -m pnr_scaling -k "point and kws and U55C and x0p25 and 100MHz"
 """
 
 import pytest
@@ -57,7 +57,7 @@ def test_shell_time_excluded(board):
       B  the same model again: everything of the shell cached
       C  the model at 0.5x (another netlist): the same shell again
 
-    and the checks below (written to <base>/proof/<board>/proof.json)."""
+    and the checks below (written to <base>/proof/<board>/proof.json, copy in results/proof/proof_<board>.json)."""
     d = os.path.join(ps.base_dir(), "proof", board)
     shells = os.path.join(d, "shells")
     shutil.rmtree(d, ignore_errors=True)
@@ -112,6 +112,8 @@ def test_shell_time_excluded(board):
     with open(os.path.join(d, "proof.json"), "w") as f:
         json.dump(out, f, indent=1)
     failed = [k for k, v in checks.items() if not v]
+    os.makedirs(os.path.join(ps.results_dir(), "proof"), exist_ok=True)
+    shutil.copy(os.path.join(d, "proof.json"), os.path.join(ps.results_dir(), "proof", "proof_%s.json" % board))
     assert not failed, "shell time is not excluded: %s (see %s)" % (failed, os.path.join(d, "proof.json"))
 
 

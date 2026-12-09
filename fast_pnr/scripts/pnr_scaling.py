@@ -22,7 +22,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 EXP = os.path.join(ROOT, "experiments", "dynarapid")
 
 # model -> (benchmark of tests/benchmark, board whose committed folding is the 1x reference)
@@ -55,7 +55,19 @@ STEPS = {
 
 
 def base_dir():
+    """The build directory (large): run directories, shells, static designs, frontends, claims, logs."""
     return os.environ.get("PNR_SCALING_DIR") or os.path.join(os.environ["FINN_BUILD_DIR"], "pnr_scaling")
+
+
+def results_dir():
+    """The results (small, in the repository): results*.jsonl, layers/, sweep.log, report/, proof/."""
+    return os.environ.get("PNR_RESULTS_DIR") or os.path.join(os.path.dirname(HERE), "results")
+
+
+def proof_file(board):
+    """proof.json of test_shell_time_excluded: the copy in the results, else the build directory's."""
+    f = os.path.join(results_dir(), "proof", "proof_%s.json" % board)
+    return f if os.path.isfile(f) else os.path.join(base_dir(), "proof", board, "proof.json")
 
 
 def shell_lib(board):
@@ -326,7 +338,7 @@ def worst_path(d):
 
 
 def append_result(rec, path=None):
-    path = path or os.path.join(base_dir(), "results.jsonl")
+    path = path or os.path.join(results_dir(), "results.jsonl")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "a") as f:
         f.write(json.dumps(rec) + "\n")

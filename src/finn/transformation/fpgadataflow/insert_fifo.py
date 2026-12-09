@@ -122,7 +122,15 @@ class InsertFIFO(Transformation):
                             if inp == output_name:
                                 fld_shape_2 = n1.get_folded_input_shape(ind=idx)
                                 idx_inp = idx
-                        assert _suitable_folded_shapes(fld_shape, fld_shape_2), (
+                        # an output IODMA counts its stream in bytes: the same stream if it is
+                        # as wide as the producer's padded one (a 512 bit stream needs no DWC)
+                        same_stream = (
+                            consumer.op_type == "IODMA_hls"
+                            and n1.get_nodeattr("streamWidth")
+                            == n0.get_outstream_width_padded(idx_out)
+                            and np.prod(fld_shape[:-1]) == np.prod(fld_shape_2[:-1])
+                        )
+                        assert same_stream or _suitable_folded_shapes(fld_shape, fld_shape_2), (
                             "The folded output shape of %s %s is not the folded input shape of "
                             "%s %s. A streaming fifo can't be implemented in between these nodes."
                             % (first_node.name, str(fld_shape), consumer.name, str(fld_shape_2))

@@ -37,7 +37,7 @@ def static_limited(board="V80", mhz=300):
     """[(kind, rec)] kind "layer" | "model": the latest untagged row of every finished point of the
     board / clock whose worst setup path is in the static design."""
     out = []
-    for kind, f in (("layer", ls.layer_results()), ("model", os.path.join(ps.base_dir(), "results.jsonl"))):
+    for kind, f in (("layer", ls.layer_results()), ("model", os.path.join(ps.results_dir(), "results.jsonl"))):
         last = {}
         if not os.path.isfile(f):
             continue

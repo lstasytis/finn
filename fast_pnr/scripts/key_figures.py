@@ -183,7 +183,7 @@ def shell_cost(base, rows, lrows):
                     sh.append(r["shell_s"])
                 if (r.get("static_s") or 0) > 60:
                     st.append(r["static_s"])
-        f = os.path.join(base, "proof", b, "proof.json")
+        f = ps.proof_file(b)
         if os.path.isfile(f):
             p = json.load(open(f))
             sh.append(p["shell_s"])

@@ -216,4 +216,4 @@ def build_layer_point(kind, i_par, i_width, board, mhz, workers=16, timeout=None
 
 def layer_results(suffix=""):
     """suffix: the results of a variant (results_<suffix>.jsonl), kept apart from the sweep's."""
-    return os.path.join(ps.base_dir(), "layers", "results%s.jsonl" % ("_" + suffix if suffix else ""))
+    return os.path.join(ps.results_dir(), "layers", "results%s.jsonl" % ("_" + suffix if suffix else ""))

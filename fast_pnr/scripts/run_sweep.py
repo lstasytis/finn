@@ -58,7 +58,7 @@ def mem_avail_gb():
 
 def log(msg):
     with lock:
-        with open(os.path.join(ps.base_dir(), "sweep.log"), "a") as f:
+        with open(os.path.join(ps.results_dir(), "sweep.log"), "a") as f:
             f.write("%s %s\n" % (time.strftime("%m-%d %H:%M:%S"), msg))
 
 
@@ -69,7 +69,7 @@ def job_key(r):
 
 
 def results_file(layers, suffix=""):
-    return ls.layer_results(suffix) if layers else os.path.join(ps.base_dir(), "results%s.jsonl" % ("_" + suffix if suffix else ""))
+    return ls.layer_results(suffix) if layers else os.path.join(ps.results_dir(), "results%s.jsonl" % ("_" + suffix if suffix else ""))
 
 
 def done_points(redo_failed, layers=False, tag="", suffix=""):
@@ -164,7 +164,7 @@ def run_point(job, cpus, lane, args):
     dev = os.path.join(ps.base_dir(), "devices")
     os.makedirs(dev, exist_ok=True)
     os.symlink(dev, os.path.join(fb, "rwislands", "devices"))
-    env = dict(os.environ, PNR_SCALING_DIR=ps.base_dir(), FINN_BUILD_DIR=fb,
+    env = dict(os.environ, PNR_SCALING_DIR=ps.base_dir(), PNR_RESULTS_DIR=ps.results_dir(), FINN_BUILD_DIR=fb,
                DYNARAPID_VIVADO_SLOTS=str(args.slots), DYNARAPID_VIVADO_SLOTS_DIR=os.path.join(ps.base_dir(), "slots_cpus_" + cpus.replace(",", "_")),
                DYNARAPID_MIN_FREE_GB=str(args.min_free_gb), FINN_RWI_RM_TIMEOUT=str(args.rm_timeout))
     if args.static_margin:
